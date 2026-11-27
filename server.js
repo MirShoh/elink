@@ -537,6 +537,13 @@ const server = http.createServer(async (req, res) => {
   }
 
   if (SEO && (req.method === 'GET' || req.method === 'HEAD')) {
+    // Qo'llanmalar ro'yxati katalog ilovasi uchun (?qoralama=1 — qoralamalar bilan, tekshiruv uchun)
+    if (reqPath === '/qanday.json') {
+      const all = /[?&]qoralama=1/.test(req.url);
+      res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8',
+        'Cache-Control': all ? 'no-cache' : 'public, max-age=300, stale-while-revalidate=86400' });
+      res.end(req.method === 'HEAD' ? undefined : (all ? SEO.guidesJsonAll : SEO.guidesJson)); return;
+    }
     if (reqPath === '/sitemap.xml') {
       res.writeHead(200, { 'Content-Type': 'application/xml; charset=utf-8', 'Cache-Control': 'public, max-age=3600' });
       res.end(req.method === 'HEAD' ? undefined : SEO.sitemap); return;

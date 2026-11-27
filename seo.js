@@ -315,7 +315,7 @@ ${tasks.published.length ? `  <url><loc>${SITE}/qanday/</loc><lastmod>${today}</
 </urlset>
 `;
 
-  return { pages, sitemap, homeBlock,
+  return { pages, sitemap, homeBlock, guidesJson: tasks.json, guidesJsonAll: tasks.jsonAll,
     stats: { categories: cats.length, resources: total, tasks: tasks.published.length, drafts: tasks.drafts.length } };
 }
 

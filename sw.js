@@ -1,8 +1,8 @@
-const CACHE_NAME = 'elink-v7';
+const CACHE_NAME = 'elink-v8';
 
 const PRECACHE = [
-  '/style.css',
-  '/widgets-style.css',
+  '/style.min.css',
+  '/widgets-style.min.css',
   '/manifest.json',
 ];
 

@@ -55,6 +55,49 @@ return arr;
 }
 
 
+// ─── "Qanday qilinadi?" qo'llanmalari: menyudagi bo'lim va kartalardagi "Qo'llanma" belgisi ───
+let GUIDES = [];
+let GUIDE_BY_HOST = new Map();
+const GUIDE_DRAFTS = /[?&]qoralama=1/.test(location.search);   // tekshiruv uchun: qoralamalarni ham ko'rsatish
+function guidesHref(slug){ return '/qanday/' + (slug ? slug + '/' : (GUIDE_DRAFTS ? '?qoralama=1' : '')); }
+function _hostOf(u){ try { return new URL(u).hostname.replace(/^www\./,'').toLowerCase(); } catch(e){ return ''; } }
+function guidesFor(item){ return (item && !item.isCustom && GUIDE_BY_HOST.get(_hostOf(item.u))) || null; }
+
+async function loadGuides(){
+  try {
+    const r = await fetch('/qanday.json' + (GUIDE_DRAFTS ? '?qoralama=1' : ''));
+    if(!r.ok) return;
+    const list = await r.json();
+    if(!Array.isArray(list)) return;
+    GUIDES = list;
+    GUIDE_BY_HOST = new Map();
+    list.forEach(g => (g.hosts||[]).forEach(h => {
+      if(!GUIDE_BY_HOST.has(h)) GUIDE_BY_HOST.set(h, []);
+      GUIDE_BY_HOST.get(h).push(g);
+    }));
+  } catch(e) {}
+}
+
+// Kartadagi belgi bosilganda: 1 ta qo'llanma bo'lsa — to'g'ri unga, bir nechta bo'lsa — ro'yxat oynasi
+window.openGuides = function(name, host){
+  const list = GUIDE_BY_HOST.get(host) || [];
+  if(!list.length) return;
+  if(list.length === 1){ location.href = guidesHref(list[0].slug); return; }
+  document.getElementById('gdModal')?.remove();
+  const wrap = document.createElement('div');
+  wrap.id = 'gdModal';
+  wrap.className = 'gd-back';
+  wrap.innerHTML = `<div class="gd-box" role="dialog" aria-modal="true" aria-labelledby="gdTitle">
+    <div class="gd-head"><div><b id="gdTitle">📘 ${escHtml(name)} — qo'llanmalar</b><small>Shu sayt orqali bajariladigan ishlar, qadamma-qadam</small></div>
+      <button class="gd-x" aria-label="Yopish" onclick="document.getElementById('gdModal').remove()"><i class="fa-solid fa-xmark"></i></button></div>
+    <ul class="gd-list">${list.map(g => `<li><a href="${guidesHref(g.slug)}"><span>${escHtml(g.title)}${g.duration ? `<small>⏱️ ${escHtml(g.duration)}</small>` : ''}</span><span class="ar" aria-hidden="true">→</span></a></li>`).join('')}</ul>
+    <a class="gd-all" href="${guidesHref()}">Barcha qo'llanmalar →</a></div>`;
+  wrap.addEventListener('click', e => { if(e.target === wrap) wrap.remove(); });
+  document.addEventListener('keydown', function onEsc(e){ if(e.key === 'Escape'){ wrap.remove(); document.removeEventListener('keydown', onEsc); } });
+  document.body.appendChild(wrap);
+  wrap.querySelector('a')?.focus();
+};
+
 function card(item){
 const isFav      = favorites.includes(item.n);
 const isBepul    = item.t?.includes('bepul');
@@ -83,7 +126,12 @@ const mainClick = isCustom
     ? `openPlatformModal('${esc}','${escUrl}',${hasWeb},${!!(isMob||item.androidUrl)})`
     : `addClick('${esc}');setTimeout(()=>rerenderClickFor('${esc}'),50);window.open('${escUrl}','_blank','noopener,noreferrer')`;
 
+const itemGuides = guidesFor(item);
+const guideHost  = itemGuides ? _escAttr(_hostOf(item.u)) : '';
 const badges = [
+  itemGuides ? `<button type="button" class="badge-guide" onclick="event.stopPropagation();openGuides('${esc}','${guideHost}')"
+      title="${safeName} orqali nima qilish mumkin — qadamma-qadam qo'llanma"
+      aria-label="${safeName} bo'yicha qo'llanmalar (${itemGuides.length} ta)">📘 ${itemGuides.length > 1 ? itemGuides.length + " ta qo'llanma" : "Qo'llanma"}</button>` : '',
   isBepul  ? `<span class="badge-bepul">✓ Bepul</span>` : '',
   isPullik ? `<span class="badge-pullik">💎 Pullik</span>` : '',
   isCustom ? `<span class="badge-custom">Shaxsiy</span>` : '',
@@ -238,7 +286,15 @@ const collActive = activeCat==='collections';
 const collExtraCls = collActive ? 'bg-violet-50 dark:bg-violet-500/15 text-violet-600 dark:text-violet-400 font-bold' : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/50';
 const collBtn = navBtn(`setCat('collections')`, 'Tavsiyalar', 'fa-star', 'Tavsiyalar',
   getCollections().length||'', collExtraCls, collActive?'bg-violet-200 dark:bg-violet-500/30 text-violet-600':'bg-slate-200 dark:bg-slate-700/80 text-slate-500');
-$('sidebarPinned').innerHTML = pinned + favPinned + collBtn +
+const guideLink = GUIDES.length ? `<a href="${guidesHref()}" aria-label="Qanday qilinadi? — ${GUIDES.length} ta qadamma-qadam qo'llanma"
+    class="sb-nav-item sb-guide w-full flex items-center justify-between px-3 py-1 rounded-xl transition-all text-sm group mt-0.5">
+    <div class="flex items-center gap-2.5 min-w-0 overflow-hidden">
+      <i class="fa-solid fa-book-open w-4 text-center text-xs shrink-0" aria-hidden="true"></i>
+      <span class="truncate text-left">Qanday qilinadi?</span>
+    </div>
+    <span class="guide-new" aria-hidden="true">Yangi</span>
+  </a>` : '';
+$('sidebarPinned').innerHTML = pinned + favPinned + collBtn + guideLink +
   `<div class="h-px w-full bg-slate-100 dark:bg-slate-800/80 mt-1.5 mb-0.5"></div>`;
 
 
@@ -266,6 +322,7 @@ let m=`
   <button onclick="setCat('favorites')" aria-label="Saqlanganlar${favorites.length ? ` (${favorites.length} ta)` : ''}" ${favActive?'aria-current="page"':''} class="flex-shrink-0 flex items-center gap-1.5 text-[11px] font-bold px-3 py-1.5 rounded-full border transition-all ${favActive?'bg-rose-500 text-white border-transparent shadow-lg shadow-rose-500/30':'bg-white dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300'}">
     <i class="fa-solid fa-heart" aria-hidden="true"></i>${favorites.length?` <span class="text-[9px] ${favActive?'bg-white/25':'bg-rose-100 text-rose-500'} px-1 rounded-full font-black" aria-hidden="true">${favorites.length}</span>`:''}
   </button>
+  ${GUIDES.length ? `<a href="${guidesHref()}" aria-label="Qanday qilinadi? — qadamma-qadam qo'llanmalar" class="guide-pill flex-shrink-0 flex items-center gap-1.5 text-[11px] font-bold px-3 py-1.5 rounded-full border transition-all whitespace-nowrap">📘 Qo'llanmalar</a>` : ''}
   <button onclick="setCat('all')" aria-label="Barcha resurslar (${total} ta)" ${allActive?'aria-current="page"':''} class="flex-shrink-0 flex items-center gap-1.5 text-[11px] font-bold px-3 py-1.5 rounded-full border transition-all ${allActive?'pill-active':'bg-white dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300'}">Barchasi <span class="text-[9px] ${allActive?'bg-white/25 text-white':'bg-slate-100 dark:bg-slate-700 text-slate-400'} px-1.5 rounded-full font-black" aria-hidden="true">${total}</span></button>`;
 DATA.forEach(c=>{
   if (c.id === 'my_apps') return;
@@ -2462,13 +2519,19 @@ function init() {
   // Loader ko'rsatib turadi, Supabase kutiladi (max 2.5s)
   const _timeout = new Promise(res => setTimeout(res, 2500));
 
+  let _firstRenderDone = false;
+  const _guidesLoaded = loadGuides();
+  // Qo'llanmalar ro'yxati kech kelsa (sekin internet) — keyin menyu va kartalarni yangilaymiz
+  _guidesLoaded.then(() => { if (_firstRenderDone && GUIDES.length) { renderNav(); renderContent(); } });
+
   Promise.race([
-    Promise.all([_syncUserData(), _syncSiteResources()])
+    Promise.all([_syncUserData(), _syncSiteResources(), _guidesLoaded])
       .then(() => applyDeletedResources()),
     _timeout
   ])
   .catch(() => {})
   .finally(() => {
+    _firstRenderDone = true;
     // Havoladan kelgan kategoriya / qidiruv: elink.uz/?cat=ai_chat , elink.uz/?q=payme
     try {
       const sp = new URLSearchParams(location.search);

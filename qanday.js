@@ -71,7 +71,7 @@ function extractStructured(body) {
 
 function build({ staticDir, site, esc, layout, catalogByName, catLinks }) {
   const dir = path.join(staticDir, 'qanday');
-  if (!fs.existsSync(dir)) return { pages: new Map(), published: [], drafts: [] };
+  if (!fs.existsSync(dir)) return { pages: new Map(), published: [], drafts: [], json: '[]', jsonAll: '[]' };
 
   const tasks = fs.readdirSync(dir)
     .filter(f => f.endsWith('.md') && !f.startsWith('_'))
@@ -171,12 +171,18 @@ function build({ staticDir, site, esc, layout, catalogByName, catLinks }) {
     fb.innerHTML='<span>Rahmat! Fikringiz qabul qilindi 🙏</span>';});
 })();`;
 
+  const hostOf = u => { try { return new URL(u).hostname.replace(/^www\./, '').toLowerCase(); } catch { return ''; } };
+
   for (const t of tasks) {
     const m = t.meta;
     const url = `${site}/qanday/${t.slug}/`;
+    t.hosts = [];   // qo'llanmada tugma sifatida ishlatilgan saytlar (katalog kartalaridagi belgi uchun)
     const md = t.body.replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g, (all, name, link) => {
       const n = name.trim();
-      return button(n, link ? link.trim() : (catalogByName.get(n.toLowerCase()) || {}).u);
+      const u = link ? link.trim() : (catalogByName.get(n.toLowerCase()) || {}).u;
+      const h = hostOf(u);
+      if (h && !t.hosts.includes(h)) t.hosts.push(h);
+      return button(n, u);
     });
     const { html, toc } = renderSections(md, t.slug);
     const { steps, faq } = extractStructured(t.body);
@@ -265,7 +271,13 @@ ${list.length ? [...groups].map(([c, ts]) => `<section class="cluster"><h2><span
   pages.set('/qanday/', hub(published, false));
   pages.set('/qanday/?qoralama', hub(tasks, true));
 
-  return { pages, published, drafts };
+  // Katalog ilovasi uchun qisqa ro'yxat (/qanday.json): menyu va resurs kartalaridagi "Qo'llanma" belgisi
+  const indexOf = list => JSON.stringify(list.map(t => ({
+    slug: t.slug, title: t.meta.title, cluster: t.meta.cluster || '', duration: t.meta.duration || '',
+    hosts: t.hosts, draft: !!t.meta.draft,
+  })));
+
+  return { pages, published, drafts, json: indexOf(published), jsonAll: indexOf(tasks) };
 }
 
 module.exports = { build, parseFrontmatter };
