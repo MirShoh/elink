@@ -58,7 +58,14 @@ return arr;
 // ─── "Qanday qilinadi?" qo'llanmalari: menyudagi bo'lim va kartalardagi "Qo'llanma" belgisi ───
 let GUIDES = [];
 let GUIDE_BY_HOST = new Map();
-const GUIDE_DRAFTS = /[?&]qoralama=1/.test(location.search);   // tekshiruv uchun: qoralamalarni ham ko'rsatish
+// Tekshiruv rejimi: ?qoralama=1 bilan bir marta ochilsa, shu brauzer oynasida boshqa sahifalarga o'tganda ham saqlanadi
+const GUIDE_DRAFTS = (function(){
+  try {
+    if (/[?&]qoralama=1/.test(location.search)) sessionStorage.setItem('elink_qoralama', '1');
+    if (/[?&]qoralama=0/.test(location.search)) sessionStorage.removeItem('elink_qoralama');
+    return sessionStorage.getItem('elink_qoralama') === '1';
+  } catch (e) { return /[?&]qoralama=1/.test(location.search); }
+})();
 function guidesHref(slug){ return '/qanday/' + (slug ? slug + '/' : (GUIDE_DRAFTS ? '?qoralama=1' : '')); }
 function _hostOf(u){ try { return new URL(u).hostname.replace(/^www\./,'').toLowerCase(); } catch(e){ return ''; } }
 function guidesFor(item){ return (item && !item.isCustom && GUIDE_BY_HOST.get(_hostOf(item.u))) || null; }
@@ -286,14 +293,15 @@ const collActive = activeCat==='collections';
 const collExtraCls = collActive ? 'bg-violet-50 dark:bg-violet-500/15 text-violet-600 dark:text-violet-400 font-bold' : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/50';
 const collBtn = navBtn(`setCat('collections')`, 'Tavsiyalar', 'fa-star', 'Tavsiyalar',
   getCollections().length||'', collExtraCls, collActive?'bg-violet-200 dark:bg-violet-500/30 text-violet-600':'bg-slate-200 dark:bg-slate-700/80 text-slate-500');
-const guideLink = GUIDES.length ? `<a href="${guidesHref()}" aria-label="Qanday qilinadi? — ${GUIDES.length} ta qadamma-qadam qo'llanma"
+// "Qanday qilinadi?" — doim ko'rinadi (qo'llanmalar hali qoralama bo'lsa ham bo'lim sahifasi ochiladi)
+const guideLink = `<a href="${guidesHref()}" aria-label="Qanday qilinadi? — qadamma-qadam qo'llanmalar"
     class="sb-nav-item sb-guide w-full flex items-center justify-between px-3 py-1 rounded-xl transition-all text-sm group mt-0.5">
     <div class="flex items-center gap-2.5 min-w-0 overflow-hidden">
       <i class="fa-solid fa-book-open w-4 text-center text-xs shrink-0" aria-hidden="true"></i>
       <span class="truncate text-left">Qanday qilinadi?</span>
     </div>
     <span class="guide-new" aria-hidden="true">Yangi</span>
-  </a>` : '';
+  </a>`;
 $('sidebarPinned').innerHTML = pinned + favPinned + collBtn + guideLink +
   `<div class="h-px w-full bg-slate-100 dark:bg-slate-800/80 mt-1.5 mb-0.5"></div>`;
 
@@ -322,7 +330,7 @@ let m=`
   <button onclick="setCat('favorites')" aria-label="Saqlanganlar${favorites.length ? ` (${favorites.length} ta)` : ''}" ${favActive?'aria-current="page"':''} class="flex-shrink-0 flex items-center gap-1.5 text-[11px] font-bold px-3 py-1.5 rounded-full border transition-all ${favActive?'bg-rose-500 text-white border-transparent shadow-lg shadow-rose-500/30':'bg-white dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300'}">
     <i class="fa-solid fa-heart" aria-hidden="true"></i>${favorites.length?` <span class="text-[9px] ${favActive?'bg-white/25':'bg-rose-100 text-rose-500'} px-1 rounded-full font-black" aria-hidden="true">${favorites.length}</span>`:''}
   </button>
-  ${GUIDES.length ? `<a href="${guidesHref()}" aria-label="Qanday qilinadi? — qadamma-qadam qo'llanmalar" class="guide-pill flex-shrink-0 flex items-center gap-1.5 text-[11px] font-bold px-3 py-1.5 rounded-full border transition-all whitespace-nowrap"><i class="fa-solid fa-book-open" aria-hidden="true"></i>Qo'llanmalar</a>` : ''}
+  <a href="${guidesHref()}" aria-label="Qanday qilinadi? — qadamma-qadam qo'llanmalar" class="guide-pill flex-shrink-0 flex items-center gap-1.5 text-[11px] font-bold px-3 py-1.5 rounded-full border transition-all whitespace-nowrap"><i class="fa-solid fa-book-open" aria-hidden="true"></i>Qo'llanmalar</a>
   <button onclick="setCat('all')" aria-label="Barcha resurslar (${total} ta)" ${allActive?'aria-current="page"':''} class="flex-shrink-0 flex items-center gap-1.5 text-[11px] font-bold px-3 py-1.5 rounded-full border transition-all ${allActive?'pill-active':'bg-white dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300'}">Barchasi <span class="text-[9px] ${allActive?'bg-white/25 text-white':'bg-slate-100 dark:bg-slate-700 text-slate-400'} px-1.5 rounded-full font-black" aria-hidden="true">${total}</span></button>`;
 DATA.forEach(c=>{
   if (c.id === 'my_apps') return;
@@ -2536,7 +2544,7 @@ function init() {
     try {
       const sp = new URLSearchParams(location.search);
       const c = sp.get('cat');
-      if (c && DATA.some(x => x.id === c)) setCat(c);
+      if (c && (['my_apps', 'favorites', 'collections'].includes(c) || DATA.some(x => x.id === c))) setCat(c);
       const q = (sp.get('q') || '').trim().slice(0, 100);
       if (q) { query = q; $('deskSrc').value = $('mobSrc').value = q; }
     } catch (e) {}

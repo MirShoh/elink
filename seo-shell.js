@@ -200,6 +200,10 @@ if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))d.classL
 const SHELL_JS = `
 (function(){
   var d=document.documentElement,b=document.body;
+  // Tekshiruv rejimi (?qoralama=1) boshqa sahifalarga o'tganda ham saqlansin: "Qanday qilinadi?" havolalari qoralamalarni ko'rsatadi
+  try{if(/[?&]qoralama=1/.test(location.search))sessionStorage.setItem('elink_qoralama','1');
+    if(/[?&]qoralama=0/.test(location.search))sessionStorage.removeItem('elink_qoralama');
+    if(sessionStorage.getItem('elink_qoralama')==='1')document.querySelectorAll('a[href="/qanday/"]').forEach(function(a){a.setAttribute('href','/qanday/?qoralama=1')});}catch(e){}
   function sync(){var dark=d.classList.contains('dark');document.querySelectorAll('[data-theme-btn]').forEach(function(x){
     x.querySelector('i').className='fa-solid '+(dark?'fa-sun':'fa-moon');var l=x.querySelector('.lbl');if(l)l.textContent=dark?'Kunduzgi rejim':'Tungi rejim';
     x.setAttribute('aria-label',dark?'Kunduzgi rejimga o\\'tish':'Tungi rejimga o\\'tish');});}

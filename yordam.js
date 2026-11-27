@@ -10,6 +10,7 @@
   var script = document.currentScript;
   var BOTTOM = (script && +script.dataset.bottom) || 24;
   var DRAFTS = /[?&]qoralama=1/.test(location.search);
+  try { DRAFTS = DRAFTS || sessionStorage.getItem('elink_qoralama') === '1'; } catch (e) {}
   var KEY = 'elink_yordam_chat';
   var QUICK = ['Pasport olish', 'Elektron imzo (ERI)', 'Soliq to\'lash', 'Kommunal to\'lov', 'Ingliz tili o\'rganish', 'Rasm chizadigan AI'];
 
