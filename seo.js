@@ -88,7 +88,7 @@ ${item('/qanday/', 'fa-book-open', 'Qanday qilinadi?', active === 'qanday' ? '' 
 ${item('/', 'fa-border-all', 'Barchasi', `<em>${NAV.total}</em>`)}
 ${NAV.cats.map(c => item(`/kategoriya/${c.slug}/`, c.icon || 'fa-folder', c.name, `<em>${c.items.length}</em>`, active === 'cat:' + c.id)).join('\n')}
 </nav>
-<div class="sb-bottom"><a class="sb-cta" href="/"><i class="fa-solid fa-grip" aria-hidden="true"></i>Katalogni ochish</a></div>
+<div class="sb-bottom"><button class="sb-cta" type="button" data-suggest><i class="fa-solid fa-lightbulb" aria-hidden="true"></i>Resurs taklif qilish</button></div>
 </aside>`;
 }
 
@@ -139,6 +139,19 @@ ${body}
 <footer>© eLink.uz — O'zbekiston uchun onlayn resurslar katalogi · <a href="/kategoriya/">Barcha kategoriyalar</a> · <a href="/qanday/">Qanday qilinadi?</a> · <a href="https://t.me/elink_uz" rel="noopener">Telegram</a></footer>
 </div>
 </div>
+<div class="sg-back" id="sg" hidden>
+<form class="sg-box" id="sgForm" role="dialog" aria-modal="true" aria-labelledby="sgTitle" novalidate>
+<div class="sg-head"><span class="sg-ic" aria-hidden="true"><i class="fa-solid fa-lightbulb"></i></span>
+<div><b id="sgTitle">Resurs taklif qilish</b><small>Foydali sayt yoki ilovani bilsangiz, katalogga qo'shamiz</small></div>
+<button class="sg-x" type="button" data-sg-close aria-label="Yopish"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button></div>
+<label><span>Sayt / ilova nomi <span class="req" aria-hidden="true">*</span></span><input name="name" required maxlength="200" placeholder="Masalan: Zoodpay" autocomplete="off"></label>
+<label><span>URL manzil <span class="req" aria-hidden="true">*</span></span><input name="url" required maxlength="500" placeholder="https://..." inputmode="url" autocomplete="off"></label>
+<label><span>Qisqacha tavsif</span><input name="desc" maxlength="1000" placeholder="Bu sayt nima uchun foydali?" autocomplete="off"></label>
+<label><span>Telegram / telefon <span class="opt">(ixtiyoriy)</span></span><input name="contact" maxlength="200" placeholder="@username yoki +998..." autocomplete="off"></label>
+<p class="sg-err" id="sgErr" role="alert" hidden></p>
+<button class="sg-send" type="submit"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i><span>Yuborish</span></button>
+</form></div>
+<div class="sg-toast" id="sgToast" role="status" hidden><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span></span></div>
 <div class="sb-overlay" aria-hidden="true"></div>
 <script>${SHELL_JS}</script>
 </body>

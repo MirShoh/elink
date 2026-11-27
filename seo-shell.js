@@ -41,7 +41,23 @@ a{color:var(--brand)}img{max-width:100%}.fa-solid,.fa-regular{line-height:1}
 .sb-label::before,.sb-label::after{content:"";height:1px;flex:1;background:var(--line-2)}
 .sb-hr{height:1px;background:var(--line-2);margin:6px 2px}
 .sb-bottom{padding:12px;border-top:1px solid var(--line)}
-.sb-cta{display:flex;align-items:center;justify-content:center;gap:8px;padding:10px;border-radius:12px;color:#fff;text-decoration:none;font-size:13px;font-weight:700;background:linear-gradient(135deg,var(--brand),var(--brand-2));box-shadow:0 6px 16px rgba(139,92,246,.25)}
+.sb-cta{width:100%;display:flex;align-items:center;justify-content:center;gap:8px;padding:10px;border:0;border-radius:12px;color:#fff;cursor:pointer;font:inherit;font-size:13px;font-weight:700;background:linear-gradient(90deg,#10b981,#14b8a6);box-shadow:0 6px 16px rgba(16,185,129,.22)}
+.sb-cta:hover{filter:brightness(1.06)}
+.sg-back{position:fixed;inset:0;z-index:100;background:rgba(15,23,42,.55);display:flex;align-items:center;justify-content:center;padding:16px}
+.sg-box{width:100%;max-width:440px;max-height:92vh;overflow:auto;background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:22px;box-shadow:0 24px 60px rgba(15,23,42,.35);padding:20px;display:grid;gap:12px}
+.sg-head{display:flex;gap:12px;align-items:flex-start}.sg-head b{display:block;font-size:17px;font-weight:800}.sg-head small{display:block;color:var(--soft);font-size:12.5px;margin-top:2px}
+.sg-ic{flex:none;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,#10b981,#14b8a6)}
+.sg-x{margin-left:auto;flex:none;width:32px;height:32px;border:0;border-radius:999px;cursor:pointer;background:var(--card-2);color:var(--muted)}
+.sg-box label{display:grid;gap:6px;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}
+.sg-box .req{color:#ef4444}.sg-box .opt{text-transform:none;letter-spacing:0;font-weight:600}
+.sg-box input{font:inherit;font-size:14.5px;text-transform:none;letter-spacing:0;font-weight:500;color:var(--text);background:var(--card-2);border:1px solid var(--line-2);border-radius:12px;padding:11px 14px;outline:none}
+.sg-box input:focus{border-color:#10b981;box-shadow:0 0 0 3px rgba(16,185,129,.18)}
+.sg-err{margin:0;font-size:13px;font-weight:600;color:#ef4444}
+.sg-send{display:flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:12px;padding:12px;cursor:pointer;font:inherit;font-size:14px;font-weight:700;color:#fff;background:linear-gradient(90deg,#10b981,#14b8a6)}
+.sg-send[disabled]{opacity:.65;cursor:wait}
+.sg-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:110;display:flex;align-items:center;gap:10px;background:#0f172a;color:#fff;font-size:14px;font-weight:600;padding:12px 18px;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.3);max-width:calc(100% - 32px)}
+.sg-toast i{color:#34d399}
+@media (max-width:640px){.sg-back{align-items:flex-end;padding:0}.sg-box{max-width:none;border-radius:22px 22px 0 0;padding-bottom:28px}}
 .col{flex:1;min-width:0;display:flex;flex-direction:column}
 .topbar{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:10px;height:60px;padding:0 24px;border-width:0 0 1px 0}
 .topbar .crumbs{margin:0;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -195,6 +211,29 @@ const SHELL_JS = `
   if(mb)mb.addEventListener('click',function(){var o=b.classList.toggle('sb-open');mb.setAttribute('aria-expanded',o?'true':'false')});
   if(ov)ov.addEventListener('click',close);
   document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
+
+  // "Resurs taklif qilish" — katalogdagi forma bilan bir xil: bazaga (suggestions) va Telegram'ga
+  var sg=document.getElementById('sg'),form=document.getElementById('sgForm'),err=document.getElementById('sgErr'),toast=document.getElementById('sgToast'),last;
+  if(!sg||!form)return;
+  function openSg(){last=document.activeElement;close();sg.hidden=false;err.hidden=true;setTimeout(function(){form.name.focus()},30)}
+  function closeSg(){sg.hidden=true;if(last&&last.focus)last.focus()}
+  document.querySelectorAll('[data-suggest]').forEach(function(x){x.addEventListener('click',openSg)});
+  sg.addEventListener('click',function(e){if(e.target===sg||e.target.closest('[data-sg-close]'))closeSg()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!sg.hidden)closeSg()});
+  function post(u,b){return fetch(u,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)})}
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var name=form.name.value.trim(),url=form.url.value.trim(),desc=form.desc.value.trim(),contact=form.contact.value.trim();
+    if(!name||!url){err.textContent='Nomi va URL kiritilishi shart';err.hidden=false;(name?form.url:form.name).focus();return}
+    if(!/^https?:/i.test(url))url='https://'+url;
+    var btn=form.querySelector('.sg-send');btn.disabled=true;btn.lastElementChild.textContent='Yuborilmoqda...';
+    post('/api/supabase',{path:'/rest/v1/suggestions',method:'POST',body:{name:name,url:url,description:desc,contact:contact}})
+      .then(function(r){if(!r.ok)throw new Error(r.status);post('/api/telegram',{type:'suggest',name:name,url:url,desc:desc,contact:contact}).catch(function(){});
+        form.reset();closeSg();toast.lastElementChild.textContent="Taklifingiz qabul qilindi! Tez orada ko'rib chiqamiz.";toast.hidden=false;
+        setTimeout(function(){toast.hidden=true},3500)})
+      .catch(function(){err.textContent="Yuborib bo'lmadi, birozdan keyin qayta urinib ko'ring";err.hidden=false})
+      .then(function(){btn.disabled=false;btn.lastElementChild.textContent='Yuborish'});
+  });
 })();`;
 
 module.exports = { CSS, THEME_HEAD, SHELL_JS };
