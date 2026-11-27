@@ -208,12 +208,14 @@ function saveUserDataToSupabase(){
   }, 900);
 }
 
-async function sendTelegram(text){
+// msg: { type:'report', name, url, reason } yoki { type:'suggest', name, url, desc, contact }
+// Xabar matnini server tuzadi (begona matn yuborib bo'lmaydi)
+async function sendTelegram(msg){
   try {
     await fetch('/api/telegram', {
       method: 'POST',
       headers: {'Content-Type': 'application/json'},
-      body: JSON.stringify({ text })
+      body: JSON.stringify(msg)
     });
   } catch(e){ console.warn('[TG]', e.message); }
 }

@@ -2303,7 +2303,7 @@ window.submitReport = async function(){
       method:'POST', headers:{'Content-Type':'application/json'},
       body: JSON.stringify({ path: '/rest/v1/reports', method: 'POST', prefer: 'return=minimal', body: { site_name: name, site_url: url, reason, created_at: new Date().toISOString() } })
     });
-    sendTelegram(`⚠️ <b>Muammo bildirish</b>\n\n🌐 Sayt: <b>${name}</b>\n🔗 ${url}\n❗ Sabab: ${reason}\n⏰ ${new Date().toLocaleString('uz')}`);
+    sendTelegram({ type: 'report', name, url, reason });
     closeReportModal();
     showToast("Xabar yuborildi, rahmat! Ko'rib chiqamiz.", 'fa-circle-check text-emerald-400');
   } catch(e){
@@ -2343,7 +2343,7 @@ window.submitSuggest = async function(){
       method:'POST', headers:{'Content-Type':'application/json'},
       body: JSON.stringify({ path: '/rest/v1/suggestions', method: 'POST', prefer: 'return=minimal', body: { name, url, description: desc, contact, created_at: new Date().toISOString(), status:'pending' } })
     });
-    sendTelegram(`💡 <b>Yangi resurs taklifi</b>\n\n📌 Nomi: <b>${name}</b>\n🔗 ${url}${desc?'\n📝 '+desc:''}${contact?'\n👤 '+contact:''}\n⏰ ${new Date().toLocaleString('uz')}`);
+    sendTelegram({ type: 'suggest', name, url, desc, contact });
     closeSuggestModal();
     showToast("Taklifingiz qabul qilindi! Tez orada ko'rib chiqamiz 🙏", 'fa-circle-check text-emerald-400');
   } catch(e){
@@ -2469,6 +2469,14 @@ function init() {
   ])
   .catch(() => {})
   .finally(() => {
+    // Havoladan kelgan kategoriya / qidiruv: elink.uz/?cat=ai_chat , elink.uz/?q=payme
+    try {
+      const sp = new URLSearchParams(location.search);
+      const c = sp.get('cat');
+      if (c && DATA.some(x => x.id === c)) setCat(c);
+      const q = (sp.get('q') || '').trim().slice(0, 100);
+      if (q) { query = q; $('deskSrc').value = $('mobSrc').value = q; }
+    } catch (e) {}
     // Faqat 1 marta render — barcha ma'lumot tayyor
     renderNav();
     renderContent();

@@ -16,7 +16,48 @@ const CONFIG = {
   TG_CHAT_ID:    process.env.TG_CHAT_ID    || '-100XXXXXXXX',
 
   STATIC_DIR:    process.env.STATIC_DIR    || path.join(__dirname, 'public'),
+
+  CANONICAL_HOST: process.env.CANONICAL_HOST || 'elink.uz',
 };
+
+// ─── SEO sahifalari (seo.js): kategoriya sahifalari, sitemap, bosh sahifadagi havolalar ───
+let SEO = null;
+let INDEX_HTML = null;   // bosh sahifa, kategoriya havolalari qo'yilgan holda
+try {
+  SEO = require('./seo').build(CONFIG.STATIC_DIR);
+  const raw = fs.readFileSync(path.join(CONFIG.STATIC_DIR, 'index.html'), 'utf8');
+  INDEX_HTML = Buffer.from(raw.replace('<!--SEO_CATEGORIES-->', SEO.homeBlock));
+  console.log(`   SEO: ${SEO.stats.categories} kategoriya sahifasi, ${SEO.stats.resources} resurs`);
+} catch (e) {
+  console.error('[seo] sahifalar yaratilmadi:', e.message);
+}
+
+function sendHtml(req, res, status, body, cache) {
+  const buf = Buffer.isBuffer(body) ? body : Buffer.from(body);
+  const headers = {
+    'Content-Type': 'text/html; charset=utf-8',
+    'Cache-Control': cache || 'public, max-age=300, stale-while-revalidate=86400',
+    'X-Content-Type-Options': 'nosniff',
+    'Vary': 'Accept-Encoding',
+  };
+  if ((req.headers['accept-encoding'] || '').includes('gzip')) {
+    headers['Content-Encoding'] = 'gzip';
+    res.writeHead(status, headers);
+    res.end(req.method === 'HEAD' ? undefined : zlib.gzipSync(buf));
+  } else {
+    res.writeHead(status, headers);
+    res.end(req.method === 'HEAD' ? undefined : buf);
+  }
+}
+
+// Mavjud bo'lmagan sahifa: ilova ochiladi, lekin Google uchun 404 (aks holda "soft 404" va dublikatlar)
+function sendNotFound(req, res) {
+  if (INDEX_HTML) return sendHtml(req, res, 404, INDEX_HTML, 'no-cache');
+  fs.readFile(path.join(CONFIG.STATIC_DIR, 'index.html'), (err, data) => {
+    if (err) { res.writeHead(404); res.end('Not found'); return; }
+    sendHtml(req, res, 404, data, 'no-cache');
+  });
+}
 // ───────────────────────────────────────────────────────────────
 
 // MIME types — kengaytmalarni to'ldirish mumkin
@@ -39,13 +80,115 @@ const MIME = {
 };
 
 // ─── Yordamchi: JSON body o'qish ───────────────────────────────
+const MAX_BODY = 512 * 1024;   // 512 KB: ulashilgan ro'yxat uchun yetarli, katta so'rovlarni to'xtatadi
 function readBody(req) {
   return new Promise((resolve, reject) => {
     let data = '';
-    req.on('data', chunk => { data += chunk; });
+    let size = 0;
+    req.on('data', chunk => {
+      size += chunk.length;
+      if (size > MAX_BODY) { req.destroy(); return resolve({ __tooLarge: true }); }
+      data += chunk;
+    });
     req.on('end',  () => { try { resolve(JSON.parse(data || '{}')); } catch(e) { resolve({}); } });
     req.on('error', reject);
   });
+}
+
+// ─── Mijoz IP manzili (eng o'ngdagi proxy yozgan qiymat — mijoz uni soxtalashtira olmaydi) ───
+function clientIp(req) {
+  const xff = String(req.headers['x-forwarded-for'] || '').split(',').map(s => s.trim()).filter(Boolean);
+  return xff.length ? xff[xff.length - 1] : (req.socket.remoteAddress || '');
+}
+
+// IP bo'yicha oddiy cheklovchi: windowMs ichida max ta so'rov
+function makeLimiter(max, windowMs) {
+  const map = new Map();
+  setInterval(() => { const now = Date.now(); for (const [k, v] of map) if (now > v.reset) map.delete(k); }, windowMs).unref();
+  return ip => {
+    const now = Date.now();
+    const e = map.get(ip) || { count: 0, reset: now + windowMs };
+    if (now > e.reset) { e.count = 0; e.reset = now + windowMs; }
+    e.count++; map.set(ip, e);
+    return e.count <= max;
+  };
+}
+
+// ─── Admin token: parol to'g'ri bo'lsa 12 soatlik imzolangan token beriladi ───
+const crypto = require('crypto');
+const ADMIN_TTL_MS = 12 * 60 * 60 * 1000;
+function adminSecret() {
+  const p = process.env.ADMIN_PASS || '';
+  return p ? crypto.createHash('sha256').update('elink-admin-token:' + p).digest() : null;
+}
+function signAdminToken() {
+  const exp = Date.now() + ADMIN_TTL_MS;
+  const sig = crypto.createHmac('sha256', adminSecret()).update(String(exp)).digest('hex');
+  return `admin-ok-${exp}.${sig}`;   // "admin-ok-" prefiksi admin paneldagi tekshiruv uchun saqlangan
+}
+function isAdmin(req) {
+  const secret = adminSecret();
+  const tok = String(req.headers['x-admin-token'] || '');
+  const m = tok.match(/^admin-ok-(\d+)\.([a-f0-9]{64})$/);
+  if (!secret || !m || Number(m[1]) < Date.now()) return false;
+  const want = crypto.createHmac('sha256', secret).update(m[1]).digest();
+  return crypto.timingSafeEqual(want, Buffer.from(m[2], 'hex'));
+}
+function safeEqual(a, b) {
+  const ha = crypto.createHash('sha256').update(String(a)).digest();
+  const hb = crypto.createHash('sha256').update(String(b)).digest();
+  return crypto.timingSafeEqual(ha, hb);
+}
+
+// ─── Ommaviy (parolsiz) Supabase so'rovlari: faqat sayt o'zi ishlatadiganlari ───
+// Qolgan hammasi (o'chirish, o'zgartirish, boshqalarning ma'lumotini o'qish) faqat admin token bilan.
+const PUBLIC_RPC = new Set([
+  'upsert_user_data', 'get_top_clicks', 'increment_click', 'increment_list_views',
+  'upsert_visit', 'get_online_count', 'get_site_stats',
+]);
+const PUBLIC_READ_RPC = new Set(['get_top_clicks', 'get_online_count', 'get_site_stats']);
+const str = (v, max) => (v == null ? '' : String(v)).slice(0, max);
+const PUBLIC_INSERT = {
+  reports:      b => ({ site_name: str(b.site_name, 200), site_url: str(b.site_url, 500), reason: str(b.reason, 1000),
+                        created_at: new Date().toISOString() }),
+  suggestions:  b => ({ name: str(b.name, 200), url: str(b.url, 500), description: str(b.description, 1000),
+                        contact: str(b.contact, 200), created_at: new Date().toISOString(), status: 'pending' }),
+  shared_lists: b => /^[A-Za-z0-9_-]{4,32}$/.test(b.id || '') && typeof b.data === 'string' && b.data.length <= 400000
+                        ? { id: b.id, data: b.data, views: 0 } : null,
+};
+// Ommaviy so'rovni tekshiradi; ruxsat bo'lsa { path, method, body, prefer } qaytaradi, aks holda null
+function publicSupabaseRequest(supaPath, method, body) {
+  const u = new url.URL(supaPath, 'http://x');
+  const m = u.pathname.match(/^\/rest\/v1\/(rpc\/)?([a-z_]+)$/);
+  if (!m) return null;
+  const [, isRpc, name] = m;
+  const q = u.searchParams;
+  // Faqat o'qiydigan funksiyalarni GET bilan ham chaqirish mumkin (sayt get_top_clicks ni shunday chaqiradi)
+  if (method === 'GET' && isRpc) {
+    return PUBLIC_READ_RPC.has(name) ? { path: supaPath, method, body: undefined } : null;
+  }
+  if (method === 'GET' && !isRpc) {
+    switch (name) {
+      case 'deleted_resources': case 'site_resources': case 'clicks':
+        return { path: supaPath, method, body: undefined };
+      case 'user_data':        // faqat o'z yozuvi
+        return /^eq\.[\w-]{3,64}$/.test(q.get('user_id') || '') ? { path: supaPath, method, body: undefined } : null;
+      case 'shared_lists':     // faqat aniq ro'yxat(lar) id bo'yicha
+        return /^(eq\.[\w-]{4,32}|in\.\([\w-]{4,32}(,[\w-]{4,32}){0,49}\))$/.test(q.get('id') || '')
+          ? { path: supaPath, method, body: undefined } : null;
+      default: return null;
+    }
+  }
+  if (method === 'POST' && isRpc) {
+    if (!PUBLIC_RPC.has(name) || [...q.keys()].length) return null;
+    return { path: supaPath, method, body: body && typeof body === 'object' && !Array.isArray(body) ? body : {} };
+  }
+  if (method === 'POST' && !isRpc && PUBLIC_INSERT[name] && ![...q.keys()].length) {
+    if (!body || typeof body !== 'object' || Array.isArray(body)) return null;
+    const row = PUBLIC_INSERT[name](body);
+    return row ? { path: supaPath, method, body: row, prefer: 'return=minimal' } : null;
+  }
+  return null;
 }
 
 // ─── Yordamchi: tashqi HTTPS so'rov ───────────────────────────
@@ -76,16 +219,30 @@ async function handleSupabase(req, res) {
   }
 
   const payload = await readBody(req);
-  const { path: supaPath, method = 'GET', body, prefer } = payload;
+  if (payload.__tooLarge) { res.writeHead(413); res.end(JSON.stringify({ error: 'Too large' })); return; }
+  let { path: supaPath, method = 'GET', body, prefer } = payload;
+  method = String(method).toUpperCase();
 
-  if (!supaPath) {
+  if (!supaPath || typeof supaPath !== 'string') {
     res.writeHead(400); res.end(JSON.stringify({ error: 'path required' })); return;
   }
 
   // PATH INJECTION oldini olish: faqat /rest/v1/ yoki /auth/v1/ yo'llarga ruxsat
   const ALLOWED_PREFIXES = ['/rest/v1/', '/auth/v1/'];
-  if (!ALLOWED_PREFIXES.some(p => supaPath.startsWith(p))) {
+  if (!ALLOWED_PREFIXES.some(p => supaPath.startsWith(p)) || /\.\.|[\r\n]/.test(supaPath)) {
     res.writeHead(403); res.end(JSON.stringify({ error: 'Forbidden path' })); return;
+  }
+
+  // Admin token bo'lmasa — faqat sayt ishlatadigan xavfsiz so'rovlar
+  if (!isAdmin(req)) {
+    const allowed = publicSupabaseRequest(supaPath, method, body);
+    if (!allowed) {
+      console.warn('[supabase] blocked', method, supaPath.slice(0, 160));
+      res.writeHead(403,{ 'Content-Type': 'application/json', ...corsHeaders(req) });
+      res.end(JSON.stringify({ error: 'Forbidden' })); return;
+    }
+    ({ path: supaPath, body } = allowed);
+    prefer = allowed.prefer;
   }
 
   const targetUrl = CONFIG.SUPABASE_URL + supaPath;
@@ -121,15 +278,29 @@ async function handleSupabase(req, res) {
 }
 
 // ─── Handler: /.netlify/functions/telegram ────────────────────
-// Oddiy in-memory rate limiter: IP bo'yicha 60 soniyada max 5 ta so'rov
-const _tgRateMap = new Map();
-function _tgRateCheck(ip) {
-  const now = Date.now();
-  const entry = _tgRateMap.get(ip) || { count: 0, reset: now + 60_000 };
-  if (now > entry.reset) { entry.count = 0; entry.reset = now + 60_000; }
-  entry.count++;
-  _tgRateMap.set(ip, entry);
-  return entry.count <= 5;
+// IP bo'yicha 60 soniyada max 5 ta xabar
+const _tgRateCheck = makeLimiter(5, 60_000);
+const tgEsc = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+// Xabar matnini serverning o'zi tuzadi: faqat ikki turdagi xabar (muammo / taklif), maydonlar HTML-escape qilinadi.
+// Shunda begona odam admin chatga ixtiyoriy matn yoki havola-belgilash yubora olmaydi.
+function buildTelegramText(p) {
+  const time = new Date().toLocaleString('uz-UZ', { timeZone: 'Asia/Tashkent' });
+  const f = (v, max) => tgEsc(String(v == null ? '' : v).slice(0, max).trim());
+  if (p.type === 'report') {
+    if (!p.name && !p.url) return null;
+    return `⚠️ <b>Muammo bildirish</b>\n\n🌐 Sayt: <b>${f(p.name, 200)}</b>\n🔗 ${f(p.url, 500)}\n❗ Sabab: ${f(p.reason, 1000)}\n⏰ ${time}`;
+  }
+  if (p.type === 'suggest') {
+    if (!p.name || !p.url) return null;
+    return `💡 <b>Yangi resurs taklifi</b>\n\n📌 Nomi: <b>${f(p.name, 200)}</b>\n🔗 ${f(p.url, 500)}` +
+      (p.desc ? `\n📝 ${f(p.desc, 1000)}` : '') + (p.contact ? `\n👤 ${f(p.contact, 200)}` : '') + `\n⏰ ${time}`;
+  }
+  // Eski render.js (brauzer keshida 1 kungacha qolishi mumkin): faqat shu ikki turdagi matn, hammasi escape,
+  // faqat <b> qaytariladi
+  const t = String(p.text || '').slice(0, 2000);
+  if (!/^(⚠️ <b>Muammo bildirish<\/b>|💡 <b>Yangi resurs taklifi<\/b>)/.test(t)) return null;
+  return tgEsc(t).replace(/&lt;(\/?)b&gt;/g, '<$1b>');
 }
 
 async function handleTelegram(req, res) {
@@ -137,16 +308,17 @@ async function handleTelegram(req, res) {
     res.writeHead(405); res.end('Method Not Allowed'); return;
   }
 
-  const ip = req.headers['x-forwarded-for']?.split(',')[0]?.trim() || req.socket.remoteAddress || '';
-  if (!_tgRateCheck(ip)) {
-    res.writeHead(429, { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': '*' });
+  if (!_tgRateCheck(clientIp(req))) {
+    res.writeHead(429, { 'Content-Type': 'application/json', ...corsHeaders(req) });
     res.end(JSON.stringify({ error: 'Too many requests' })); return;
   }
 
   const payload = await readBody(req);
-  const rawText = payload.text || '';
-  // Matn uzunligini cheklash (XSS / flooding oldini olish)
-  const text = String(rawText).slice(0, 2000) || '(bo\'sh xabar)';
+  const text = buildTelegramText(payload || {});
+  if (!text) {
+    res.writeHead(400, { 'Content-Type': 'application/json', ...corsHeaders(req) });
+    res.end(JSON.stringify({ error: 'Bad message' })); return;
+  }
 
   try {
     const tgUrl    = `https://api.telegram.org/bot${CONFIG.TG_BOT_TOKEN}/sendMessage`;
@@ -170,21 +342,27 @@ async function handleTelegram(req, res) {
 }
 
 // ─── Handler: check-admin ──────────────────────────────────────
+const _adminRateCheck = makeLimiter(10, 10 * 60_000);
 async function handleCheckAdmin(req, res) {
   if (req.method !== 'POST') {
     res.writeHead(405); res.end('Method Not Allowed'); return;
   }
+  // Parol tanlashni (brute force) sekinlatish: IP bo'yicha 10 daqiqada 10 urinish
+  if (!_adminRateCheck(clientIp(req))) {
+    res.writeHead(429, { 'Content-Type': 'application/json', ...corsHeaders(req) });
+    res.end(JSON.stringify({ ok: false, error: "Juda ko'p urinish, 10 daqiqadan keyin qayta urining" })); return;
+  }
   const payload = await readBody(req);
-  const ok = payload.password === process.env.ADMIN_PASS;
+  const ok = !!process.env.ADMIN_PASS && typeof payload.password === 'string' && safeEqual(payload.password, process.env.ADMIN_PASS);
   res.writeHead(ok ? 200 : 401, {
     'Content-Type': 'application/json',
     ...corsHeaders(req),
   });
   // XAVFSIZLIK: supaUrl va supaKey klientga HECH QACHON yuborilmaydi.
-  // Admin paneli barcha Supabase so'rovlarini /api/supabase proxy orqali yuborishi kerak.
+  // Admin paneli barcha Supabase so'rovlarini /api/supabase proxy orqali, X-Admin-Token sarlavhasi bilan yuboradi.
   res.end(JSON.stringify({
     ok,
-    token: ok ? 'admin-ok-' + Date.now() : null,
+    token: ok ? signAdminToken() : null,
     error: ok ? null : "Parol noto'g'ri",
   }));
 }
@@ -202,7 +380,7 @@ function corsHeaders(req) {
   return {
     'Access-Control-Allow-Origin':  allowedOrigin,
     'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
-    'Access-Control-Allow-Headers': 'Content-Type',
+    'Access-Control-Allow-Headers': 'Content-Type, X-Admin-Token',
     'Vary': 'Origin',
   };
 }
@@ -248,9 +426,12 @@ function handleStatic(req, res) {
     filePath = decodeURIComponent(url.parse(req.url).pathname || '/');
   } catch(e) { filePath = '/'; }
 
-  // SPA: "/" yoki ".html" bo'lmagan yo'llar → index.html
-  if (filePath === '/' || (!path.extname(filePath) && !filePath.startsWith('/.'))) {
+  // Bosh sahifa (kategoriya havolalari bilan). Boshqa kengaytmasiz yo'llar — ilovada yo'q sahifa → 404
+  if (filePath === '/' || filePath === '/index.html') {
+    if (INDEX_HTML) return sendHtml(req, res, 200, INDEX_HTML, 'public, no-cache');
     filePath = '/index.html';
+  } else if (!path.extname(filePath)) {
+    return sendNotFound(req, res);
   }
 
   const absPath = path.join(CONFIG.STATIC_DIR, filePath);
@@ -292,16 +473,7 @@ function handleStatic(req, res) {
   function serveOriginal() {
 
   fs.readFile(absPath, (err, data) => {
-    if (err) {
-      fs.readFile(path.join(CONFIG.STATIC_DIR, 'index.html'), (err2, indexData) => {
-        if (err2) { res.writeHead(404); res.end('Not found'); return; }
-        sendCompressed(req, res, indexData, {
-          'Content-Type': MIME['.html'],
-          'Cache-Control': 'no-cache',
-        });
-      });
-      return;
-    }
+    if (err) return sendNotFound(req, res);
 
     const mime = MIME[ext] || 'application/octet-stream';
 
@@ -354,6 +526,31 @@ const server = http.createServer(async (req, res) => {
   if (req.method === 'OPTIONS') {
     res.writeHead(204, corsHeaders(req));
     res.end(); return;
+  }
+
+  // www.elink.uz va boshqa nomlar → https://elink.uz (bitta asosiy manzil, Google uchun dublikat yo'q)
+  const reqHost = String(req.headers['x-forwarded-host'] || req.headers.host || '').split(',')[0].trim().split(':')[0].toLowerCase();
+  if (reqHost === 'www.' + CONFIG.CANONICAL_HOST) {
+    res.writeHead(301, { Location: `https://${CONFIG.CANONICAL_HOST}${req.url}`, 'Cache-Control': 'public, max-age=86400' });
+    res.end(); return;
+  }
+
+  if (SEO && (req.method === 'GET' || req.method === 'HEAD')) {
+    if (reqPath === '/sitemap.xml') {
+      res.writeHead(200, { 'Content-Type': 'application/xml; charset=utf-8', 'Cache-Control': 'public, max-age=3600' });
+      res.end(req.method === 'HEAD' ? undefined : SEO.sitemap); return;
+    }
+    if (reqPath === '/kategoriya' || reqPath.startsWith('/kategoriya/')) {
+      const slashed = reqPath.endsWith('/') ? reqPath : reqPath + '/';
+      if (SEO.pages.has(slashed)) {
+        if (slashed !== reqPath) {
+          const qs = url.parse(req.url).search || '';
+          res.writeHead(301, { Location: slashed + qs }); res.end(); return;
+        }
+        return sendHtml(req, res, 200, SEO.pages.get(slashed));
+      }
+      return sendNotFound(req, res);
+    }
   }
 
   if (reqPath === '/api/supabase' || reqPath === '/.netlify/functions/supabase') {
