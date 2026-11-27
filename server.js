@@ -27,7 +27,8 @@ try {
   SEO = require('./seo').build(CONFIG.STATIC_DIR);
   const raw = fs.readFileSync(path.join(CONFIG.STATIC_DIR, 'index.html'), 'utf8');
   INDEX_HTML = Buffer.from(raw.replace('<!--SEO_CATEGORIES-->', SEO.homeBlock));
-  console.log(`   SEO: ${SEO.stats.categories} kategoriya sahifasi, ${SEO.stats.resources} resurs`);
+  console.log(`   SEO: ${SEO.stats.categories} kategoriya sahifasi, ${SEO.stats.resources} resurs, ` +
+    `${SEO.stats.tasks} ta qo'llanma (+${SEO.stats.drafts} qoralama)`);
 } catch (e) {
   console.error('[seo] sahifalar yaratilmadi:', e.message);
 }
@@ -540,8 +541,12 @@ const server = http.createServer(async (req, res) => {
       res.writeHead(200, { 'Content-Type': 'application/xml; charset=utf-8', 'Cache-Control': 'public, max-age=3600' });
       res.end(req.method === 'HEAD' ? undefined : SEO.sitemap); return;
     }
-    if (reqPath === '/kategoriya' || reqPath.startsWith('/kategoriya/')) {
+    if (/^\/(kategoriya|qanday)(\/|$)/.test(reqPath)) {
       const slashed = reqPath.endsWith('/') ? reqPath : reqPath + '/';
+      // /qanday/?qoralama=1 — qoralamalar bilan ro'yxat (tekshiruv uchun, noindex)
+      if (slashed === '/qanday/' && reqPath === slashed && /[?&]qoralama=1/.test(req.url) && SEO.pages.has('/qanday/?qoralama')) {
+        return sendHtml(req, res, 200, SEO.pages.get('/qanday/?qoralama'), 'no-cache');
+      }
       if (SEO.pages.has(slashed)) {
         if (slashed !== reqPath) {
           const qs = url.parse(req.url).search || '';

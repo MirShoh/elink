@@ -82,10 +82,23 @@ ul.cats{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px}
 ul.cats a{display:inline-block;background:#fff;border:1px solid #e2e8f0;border-radius:999px;padding:6px 12px;font-size:14px;text-decoration:none;color:#334155}
 ul.cats a:hover{border-color:#8b5cf6;color:#6d28d9}
 footer{color:#64748b;font-size:13px;padding-top:32px;padding-bottom:40px}
-@media (prefers-color-scheme:dark){body{background:#0b1120;color:#e2e8f0}.logo,ul.res a{color:#f1f5f9}
-ul.res li,ul.cats a{background:#111827;border-color:#1f2937}ul.res p,.lead{color:#cbd5e1}ul.cats a{color:#cbd5e1}}`;
+.draft{background:#fef3c7;color:#92400e;border:1px solid #fcd34d;border-radius:10px;padding:8px 12px;font-size:14px;font-weight:700}
+.answer{background:#f5f3ff;border-left:4px solid #8b5cf6;border-radius:10px;padding:14px 16px;margin:0 0 18px;max-width:760px}
+table.facts{border-collapse:collapse;margin:0 0 20px;font-size:15px}table.facts th{text-align:left;color:#64748b;font-weight:600;padding:6px 18px 6px 0;vertical-align:top}table.facts td{padding:6px 0}
+.guide{max-width:760px}.guide h2{margin-top:30px}.guide h3{font-size:17px;margin:20px 0 6px}.guide li{margin:6px 0}
+.guide table{border-collapse:collapse;width:100%;font-size:14px}.guide th,.guide td{border:1px solid #e2e8f0;padding:8px;text-align:left;vertical-align:top}
+a.go{display:inline-block;margin:2px 0;background:#ede9fe;color:#5b21b6;font-weight:700;font-size:14px;border-radius:10px;padding:4px 10px;text-decoration:none}a.go:hover{background:#ddd6fe}
+.note{font-size:13px;color:#64748b;max-width:760px;margin-top:28px}
+.fb{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:18px 0;font-size:14px}
+.fb button{font:inherit;cursor:pointer;background:#fff;border:1px solid #e2e8f0;border-radius:999px;padding:6px 12px}.fb button:hover{border-color:#8b5cf6}
+ul.tasks{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+ul.tasks li{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:14px}ul.tasks a{font-weight:700;text-decoration:none}ul.tasks p{margin:4px 0 0;font-size:14px;color:#475569}
+@media (prefers-color-scheme:dark){body{background:#0b1120;color:#e2e8f0}a{color:#c4b5fd}.logo,ul.res a{color:#f1f5f9}
+ul.res li,ul.cats a{background:#111827;border-color:#1f2937}ul.res p,.lead{color:#cbd5e1}ul.cats a{color:#cbd5e1}
+.answer{background:#1e1b4b}a.go{background:#2e1065;color:#ddd6fe}ul.tasks li,.fb button{background:#111827;border-color:#1f2937;color:#e2e8f0}
+ul.tasks p{color:#cbd5e1}ul.tasks a{color:#c4b5fd}.guide th,.guide td{border-color:#1f2937}.draft{background:#422006;color:#fde68a;border-color:#92400e}}`;
 
-function layout({ title, description, canonical, body, jsonld }) {
+function layout({ title, description, canonical, body, jsonld, robots }) {
   return `<!DOCTYPE html>
 <html lang="uz">
 <head>
@@ -94,7 +107,7 @@ function layout({ title, description, canonical, body, jsonld }) {
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
 <link rel="canonical" href="${canonical}">
-<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<meta name="robots" content="${robots || 'index, follow, max-snippet:-1, max-image-preview:large'}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="eLink">
 <meta property="og:locale" content="uz_UZ">
@@ -114,7 +127,7 @@ function layout({ title, description, canonical, body, jsonld }) {
 <main>
 ${body}
 </main>
-<footer>© eLink.uz — O'zbekiston uchun onlayn resurslar katalogi. <a href="/kategoriya/">Barcha kategoriyalar</a> · <a href="https://t.me/elink_uz" rel="noopener">Telegram</a></footer>
+<footer>© eLink.uz — O'zbekiston uchun onlayn resurslar katalogi. <a href="/kategoriya/">Barcha kategoriyalar</a> · <a href="/qanday/">Qanday qilinadi?</a> · <a href="https://t.me/elink_uz" rel="noopener">Telegram</a></footer>
 </body>
 </html>`;
 }
@@ -186,6 +199,12 @@ ${cats.map(c => `<h2><a href="/kategoriya/${c.slug}/">${esc(c.name)}</a> <span c
     pages.set('/kategoriya/', layout({ title, description, canonical: url, body, jsonld }));
   }
 
+  // "Qanday qilinadi?" qo'llanmalari (qanday/*.md)
+  const catalogByName = new Map();
+  cats.forEach(c => c.items.forEach(i => { const k = i.n.toLowerCase(); if (!catalogByName.has(k)) catalogByName.set(k, i); }));
+  const tasks = require('./qanday').build({ staticDir, site: SITE, esc, layout, catalogByName, catLinks });
+  tasks.pages.forEach((html, p) => pages.set(p, html));
+
   // Bosh sahifa uchun ko'rinadigan kategoriya havolalari (index.html dagi <!--SEO_CATEGORIES--> o'rniga)
   const homeBlock = `<style>
 .seo-cats{padding:40px 16px 96px;font-size:13px;color:#64748b}
@@ -196,6 +215,8 @@ ${cats.map(c => `<h2><a href="/kategoriya/${c.slug}/">${esc(c.name)}</a> <span c
 .dark .seo-cats{color:#94a3b8}.dark .seo-cats h2{color:#e2e8f0}.dark .seo-cats a{border-color:#334155}
 </style>
 <section class="seo-cats" aria-labelledby="seoCatsTitle">
+${tasks.published.length ? `<h2>Qanday qilinadi?</h2>
+<ul style="margin-bottom:24px">${tasks.published.slice(0, 12).map(t => `<li><a href="/qanday/${t.slug}/">${esc(t.meta.title)}</a></li>`).join('')}<li><a href="/qanday/">Barcha qo'llanmalar →</a></li></ul>` : ''}
 <h2 id="seoCatsTitle">Kategoriyalar bo'yicha resurslar</h2>
 <ul>${cats.map(c => `<li><a href="/kategoriya/${c.slug}/">${esc(c.name)} (${c.items.length})</a></li>`).join('')}</ul>
 </section>`;
@@ -206,10 +227,12 @@ ${cats.map(c => `<h2><a href="/kategoriya/${c.slug}/">${esc(c.name)}</a> <span c
   <url><loc>${SITE}/</loc><lastmod>${today}</lastmod><changefreq>daily</changefreq><priority>1.0</priority></url>
   <url><loc>${SITE}/kategoriya/</loc><lastmod>${today}</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
 ${cats.map(c => `  <url><loc>${SITE}/kategoriya/${c.slug}/</loc><lastmod>${today}</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>`).join('\n')}
+${tasks.published.length ? `  <url><loc>${SITE}/qanday/</loc><lastmod>${today}</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>\n` : ''}${tasks.published.map(t => `  <url><loc>${SITE}/qanday/${t.slug}/</loc><lastmod>${/^\d{4}-\d{2}-\d{2}$/.test(t.meta.checked || '') ? t.meta.checked : today}</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>`).join('\n')}
 </urlset>
 `;
 
-  return { pages, sitemap, homeBlock, stats: { categories: cats.length, resources: total } };
+  return { pages, sitemap, homeBlock,
+    stats: { categories: cats.length, resources: total, tasks: tasks.published.length, drafts: tasks.drafts.length } };
 }
 
 module.exports = { build };
