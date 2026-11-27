@@ -88,10 +88,10 @@ window.openGuides = function(name, host){
   wrap.id = 'gdModal';
   wrap.className = 'gd-back';
   wrap.innerHTML = `<div class="gd-box" role="dialog" aria-modal="true" aria-labelledby="gdTitle">
-    <div class="gd-head"><div><b id="gdTitle">📘 ${escHtml(name)} — qo'llanmalar</b><small>Shu sayt orqali bajariladigan ishlar, qadamma-qadam</small></div>
+    <div class="gd-head"><div><b id="gdTitle"><i class="fa-solid fa-book-open" style="color:#8b5cf6;margin-right:6px" aria-hidden="true"></i>${escHtml(name)} — qo'llanmalar</b><small>Shu sayt orqali bajariladigan ishlar, qadamma-qadam</small></div>
       <button class="gd-x" aria-label="Yopish" onclick="document.getElementById('gdModal').remove()"><i class="fa-solid fa-xmark"></i></button></div>
-    <ul class="gd-list">${list.map(g => `<li><a href="${guidesHref(g.slug)}"><span>${escHtml(g.title)}${g.duration ? `<small>⏱️ ${escHtml(g.duration)}</small>` : ''}</span><span class="ar" aria-hidden="true">→</span></a></li>`).join('')}</ul>
-    <a class="gd-all" href="${guidesHref()}">Barcha qo'llanmalar →</a></div>`;
+    <ul class="gd-list">${list.map(g => `<li><a href="${guidesHref(g.slug)}"><span>${escHtml(g.title)}${g.duration ? `<small><i class="fa-solid fa-clock" aria-hidden="true"></i> ${escHtml(g.duration)}</small>` : ''}</span><i class="fa-solid fa-arrow-right ar" aria-hidden="true"></i></a></li>`).join('')}</ul>
+    <a class="gd-all" href="${guidesHref()}"><i class="fa-solid fa-list" aria-hidden="true"></i> Barcha qo'llanmalar →</a></div>`;
   wrap.addEventListener('click', e => { if(e.target === wrap) wrap.remove(); });
   document.addEventListener('keydown', function onEsc(e){ if(e.key === 'Escape'){ wrap.remove(); document.removeEventListener('keydown', onEsc); } });
   document.body.appendChild(wrap);
@@ -131,7 +131,7 @@ const guideHost  = itemGuides ? _escAttr(_hostOf(item.u)) : '';
 const badges = [
   itemGuides ? `<button type="button" class="badge-guide" onclick="event.stopPropagation();openGuides('${esc}','${guideHost}')"
       title="${safeName} orqali nima qilish mumkin — qadamma-qadam qo'llanma"
-      aria-label="${safeName} bo'yicha qo'llanmalar (${itemGuides.length} ta)">📘 ${itemGuides.length > 1 ? itemGuides.length + " ta qo'llanma" : "Qo'llanma"}</button>` : '',
+      aria-label="${safeName} bo'yicha qo'llanmalar (${itemGuides.length} ta)"><i class="fa-solid fa-book-open" aria-hidden="true"></i>${itemGuides.length > 1 ? itemGuides.length + " ta qo'llanma" : "Qo'llanma"}</button>` : '',
   isBepul  ? `<span class="badge-bepul">✓ Bepul</span>` : '',
   isPullik ? `<span class="badge-pullik">💎 Pullik</span>` : '',
   isCustom ? `<span class="badge-custom">Shaxsiy</span>` : '',
@@ -322,7 +322,7 @@ let m=`
   <button onclick="setCat('favorites')" aria-label="Saqlanganlar${favorites.length ? ` (${favorites.length} ta)` : ''}" ${favActive?'aria-current="page"':''} class="flex-shrink-0 flex items-center gap-1.5 text-[11px] font-bold px-3 py-1.5 rounded-full border transition-all ${favActive?'bg-rose-500 text-white border-transparent shadow-lg shadow-rose-500/30':'bg-white dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300'}">
     <i class="fa-solid fa-heart" aria-hidden="true"></i>${favorites.length?` <span class="text-[9px] ${favActive?'bg-white/25':'bg-rose-100 text-rose-500'} px-1 rounded-full font-black" aria-hidden="true">${favorites.length}</span>`:''}
   </button>
-  ${GUIDES.length ? `<a href="${guidesHref()}" aria-label="Qanday qilinadi? — qadamma-qadam qo'llanmalar" class="guide-pill flex-shrink-0 flex items-center gap-1.5 text-[11px] font-bold px-3 py-1.5 rounded-full border transition-all whitespace-nowrap">📘 Qo'llanmalar</a>` : ''}
+  ${GUIDES.length ? `<a href="${guidesHref()}" aria-label="Qanday qilinadi? — qadamma-qadam qo'llanmalar" class="guide-pill flex-shrink-0 flex items-center gap-1.5 text-[11px] font-bold px-3 py-1.5 rounded-full border transition-all whitespace-nowrap"><i class="fa-solid fa-book-open" aria-hidden="true"></i>Qo'llanmalar</a>` : ''}
   <button onclick="setCat('all')" aria-label="Barcha resurslar (${total} ta)" ${allActive?'aria-current="page"':''} class="flex-shrink-0 flex items-center gap-1.5 text-[11px] font-bold px-3 py-1.5 rounded-full border transition-all ${allActive?'pill-active':'bg-white dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300'}">Barchasi <span class="text-[9px] ${allActive?'bg-white/25 text-white':'bg-slate-100 dark:bg-slate-700 text-slate-400'} px-1.5 rounded-full font-black" aria-hidden="true">${total}</span></button>`;
 DATA.forEach(c=>{
   if (c.id === 'my_apps') return;

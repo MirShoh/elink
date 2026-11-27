@@ -69,7 +69,7 @@ function extractStructured(body) {
   return { steps: steps.map(s => s.replace(/\[\[([^\]|]+)(\|[^\]]+)?\]\]/g, '$1')), faq };
 }
 
-function build({ staticDir, site, esc, layout, catalogByName, catLinks }) {
+function build({ staticDir, site, esc, layout, catalogByName, catLinks, favicon }) {
   const dir = path.join(staticDir, 'qanday');
   if (!fs.existsSync(dir)) return { pages: new Map(), published: [], drafts: [], json: '[]', jsonAll: '[]' };
 
@@ -81,23 +81,29 @@ function build({ staticDir, site, esc, layout, catalogByName, catLinks }) {
     })
     .filter(t => t.meta.title);
   const bySlug = new Map(tasks.map(t => [t.slug, t]));
+  const CLUSTER_ICONS = {
+    'Shaxsiy hujjatlar': 'fa-id-card', 'Raqamli kirish': 'fa-fingerprint', 'Soliq va biznes': 'fa-receipt', "Ta'lim": 'fa-graduation-cap',
+    "Moliya va to'lovlar": 'fa-credit-card', 'Transport': 'fa-car', 'Ish va pensiya': 'fa-briefcase', "Sog'liq": 'fa-heart-pulse',
+    'Xorij va migratsiya': 'fa-plane',
+  };
   const pages = new Map();
 
+  const hostOf = u => { try { return new URL(u).hostname.replace(/^www\./, '').toLowerCase(); } catch { return ''; } };
   const button = (name, url) => {
     const u = /^https?:\/\//.test(url || '') ? url : '';
-    return u ? `<a class="go" href="${esc(u)}" target="_blank" rel="noopener">${esc(name)} — ochish</a>` : esc(name);
+    return u ? `<a class="go" href="${esc(u)}" target="_blank" rel="noopener"><img src="${favicon(hostOf(u))}" alt="" width="24" height="24" loading="lazy">${esc(name)}<i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>` : esc(name);
   };
 
   // Bo'lim turini sarlavhasidan aniqlaymiz → har biriga mos ko'rinish va belgi
   const KINDS = [
-    [/^qadamma-qadam/, 'steps', '🧭'], [/^kerakli/, 'need', '📋'], [/^ko'p uchraydigan xatolar|^xatolar/, 'warns', '⚠️'],
-    [/^tez-tez|^savol/, 'faq', '💬'], [/^kimga kerak/, 'prose', '👤'], [/^narx/, 'prose', '💰'], [/^amal qilish/, 'prose', '📅'],
-    [/^akkaunt|^tasdiq/, 'prose', '✅'],
+    [/^qadamma-qadam/, 'steps', 'fa-list-ol'], [/^kerakli/, 'need', 'fa-clipboard-check'], [/^ko'p uchraydigan xatolar|^xatolar/, 'warns', 'fa-triangle-exclamation'],
+    [/^tez-tez|^savol/, 'faq', 'fa-circle-question'], [/^kimga kerak/, 'prose', 'fa-user-check'], [/^narx/, 'prose', 'fa-coins'], [/^amal qilish/, 'prose', 'fa-calendar-days'],
+    [/^akkaunt|^tasdiq/, 'prose', 'fa-shield-halved'],
   ];
   const kindOf = title => {
     const t = title.toLowerCase().replace(/[ʻʼ‘’`]/g, "'");
     for (const [re, kind, icon] of KINDS) if (re.test(t)) return { kind, icon };
-    return { kind: 'prose', icon: '📄' };
+    return { kind: 'prose', icon: 'fa-file-lines' };
   };
   const idOf = title => title.toLowerCase().replace(/[ʻʼ‘’'`]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'bolim';
   const parse = tokens => { const t = tokens.slice(); t.links = {}; return marked.parser(t); };
@@ -127,10 +133,10 @@ function build({ staticDir, site, esc, layout, catalogByName, catLinks }) {
         if (list) {
           const itemHtml = it => parse(it.tokens.length ? it.tokens : [{ type: 'paragraph', text: it.text, tokens: marked.lexer(it.text)[0]?.tokens || [] }]);
           if (kind === 'steps') items = `<ol class="steps">${list.items.map(it => `<li><div class="st">${itemHtml(it)}</div></li>`).join('')}</ol>`;
-          if (kind === 'warns') items = `<ul class="warns">${list.items.map(it => `<li><div>${itemHtml(it)}</div></li>`).join('')}</ul>`;
+          if (kind === 'warns') items = `<ul class="warns">${list.items.map(it => `<li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><div>${itemHtml(it)}</div></li>`).join('')}</ul>`;
           if (kind === 'need') items = `<ul class="need" data-key="need:${esc(slug)}">${list.items.map((it, i) =>
             `<li><label class="card"><input type="checkbox" data-i="${i}"><span class="tx">${marked.parseInline(it.text)}</span></label></li>`).join('')}</ul>
-<p class="need-progress" aria-live="polite"></p>`;
+<p class="need-progress"><span class="need-bar" aria-hidden="true"><i></i></span><span aria-live="polite"></span></p>`;
         }
         inner = before + items + after;
       } else if (kind === 'faq') {
@@ -141,7 +147,7 @@ function build({ staticDir, site, esc, layout, catalogByName, catLinks }) {
         }
         inner = parse(lead) + qs.map((x, i) => `<details class="faq card"${i === 0 ? ' open' : ''}><summary>${marked.parseInline(x.q)}</summary><div class="a">${parse(x.tokens)}</div></details>`).join('');
       } else inner = parse(sec.tokens);
-      return `<section id="${id}"><h2><span class="ic" aria-hidden="true">${icon}</span>${esc(sec.title)}</h2>${inner}</section>`;
+      return `<section id="${id}"><h2><span class="ic-box" aria-hidden="true"><i class="fa-solid ${icon}"></i></span>${esc(sec.title)}</h2>${inner}</section>`;
     }).join('\n');
     return { html, toc };
   }
@@ -157,21 +163,19 @@ function build({ staticDir, site, esc, layout, catalogByName, catLinks }) {
     toc.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id)});}})},{rootMargin:'-80px 0px -70% 0px'});
     document.querySelectorAll('.guide section[id]').forEach(function(s){io.observe(s)});}
   document.querySelectorAll('.need').forEach(function(ul){
-    var key=ul.dataset.key,box=[].slice.call(ul.querySelectorAll('input')),out=ul.nextElementSibling,saved=[];
+    var key=ul.dataset.key,box=[].slice.call(ul.querySelectorAll('input')),p=ul.nextElementSibling,out=p.lastElementChild,bar=p.querySelector('.need-bar i'),saved=[];
     try{saved=JSON.parse(localStorage.getItem(key)||'[]')}catch(e){}
     box.forEach(function(b){b.checked=saved.indexOf(+b.dataset.i)>-1});
     function upd(){var on=box.filter(function(b){return b.checked});
-      out.textContent=on.length===box.length?'✓ Hammasi tayyor — qadamlarga o\\'tishingiz mumkin':on.length+' / '+box.length+' tayyor';
+      out.textContent=on.length===box.length?'Hammasi tayyor — qadamlarga o\\'tishingiz mumkin':on.length+' / '+box.length+' tayyor';bar.style.width=(box.length?on.length/box.length*100:0)+'%';
       try{localStorage.setItem(key,JSON.stringify(on.map(function(b){return +b.dataset.i})))}catch(e){}}
     ul.addEventListener('change',upd);upd();});
   var fb=document.getElementById('fb');
   if(fb)fb.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
     fetch('/api/supabase',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({path:'/rest/v1/reports',method:'POST',
       body:{site_name:fb.dataset.name,site_url:location.href.split('?')[0].split('#')[0],reason:b.dataset.r}})}).catch(function(){});
-    fb.innerHTML='<span>Rahmat! Fikringiz qabul qilindi 🙏</span>';});
+    fb.innerHTML='<span><i class="fa-solid fa-circle-check" style="color:var(--ok);margin-right:8px"></i>Rahmat! Fikringiz qabul qilindi.</span>';});
 })();`;
-
-  const hostOf = u => { try { return new URL(u).hostname.replace(/^www\./, '').toLowerCase(); } catch { return ''; } };
 
   for (const t of tasks) {
     const m = t.meta;
@@ -186,20 +190,20 @@ function build({ staticDir, site, esc, layout, catalogByName, catLinks }) {
     });
     const { html, toc } = renderSections(md, t.slug);
     const { steps, faq } = extractStructured(t.body);
-    const facts = [['💰', 'Narxi', m.price], ['⏱️', 'Muddati', m.duration], ['📍', 'Qayerda', m.where]].filter(f => f[2]);
+    const facts = [['fa-coins', 'Narxi', m.price], ['fa-clock', 'Muddati', m.duration], ['fa-location-dot', 'Qayerda', m.where]].filter(f => f[2]);
     const related = (m.related || []).map(s => bySlug.get(s)).filter(r => r && (!r.meta.draft || m.draft));
     const sources = (m.sources || []).map(s => { const [n, u] = s.split('|').map(x => x.trim()); return { n, u }; })
       .filter(s => /^https?:\/\//.test(s.u || ''));
-    const clusterChip = m.cluster ? `<a class="chip" href="/qanday/">${esc(m.cluster)}</a>` : '';
+    const clusterChip = m.cluster ? `<a class="chip" href="/qanday/"><i class="fa-solid ${CLUSTER_ICONS[m.cluster] || 'fa-bookmark'}" aria-hidden="true"></i>${esc(m.cluster)}</a>` : '';
+    const crumbs = `<a href="/">eLink</a> › <a href="/qanday/">Qanday qilinadi?</a> › ${esc(m.title)}`;
 
-    const body = `<nav class="crumbs" aria-label="breadcrumb"><a href="/">eLink</a> › <a href="/qanday/">Qanday qilinadi?</a> › ${esc(m.title)}</nav>
-${m.draft ? '<p class="draft">📝 QORALAMA — ma\'lumotlar hali tekshirilmagan. Bu sahifa Google\'ga ko\'rsatilmaydi.</p>' : ''}
+    const body = `${m.draft ? '<p class="draft"><i class="fa-solid fa-pen-to-square" aria-hidden="true"></i>QORALAMA — ma\'lumotlar hali tekshirilmagan. Bu sahifa Google\'ga ko\'rsatilmaydi.</p>' : ''}
 <div class="g-head">
 ${clusterChip}
 <h1>${esc(m.title)}</h1>
-${m.short ? `<div class="answer"><span class="ic" aria-hidden="true">💡</span><div><b>Qisqa javob</b>${esc(m.short)}</div></div>` : ''}
-${facts.length ? `<div class="facts">${facts.map(([ic, k, v]) => `<div class="fact card"><span class="ic" aria-hidden="true">${ic}</span><div><small>${k}</small><span>${esc(v)}</span></div></div>`).join('')}</div>` : ''}
-${m.checked ? `<span class="checked">✓ Tekshirilgan: ${esc(uzDate(m.checked))}</span>` : ''}
+${m.short ? `<div class="answer"><span class="ic-box" aria-hidden="true"><i class="fa-solid fa-lightbulb"></i></span><div><b>Qisqa javob</b>${esc(m.short)}</div></div>` : ''}
+${facts.length ? `<div class="facts">${facts.map(([ic, k, v]) => `<div class="fact card"><span class="ic-box" aria-hidden="true"><i class="fa-solid ${ic}"></i></span><div><small>${k}</small><span>${esc(v)}</span></div></div>`).join('')}</div>` : ''}
+${m.checked ? `<span class="checked"><i class="fa-solid fa-circle-check" aria-hidden="true"></i>Tekshirilgan: ${esc(uzDate(m.checked))}</span>` : ''}
 </div>
 <div class="g-layout">
 ${toc.length ? `<nav class="toc" aria-label="Mundarija"><b>Mundarija</b><ol>${toc.map(x => `<li><a href="#${x.id}">${esc(x.title)}</a></li>`).join('')}</ol></nav>` : '<div></div>'}
@@ -208,11 +212,11 @@ ${html}
 </article>
 </div>
 <div class="after">
-${sources.length ? `<div class="src card"><b>Rasmiy manbalar</b><ul>${sources.map(s => `<li><a href="${esc(s.u)}" target="_blank" rel="noopener">${esc(s.n)}</a></li>`).join('')}</ul></div>` : ''}
-<p class="note">eLink rasmiy davlat organi emas. Narx, muddat va talablar o'zgarishi mumkin — ariza berishdan oldin rasmiy saytda tekshiring.</p>
+${sources.length ? `<div class="src card"><b><i class="fa-solid fa-building-columns" aria-hidden="true"></i>Rasmiy manbalar</b><ul>${sources.map(s => `<li><a href="${esc(s.u)}" target="_blank" rel="noopener"><img class="logo-img" style="width:22px;height:22px;padding:2px;border-radius:6px" src="${favicon(hostOf(s.u))}" alt="" loading="lazy">${esc(s.n)}<i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a></li>`).join('')}</ul></div>` : ''}
+<p class="note"><i class="fa-solid fa-circle-info" aria-hidden="true"></i><span>eLink rasmiy davlat organi emas. Narx, muddat va talablar o'zgarishi mumkin — ariza berishdan oldin rasmiy saytda tekshiring.</span></p>
 <div class="fb card" id="fb" data-name="${esc('qanday/' + t.slug)}"><span>Bu qo'llanma foydali bo'ldimi?</span>
-<button data-r="Foydali: ha">👍 Ha</button><button data-r="Foydali: yo'q">👎 Yo'q</button><button data-r="Ma'lumot eskirgan">⚠️ Ma'lumot eskirgan</button></div>
-${related.length ? `<h2>O'xshash qo'llanmalar</h2><ul class="rel">${related.map(r => `<li><a class="card" href="/qanday/${r.slug}/">${esc(r.meta.title)}${r.meta.duration ? `<small>⏱️ ${esc(r.meta.duration)}</small>` : ''}</a></li>`).join('')}</ul>` : ''}
+<button data-r="Foydali: ha"><i class="fa-solid fa-thumbs-up" aria-hidden="true"></i>Ha</button><button data-r="Foydali: yo'q"><i class="fa-solid fa-thumbs-down" aria-hidden="true"></i>Yo'q</button><button data-r="Ma'lumot eskirgan"><i class="fa-solid fa-flag" aria-hidden="true"></i>Ma'lumot eskirgan</button></div>
+${related.length ? `<h2>O'xshash qo'llanmalar</h2><ul class="rel">${related.map(r => `<li><a class="card" href="/qanday/${r.slug}/"><span class="ic-box" aria-hidden="true"><i class="fa-solid ${CLUSTER_ICONS[r.meta.cluster] || 'fa-book-open'}"></i></span><span>${esc(r.meta.title)}${r.meta.duration ? `<small><i class="fa-solid fa-clock" aria-hidden="true"></i> ${esc(r.meta.duration)}</small>` : ''}</span><i class="fa-solid fa-arrow-right ar" aria-hidden="true"></i></a></li>`).join('')}</ul>` : ''}
 <h2>Katalog bo'limlari</h2>
 <ul class="cats">${catLinks}</ul>
 </div>
@@ -235,15 +239,11 @@ ${related.length ? `<h2>O'xshash qo'llanmalar</h2><ul class="rel">${related.map(
     pages.set(`/qanday/${t.slug}/`, layout({
       title: `${m.title} — qadamma-qadam qo'llanma | eLink.uz`,
       description: m.description || m.short || m.title,
-      canonical: url, body, robots: m.draft ? 'noindex, nofollow' : undefined, active: 'qanday',
+      canonical: url, body, robots: m.draft ? 'noindex, nofollow' : undefined, active: 'qanday', crumbs,
       jsonld: { '@context': 'https://schema.org', '@graph': graph },
     }));
   }
 
-  const CLUSTER_ICONS = {
-    'Shaxsiy hujjatlar': '🪪', 'Raqamli kirish': '🔐', 'Soliq va biznes': '🧾', "Ta'lim": '🎓', "Moliya va to'lovlar": '💳',
-    'Transport': '🚗', 'Ish va pensiya': '💼', "Sog'liq": '🩺', 'Xorij va migratsiya': '✈️',
-  };
   const published = tasks.filter(t => !t.meta.draft);
   const drafts = tasks.filter(t => t.meta.draft);
 
@@ -253,17 +253,16 @@ ${related.length ? `<h2>O'xshash qo'llanmalar</h2><ul class="rel">${related.map(
     list.forEach(t => { const c = t.meta.cluster || 'Boshqa'; if (!groups.has(c)) groups.set(c, []); groups.get(c).push(t); });
     const description = "O'zbekistonda davlat xizmatlari, hujjatlar, soliq, ta'lim va to'lovlarni onlayn qanday bajarish bo'yicha qadamma-qadam qo'llanmalar.";
     const short = s => { s = String(s || ''); const cut = s.indexOf('. '); return cut > 40 && cut < 170 ? s.slice(0, cut + 1) : (s.length > 170 ? s.slice(0, 167) + '…' : s); };
-    const body = `<nav class="crumbs" aria-label="breadcrumb"><a href="/">eLink</a> › Qanday qilinadi?</nav>
-${withDrafts ? '<p class="draft">📝 Qoralamalar bilan birga ko\'rinish (faqat tekshiruv uchun).</p>' : ''}
-<div class="hub-hero"><span class="chip">${list.length} ta qo'llanma</span>
+    const body = `${withDrafts ? '<p class="draft"><i class="fa-solid fa-pen-to-square" aria-hidden="true"></i>Qoralamalar bilan birga ko\'rinish (faqat tekshiruv uchun).</p>' : ''}
+<div class="hub-hero"><span class="chip"><i class="fa-solid fa-book-open" aria-hidden="true"></i>${list.length} ta qo'llanma</span>
 <h1>Qanday qilinadi?</h1>
 <p class="lead">${esc(description)}</p></div>
-${list.length ? [...groups].map(([c, ts]) => `<section class="cluster"><h2><span class="ic" aria-hidden="true">${CLUSTER_ICONS[c] || '📌'}</span>${esc(c)}</h2><ul class="tasks">${ts.map(t =>
-      `<li><a class="card" href="/qanday/${t.slug}/"><strong>${esc(t.meta.title)}</strong><p>${esc(short(t.meta.short || t.meta.description))}</p>
-<span class="meta">${t.meta.duration ? `<span>⏱️ ${esc(t.meta.duration)}</span>` : ''}${t.meta.price ? `<span>💰 ${esc(t.meta.price.length > 28 ? t.meta.price.slice(0, 26) + '…' : t.meta.price)}</span>` : ''}${t.meta.draft ? '<span class="dr">qoralama</span>' : ''}</span></a></li>`).join('')}</ul></section>`).join('\n')
+${list.length ? [...groups].map(([c, ts]) => `<section class="cluster"><h2><span class="ic-box" aria-hidden="true"><i class="fa-solid ${CLUSTER_ICONS[c] || 'fa-bookmark'}"></i></span>${esc(c)}</h2><ul class="tasks">${ts.map(t =>
+      `<li><a class="card" href="/qanday/${t.slug}/">${(t.hosts || []).length ? `<span class="logos">${t.hosts.slice(0, 3).map(h => `<img class="logo-img" src="${favicon(h)}" alt="" width="30" height="30" loading="lazy">`).join('')}</span>` : ''}<strong>${esc(t.meta.title)}</strong><p>${esc(short(t.meta.short || t.meta.description))}</p>
+<span class="meta">${t.meta.duration ? `<span><i class="fa-solid fa-clock" aria-hidden="true"></i>${esc(t.meta.duration)}</span>` : ''}${t.meta.price ? `<span><i class="fa-solid fa-coins" aria-hidden="true"></i>${esc(t.meta.price.length > 28 ? t.meta.price.slice(0, 26) + '…' : t.meta.price)}</span>` : ''}${t.meta.draft ? '<span class="dr"><i class="fa-solid fa-pen-to-square" aria-hidden="true"></i>qoralama</span>' : ''}</span><span class="go-ar">Qo'llanmani ochish <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></a></li>`).join('')}</ul></section>`).join('\n')
       : '<p class="lead">Qo\'llanmalar tez orada qo\'shiladi.</p>'}
 <h2>Katalog bo'limlari</h2><ul class="cats">${catLinks}</ul>`;
-    return layout({ title: "Qanday qilinadi? — onlayn xizmatlar bo'yicha qo'llanmalar | eLink.uz", description, active: 'qanday',
+    return layout({ title: "Qanday qilinadi? — onlayn xizmatlar bo'yicha qo'llanmalar | eLink.uz", description, active: 'qanday', crumbs: '<a href="/">eLink</a> › Qanday qilinadi?',
       canonical: `${site}/qanday/`, body, robots: (withDrafts || !list.length) ? 'noindex, follow' : undefined,
       jsonld: { '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Qanday qilinadi?', url: `${site}/qanday/`,
         inLanguage: 'uz', isPartOf: { '@id': `${site}/#website` } } });
