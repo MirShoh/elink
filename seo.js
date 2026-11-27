@@ -154,6 +154,7 @@ ${body}
 <div class="sg-toast" id="sgToast" role="status" hidden><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span></span></div>
 <div class="sb-overlay" aria-hidden="true"></div>
 <script>${SHELL_JS}</script>
+<script src="/yordam.js?v=1" defer data-bottom="24"></script>
 </body>
 </html>`;
 }
@@ -260,6 +261,7 @@ ${tasks.published.length ? `  <url><loc>${SITE}/qanday/</loc><lastmod>${today}</
 `;
 
   return { pages, sitemap, homeBlock, guidesJson: tasks.json, guidesJsonAll: tasks.jsonAll,
+    cats, guideTasks: tasks.published.concat(tasks.drafts),
     stats: { categories: cats.length, resources: total, tasks: tasks.published.length, drafts: tasks.drafts.length } };
 }
 

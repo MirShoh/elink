@@ -33,6 +33,14 @@ try {
   console.error('[seo] sahifalar yaratilmadi:', e.message);
 }
 
+// ─── eLink yordamchi (assistant.js): qo'llanmalar va katalog bo'yicha qidiruv, AI'siz ───
+const ASSIST = require('./assistant');
+let ASSIST_INDEX = null;
+try {
+  if (SEO) ASSIST_INDEX = ASSIST.buildIndex({ cats: SEO.cats, tasks: SEO.guideTasks });
+} catch (e) {
+  console.error('[yordam] indeks yaratilmadi:', e.message);
+}
 function sendHtml(req, res, status, body, cache) {
   const buf = Buffer.isBuffer(body) ? body : Buffer.from(body);
   const headers = {
@@ -421,6 +429,34 @@ function sendCompressed(req, res, data, headers) {
 }
 
 // ─── Handler: statik fayllar ──────────────────────────────────
+const PRIVATE_FILES = new Set(['server.js', 'seo.js', 'seo-shell.js', 'qanday.js', 'assistant.js', 'package.json',
+  'package-lock.json', 'ecosystem.config.js', 'tailwind.config.js', 'input.css', '.env', '.gitignore']);
+
+// GET /api/yordam?q=...  — yordamchi uchun mos qo'llanmalar, kategoriyalar va resurslar
+const _yordamRate = makeLimiter(40, 60_000);
+const _missRate = makeLimiter(10, 60 * 60_000);
+function handleYordam(req, res) {
+  const headers = { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', ...corsHeaders(req) };
+  if (req.method !== 'GET') { res.writeHead(405, headers); res.end('{}'); return; }
+  const ip = clientIp(req);
+  if (!_yordamRate(ip)) { res.writeHead(429, headers); res.end(JSON.stringify({ error: 'Too many requests' })); return; }
+  const params = new url.URL(req.url, 'http://x').searchParams;
+  const q = String(params.get('q') || '').slice(0, 200).trim();
+  if (!ASSIST_INDEX || !q) { res.writeHead(200, headers); res.end(JSON.stringify({ guides: [], resources: [], categories: [] })); return; }
+  const result = ASSIST.search(ASSIST_INDEX, q, { drafts: params.get('qoralama') === '1' });
+  res.writeHead(200, headers);
+  res.end(JSON.stringify(result));
+  // Javobi topilmagan savollar admin panelga (shikoyatlar ro'yxatiga) — yangi qo'llanma mavzulari uchun
+  if (!result.guides.length && !result.resources.length && !result.categories.length && q.length >= 3 && _missRate(ip)) {
+    const body = JSON.stringify({ site_name: 'Yordamchi', site_url: 'https://elink.uz/', reason: 'Topilmadi: ' + q,
+      created_at: new Date().toISOString() });
+    httpsRequest(CONFIG.SUPABASE_URL + '/rest/v1/reports', { method: 'POST', headers: {
+      'apikey': CONFIG.SUPABASE_KEY, 'Authorization': 'Bearer ' + CONFIG.SUPABASE_KEY, 'Content-Type': 'application/json',
+      'Prefer': 'return=minimal', 'Content-Length': Buffer.byteLength(body) } }, body)
+      .catch(e => console.warn('[yordam] savol yozilmadi:', e.message));
+  }
+}
+
 function handleStatic(req, res) {
   let filePath;
   try {
@@ -438,6 +474,11 @@ function handleStatic(req, res) {
   const absPath = path.join(CONFIG.STATIC_DIR, filePath);
   if (!absPath.startsWith(CONFIG.STATIC_DIR)) {
     res.writeHead(403); res.end('Forbidden'); return;
+  }
+  // Server kodi, sozlamalar va manba fayllari brauzerga berilmaydi
+  if (PRIVATE_FILES.has(path.basename(filePath).toLowerCase()) || /\.(md|conf|lock|log)$/i.test(filePath) ||
+      /^\/(node_modules|qanday)\//i.test(filePath)) {
+    return sendNotFound(req, res);
   }
 
   // WebP auto-serving: PNG/JPG so'rovida browser WebP qabul qilsa, .webp faylini yuboradi
@@ -538,6 +579,7 @@ const server = http.createServer(async (req, res) => {
 
   if (SEO && (req.method === 'GET' || req.method === 'HEAD')) {
     // Qo'llanmalar ro'yxati katalog ilovasi uchun (?qoralama=1 — qoralamalar bilan, tekshiruv uchun)
+    if (reqPath === '/api/yordam') return handleYordam(req, res);
     if (reqPath === '/qanday.json') {
       const all = /[?&]qoralama=1/.test(req.url);
       res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8',
