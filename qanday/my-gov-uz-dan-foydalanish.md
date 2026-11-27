@@ -8,6 +8,7 @@ duration: Ariza berish 10–20 daqiqa; ko'rib chiqish xizmatga qarab
 where: Onlayn — my.gov.uz
 checked: 2026-11-27
 draft: true
+keywords: [davlat xizmatlari, yagona portal, ariza, госуслуги, единый портал]
 related: [oneid-royxatdan-otish, id-karta-olish, biometrik-pasport-olish]
 sources:
   - Yagona interaktiv davlat xizmatlari portali | https://my.gov.uz/

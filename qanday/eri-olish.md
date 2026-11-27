@@ -8,6 +8,7 @@ duration: Onlayn — taxminan 15–30 daqiqa
 where: Onlayn (my.gov.uz, e-imzo.soliq.uz) yoki Davlat xizmatlari markazi
 checked: 2026-11-27
 draft: true
+keywords: [eri, e-imzo, eimzo, elektron imzo, ecp, эцп, электронная подпись, kalit, pfx, myid]
 related: [oneid-royxatdan-otish, my-gov-uz-dan-foydalanish]
 sources:
   - E-IMZO kalitlari (Soliq qo'mitasi) | https://e-imzo.soliq.uz/

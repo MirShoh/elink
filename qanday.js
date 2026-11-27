@@ -48,6 +48,13 @@ function parseFrontmatter(src) {
   return { meta, body: m[2] };
 }
 
+// Qidiruv uchun matnni bir xil ko'rinishga keltirish (brauzerdagi HUB_JS dagi norm() bilan bir xil bo'lishi shart)
+const CYR = { 'а': 'a', 'б': 'b', 'в': 'v', 'г': 'g', 'д': 'd', 'е': 'e', 'ё': 'yo', 'ж': 'j', 'з': 'z', 'и': 'i', 'й': 'y', 'к': 'k', 'л': 'l',
+  'м': 'm', 'н': 'n', 'о': 'o', 'п': 'p', 'р': 'r', 'с': 's', 'т': 't', 'у': 'u', 'ф': 'f', 'х': 'x', 'ц': 'ts', 'ч': 'ch', 'ш': 'sh', 'щ': 'sh',
+  'ъ': '', 'ы': 'i', 'ь': '', 'э': 'e', 'ю': 'yu', 'я': 'ya', 'ў': 'o', 'қ': 'q', 'ғ': 'g', 'ҳ': 'h' };
+const norm = s => String(s || '').toLowerCase().replace(/[а-яёўқғҳ]/g, c => CYR[c] || c)
+  .replace(/[ʻʼ‘’'`]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+
 const textOf = html => html.replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&')
   .replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/\s+/g, ' ').trim();
 
@@ -247,6 +254,49 @@ ${related.length ? `<h2>O'xshash qo'llanmalar</h2><ul class="rel">${related.map(
   const published = tasks.filter(t => !t.meta.draft);
   const drafts = tasks.filter(t => t.meta.draft);
 
+  // ── Qidiruv: o'zbekcha apostroflar va kirill harflari bir xil ko'rinishga keltiriladi ("o'" = "o‘" = "оʻ")
+  const isFree = t => /bepul/i.test(t.meta.price || '');
+  const searchText = t => norm([t.meta.title, t.meta.short, t.meta.description, t.meta.cluster,
+    ...(t.meta.keywords || []), ...(t.hosts || [])].join(' '));
+
+  const HUB_JS = `
+(function(){
+  var CYR={'а':'a','б':'b','в':'v','г':'g','д':'d','е':'e','ё':'yo','ж':'j','з':'z','и':'i','й':'y','к':'k','л':'l','м':'m','н':'n','о':'o',
+    'п':'p','р':'r','с':'s','т':'t','у':'u','ф':'f','х':'x','ц':'ts','ч':'ch','ш':'sh','щ':'sh','ъ':'','ы':'i','ь':'','э':'e','ю':'yu','я':'ya',
+    'ў':'o','қ':'q','ғ':'g','ҳ':'h'};
+  function norm(s){return String(s||'').toLowerCase().replace(/[а-яёўқғҳ]/g,function(c){return CYR[c]||c})
+    .replace(/[ʻʼ‘’'\`]/g,'').replace(/[^a-z0-9]+/g,' ').trim();}
+  var q=document.getElementById('gQ'),chips=[].slice.call(document.querySelectorAll('.g-chip[data-c]')),free=document.querySelector('.g-chip[data-free]'),
+      items=[].slice.call(document.querySelectorAll('ul.tasks li[data-q]')),secs=[].slice.call(document.querySelectorAll('section.cluster')),
+      count=document.getElementById('gCount'),empty=document.getElementById('gEmpty'),catLink=document.getElementById('gCat'),cat='',onlyFree=false;
+  function apply(push){
+    var words=norm(q.value).split(' ').filter(Boolean),shown=0;
+    items.forEach(function(li){var sec=li.closest('section');
+      var ok=(!cat||sec.dataset.c===cat)&&(!onlyFree||li.hasAttribute('data-free'))&&words.every(function(w){return li.dataset.q.indexOf(w)>-1});
+      li.hidden=!ok;if(ok)shown++;});
+    secs.forEach(function(s){s.hidden=!s.querySelector('li[data-q]:not([hidden])')});
+    var filtered=words.length||cat||onlyFree;
+    count.textContent=filtered?(shown?shown+' ta qo\\'llanma topildi':''):'';
+    empty.hidden=shown>0;catLink.href='/?q='+encodeURIComponent(q.value.trim());
+    if(push){var u=new URL(location.href);
+      q.value.trim()?u.searchParams.set('q',q.value.trim()):u.searchParams.delete('q');
+      cat?u.searchParams.set('bolim',cat):u.searchParams.delete('bolim');
+      onlyFree?u.searchParams.set('bepul','1'):u.searchParams.delete('bepul');
+      history.replaceState(null,'',u.pathname+u.search);}
+  }
+  function setCat(c){cat=c;chips.forEach(function(b){var on=b.dataset.c===c;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false')});}
+  chips.forEach(function(b){b.addEventListener('click',function(){setCat(b.dataset.c===cat?'':b.dataset.c);apply(true)})});
+  if(free)free.addEventListener('click',function(){onlyFree=!onlyFree;free.classList.toggle('on',onlyFree);free.setAttribute('aria-pressed',onlyFree?'true':'false');apply(true)});
+  var t;q.addEventListener('input',function(){clearTimeout(t);t=setTimeout(function(){apply(true)},120)});
+  document.addEventListener('keydown',function(e){if(e.key==='/'&&document.activeElement!==q&&!/input|textarea/i.test(document.activeElement.tagName)){e.preventDefault();q.focus()}
+    if(e.key==='Escape'&&document.activeElement===q&&q.value){q.value='';apply(true)}});
+  var p=new URLSearchParams(location.search);
+  if(p.get('q'))q.value=p.get('q');
+  if(p.get('bolim')&&chips.some(function(b){return b.dataset.c===p.get('bolim')}))setCat(p.get('bolim'));
+  if(p.get('bepul')==='1'&&free){onlyFree=true;free.classList.add('on');free.setAttribute('aria-pressed','true')}
+  apply(false);
+})();`;
+
   // /qanday/ — barcha qo'llanmalar, guruhlab. ?qoralama=1 bilan qoralamalar ham ko'rinadi (tekshiruv uchun).
   const hub = (list, withDrafts) => {
     const groups = new Map();
@@ -257,10 +307,27 @@ ${related.length ? `<h2>O'xshash qo'llanmalar</h2><ul class="rel">${related.map(
 <div class="hub-hero"><span class="chip"><i class="fa-solid fa-book-open" aria-hidden="true"></i>${list.length} ta qo'llanma</span>
 <h1>Qanday qilinadi?</h1>
 <p class="lead">${esc(description)}</p></div>
-${list.length ? [...groups].map(([c, ts]) => `<section class="cluster"><h2><span class="ic-box" aria-hidden="true"><i class="fa-solid ${CLUSTER_ICONS[c] || 'fa-bookmark'}"></i></span>${esc(c)}</h2><ul class="tasks">${ts.map(t =>
-      `<li><a class="card" href="/qanday/${t.slug}/">${(t.hosts || []).length ? `<span class="logos">${t.hosts.slice(0, 3).map(h => `<img class="logo-img" src="${favicon(h)}" alt="" width="30" height="30" loading="lazy">`).join('')}</span>` : ''}<strong>${esc(t.meta.title)}</strong><p>${esc(short(t.meta.short || t.meta.description))}</p>
+${list.length ? `<div class="g-tools" role="search">
+<label class="g-search"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+<input id="gQ" type="search" placeholder="Qaysi ishni bajarmoqchisiz? Masalan: pasport, soliq, ERI" aria-label="Qo'llanmalarni qidirish" autocomplete="off" enterkeyhint="search">
+<kbd aria-hidden="true">/</kbd></label>
+<div class="g-chips" role="group" aria-label="Bo'lim bo'yicha saralash">
+<button type="button" class="g-chip on" data-c="" aria-pressed="true"><i class="fa-solid fa-border-all" aria-hidden="true"></i>Hammasi <em>${list.length}</em></button>
+${[...groups].map(([c, ts]) => `<button type="button" class="g-chip" data-c="${esc(c)}" aria-pressed="false"><i class="fa-solid ${CLUSTER_ICONS[c] || 'fa-bookmark'}" aria-hidden="true"></i>${esc(c)} <em>${ts.length}</em></button>`).join('')}
+${list.some(isFree) ? `<button type="button" class="g-chip g-toggle" data-free aria-pressed="false"><i class="fa-solid fa-gift" aria-hidden="true"></i>Bepul</button>` : ''}
+</div>
+<p class="g-count" id="gCount" aria-live="polite"></p>
+</div>` : ''}
+${list.length ? [...groups].map(([c, ts]) => `<section class="cluster" data-c="${esc(c)}"><h2><span class="ic-box" aria-hidden="true"><i class="fa-solid ${CLUSTER_ICONS[c] || 'fa-bookmark'}"></i></span>${esc(c)}</h2><ul class="tasks">${ts.map(t =>
+      `<li data-q="${esc(searchText(t))}"${isFree(t) ? ' data-free' : ''}><a class="card" href="/qanday/${t.slug}/">${(t.hosts || []).length ? `<span class="logos">${t.hosts.slice(0, 3).map(h => `<img class="logo-img" src="${favicon(h)}" alt="" width="30" height="30" loading="lazy">`).join('')}</span>` : ''}<strong>${esc(t.meta.title)}</strong><p>${esc(short(t.meta.short || t.meta.description))}</p>
 <span class="meta">${t.meta.duration ? `<span><i class="fa-solid fa-clock" aria-hidden="true"></i>${esc(t.meta.duration)}</span>` : ''}${t.meta.price ? `<span><i class="fa-solid fa-coins" aria-hidden="true"></i>${esc(t.meta.price.length > 28 ? t.meta.price.slice(0, 26) + '…' : t.meta.price)}</span>` : ''}${t.meta.draft ? '<span class="dr"><i class="fa-solid fa-pen-to-square" aria-hidden="true"></i>qoralama</span>' : ''}</span><span class="go-ar">Qo'llanmani ochish <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></a></li>`).join('')}</ul></section>`).join('\n')
       : '<p class="lead">Qo\'llanmalar tez orada qo\'shiladi.</p>'}
+${list.length ? `<div class="g-empty card" id="gEmpty" hidden>
+<span class="ic-box" aria-hidden="true"><i class="fa-solid fa-magnifying-glass"></i></span>
+<div><b>Bu bo'yicha qo'llanma hali yo'q</b><p>Katalogdan saytni qidirib ko'ring yoki bizga qaysi qo'llanma kerakligini yozing — navbatdagilardan qilamiz.</p>
+<a class="tb-btn" id="gCat" href="/"><i class="fa-solid fa-grip" aria-hidden="true"></i>Katalogda qidirish</a>
+<a class="tb-btn" href="https://t.me/elink_uz" target="_blank" rel="noopener"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i>Qo'llanma so'rash</a></div></div>
+<script>${HUB_JS}</script>` : ''}
 <h2>Katalog bo'limlari</h2><ul class="cats">${catLinks}</ul>`;
     return layout({ title: "Qanday qilinadi? — onlayn xizmatlar bo'yicha qo'llanmalar | eLink.uz", description, active: 'qanday', crumbs: '<a href="/">eLink</a> › Qanday qilinadi?',
       canonical: `${site}/qanday/`, body, robots: (withDrafts || !list.length) ? 'noindex, follow' : undefined,

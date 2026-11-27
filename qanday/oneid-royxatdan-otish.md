@@ -8,6 +8,7 @@ duration: 5–10 daqiqa
 where: Onlayn — id.egov.uz
 checked: 2026-11-27
 draft: true
+keywords: [oneid, id egov, login, ro'yxatdan o'tish, yagona identifikatsiya, регистрация, госуслуги логин]
 related: [my-gov-uz-dan-foydalanish, eri-olish]
 sources:
   - Yagona identifikatsiya tizimi (OneID) | https://id.egov.uz/

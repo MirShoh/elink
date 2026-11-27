@@ -12,6 +12,7 @@ where: Onlayn (my.gov.uz) + markazga bir marta borish
 checked: 2026-11-27
 # Faktlar rasmiy manba bilan tekshirilgach draft: false qiling — sahifa Google'ga chiqadi.
 draft: true
+keywords: [qidiruvda topilishi kerak bo'lgan so'zlar, ruscha ham bo'lishi mumkin]
 related: [oneid-royxatdan-otish, my-gov-uz-dan-foydalanish]
 sources:
   - Yagona interaktiv davlat xizmatlari portali | https://my.gov.uz/

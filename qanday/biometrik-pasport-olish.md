@@ -8,6 +8,7 @@ duration: 10 ish kunigacha (biometrika topshirilgandan keyin)
 where: Onlayn anketa (my.gov.uz) + markazga bir marta borish
 checked: 2026-11-27
 draft: true
+keywords: [zagranpasport, xorijga chiqish, chet el pasporti, загранпаспорт, загран паспорт, biometrik]
 related: [id-karta-olish, my-gov-uz-dan-foydalanish, oneid-royxatdan-otish]
 sources:
   - my.gov.uz — xorijga chiqish pasportini rasmiylashtirish uchun ariza | https://my.gov.uz/ru/service/418
