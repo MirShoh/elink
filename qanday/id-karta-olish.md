@@ -7,7 +7,7 @@ price: Portal orqali ~0,8 BHM (aniq summa portalda)
 duration: Biometrika topshirilgandan keyin qisqa muddatda (portalda ko'rsatiladi)
 where: Onlayn ariza (my.gov.uz) + markazga bir marta borish
 checked: 2026-11-27
-draft: true
+draft: false
 keywords: [id karta, id-karta, pasport almashtirish, shaxsiy guvohnoma, айди карта, id-карта, паспорт]
 related: [biometrik-pasport-olish, my-gov-uz-dan-foydalanish, oneid-royxatdan-otish]
 sources:

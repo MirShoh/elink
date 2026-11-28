@@ -35,7 +35,7 @@ a{color:var(--brand)}img{max-width:100%}.fa-solid,.fa-regular{line-height:1}
 .sb-item span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .sb-item em{font-style:normal;font-size:9px;font-weight:800;padding:2px 6px;border-radius:999px;background:var(--card-2);color:var(--soft)}
 .sb-item.on{background:linear-gradient(135deg,rgba(139,92,246,.16),rgba(217,70,239,.1));color:var(--brand);font-weight:700}.sb-item.on i{opacity:1}
-.sb-item.guide{color:var(--brand-ink);font-weight:700;background:linear-gradient(135deg,rgba(139,92,246,.08),rgba(217,70,239,.08));margin-top:2px}
+.sb-item.guide{color:var(--brand-ink);font-weight:700;margin-top:2px}.sb-item.guide i{opacity:1;color:var(--brand)}.sb-item.guide.on{background:linear-gradient(135deg,rgba(139,92,246,.16),rgba(217,70,239,.1))}
 .sb-item .new{font-size:9px;font-weight:800;padding:2px 7px;border-radius:999px;color:#fff;background:linear-gradient(135deg,var(--brand),var(--brand-2))}
 .sb-label{display:flex;align-items:center;gap:8px;margin:12px 0 6px;font-size:9px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:var(--brand)}
 .sb-label::before,.sb-label::after{content:"";height:1px;flex:1;background:var(--line-2)}
@@ -77,7 +77,10 @@ footer{width:100%;max-width:1040px;margin:0 auto;padding:36px 24px 44px;color:va
 }
 
 /* ── umumiy matn ── */
-nav.crumbs{font-size:13px;color:var(--soft);margin:0 0 12px}nav.crumbs a{color:var(--soft);text-decoration:none}nav.crumbs a:hover{color:var(--brand)}
+nav.crumbs{display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--soft);margin:0 0 12px;min-width:0}
+nav.crumbs a{display:inline-flex;align-items:center;gap:6px;flex:none;color:var(--muted);text-decoration:none;font-weight:600;padding:5px 10px;border-radius:999px;background:var(--card-2);border:1px solid var(--line-2)}
+nav.crumbs a:hover{color:var(--brand);border-color:var(--brand)}nav.crumbs a i{font-size:11px;color:var(--brand)}
+nav.crumbs .sep{font-size:9px;opacity:.55;flex:none}nav.crumbs .cur{font-weight:700;color:var(--text);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 h1{font-size:clamp(27px,4vw,38px);line-height:1.15;letter-spacing:-.025em;font-weight:800;margin:6px 0 12px}
 h2{font-size:21px;line-height:1.3;letter-spacing:-.015em;font-weight:800;margin:40px 0 14px}
 .lead{color:var(--muted);max-width:720px;margin:0 0 20px;font-size:16.5px}
@@ -97,6 +100,23 @@ ul.res .rc:hover{border-color:var(--brand);transform:translateY(-1px)}
 ul.res .rh{display:flex;align-items:center;gap:10px}ul.res strong{font-size:14.5px;line-height:1.3}
 ul.res p{margin:0;font-size:13px;color:var(--muted)}ul.res .h{margin-top:auto}
 
+/* ── "Qanday qilinadi?" — diqqat rejimi: chap menyu yashirinadi (☰ bilan ochiladi), sahifa kengayadi ── */
+@media (min-width:901px){
+  body.focus .sb{position:fixed;left:0;top:0;bottom:0;transform:translateX(-105%);transition:transform .22s ease;box-shadow:0 10px 40px rgba(0,0,0,.25)}
+  body.focus.sb-open .sb{transform:none}
+  body.focus.sb-open .sb-overlay{display:block;position:fixed;inset:0;z-index:35;background:rgba(15,23,42,.45)}
+  body.focus .menu-btn,body.focus .tb-logo{display:inline-flex}
+  body.focus main,body.focus footer{max-width:1240px;padding-left:40px;padding-right:40px}
+  body.focus .topbar{padding:0 28px}
+  body.focus nav.crumbs>a:first-child,body.focus nav.crumbs>.sep:nth-child(2){display:none}
+  body.focus .g-head{max-width:960px}body.focus .guide{max-width:860px;font-size:16.5px}
+  body.focus .after{max-width:860px}
+  body.focus .guide h2{font-size:23px}body.focus .answer{font-size:17px}
+}
+@media (min-width:1101px){body.focus .g-layout{grid-template-columns:230px minmax(0,1fr);gap:48px}body.focus .after{margin-left:278px}}
+.g-top{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.g-back{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:700;color:var(--muted);text-decoration:none;background:var(--card);border:1px solid var(--line-2);border-radius:999px;padding:5px 12px}
+.g-back:hover{color:var(--brand);border-color:var(--brand)}.g-back i{font-size:11px;color:var(--brand)}
 /* ── qo'llanma sahifasi ── */
 .g-head{max-width:820px}
 .answer{display:flex;gap:14px;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--brand);border-radius:var(--r);padding:16px 18px;margin:16px 0 16px;box-shadow:var(--shadow);font-size:16px}
@@ -132,6 +152,23 @@ ol.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:34px
 ol.steps li::after{content:"";position:absolute;left:16px;top:40px;bottom:4px;width:2px;background:var(--line-2)}
 ol.steps li:last-child::after{display:none}ol.steps li:last-child{padding-bottom:0}
 ol.steps .st{padding-top:5px}ol.steps .st p{margin:0 0 4px}
+ol.steps li::before{transition:background .2s}
+ol.steps li.done::before{content:"\\f00c";font-family:"Font Awesome 6 Free";font-weight:900;font-size:13px;background:var(--ok);box-shadow:0 4px 12px rgba(16,185,129,.3)}
+ol.steps li.done::after{background:var(--ok)}ol.steps li.done .st>:not(.st-done){opacity:.6}
+ol.steps li.next::before{box-shadow:0 0 0 5px var(--brand-soft),0 4px 12px rgba(139,92,246,.3)}
+.st-done{display:inline-flex;align-items:center;gap:6px;margin-top:6px;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer;color:var(--soft);background:var(--card);border:1px solid var(--line-2);border-radius:999px;padding:4px 11px}
+.st-done i{font-size:10.5px}.st-done:hover{border-color:var(--ok);color:var(--ok)}
+.st-done[aria-pressed="true"]{color:#fff;background:var(--ok);border-color:var(--ok)}
+.st-progress{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--ok);margin:0 0 16px}
+.st-reset{margin-left:auto;display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:12.5px;cursor:pointer;color:var(--soft);background:none;border:0;padding:2px 4px}.st-reset:hover{color:var(--brand)}
+.g-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:6px}.g-actions .checked{margin-top:0}.g-actions .spacer{flex:1}
+.g-act{display:inline-flex;align-items:center;gap:7px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;color:var(--muted);background:var(--card);border:1px solid var(--line-2);border-radius:999px;padding:6px 13px;text-decoration:none}
+.g-act i{font-size:12px;color:var(--brand)}.g-act:hover{border-color:var(--brand);color:var(--text)}
+@media (max-width:640px){.g-actions .spacer{flex-basis:100%;height:0}.g-act{padding:7px 12px;font-size:12.5px}}
+@media print{.sb,.topbar,.toc,.g-actions .g-act,.st-done,.st-progress,.fb,.rel,.cats,.after>h2,footer,.bg-app,[class*="yordam"],[id*="yordam"]{display:none!important}
+body,main{background:#fff!important;color:#000!important}main{max-width:none;padding:0}.g-layout{display:block;margin-top:12px}
+.card,.answer,.fact,details.faq{box-shadow:none!important}a.go{box-shadow:none;border-color:#999}a.go::after{content:" (" attr(href) ")";font-weight:400;font-size:11px;color:#555}
+.after{margin-left:0}ol.steps li{break-inside:avoid}}
 .need{list-style:none;padding:0;margin:0;display:grid;gap:8px}
 .need label{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;cursor:pointer;transition:border-color .15s}
 .need input{appearance:none;-webkit-appearance:none;flex:none;width:22px;height:22px;margin:1px 0 0;border:2px solid var(--line-2);border-radius:7px;background:var(--card);cursor:pointer;display:grid;place-items:center}

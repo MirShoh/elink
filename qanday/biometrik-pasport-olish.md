@@ -7,7 +7,7 @@ price: Portal orqali ~0,9 BHM, 16 yoshdan kichiklar uchun kamroq (aniq summa por
 duration: 10 ish kunigacha (biometrika topshirilgandan keyin)
 where: Onlayn anketa (my.gov.uz) + markazga bir marta borish
 checked: 2026-11-27
-draft: true
+draft: false
 keywords: [zagranpasport, xorijga chiqish, chet el pasporti, загранпаспорт, загран паспорт, biometrik]
 related: [id-karta-olish, my-gov-uz-dan-foydalanish, oneid-royxatdan-otish]
 sources:

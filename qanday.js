@@ -139,7 +139,8 @@ function build({ staticDir, site, esc, layout, catalogByName, catLinks, favicon 
         let items = '';
         if (list) {
           const itemHtml = it => parse(it.tokens.length ? it.tokens : [{ type: 'paragraph', text: it.text, tokens: marked.lexer(it.text)[0]?.tokens || [] }]);
-          if (kind === 'steps') items = `<ol class="steps">${list.items.map(it => `<li><div class="st">${itemHtml(it)}</div></li>`).join('')}</ol>`;
+          if (kind === 'steps') items = `<p class="st-progress" hidden><span class="need-bar" aria-hidden="true"><i></i></span><span aria-live="polite"></span><button type="button" class="st-reset" hidden><i class="fa-solid fa-rotate-left" aria-hidden="true"></i>Qaytadan</button></p>
+<ol class="steps" data-key="steps:${esc(slug)}">${list.items.map((it, i) => `<li><div class="st">${itemHtml(it)}<button type="button" class="st-done" data-i="${i}" aria-pressed="false"><i class="fa-solid fa-check" aria-hidden="true"></i><span>Bajardim</span></button></div></li>`).join('')}</ol>`;
           if (kind === 'warns') items = `<ul class="warns">${list.items.map(it => `<li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><div>${itemHtml(it)}</div></li>`).join('')}</ul>`;
           if (kind === 'need') items = `<ul class="need" data-key="need:${esc(slug)}">${list.items.map((it, i) =>
             `<li><label class="card"><input type="checkbox" data-i="${i}"><span class="tx">${marked.parseInline(it.text)}</span></label></li>`).join('')}</ul>
@@ -177,6 +178,28 @@ function build({ staticDir, site, esc, layout, catalogByName, catLinks, favicon 
       out.textContent=on.length===box.length?'Hammasi tayyor — qadamlarga o\\'tishingiz mumkin':on.length+' / '+box.length+' tayyor';bar.style.width=(box.length?on.length/box.length*100:0)+'%';
       try{localStorage.setItem(key,JSON.stringify(on.map(function(b){return +b.dataset.i})))}catch(e){}}
     ul.addEventListener('change',upd);upd();});
+  document.querySelectorAll('ol.steps[data-key]').forEach(function(ol){
+    var key=ol.dataset.key,lis=[].slice.call(ol.children),p=ol.previousElementSibling,out=p.children[1],bar=p.querySelector('.need-bar i'),rs=p.querySelector('.st-reset'),saved=[];
+    try{saved=JSON.parse(localStorage.getItem(key)||'[]')}catch(e){}
+    function set(li,on){li.classList.toggle('done',on);var b=li.querySelector('.st-done');b.setAttribute('aria-pressed',on?'true':'false');b.lastElementChild.textContent=on?'Bajarildi':'Bajardim'}
+    lis.forEach(function(li,i){set(li,saved.indexOf(i)>-1)});
+    function upd(save){var on=[];lis.forEach(function(li,i){if(li.classList.contains('done'))on.push(i)});
+      var next=lis.filter(function(li){return !li.classList.contains('done')})[0];lis.forEach(function(li){li.classList.toggle('next',li===next&&on.length>0)});
+      p.hidden=!on.length;rs.hidden=!on.length;bar.style.width=(on.length/lis.length*100)+'%';
+      out.textContent=on.length===lis.length?'Barcha qadamlar bajarildi — tabriklaymiz!':on.length+' / '+lis.length+' qadam bajarildi';
+      if(save)try{on.length?localStorage.setItem(key,JSON.stringify(on)):localStorage.removeItem(key)}catch(e){}}
+    ol.addEventListener('click',function(e){var b=e.target.closest('.st-done');if(!b)return;var li=b.closest('li');set(li,!li.classList.contains('done'));upd(true)});
+    rs.addEventListener('click',function(){lis.forEach(function(li){set(li,false)});upd(true)});
+    upd(false);});
+  var url=location.href.split('?')[0].split('#')[0],ttl=document.querySelector('h1').textContent;
+  var sh=document.getElementById('gShare');
+  if(sh)sh.addEventListener('click',function(){
+    if(navigator.share){navigator.share({title:ttl,url:url}).catch(function(){});return}
+    var done=function(){var s=sh.lastElementChild,o=s.textContent;s.textContent='Havola nusxalandi';setTimeout(function(){s.textContent=o},1800)};
+    if(navigator.clipboard)navigator.clipboard.writeText(url).then(done,function(){prompt('Havolani nusxalang:',url)});else prompt('Havolani nusxalang:',url);});
+  var tg=document.getElementById('gTg');if(tg)tg.href='https://t.me/share/url?url='+encodeURIComponent(url)+'&text='+encodeURIComponent(ttl);
+  var pr=document.getElementById('gPrint');if(pr)pr.addEventListener('click',function(){
+    [].forEach.call(document.querySelectorAll('details.faq'),function(d){d.open=true});window.print()});
   var fb=document.getElementById('fb');
   if(fb)fb.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
     fetch('/api/supabase',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({path:'/rest/v1/reports',method:'POST',
@@ -206,11 +229,17 @@ function build({ staticDir, site, esc, layout, catalogByName, catLinks, favicon 
 
     const body = `${m.draft ? '<p class="draft"><i class="fa-solid fa-pen-to-square" aria-hidden="true"></i>QORALAMA — ma\'lumotlar hali tekshirilmagan. Bu sahifa Google\'ga ko\'rsatilmaydi.</p>' : ''}
 <div class="g-head">
-${clusterChip}
+<div class="g-top"><a class="g-back" href="/qanday/"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i>Barcha qo'llanmalar</a>${clusterChip}</div>
 <h1>${esc(m.title)}</h1>
 ${m.short ? `<div class="answer"><span class="ic-box" aria-hidden="true"><i class="fa-solid fa-lightbulb"></i></span><div><b>Qisqa javob</b>${esc(m.short)}</div></div>` : ''}
 ${facts.length ? `<div class="facts">${facts.map(([ic, k, v]) => `<div class="fact card"><span class="ic-box" aria-hidden="true"><i class="fa-solid ${ic}"></i></span><div><small>${k}</small><span>${esc(v)}</span></div></div>`).join('')}</div>` : ''}
+<div class="g-actions">
 ${m.checked ? `<span class="checked"><i class="fa-solid fa-circle-check" aria-hidden="true"></i>Tekshirilgan: ${esc(uzDate(m.checked))}</span>` : ''}
+<span class="spacer"></span>
+<button type="button" class="g-act" id="gShare"><i class="fa-solid fa-share-nodes" aria-hidden="true"></i><span>Ulashish</span></button>
+<a class="g-act" id="gTg" href="https://t.me/share/url?url=${encodeURIComponent(url)}" target="_blank" rel="noopener"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i><span>Telegram</span></a>
+<button type="button" class="g-act" id="gPrint"><i class="fa-solid fa-print" aria-hidden="true"></i><span>Chop etish</span></button>
+</div>
 </div>
 <div class="g-layout">
 ${toc.length ? `<nav class="toc" aria-label="Mundarija"><b>Mundarija</b><ol>${toc.map(x => `<li><a href="#${x.id}">${esc(x.title)}</a></li>`).join('')}</ol></nav>` : '<div></div>'}

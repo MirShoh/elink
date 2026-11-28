@@ -86,10 +86,21 @@ ${item('/?cat=collections', 'fa-star', 'Tavsiyalar')}
 ${item('/qanday/', 'fa-book-open', 'Qanday qilinadi?', active === 'qanday' ? '' : '<b class="new">Yangi</b>', active === 'qanday', 'guide')}
 <div class="sb-label">Kategoriyalar</div>
 ${item('/', 'fa-border-all', 'Barchasi', `<em>${NAV.total}</em>`)}
-${NAV.cats.map(c => item(`/kategoriya/${c.slug}/`, c.icon || 'fa-folder', c.name, `<em>${c.items.length}</em>`, active === 'cat:' + c.id)).join('\n')}
+${NAV.cats.map(c => item(`/?cat=${encodeURIComponent(c.id)}`, c.icon || 'fa-folder', c.name, `<em>${c.items.length}</em>`, active === 'cat:' + c.id)).join('\n')}
 </nav>
 <div class="sb-bottom"><button class="sb-cta" type="button" data-suggest><i class="fa-solid fa-lightbulb" aria-hidden="true"></i>Resurs taklif qilish</button></div>
 </aside>`;
+}
+
+// "eLink › A › B" → uy belgisi, ajratgichlar va joriy sahifa (oxirgi qism) aniq ko'rinadi
+function crumbNav(crumbs) {
+  const parts = crumbs.split(' › ');
+  const html = parts.map((p, i) => {
+    const last = i === parts.length - 1;
+    if (i === 0) p = p.replace('>eLink<', '><i class="fa-solid fa-house" aria-hidden="true"></i><span>eLink</span><');
+    return last ? `<span class="cur" aria-current="page">${p.replace(/<[^>]+>/g, '')}</span>` : p;
+  }).join('<i class="fa-solid fa-chevron-right sep" aria-hidden="true"></i>');
+  return `<nav class="crumbs" aria-label="breadcrumb">${html}</nav>`;
 }
 
 function layout({ title, description, canonical, body, jsonld, robots, active, crumbs }) {
@@ -121,7 +132,7 @@ ${THEME_HEAD}
 <style>${CSS}</style>
 <script type="application/ld+json">${JSON.stringify(jsonld).replace(/</g, '\\u003c')}</script>
 </head>
-<body>
+<body${active === 'qanday' ? ' class="focus"' : ''}>
 <div class="bg-app" aria-hidden="true"></div>
 <div class="shell">
 ${sidebar(active)}
@@ -129,7 +140,7 @@ ${sidebar(active)}
 <header class="topbar glass">
 <button class="tb-btn menu-btn" type="button" aria-label="Menyuni ochish" aria-controls="sb" aria-expanded="false"><i class="fa-solid fa-bars" aria-hidden="true"></i></button>
 <a class="tb-logo" href="/"><img src="/images/eLink_Logo.png" alt="" width="30" height="30"><b>e<span>Link</span></b></a>
-${crumbs ? `<nav class="crumbs" aria-label="breadcrumb">${crumbs}</nav>` : ''}
+${crumbs ? crumbNav(crumbs) : ''}
 <span class="spacer"></span>
 <button class="tb-btn" type="button" data-theme-btn><i class="fa-solid fa-moon" aria-hidden="true"></i><span class="lbl">Tungi rejim</span></button>
 </header>
