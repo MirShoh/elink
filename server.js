@@ -429,7 +429,7 @@ function sendCompressed(req, res, data, headers) {
 }
 
 // ─── Handler: statik fayllar ──────────────────────────────────
-const PRIVATE_FILES = new Set(['server.js', 'seo.js', 'seo-shell.js', 'qanday.js', 'assistant.js', 'package.json',
+const PRIVATE_FILES = new Set(['server.js', 'seo.js', 'seo-shell.js', 'qanday.js', 'qanday-check.js', 'assistant.js', 'package.json',
   'package-lock.json', 'ecosystem.config.js', 'tailwind.config.js', 'input.css', '.env', '.gitignore']);
 
 // GET /api/yordam?q=...  — yordamchi uchun mos qo'llanmalar, kategoriyalar va resurslar

@@ -10,6 +10,7 @@
     "build": "npm run build:css && npm run build:mincss && npm run build:minjs",
     "watch:css": "tailwindcss -i input.css -o tailwind.css --watch",
     "start": "node server.js",
+    "check:guides": "node qanday-check.js",
     "dev": "node server.js"
   },
   "devDependencies": {

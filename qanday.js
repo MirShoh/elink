@@ -161,6 +161,8 @@ function build({ staticDir, site, esc, layout, catalogByName, catLinks, favicon 
   }
 
   const MONTHS = ['yanvar', 'fevral', 'mart', 'aprel', 'may', 'iyun', 'iyul', 'avgust', 'sentabr', 'oktabr', 'noyabr', 'dekabr'];
+  // 180 kundan ko'p tekshirilmagan qo'llanma sahifasida ogohlantirish chiqadi (server qayta ishga tushganda yangilanadi)
+  const staleDays = d => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(d || ''); return m ? Math.floor((Date.now() - Date.UTC(+m[1], +m[2] - 1, +m[3])) / 864e5) : 0; };
   const uzDate = d => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(d || ''); return m ? `${+m[3]}-${MONTHS[+m[2] - 1]}, ${m[1]}` : (d || ''); };
 
   // Sahifadagi kichik skript: mundarijada joriy bo'limni belgilash, "kerakli narsalar" belgilarini eslab qolish, fikr-mulohaza
@@ -228,6 +230,7 @@ function build({ staticDir, site, esc, layout, catalogByName, catLinks, favicon 
     const crumbs = `<a href="/">eLink</a> › <a href="/qanday/">Qanday qilinadi?</a> › ${esc(m.title)}`;
 
     const body = `${m.draft ? '<p class="draft"><i class="fa-solid fa-pen-to-square" aria-hidden="true"></i>QORALAMA — ma\'lumotlar hali tekshirilmagan. Bu sahifa Google\'ga ko\'rsatilmaydi.</p>' : ''}
+${!m.draft && staleDays(m.checked) > 180 ? `<p class="draft"><i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i>Bu qo'llanma ${Math.floor(staleDays(m.checked) / 30)} oydan beri tekshirilmagan — ariza berishdan oldin rasmiy saytda tekshiring.</p>` : ''}
 <div class="g-head">
 <div class="g-top"><a class="g-back" href="/qanday/"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i>Barcha qo'llanmalar</a>${clusterChip}</div>
 <h1>${esc(m.title)}</h1>
