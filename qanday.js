@@ -91,7 +91,7 @@ function build({ staticDir, site, esc, layout, catalogByName, catLinks, favicon 
   const CLUSTER_ICONS = {
     'Shaxsiy hujjatlar': 'fa-id-card', 'Raqamli kirish': 'fa-fingerprint', 'Soliq va biznes': 'fa-receipt', "Ta'lim": 'fa-graduation-cap',
     "Moliya va to'lovlar": 'fa-credit-card', 'Transport': 'fa-car', 'Ish va pensiya': 'fa-briefcase', "Sog'liq": 'fa-heart-pulse',
-    'Xorij va migratsiya': 'fa-plane',
+    'Xorij va migratsiya': 'fa-plane', 'Ijtimoiy yordam': 'fa-hand-holding-heart',
   };
   const pages = new Map();
 

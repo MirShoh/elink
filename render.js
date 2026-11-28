@@ -1320,12 +1320,42 @@ setTimeout(()=>{
 
   $('resultCount').textContent = `${totalFound} ta resurs`;
   $('appsContainer').classList.remove('hidden');
+  const _gs = _buildGuideStrip();
+  if (_gs) container.appendChild(_gs);
 
 
   _renderSectionsProgressively(sections, container, myToken);
 }, 0);
 }
 
+
+// "Qanday qilinadi?" qatori: bosh sahifada — eng kerakli qo'llanmalar; kategoriyada — shu kategoriya saytlari bilan bog'liqlari
+const GUIDE_TOP = ['yhxbb-jarimalarini-tekshirish', 'bogchaga-navbatga-qoyish', 'eri-olish', 'biometrik-pasport-olish', 'kredit-tarixini-tekshirish', 'mol-mulk-solig-ini-tolash'];
+const GUIDE_ICONS = { 'Shaxsiy hujjatlar': 'fa-id-card', 'Raqamli kirish': 'fa-fingerprint', 'Soliq va biznes': 'fa-receipt', "Ta'lim": 'fa-graduation-cap',
+  "Moliya va to'lovlar": 'fa-credit-card', 'Transport': 'fa-car', 'Ish va pensiya': 'fa-briefcase', "Sog'liq": 'fa-heart-pulse', 'Ijtimoiy yordam': 'fa-hand-holding-heart' };
+function _buildGuideStrip(){
+  if (!GUIDES.length || (query && query.trim())) return null;
+  let list;
+  if (activeCat === 'all') {
+    list = GUIDE_TOP.map(s => GUIDES.find(g => g.slug === s)).filter(Boolean);
+    GUIDES.forEach(g => { if (list.length < 6 && !list.includes(g)) list.push(g); });
+  } else {
+    const cat = DATA.find(c => c.id === activeCat);
+    if (!cat) return null;
+    const hosts = new Set(cat.items.map(i => _hostOf(i.u)));
+    list = GUIDES.filter(g => (g.hosts || []).some(h => hosts.has(h))).slice(0, 6);
+  }
+  if (!list.length) return null;
+  const el = document.createElement('section');
+  el.className = 'gs animate-fade-up';
+  el.setAttribute('aria-label', "Qanday qilinadi? — qo'llanmalar");
+  el.innerHTML = `<div class="gs-head"><span class="gs-ic" aria-hidden="true"><i class="fa-solid fa-book-open"></i></span>
+    <div><b>Qanday qilinadi?</b><small>Davlat xizmatlarini onlayn bajarish — qadamma-qadam</small></div>
+    <a class="gs-all" href="${guidesHref()}">Hammasi ${GUIDES.length} <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></div>
+    <div class="gs-row">${list.map(g => `<a class="gs-card" href="${guidesHref(g.slug)}"><i class="fa-solid ${GUIDE_ICONS[g.cluster] || 'fa-book-open'} gs-ci" aria-hidden="true"></i>
+      <span class="gs-t">${escHtml(g.title)}</span>${g.duration ? `<span class="gs-d"><i class="fa-solid fa-clock" aria-hidden="true"></i>${escHtml(g.duration.length > 34 ? g.duration.slice(0, 32) + '…' : g.duration)}</span>` : ''}</a>`).join('')}</div>`;
+  return el;
+}
 
 function _renderSectionsProgressively(sections, container, token){
   const FIRST_BATCH = 2; // birinchi 2 ta section darhol
