@@ -1,0 +1,6 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "elink", "runtimeExecutable": "node", "runtimeArgs": ["-e", "process.env.STATIC_DIR=process.cwd();require('./server.js')"], "port": 3000 }
+  ]
+}
