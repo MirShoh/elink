@@ -100,15 +100,10 @@ ul.res .rc:hover{border-color:var(--brand);transform:translateY(-1px)}
 ul.res .rh{display:flex;align-items:center;gap:10px}ul.res strong{font-size:14.5px;line-height:1.3}
 ul.res p{margin:0;font-size:13px;color:var(--muted)}ul.res .h{margin-top:auto}
 
-/* ── "Qanday qilinadi?" — diqqat rejimi: chap menyu yashirinadi (☰ bilan ochiladi), sahifa kengayadi ── */
+/* ── "Qanday qilinadi?" — kengroq sahifa; chap menyu katalogdagidek doim ko'rinib turadi ── */
 @media (min-width:901px){
-  body.focus .sb{position:fixed;left:0;top:0;bottom:0;transform:translateX(-105%);transition:transform .22s ease;box-shadow:0 10px 40px rgba(0,0,0,.25)}
-  body.focus.sb-open .sb{transform:none}
-  body.focus.sb-open .sb-overlay{display:block;position:fixed;inset:0;z-index:35;background:rgba(15,23,42,.45)}
-  body.focus .menu-btn,body.focus .tb-logo{display:inline-flex}
   body.focus main,body.focus footer{max-width:1240px;padding-left:40px;padding-right:40px}
   body.focus .topbar{padding:0 28px}
-  body.focus nav.crumbs>a:first-child,body.focus nav.crumbs>.sep:nth-child(2){display:none}
   body.focus .g-head{max-width:960px}body.focus .guide{max-width:860px;font-size:16.5px}
   body.focus .after{max-width:860px}
   body.focus .guide h2{font-size:23px}body.focus .answer{font-size:17px}
@@ -218,7 +213,12 @@ ul.tasks .go-ar{display:inline-flex;align-items:center;gap:6px;font-size:13px;fo
 .g-search input:focus{border-color:var(--brand);box-shadow:0 0 0 4px var(--brand-soft)}
 .g-search kbd{position:absolute;right:14px;top:50%;transform:translateY(-50%);font:700 11px/1 inherit;color:var(--soft);border:1px solid var(--line-2);border-radius:6px;padding:4px 7px;background:var(--card-2)}
 .g-search input:focus+kbd,.g-search input:not(:placeholder-shown)+kbd{display:none}
-.g-chips{display:flex;gap:8px;margin-top:10px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}.g-chips::-webkit-scrollbar{display:none}
+.g-chips{position:relative;display:flex;gap:8px;margin:10px 0 -6px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;padding:2px 0 8px}.g-chips::-webkit-scrollbar{display:none}
+.g-chips.fr{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 56px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 56px),transparent)}
+.g-chips.fl{-webkit-mask-image:linear-gradient(90deg,transparent,#000 56px);mask-image:linear-gradient(90deg,transparent,#000 56px)}
+.g-chips.fl.fr{-webkit-mask-image:linear-gradient(90deg,transparent,#000 56px,#000 calc(100% - 56px),transparent);mask-image:linear-gradient(90deg,transparent,#000 56px,#000 calc(100% - 56px),transparent)}
+.views{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:700;color:var(--muted);background:var(--card-2);border:1px solid var(--line);border-radius:999px;padding:5px 11px}.views i{color:var(--brand)}
+ul.tasks .meta .vw i{color:var(--brand)}ul.tasks .meta .vw b{font-weight:700}
 .g-chip{display:inline-flex;align-items:center;gap:7px;flex:none;font:inherit;font-size:13px;font-weight:700;cursor:pointer;color:var(--muted);background:var(--card);border:1px solid var(--line-2);border-radius:999px;padding:7px 13px;white-space:nowrap}
 .g-chip i{font-size:12px;color:var(--brand)}.g-chip em{font-style:normal;font-size:10.5px;font-weight:800;color:var(--soft);background:var(--card-2);border-radius:999px;padding:1px 7px}
 .g-chip:hover{border-color:var(--brand);color:var(--text)}

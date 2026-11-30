@@ -193,6 +193,14 @@ function build({ staticDir, site, esc, layout, catalogByName, catLinks, favicon 
     ol.addEventListener('click',function(e){var b=e.target.closest('.st-done');if(!b)return;var li=b.closest('li');set(li,!li.classList.contains('done'));upd(true)});
     rs.addEventListener('click',function(){lis.forEach(function(li){set(li,false)});upd(true)});
     upd(false);});
+  // Ko'rishlar soni: katalogdagi "clicks" hisoblagichi, nomi "qanday/<slug>". Bir sessiyada bir marta qo'shiladi.
+  var vw=document.getElementById('gViews');
+  if(vw){var vk='elink_v_'+vw.dataset.name,seen=false;try{seen=sessionStorage.getItem(vk)==='1'}catch(e){}
+    var show=function(n){if(typeof n==='number'&&n>0){vw.lastElementChild.textContent=n.toLocaleString('ru-RU').replace(/\\u00a0/g,' ')+' marta ko\\'rilgan';vw.hidden=false}};
+    var sp=function(b){return fetch('/api/supabase',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)}).then(function(r){return r.ok?r.json():null})};
+    (seen?sp({path:'/rest/v1/clicks?select=count&name=eq.'+encodeURIComponent(vw.dataset.name),method:'GET'}).then(function(r){return r&&r[0]?r[0].count:null})
+         :sp({path:'/rest/v1/rpc/increment_click',method:'POST',body:{p_name:vw.dataset.name}}).then(function(n){try{sessionStorage.setItem(vk,'1')}catch(e){}return n}))
+      .then(show).catch(function(){});}
   var url=location.href.split('?')[0].split('#')[0],ttl=document.querySelector('h1').textContent;
   var sh=document.getElementById('gShare');
   if(sh)sh.addEventListener('click',function(){
@@ -238,6 +246,7 @@ ${m.short ? `<div class="answer"><span class="ic-box" aria-hidden="true"><i clas
 ${facts.length ? `<div class="facts">${facts.map(([ic, k, v]) => `<div class="fact card"><span class="ic-box" aria-hidden="true"><i class="fa-solid ${ic}"></i></span><div><small>${k}</small><span>${esc(v)}</span></div></div>`).join('')}</div>` : ''}
 <div class="g-actions">
 ${m.checked ? `<span class="checked"><i class="fa-solid fa-circle-check" aria-hidden="true"></i>Tekshirilgan: ${esc(uzDate(m.checked))}</span>` : ''}
+${m.draft ? '' : `<span class="views" id="gViews" data-name="${esc('qanday/' + t.slug)}" hidden><i class="fa-solid fa-eye" aria-hidden="true"></i><span></span></span>`}
 <span class="spacer"></span>
 <button type="button" class="g-act" id="gShare"><i class="fa-solid fa-share-nodes" aria-hidden="true"></i><span>Ulashish</span></button>
 <a class="g-act" id="gTg" href="https://t.me/share/url?url=${encodeURIComponent(url)}" target="_blank" rel="noopener"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i><span>Telegram</span></a>
@@ -327,6 +336,18 @@ ${related.length ? `<h2>O'xshash qo'llanmalar</h2><ul class="rel">${related.map(
   if(p.get('bolim')&&chips.some(function(b){return b.dataset.c===p.get('bolim')}))setCat(p.get('bolim'));
   if(p.get('bepul')==='1'&&free){onlyFree=true;free.classList.add('on');free.setAttribute('aria-pressed','true')}
   apply(false);
+  // Chiplar qatori: sichqoncha g'ildiragi bilan yon tomonga suriladi, chetlarda soya ko'rsatiladi
+  var row=document.querySelector('.g-chips');
+  if(row){var edge=function(){var m=row.scrollWidth-row.clientWidth;row.classList.toggle('fl',row.scrollLeft>4);row.classList.toggle('fr',m>4&&row.scrollLeft<m-4)};
+    row.addEventListener('wheel',function(e){if(row.scrollWidth<=row.clientWidth||Math.abs(e.deltaX)>Math.abs(e.deltaY))return;e.preventDefault();row.scrollLeft+=e.deltaY},{passive:false});
+    row.addEventListener('scroll',edge,{passive:true});window.addEventListener('resize',edge);edge();
+    var on=row.querySelector('.g-chip.on');if(on&&on.offsetLeft+on.offsetWidth>row.clientWidth)row.scrollLeft=on.offsetLeft-16;}
+  // Kartalardagi ko'rishlar soni
+  var vws=[].slice.call(document.querySelectorAll('ul.tasks .vw[data-v]'));
+  if(vws.length)fetch('/api/supabase',{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({path:'/rest/v1/clicks?select=name,count&name=like.qanday%2F*',method:'GET'})})
+    .then(function(r){return r.ok?r.json():[]}).then(function(rows){var m={};(rows||[]).forEach(function(r){m[r.name]=r.count});
+      vws.forEach(function(s){var n=m[s.dataset.v];if(n>0){s.lastElementChild.textContent=n.toLocaleString('ru-RU').replace(/\\u00a0/g,' ');s.title=n+' marta ko\\'rilgan';s.hidden=false}});}).catch(function(){});
 })();`;
 
   // /qanday/ — barcha qo'llanmalar, guruhlab. ?qoralama=1 bilan qoralamalar ham ko'rinadi (tekshiruv uchun).
@@ -352,7 +373,7 @@ ${list.some(isFree) ? `<button type="button" class="g-chip g-toggle" data-free a
 </div>` : ''}
 ${list.length ? [...groups].map(([c, ts]) => `<section class="cluster" data-c="${esc(c)}"><h2><span class="ic-box" aria-hidden="true"><i class="fa-solid ${CLUSTER_ICONS[c] || 'fa-bookmark'}"></i></span>${esc(c)}</h2><ul class="tasks">${ts.map(t =>
       `<li data-q="${esc(searchText(t))}"${isFree(t) ? ' data-free' : ''}><a class="card" href="/qanday/${t.slug}/">${(t.hosts || []).length ? `<span class="logos">${t.hosts.slice(0, 3).map(h => `<img class="logo-img" src="${favicon(h)}" alt="" width="30" height="30" loading="lazy">`).join('')}</span>` : ''}<strong>${esc(t.meta.title)}</strong><p>${esc(short(t.meta.short || t.meta.description))}</p>
-<span class="meta">${t.meta.duration ? `<span><i class="fa-solid fa-clock" aria-hidden="true"></i>${esc(t.meta.duration)}</span>` : ''}${t.meta.price ? `<span><i class="fa-solid fa-coins" aria-hidden="true"></i>${esc(t.meta.price.length > 28 ? t.meta.price.slice(0, 26) + '…' : t.meta.price)}</span>` : ''}${t.meta.draft ? '<span class="dr"><i class="fa-solid fa-pen-to-square" aria-hidden="true"></i>qoralama</span>' : ''}</span><span class="go-ar">Qo'llanmani ochish <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></a></li>`).join('')}</ul></section>`).join('\n')
+<span class="meta">${t.meta.duration ? `<span><i class="fa-solid fa-clock" aria-hidden="true"></i>${esc(t.meta.duration)}</span>` : ''}${t.meta.price ? `<span><i class="fa-solid fa-coins" aria-hidden="true"></i>${esc(t.meta.price.length > 28 ? t.meta.price.slice(0, 26) + '…' : t.meta.price)}</span>` : ''}${t.meta.draft ? '<span class="dr"><i class="fa-solid fa-pen-to-square" aria-hidden="true"></i>qoralama</span>' : `<span class="vw" data-v="${esc('qanday/' + t.slug)}" hidden><i class="fa-solid fa-eye" aria-hidden="true"></i><b></b></span>`}</span><span class="go-ar">Qo'llanmani ochish <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></a></li>`).join('')}</ul></section>`).join('\n')
       : '<p class="lead">Qo\'llanmalar tez orada qo\'shiladi.</p>'}
 ${list.length ? `<div class="g-empty card" id="gEmpty" hidden>
 <span class="ic-box" aria-hidden="true"><i class="fa-solid fa-magnifying-glass"></i></span>
