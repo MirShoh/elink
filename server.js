@@ -40,7 +40,7 @@ const ASSETS = require('./assets');
 const ASSIST = require('./assistant');
 let ASSIST_INDEX = null;
 try {
-  if (SEO) ASSIST_INDEX = ASSIST.buildIndex({ cats: SEO.cats, tasks: SEO.guideTasks });
+  if (SEO) ASSIST_INDEX = ASSIST.buildIndex({ cats: SEO.cats, tasks: SEO.guideTasks, staticDir: CONFIG.STATIC_DIR });
 } catch (e) {
   console.error('[yordam] indeks yaratilmadi:', e.message);
 }
@@ -464,7 +464,7 @@ function handleYordam(req, res) {
   res.writeHead(200, headers);
   res.end(JSON.stringify(result));
   // Javobi topilmagan savollar admin panelga (shikoyatlar ro'yxatiga) — yangi qo'llanma mavzulari uchun
-  if (!result.guides.length && !result.resources.length && !result.categories.length && q.length >= 3 && _missRate(ip)) {
+  if (!result.guides.length && !result.resources.length && !result.categories.length && !(result.answers || []).length && q.length >= 3 && _missRate(ip)) {
     const body = JSON.stringify({ site_name: 'Yordamchi', site_url: 'https://elink.uz/', reason: 'Topilmadi: ' + q,
       created_at: new Date().toISOString() });
     httpsRequest(CONFIG.SUPABASE_URL + '/rest/v1/reports', { method: 'POST', headers: {
@@ -657,9 +657,37 @@ server.keepAliveTimeout = 65000;   // 65s — nginx/LB dan yuqori
 server.headersTimeout   = 70000;
 server.maxHeadersCount  = 100;
 
-// Fayllar tayyor bo'lgach tinglashni boshlaymiz (taxminan 1–2 soniya); xato bo'lsa — asl fayllar bilan
-ASSETS.build(CONFIG.STATIC_DIR)
-  .then(() => { if (INDEX_HTML) INDEX_HTML = Buffer.from(ASSETS.rewriteHtml(INDEX_HTML.toString('utf8'))); })
+// Admin paneldan o'chirilgan resurslar (deleted_resources) — sahifalar va katalog sanoqlari ilovadagi bilan bir xil bo'lsin
+function fetchDeleted() {
+  if (!CONFIG.SUPABASE_URL || !CONFIG.SUPABASE_KEY || /XXXX/i.test(CONFIG.SUPABASE_URL)) return Promise.resolve(new Set());
+  const req = httpsRequest(CONFIG.SUPABASE_URL + '/rest/v1/deleted_resources?select=name', { method: 'GET', headers: {
+    'apikey': CONFIG.SUPABASE_KEY, 'Authorization': 'Bearer ' + CONFIG.SUPABASE_KEY } })
+    .then(r => { const rows = JSON.parse(r.body); return new Set((Array.isArray(rows) ? rows : []).map(x => String(x.name || '').toLowerCase()).filter(Boolean)); });
+  const timeout = new Promise(res => setTimeout(() => res(new Set()), 6000));
+  return Promise.race([req, timeout]).catch(e => { console.warn('[deleted] olinmadi:', e.message); return new Set(); });
+}
+
+// Fayllar tayyor bo'lgach tinglashni boshlaymiz; xato bo'lsa — asl fayllar bilan
+fetchDeleted()
+  .then(exclude => {
+    if (exclude.size) {
+      try {
+        SEO = require('./seo').build(CONFIG.STATIC_DIR, { exclude });
+        const raw = fs.readFileSync(path.join(CONFIG.STATIC_DIR, 'index.html'), 'utf8');
+        INDEX_HTML = Buffer.from(raw.replace('<!--SEO_CATEGORIES-->', SEO.homeBlock));
+        ASSIST_INDEX = ASSIST.buildIndex({ cats: SEO.cats, tasks: SEO.guideTasks, staticDir: CONFIG.STATIC_DIR });
+        console.log(`   O'chirilgan resurslar hisobga olindi: ${exclude.size} ta → ${SEO.stats.resources} resurs`);
+      } catch (e) { console.error('[seo] qayta qurilmadi:', e.message); }
+    }
+    return ASSETS.build(CONFIG.STATIC_DIR, { exclude });
+  })
+  .then(() => {
+    if (INDEX_HTML) INDEX_HTML = Buffer.from(ASSETS.rewriteHtml(INDEX_HTML.toString('utf8')));
+    if (SEO) {
+      const pre = ASSETS.prefetchTags();
+      for (const [k, html] of SEO.pages) SEO.pages.set(k, ASSETS.rewriteHtml(html).replace('</head>', pre + '</head>'));
+    }
+  })
   .catch(e => console.error('[assets] tayyorlanmadi, asl fayllar beriladi:', e.message))
   .then(() => server.listen(CONFIG.PORT, () => {
     console.log(`✅ eLink proxy server ishga tushdi → http://localhost:${CONFIG.PORT}`);

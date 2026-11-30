@@ -563,4 +563,4 @@ ${list.length ? `<div class="g-empty card" id="gEmpty" hidden>
   return { pages, published, drafts, json: indexOf(published), jsonAll: indexOf(tasks) };
 }
 
-module.exports = { build, parseFrontmatter };
+module.exports = { build, parseFrontmatter, extractStructured };

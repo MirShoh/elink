@@ -17,13 +17,14 @@ const CSS_FILES = ['style.min.css', 'widgets-style.min.css', 'tailwind.css'];
 
 const assets = new Map();   // '/name' → { body, br, gz, hash, type }
 
-function decodeData(src) {
+function decodeData(src, exclude) {
   const m = src.match(/_D\s*=\s*"([^"]+)"/);
   if (!m) throw new Error('_D topilmadi');
   const b = Buffer.from(m[1], 'base64');
   for (let i = 0; i < b.length; i++) b[i] ^= DATA_KEY.charCodeAt(i % DATA_KEY.length);
   const data = JSON.parse(b.toString('utf8'));
   if (!Array.isArray(data) || !data.length) throw new Error("bo'sh katalog");
+  if (exclude && exclude.size) data.forEach(c => { if (Array.isArray(c.items)) c.items = c.items.filter(i => !exclude.has(String(i && i.n || '').toLowerCase())); });
   // "</script" ichkarida bo'lsa ham xavfsiz bo'lishi uchun "<" ni qochiramiz
   return 'window.DATA=' + JSON.stringify(data).replace(/</g, '\\u003c') + ';';
 }
@@ -39,14 +40,14 @@ function put(name, text, type) {
   });
 }
 
-async function build(staticDir) {
+async function build(staticDir, { exclude } = {}) {
   let terser = null;
   try { terser = require('terser'); } catch { console.warn('[assets] terser yo\'q — JS kichraytirilmaydi'); }
   const read = f => { try { return fs.readFileSync(path.join(staticDir, f), 'utf8'); } catch { return null; } };
 
   const data = read('data.js');
   if (data) {
-    try { put('data.js', decodeData(data), 'application/javascript; charset=utf-8'); }
+    try { put('data.js', decodeData(data, exclude), 'application/javascript; charset=utf-8'); }
     catch (e) { console.error('[assets] data.js ochilmadi, asl holicha beriladi:', e.message); }
   }
   for (const f of JS_FILES) {
@@ -76,6 +77,14 @@ function rewriteHtml(html) {
   return out;
 }
 
+// Qo'llanma va kategoriya sahifalarida katalog fayllarini brauzer bo'sh vaqtida oldindan yuklab qo'yadi:
+// "Barchasi" yoki boshqa bo'limga o'tilganda katalog keshdan darhol ochiladi.
+const PREFETCH = ['data.js', 'core.js', 'render.js', 'tailwind.css', 'style.min.css', 'widgets-style.min.css'];
+function prefetchTags() {
+  return PREFETCH.filter(n => assets.has('/' + n))
+    .map(n => `<link rel="prefetch" href="/${n}?v=${assets.get('/' + n).hash}">`).join('');
+}
+
 // Xotiradagi faylni berish. Topilmasa false (oddiy statik berish davom etadi).
 function serve(req, res, pathname, query) {
   const a = assets.get(pathname);
@@ -99,4 +108,4 @@ function serve(req, res, pathname, query) {
   return true;
 }
 
-module.exports = { build, rewriteHtml, serve, assets, decodeData };
+module.exports = { build, rewriteHtml, prefetchTags, serve, assets, decodeData };

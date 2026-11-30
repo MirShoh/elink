@@ -50,7 +50,45 @@ function scoreDoc(doc, qTokens) {
 
 const hostOf = u => { try { return new URL(u).hostname.replace(/^www\./, '').toLowerCase(); } catch { return ''; } };
 
-function buildIndex({ cats, tasks }) {
+// Tezkor javoblar fayli: qanday/_savollar.md
+//   ### Savol matni?
+//   kalit: qo'shimcha so'zlar, ruscha variantlar          ← ixtiyoriy
+//   havola: /qanday/slug/                                 ← ixtiyoriy
+//   Javob matni (1–3 gap).
+function loadQuickFaq(staticDir) {
+  if (!staticDir) return [];
+  let src = '';
+  try { src = require('fs').readFileSync(require('path').join(staticDir, 'qanday', '_savollar.md'), 'utf8'); } catch { return []; }
+  return src.split(/^###\s+/m).slice(1).map(block => {
+    const lines = block.split(/\r?\n/);
+    const q = lines.shift().trim();
+    let keys = '', link = '';
+    const body = [];
+    for (const l of lines) {
+      const m = l.match(/^(kalit|havola):\s*(.*)$/i);
+      if (m) { if (/kalit/i.test(m[1])) keys = m[2]; else link = m[2].trim(); }
+      else if (l.trim() && !l.startsWith('#')) body.push(l.trim());
+    }
+    return { q, a: body.join(' '), keys, link };
+  }).filter(x => x.q && x.a);
+}
+
+const plain = s => String(s || '').replace(/\[\[([^\]|]+)(\|[^\]]+)?\]\]/g, '$1').replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
+  .replace(/[*_`>#]/g, '').replace(/\s+/g, ' ').trim();
+
+function buildIndex({ cats, tasks, staticDir }) {
+  // Tezkor javoblar: umumiy savollar fayli + har bir qo'llanmadagi "Tez-tez beriladigan savollar"
+  const answers = loadQuickFaq(staticDir).map(f => ({ q: f.q, a: plain(f.a), link: f.link, title: '',
+    doc: makeDoc([[f.q, 6], [f.keys, 5], [f.a, 1]]) }));
+  let extract = null;
+  try { extract = require('./qanday').extractStructured; } catch { extract = null; }
+  if (extract) for (const t of tasks) {
+    if (t.meta.draft) continue;
+    for (const f of extract(t.body).faq) {
+      answers.push({ q: f.q, a: plain(f.a), link: `/qanday/${t.slug}/`, title: t.meta.title,
+        doc: makeDoc([[f.q, 6], [t.meta.title, 2], [(t.meta.keywords || []).join(' '), 2], [f.a, 1]]) });
+    }
+  }
   const guides = tasks.map(t => ({
     slug: t.slug, title: t.meta.title, short: t.meta.short || '', duration: t.meta.duration || '', draft: !!t.meta.draft,
     doc: makeDoc([[t.meta.title, 6], [(t.meta.keywords || []).join(' '), 5], [t.meta.cluster, 2], [(t.hosts || []).join(' '), 3],
@@ -63,18 +101,22 @@ function buildIndex({ cats, tasks }) {
   }
   const categories = cats.map(c => ({ slug: c.slug, name: c.name, icon: c.icon, count: c.items.length,
     doc: makeDoc([[c.name, 5], [c.intro, 1]]) }));
-  return { guides, resources, categories };
+  return { guides, resources, categories, answers };
 }
 
 function search(index, q, { drafts = false } = {}) {
   const qt = tokens(q).slice(0, 12);
-  if (!qt.length) return { guides: [], resources: [], categories: [] };
+  if (!qt.length) return { guides: [], resources: [], categories: [], answers: [] };
   const top = (list, n, min) => list.map(x => ({ x, s: scoreDoc(x.doc, qt) })).filter(r => r.s >= min)
     .sort((a, b) => b.s - a.s).slice(0, n);
   const g = top(index.guides.filter(x => drafts || !x.draft), 3, 2.5);
   const r = top(index.resources, 6, 2.5);
   const c = top(index.categories, 2, 2.5);
+  // Tezkor javob: savol so'zlarining kamida yarmi mos kelishi kerak (tasodifiy javob chiqmasin)
+  const minA = Math.max(4, qt.length * 2.2);
+  const a = top(index.answers || [], 2, minA);
   return {
+    answers: a.map(({ x }) => ({ q: x.q, a: x.a.length > 420 ? x.a.slice(0, 417) + '…' : x.a, link: x.link, title: x.title })),
     guides: g.map(({ x }) => ({ slug: x.slug, title: x.title, short: x.short, duration: x.duration })),
     resources: r.map(({ x }) => ({ n: x.n, u: x.u, d: x.d, cat: x.cat, host: x.host })),
     categories: c.map(({ x }) => ({ slug: x.slug, name: x.name, icon: x.icon, count: x.count })),

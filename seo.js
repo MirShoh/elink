@@ -77,13 +77,15 @@ function sidebar(active) {
   return `<aside class="sb glass" id="sb" aria-label="Asosiy menyu">
 <div class="sb-top">
 <a class="sb-brand" href="/"><img src="/images/eLink_Logo.png" alt="" width="36" height="36"><span><b>e<span>Link</span></b><small>${NAV.total} ta resurs</small></span></a>
-<form class="sb-search" action="/" method="get" role="search"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><input name="q" type="search" placeholder="Qidirish..." aria-label="Resurslarni qidirish" autocomplete="off"></form>
+<form class="sb-search" action="/" method="get" role="search"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><input name="q" type="search" placeholder="Qidirish... (Ctrl+K)" aria-label="Resurslarni qidirish" autocomplete="off"></form>
+<div class="sb-chips"><a class="sb-chip c-free" href="/?f=bepul"><i class="fa-solid fa-check-circle" aria-hidden="true"></i>Bepul</a><a class="sb-chip c-app" href="/?f=mobil"><i class="fa-solid fa-mobile-screen-button" aria-hidden="true"></i>Ilova</a><a class="sb-chip c-web" href="/?f=web"><i class="fa-solid fa-globe" aria-hidden="true"></i>Veb</a></div>
 </div>
 <nav class="sb-nav">
 ${item('/?cat=my_apps', 'fa-folder-open', "Shaxsiy ro'yxat")}
 ${item('/?cat=favorites', 'fa-heart', 'Saqlanganlar')}
 ${item('/?cat=collections', 'fa-star', 'Tavsiyalar')}
-${item('/qanday/', 'fa-book-open', 'Qanday qilinadi?', active === 'qanday' ? '' : '<b class="new">Yangi</b>', active === 'qanday', 'guide')}
+${item('/qanday/', 'fa-book-open', 'Qanday qilinadi?', '<b class="new">Yangi</b>', active === 'qanday', 'guide')}
+<div class="sb-hr"></div>
 <div class="sb-label">Kategoriyalar</div>
 ${item('/', 'fa-border-all', 'Barchasi', `<em>${NAV.total}</em>`)}
 ${NAV.cats.map(c => item(`/?cat=${encodeURIComponent(c.id)}`, c.icon || 'fa-folder', c.name, `<em>${c.items.length}</em>`, active === 'cat:' + c.id)).join('\n')}
@@ -170,14 +172,16 @@ ${body}
 </html>`;
 }
 
-function build(staticDir) {
+// exclude: o'chirilgan resurslar nomlari (kichik harfda) — admin paneldan o'chirilganlar sahifalarda ham ko'rinmaydi
+function build(staticDir, { exclude } = {}) {
   const data = decodeData(staticDir);
+  const gone = exclude instanceof Set ? exclude : new Set();
   const cats = data
     .filter(c => c && c.id !== 'my_apps' && Array.isArray(c.items) && c.items.length)
     .map(c => {
       const meta = META[c.id] || [];
       const name = stripEmoji(c.title);
-      const items = c.items.filter(i => i && i.n && safeUrl(i.u));
+      const items = c.items.filter(i => i && i.n && safeUrl(i.u) && !gone.has(String(i.n).toLowerCase()));
       return { id: c.id, name, icon: /^fa-[a-z0-9-]+$/.test(c.icon || '') ? c.icon : 'fa-folder', slug: meta[0] || slugify(c.title) || c.id, intro: meta[1] || '', items };
     });
   const total = cats.reduce((n, c) => n + c.items.length, 0);

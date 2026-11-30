@@ -42,6 +42,9 @@
     '.ey-card img{flex:none;width:30px;height:30px;border-radius:9px;background:#f8fafc;border:1px solid #eef2f7;padding:3px;object-fit:contain}' +
     '.ey-card b{display:block;font-size:13.5px;line-height:1.3}.ey-card small{display:block;color:#64748b;font-size:12px;line-height:1.4;margin-top:2px}' +
     '.ey-card .ar{margin-left:auto;align-self:center;color:#8b5cf6;font-size:11px}' +
+    '.ey-ans{border-left:3px solid #8b5cf6;padding:2px 0 2px 11px;margin:0 0 4px}.ey-ans b{display:block;font-size:13.5px;line-height:1.35;margin-bottom:4px}' +
+    '.ey-ans b i{color:#f59e0b}.ey-ans p{margin:0 0 6px;color:#334155;font-size:13.5px}.ey-ans a{font-size:12.5px;font-weight:700;color:#7c3aed;text-decoration:none}' +
+    '.dark .ey-ans p{color:#cbd5e1}.dark .ey-ans a{color:#c4b5fd}' +
     '.ey-chips{display:flex;flex-wrap:wrap;gap:6px}' +
     '.ey-chip{display:inline-flex;align-items:center;gap:6px;border:1px solid #e2e8f0;background:#fff;color:#334155;border-radius:999px;padding:6px 11px;' +
     'font:600 12.5px/1.2 inherit;cursor:pointer;text-decoration:none}.ey-chip:hover{border-color:#8b5cf6;color:#7c3aed}.ey-chip i{color:#8b5cf6;font-size:11px}' +
@@ -117,8 +120,22 @@
       }).join('') + '</div>';
   }
 
+  // Tezkor javob: savolga qisqa matnli javob (qo'llanmalardagi savollar va umumiy savollar bazasidan)
+  function quickHtml(a) {
+    return '<div class="ey-ans"><b><i class="fa-solid fa-lightbulb" aria-hidden="true"></i> ' + esc(a.q) + '</b><p>' + esc(a.a) + '</p>' +
+      (a.link ? '<a href="' + esc(/^\//.test(a.link) || /^https?:\/\//.test(a.link) ? a.link : '#') + '"' + (/^https?:/.test(a.link) ? ' target="_blank" rel="noopener"' : '') + '>' +
+        (a.title ? 'Batafsil: ' + esc(a.title) : 'Batafsil') + ' <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>' : '') + '</div>';
+  }
+
   function answerHtml(q, r) {
-    var g = r.guides || [], c = r.categories || [], s = r.resources || [];
+    var g = r.guides || [], c = r.categories || [], s = r.resources || [], a = r.answers || [];
+    if (a.length) {
+      var rest = '';
+      // Javob qo'llanmadan olingan bo'lsa, o'sha qo'llanma kartasini qayta ko'rsatmaymiz
+      g = g.filter(function (x) { return a[0].link !== guideHref(x.slug); });
+      if (g.length || s.length) rest = answerHtml(q, { guides: g, resources: s.slice(0, 3), categories: [] }).replace(/^<p>[^<]*<\/p>/, '<div class="ey-sec">Foydali bo\'lishi mumkin</div>');
+      return quickHtml(a[0]) + rest;
+    }
     if (!g.length && !c.length && !s.length) {
       return '<p>Afsuski, bu bo\'yicha hozircha hech narsa topa olmadim. 🙁 Savolingizni qayd qildim — shunday qo\'llanmalarni navbatda qo\'shamiz.</p>' +
         '<p>Boshqa so\'z bilan yozib ko\'ring yoki katalogdan qidiring:</p>' +

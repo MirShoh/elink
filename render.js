@@ -2577,6 +2577,9 @@ function init() {
       if (c && (['my_apps', 'favorites', 'collections'].includes(c) || DATA.some(x => x.id === c))) setCat(c);
       const q = (sp.get('q') || '').trim().slice(0, 100);
       if (q) { query = q; $('deskSrc').value = $('mobSrc').value = q; }
+      // Statik sahifalar menyusidagi "Bepul / Ilova / Veb" tugmalari: elink.uz/?f=bepul
+      const f = sp.get('f');
+      if (['bepul', 'mobil', 'web'].includes(f) && typeof window.toggleFilter === 'function') window.toggleFilter(f);
     } catch (e) {}
     // Faqat 1 marta render — barcha ma'lumot tayyor
     renderNav();
