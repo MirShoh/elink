@@ -1,8 +1,11 @@
-name: Deploy elink.uz
+# Sayt Lixev'da ishlaydi (elink.uz → edge.lixev.uz); deploy Lixev panelidan qilinadi.
+# Bu workflow faqat har push'da qo'llanmalarni tekshiradi.
+name: Check elink.uz
 
 on:
   push:
     branches: [main]
+  pull_request:
 
 jobs:
   check:
@@ -15,20 +18,3 @@ jobs:
       - run: npm install --omit=dev --no-audit --no-fund
       - name: Qo'llanmalarni tekshirish
         run: node qanday-check.js
-
-  deploy:
-    needs: check
-    runs-on: ubuntu-latest
-    steps:
-      - name: Deploy to VDS
-        uses: appleboy/ssh-action@v1.0.0
-        with:
-          host: ${{ secrets.VDS_HOST }}
-          username: ${{ secrets.VDS_USER }}
-          key: ${{ secrets.VDS_SSH_KEY }}
-          script: |
-            cd /var/www/elink.uz
-            git reset --hard HEAD
-            git pull origin main
-            npm install
-            pm2 restart elink-proxy
