@@ -429,11 +429,13 @@ function sendCompressed(req, res, data, headers) {
 }
 
 // ─── Handler: statik fayllar ──────────────────────────────────
-const PRIVATE_FILES = new Set(['server.js', 'seo.js', 'seo-shell.js', 'qanday.js', 'qanday-check.js', 'assistant.js', 'package.json',
+const PRIVATE_FILES = new Set(['server.js', 'seo.js', 'seo-shell.js', 'qanday.js', 'qanday-check.js', 'assistant.js', 'qr.js', 'package.json',
   'package-lock.json', 'ecosystem.config.js', 'tailwind.config.js', 'input.css', '.env', '.gitignore']);
 
 // GET /api/yordam?q=...  — yordamchi uchun mos qo'llanmalar, kategoriyalar va resurslar
 const _yordamRate = makeLimiter(40, 60_000);
+const _qrRate = makeLimiter(60, 60_000);
+const QR = require('./qr');
 const _missRate = makeLimiter(10, 60 * 60_000);
 function handleYordam(req, res) {
   const headers = { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', ...corsHeaders(req) };
@@ -580,6 +582,10 @@ const server = http.createServer(async (req, res) => {
   if (SEO && (req.method === 'GET' || req.method === 'HEAD')) {
     // Qo'llanmalar ro'yxati katalog ilovasi uchun (?qoralama=1 — qoralamalar bilan, tekshiruv uchun)
     if (reqPath === '/api/yordam') return handleYordam(req, res);
+    if (reqPath === '/qr.svg') {
+      if (!_qrRate(clientIp(req))) { res.writeHead(429); res.end(); return; }
+      return QR.handleQr(req, res, url.parse(req.url).query);
+    }
     if (reqPath === '/qanday.json') {
       const all = /[?&]qoralama=1/.test(req.url);
       res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8',

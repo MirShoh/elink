@@ -267,7 +267,7 @@ ${tasks.published.length ? `<h2>Qanday qilinadi?</h2>
   <url><loc>${SITE}/</loc><lastmod>${today}</lastmod><changefreq>daily</changefreq><priority>1.0</priority></url>
   <url><loc>${SITE}/kategoriya/</loc><lastmod>${today}</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
 ${cats.map(c => `  <url><loc>${SITE}/kategoriya/${c.slug}/</loc><lastmod>${today}</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>`).join('\n')}
-${tasks.published.length ? `  <url><loc>${SITE}/qanday/</loc><lastmod>${today}</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>\n` : ''}${tasks.published.map(t => `  <url><loc>${SITE}/qanday/${t.slug}/</loc><lastmod>${/^\d{4}-\d{2}-\d{2}$/.test(t.meta.checked || '') ? t.meta.checked : today}</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>`).join('\n')}
+${tasks.published.length ? `  <url><loc>${SITE}/qanday/</loc><lastmod>${today}</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>\n  <url><loc>${SITE}/qanday/kalkulyator/</loc><lastmod>${today}</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>\n` : ''}${tasks.published.map(t => `  <url><loc>${SITE}/qanday/${t.slug}/</loc><lastmod>${/^\d{4}-\d{2}-\d{2}$/.test(t.meta.checked || '') ? t.meta.checked : today}</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>`).join('\n')}
 </urlset>
 `;
 

@@ -76,6 +76,36 @@ function extractStructured(body) {
   return { steps: steps.map(s => s.replace(/\[\[([^\]|]+)(\|[^\]]+)?\]\]/g, '$1')), faq };
 }
 
+// Bazaviy hisoblash miqdori (BHM). O'zgarganda faqat shu yerni yangilang — narxlar va kalkulyator shundan hisoblanadi.
+const BHM = { value: 440000, since: '2026-09-01' };
+const som = n => Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + " so'm";
+// "~0,8 BHM", "≈1 BHM", "≈ 35% BHM" → taxminiy so'm; son bo'lmasa (masalan "BHM ning kichik ulushi") → null
+function bhmToSom(price) {
+  const m = /(\d+(?:[.,]\d+)?)\s*(%)?\s*BHM/i.exec(price || '');
+  if (!m) return null;
+  const k = parseFloat(m[1].replace(',', '.')) / (m[2] ? 100 : 1);
+  return k > 0 && k < 10000 ? BHM.value * k : null;
+}
+
+// Chop etiladigan ro'yxat uchun: "Kerakli narsalar" va "Qadamma-qadam" bandlari oddiy matn sifatida
+function extractLists(body) {
+  const tokens = marked.lexer(body.replace(/\[\[([^\]|]+)(\|[^\]]+)?\]\]/g, '$1'));
+  const need = [], steps = [];
+  let section = '';
+  for (const t of tokens) {
+    if (t.type === 'heading' && t.depth === 2) { section = t.text.toLowerCase().replace(/[ʻʼ‘’`]/g, "'"); continue; }
+    if (t.type !== 'list') continue;
+    const items = t.items.map(it => textOf(marked.parseInline(it.text.split('\n')[0])));
+    if (/^kerakli/.test(section) && !need.length) need.push(...items);
+    if (/^qadamma-qadam/.test(section) && !steps.length) steps.push(...items);
+  }
+  return { need, steps };
+}
+
+// Ayrim qo'llanmalar ostida mos kalkulyatorga havola
+const CALC_FOR = { 'ish-stajini-tekshirish': 'staj', 'pensiyaga-chiqish': 'staj', 'kredit-tarixini-tekshirish': 'kredit' };
+const CALC_NAMES = { bhm: "BHM → so'm kalkulyatori", staj: 'Ish stajini hisoblash', kredit: "Kredit bo'yicha oylik to'lov" };
+
 function build({ staticDir, site, esc, layout, catalogByName, catLinks, favicon }) {
   const dir = path.join(staticDir, 'qanday');
   if (!fs.existsSync(dir)) return { pages: new Map(), published: [], drafts: [], json: '[]', jsonAll: '[]' };
@@ -208,6 +238,15 @@ function build({ staticDir, site, esc, layout, catalogByName, catLinks, favicon 
     var done=function(){var s=sh.lastElementChild,o=s.textContent;s.textContent='Havola nusxalandi';setTimeout(function(){s.textContent=o},1800)};
     if(navigator.clipboard)navigator.clipboard.writeText(url).then(done,function(){prompt('Havolani nusxalang:',url)});else prompt('Havolani nusxalang:',url);});
   var tg=document.getElementById('gTg');if(tg)tg.href='https://t.me/share/url?url='+encodeURIComponent(url)+'&text='+encodeURIComponent(ttl);
+  // QR kod oynasi: rasm faqat ochilganda yuklanadi; PNG qilib yuklab olish mumkin
+  var qb=document.getElementById('gQr'),qd=document.getElementById('qrDlg');
+  if(qb&&qd){var qi=qd.querySelector('img');
+    qb.addEventListener('click',function(){if(!qi.getAttribute('src'))qi.src=qi.dataset.src;if(qd.showModal)qd.showModal();else qd.setAttribute('open','')});
+    qd.addEventListener('click',function(e){if(e.target===qd||e.target.closest('[data-close]'))qd.close?qd.close():qd.removeAttribute('open')});
+    qd.querySelector('[data-png]').addEventListener('click',function(){var im=new Image();im.onload=function(){
+      var c=document.createElement('canvas');c.width=c.height=1024;var x=c.getContext('2d');x.imageSmoothingEnabled=false;x.drawImage(im,0,0,1024,1024);
+      c.toBlob(function(b){var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=qd.dataset.file;document.body.appendChild(a);a.click();
+        setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500)},'image/png')};im.src=qi.dataset.src;});}
   var pr=document.getElementById('gPrint');if(pr)pr.addEventListener('click',function(){
     [].forEach.call(document.querySelectorAll('details.faq'),function(d){d.open=true});window.print()});
   var fb=document.getElementById('fb');
@@ -216,6 +255,43 @@ function build({ staticDir, site, esc, layout, catalogByName, catLinks, favicon 
       body:{site_name:fb.dataset.name,site_url:location.href.split('?')[0].split('#')[0],reason:b.dataset.r}})}).catch(function(){});
     fb.innerHTML='<span><i class="fa-solid fa-circle-check" style="color:var(--ok);margin-right:8px"></i>Rahmat! Fikringiz qabul qilindi.</span>';});
 })();`;
+
+  // Bir varaqli chop etiladigan ro'yxat: /qanday/<slug>/royxat/ (A4, oq-qora, QR bilan; "PDF sifatida saqlash" ham shu)
+  function printSheet(t, url, lists, facts, priceSom) {
+    const m = t.meta;
+    const box = s => `<li><span class="bx" aria-hidden="true"></span><span>${esc(s)}</span></li>`;
+    return `<!doctype html><html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${esc(m.title)} — ro'yxat | eLink.uz</title><meta name="robots" content="noindex, follow"><link rel="canonical" href="${url}">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eef0f5;font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#0f172a}
+.bar{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:14px}
+.bar a,.bar button{font:inherit;font-size:14px;font-weight:700;border-radius:999px;padding:9px 18px;cursor:pointer;text-decoration:none;border:1px solid #cbd5e1;background:#fff;color:#334155}
+.bar .pri{background:#7c3aed;border-color:#7c3aed;color:#fff}
+.sheet{width:210mm;min-height:297mm;margin:0 auto 24px;background:#fff;padding:16mm 16mm 12mm;box-shadow:0 8px 30px rgba(15,23,42,.12);display:flex;flex-direction:column}
+header{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;border-bottom:2px solid #0f172a;padding-bottom:10px}
+.brand{font-weight:900;font-size:13px;letter-spacing:.04em;color:#7c3aed}h1{font-size:23px;line-height:1.2;margin:4px 0 0}
+.qr{text-align:center;flex:none}.qr img{width:30mm;height:30mm;display:block}.qr small{font-size:9px;color:#475569}
+.facts{display:flex;flex-wrap:wrap;gap:6px 18px;margin:10px 0 4px;font-size:13px}.facts b{font-weight:800}
+h2{font-size:15px;text-transform:uppercase;letter-spacing:.06em;margin:16px 0 8px}
+ul,ol{margin:0;padding:0;list-style:none}ul li{display:flex;gap:10px;align-items:flex-start;padding:6px 0;border-bottom:1px dashed #cbd5e1}
+.bx{flex:none;width:15px;height:15px;border:1.6px solid #0f172a;border-radius:3px;margin-top:3px}
+ol{counter-reset:s}ol li{counter-increment:s;display:flex;gap:10px;padding:5px 0}ol li::before{content:counter(s);flex:none;width:22px;height:22px;border-radius:50%;border:1.6px solid #0f172a;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.notes{margin-top:16px;flex:1;min-height:30mm;border:1px solid #cbd5e1;border-radius:6px;padding:8px 10px;font-size:12px;color:#64748b}
+footer{margin-top:12px;font-size:10.5px;color:#475569;display:flex;justify-content:space-between;gap:12px}
+@media (max-width:820px){.sheet{width:auto;min-height:0;margin:0 10px 20px;padding:20px}}
+@media print{@page{size:A4;margin:0}body{background:#fff}.bar{display:none}.sheet{margin:0;box-shadow:none;width:210mm;min-height:297mm}}
+</style></head><body>
+<div class="bar"><button type="button" class="pri" onclick="window.print()">Chop etish / PDF saqlash</button><a href="/qanday/${t.slug}/">Qo'llanmaga qaytish</a></div>
+<main class="sheet">
+<header><div><div class="brand">ELINK.UZ · QANDAY QILINADI?</div><h1>${esc(m.title)}</h1></div>
+<div class="qr"><img src="/qr.svg?u=${encodeURIComponent(url)}" alt="QR kod"><small>Batafsil — skanerlang</small></div></header>
+${facts.length ? `<div class="facts">${facts.map(([, k, v]) => `<span><b>${k}:</b> ${esc(v)}${k === 'Narxi' && priceSom ? ` (≈ ${som(priceSom)})` : ''}</span>`).join('')}</div>` : ''}
+${lists.need.length ? `<h2>Kerakli hujjatlar va narsalar</h2><ul>${lists.need.map(box).join('')}</ul>` : ''}
+${lists.steps.length ? `<h2>Qadamlar</h2><ol>${lists.steps.map(s => `<li><span>${esc(s)}</span></li>`).join('')}</ol>` : ''}
+<div class="notes">Eslatmalar:</div>
+<footer><span>${m.checked ? `Tekshirilgan: ${esc(uzDate(m.checked))}. ` : ''}Narx va talablar o'zgarishi mumkin — rasmiy saytda tekshiring.</span><span>${esc(url.replace(/^https?:\/\//, ''))}</span></footer>
+</main></body></html>`;
+  }
 
   for (const t of tasks) {
     const m = t.meta;
@@ -231,6 +307,11 @@ function build({ staticDir, site, esc, layout, catalogByName, catLinks, favicon 
     const { html, toc } = renderSections(md, t.slug);
     const { steps, faq } = extractStructured(t.body);
     const facts = [['fa-coins', 'Narxi', m.price], ['fa-clock', 'Muddati', m.duration], ['fa-location-dot', 'Qayerda', m.where]].filter(f => f[2]);
+    const priceSom = bhmToSom(m.price);
+    const factExtra = k => k === 'Narxi' && priceSom
+      ? `<a class="som" href="/qanday/kalkulyator/#bhm" title="1 BHM = ${som(BHM.value)}">≈ ${som(priceSom)}</a>` : '';
+    const calc = CALC_FOR[t.slug];
+    const lists = extractLists(t.body);
     const related = (m.related || []).map(s => bySlug.get(s)).filter(r => r && (!r.meta.draft || m.draft));
     const sources = (m.sources || []).map(s => { const [n, u] = s.split('|').map(x => x.trim()); return { n, u }; })
       .filter(s => /^https?:\/\//.test(s.u || ''));
@@ -243,16 +324,26 @@ ${!m.draft && staleDays(m.checked) > 180 ? `<p class="draft"><i class="fa-solid 
 <div class="g-top"><a class="g-back" href="/qanday/"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i>Barcha qo'llanmalar</a>${clusterChip}</div>
 <h1>${esc(m.title)}</h1>
 ${m.short ? `<div class="answer"><span class="ic-box" aria-hidden="true"><i class="fa-solid fa-lightbulb"></i></span><div><b>Qisqa javob</b>${esc(m.short)}</div></div>` : ''}
-${facts.length ? `<div class="facts">${facts.map(([ic, k, v]) => `<div class="fact card"><span class="ic-box" aria-hidden="true"><i class="fa-solid ${ic}"></i></span><div><small>${k}</small><span>${esc(v)}</span></div></div>`).join('')}</div>` : ''}
+${facts.length ? `<div class="facts">${facts.map(([ic, k, v]) => `<div class="fact card"><span class="ic-box" aria-hidden="true"><i class="fa-solid ${ic}"></i></span><div><small>${k}</small><span>${esc(v)}</span>${factExtra(k)}</div></div>`).join('')}</div>` : ''}
 <div class="g-actions">
 ${m.checked ? `<span class="checked"><i class="fa-solid fa-circle-check" aria-hidden="true"></i>Tekshirilgan: ${esc(uzDate(m.checked))}</span>` : ''}
 ${m.draft ? '' : `<span class="views" id="gViews" data-name="${esc('qanday/' + t.slug)}" hidden><i class="fa-solid fa-eye" aria-hidden="true"></i><span></span></span>`}
 <span class="spacer"></span>
 <button type="button" class="g-act" id="gShare"><i class="fa-solid fa-share-nodes" aria-hidden="true"></i><span>Ulashish</span></button>
 <a class="g-act" id="gTg" href="https://t.me/share/url?url=${encodeURIComponent(url)}" target="_blank" rel="noopener"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i><span>Telegram</span></a>
+<button type="button" class="g-act" id="gQr" aria-haspopup="dialog"><i class="fa-solid fa-qrcode" aria-hidden="true"></i><span>QR kod</span></button>
+${lists.need.length || lists.steps.length ? `<a class="g-act" href="/qanday/${t.slug}/royxat/"><i class="fa-solid fa-clipboard-list" aria-hidden="true"></i><span>Ro'yxat (PDF)</span></a>` : ''}
 <button type="button" class="g-act" id="gPrint"><i class="fa-solid fa-print" aria-hidden="true"></i><span>Chop etish</span></button>
 </div>
 </div>
+<dialog class="qr-dlg card" id="qrDlg" data-file="elink-${esc(t.slug)}-qr.png" aria-labelledby="qrT">
+<button type="button" class="qr-x" data-close aria-label="Yopish"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+<b id="qrT">${esc(m.title)}</b>
+<img data-src="/qr.svg?u=${encodeURIComponent(url)}" alt="${esc(m.title)} — QR kod" width="240" height="240">
+<small>${esc(url.replace(/^https?:\/\//, ''))}</small>
+<p>Telefon kamerasi bilan skanerlang. Chop etib, devorga yoki stendga osib qo'yish mumkin.</p>
+<div class="qr-btns"><button type="button" class="tb-btn" data-png><i class="fa-solid fa-download" aria-hidden="true"></i>PNG yuklab olish</button>${lists.need.length || lists.steps.length ? `<a class="tb-btn" href="/qanday/${t.slug}/royxat/"><i class="fa-solid fa-clipboard-list" aria-hidden="true"></i>QR bilan ro'yxat</a>` : ''}</div>
+</dialog>
 <div class="g-layout">
 ${toc.length ? `<nav class="toc" aria-label="Mundarija"><b>Mundarija</b><ol>${toc.map(x => `<li><a href="#${x.id}">${esc(x.title)}</a></li>`).join('')}</ol></nav>` : '<div></div>'}
 <article class="guide">
@@ -260,6 +351,7 @@ ${html}
 </article>
 </div>
 <div class="after">
+${calc ? `<a class="calc-link card" href="/qanday/kalkulyator/#${calc}"><span class="ic-box" aria-hidden="true"><i class="fa-solid fa-calculator"></i></span><span><b>${esc(CALC_NAMES[calc])}</b><small>Kalkulyatorda hisoblab ko'ring</small></span><i class="fa-solid fa-arrow-right ar" aria-hidden="true"></i></a>` : ''}
 ${sources.length ? `<div class="src card"><b><i class="fa-solid fa-building-columns" aria-hidden="true"></i>Rasmiy manbalar</b><ul>${sources.map(s => `<li><a href="${esc(s.u)}" target="_blank" rel="noopener"><img class="logo-img" style="width:22px;height:22px;padding:2px;border-radius:6px" src="${favicon(hostOf(s.u))}" alt="" loading="lazy">${esc(s.n)}<i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a></li>`).join('')}</ul></div>` : ''}
 <p class="note"><i class="fa-solid fa-circle-info" aria-hidden="true"></i><span>eLink rasmiy davlat organi emas. Narx, muddat va talablar o'zgarishi mumkin — ariza berishdan oldin rasmiy saytda tekshiring.</span></p>
 <div class="fb card" id="fb" data-name="${esc('qanday/' + t.slug)}"><span>Bu qo'llanma foydali bo'ldimi?</span>
@@ -290,6 +382,7 @@ ${related.length ? `<h2>O'xshash qo'llanmalar</h2><ul class="rel">${related.map(
       canonical: url, body, robots: m.draft ? 'noindex, nofollow' : undefined, active: 'qanday', crumbs,
       jsonld: { '@context': 'https://schema.org', '@graph': graph },
     }));
+    if (lists.need.length || lists.steps.length) pages.set(`/qanday/${t.slug}/royxat/`, printSheet(t, url, lists, facts, priceSom));
   }
 
   const published = tasks.filter(t => !t.meta.draft);
@@ -357,7 +450,7 @@ ${related.length ? `<h2>O'xshash qo'llanmalar</h2><ul class="rel">${related.map(
     const description = "O'zbekistonda davlat xizmatlari, hujjatlar, soliq, ta'lim va to'lovlarni onlayn qanday bajarish bo'yicha qadamma-qadam qo'llanmalar.";
     const short = s => { s = String(s || ''); const cut = s.indexOf('. '); return cut > 40 && cut < 170 ? s.slice(0, cut + 1) : (s.length > 170 ? s.slice(0, 167) + '…' : s); };
     const body = `${withDrafts ? '<p class="draft"><i class="fa-solid fa-pen-to-square" aria-hidden="true"></i>Qoralamalar bilan birga ko\'rinish (faqat tekshiruv uchun).</p>' : ''}
-<div class="hub-hero"><span class="chip"><i class="fa-solid fa-book-open" aria-hidden="true"></i>${list.length} ta qo'llanma</span>
+<div class="hub-hero"><span class="chip"><i class="fa-solid fa-book-open" aria-hidden="true"></i>${list.length} ta qo'llanma</span> <a class="chip" href="/qanday/kalkulyator/"><i class="fa-solid fa-calculator" aria-hidden="true"></i>Kalkulyatorlar</a>
 <h1>Qanday qilinadi?</h1>
 <p class="lead">${esc(description)}</p></div>
 ${list.length ? `<div class="g-tools" role="search">
@@ -387,6 +480,77 @@ ${list.length ? `<div class="g-empty card" id="gEmpty" hidden>
       jsonld: { '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Qanday qilinadi?', url: `${site}/qanday/`,
         inLanguage: 'uz', isPartOf: { '@id': `${site}/#website` } } });
   };
+  // /qanday/kalkulyator/ — BHM → so'm, ish staji, kredit to'lovi (hammasi brauzerda hisoblanadi)
+  const CALC_JS = `
+(function(){
+  var BHM=${BHM.value};
+  function fmt(n){return Math.round(n).toString().replace(/\\B(?=(\\d{3})+(?!\\d))/g,' ')}
+  function num(el){var v=parseFloat(String(el.value).replace(/\\s/g,'').replace(',','.'));return isFinite(v)?v:0}
+  // 1) BHM → so'm
+  var bk=document.getElementById('bK'),bp=document.getElementById('bPct'),bo=document.getElementById('bOut'),sv=document.getElementById('sV'),so=document.getElementById('sOut');
+  function bhm(){var k=num(bk)/(bp.checked?100:1);bo.textContent=fmt(k*BHM)+" so'm"}
+  bk.addEventListener('input',bhm);bp.addEventListener('change',bhm);
+  [].forEach.call(document.querySelectorAll('[data-k]'),function(b){b.addEventListener('click',function(){bk.value=b.dataset.k;bp.checked=false;bhm()})});
+  sv.addEventListener('input',function(){var v=num(sv);so.textContent=v?(Math.round(v/BHM*1000)/1000).toString().replace('.',',')+' BHM':'—'});
+  bhm();
+  // 2) Ish staji: davrlar yig'indisi (yil/oy/kun), bir-birini qoplagan davrlar bir marta hisoblanadi
+  var rows=document.getElementById('jRows'),jo=document.getElementById('jOut'),jt=document.getElementById('jTpl');
+  function addRow(){var r=jt.content.firstElementChild.cloneNode(true);rows.appendChild(r);r.querySelector('input').focus();calc()}
+  document.getElementById('jAdd').addEventListener('click',addRow);
+  rows.addEventListener('input',calc);rows.addEventListener('click',function(e){var x=e.target.closest('[data-del]');if(x){x.closest('.j-row').remove();calc()}});
+  function calc(){var ps=[];[].forEach.call(rows.querySelectorAll('.j-row'),function(r){var i=r.querySelectorAll('input');
+      var a=i[0].value?new Date(i[0].value):null,b=i[1].value?new Date(i[1].value):(i[0].value?new Date():null);
+      if(a&&b&&b>=a)ps.push([a.getTime(),b.getTime()+864e5])});
+    ps.sort(function(x,y){return x[0]-y[0]});var days=0,end=-Infinity;
+    ps.forEach(function(p){var s=Math.max(p[0],end);if(p[1]>s){days+=Math.round((p[1]-s)/864e5);end=p[1]}});
+    if(!days){jo.textContent='—';return}
+    var y=Math.floor(days/365.25),rest=days-Math.round(y*365.25),mo=Math.floor(rest/30.4375),d=Math.max(0,Math.round(rest-mo*30.4375));
+    jo.textContent=y+' yil '+mo+' oy '+d+' kun';}
+  addRow();
+  // 3) Kredit: annuitet (har oy teng to'lov)
+  var ka=document.getElementById('kA'),kr=document.getElementById('kR'),kn=document.getElementById('kN'),km=document.getElementById('kM'),kt=document.getElementById('kT'),kp=document.getElementById('kP');
+  function kred(){var a=num(ka),r=num(kr)/1200,n=Math.round(num(kn));
+    if(!a||!n){km.textContent=kt.textContent=kp.textContent='—';return}
+    var m=r?a*r/(1-Math.pow(1+r,-n)):a/n;km.textContent=fmt(m)+" so'm";kt.textContent=fmt(m*n)+" so'm";kp.textContent=fmt(m*n-a)+" so'm"}
+  [ka,kr,kn].forEach(function(e){e.addEventListener('input',kred)});kred();
+})();`;
+  const calcPage = layout({
+    title: "Kalkulyatorlar: BHM, ish staji, kredit to'lovi | eLink.uz",
+    description: `BHM ni so'mga o'girish (1 BHM = ${som(BHM.value)}), ish stajini hisoblash va kredit bo'yicha oylik to'lovni hisoblash — bepul onlayn kalkulyatorlar.`,
+    canonical: `${site}/qanday/kalkulyator/`, active: 'qanday', crumbs: `<a href="/">eLink</a> › <a href="/qanday/">Qanday qilinadi?</a> › Kalkulyatorlar`,
+    body: `<div class="g-head"><div class="g-top"><a class="g-back" href="/qanday/"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i>Barcha qo'llanmalar</a></div>
+<h1>Kalkulyatorlar</h1><p class="lead">Davlat to'lovlari, ish staji va kredit bo'yicha tez hisob-kitob. Natijalar taxminiy — aniq summa rasmiy portalda ko'rsatiladi.</p></div>
+<div class="calcs">
+<section class="calc card" id="bhm"><h2><span class="ic-box" aria-hidden="true"><i class="fa-solid fa-coins"></i></span>BHM → so'm</h2>
+<p class="c-note">1 BHM = <b>${som(BHM.value)}</b> (${esc(uzDate(BHM.since))} dan). Boj, jarima va yig'imlar BHM da belgilanadi.</p>
+<label class="c-f"><span>Necha BHM?</span><input id="bK" type="text" inputmode="decimal" value="1" autocomplete="off"></label>
+<label class="c-chk"><input id="bPct" type="checkbox"> Foizda (masalan, 35% BHM)</label>
+<div class="c-chips">${['0,25', '0,5', '0,8', '1', '5', '10'].map(k => `<button type="button" class="g-chip" data-k="${k}">${k} BHM</button>`).join('')}</div>
+<p class="c-out"><small>Natija</small><b id="bOut" aria-live="polite"></b></p>
+<label class="c-f"><span>Teskari: so'm → BHM</span><input id="sV" type="text" inputmode="numeric" placeholder="masalan, 1 000 000" autocomplete="off"></label>
+<p class="c-out sm"><small>Natija</small><b id="sOut" aria-live="polite">—</b></p></section>
+<section class="calc card" id="staj"><h2><span class="ic-box" aria-hidden="true"><i class="fa-solid fa-briefcase"></i></span>Ish staji</h2>
+<p class="c-note">Har bir ish joyi uchun boshlanish va tugash sanasini kiriting. Hozir ishlayotgan bo'lsangiz, tugash sanasini bo'sh qoldiring.</p>
+<div id="jRows"></div><template id="jTpl"><div class="j-row"><label class="c-f"><span>Boshlangan</span><input type="date"></label><label class="c-f"><span>Tugagan</span><input type="date"></label><button type="button" class="j-del" data-del aria-label="Davrni o'chirish"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button></div></template>
+<button type="button" class="tb-btn" id="jAdd"><i class="fa-solid fa-plus" aria-hidden="true"></i>Yana ish joyi qo'shish</button>
+<p class="c-out"><small>Jami staj</small><b id="jOut" aria-live="polite">—</b></p>
+<p class="c-note">Rasmiy staj my.gov.uz dagi elektron mehnat daftarchasida: <a href="/qanday/ish-stajini-tekshirish/">ish stajini tekshirish</a>.</p></section>
+<section class="calc card" id="kredit"><h2><span class="ic-box" aria-hidden="true"><i class="fa-solid fa-building-columns"></i></span>Kredit bo'yicha oylik to'lov</h2>
+<p class="c-note">Annuitet usuli — har oy teng summa to'lanadi. Bank komissiyalari va sug'urta hisobga olinmagan.</p>
+<label class="c-f"><span>Kredit summasi (so'm)</span><input id="kA" type="text" inputmode="numeric" value="10 000 000" autocomplete="off"></label>
+<label class="c-f"><span>Yillik foiz stavkasi (%)</span><input id="kR" type="text" inputmode="decimal" value="24" autocomplete="off"></label>
+<label class="c-f"><span>Muddati (oy)</span><input id="kN" type="text" inputmode="numeric" value="12" autocomplete="off"></label>
+<p class="c-out"><small>Oylik to'lov</small><b id="kM" aria-live="polite"></b></p>
+<p class="c-out sm"><small>Jami to'lanadi</small><b id="kT"></b></p><p class="c-out sm"><small>Ortiqcha to'lov (foizlar)</small><b id="kP"></b></p>
+<p class="c-note">Kredit olishdan oldin: <a href="/qanday/kredit-tarixini-tekshirish/">kredit tarixini tekshirish</a>.</p></section>
+</div>
+<p class="note"><i class="fa-solid fa-circle-info" aria-hidden="true"></i><span>Hisob-kitoblar ma'lumot uchun. Aniq summa va staj rasmiy portallarda ko'rsatiladi.</span></p>
+<script>${CALC_JS}</script>`,
+    jsonld: { '@context': 'https://schema.org', '@type': 'WebPage', name: 'Kalkulyatorlar', url: `${site}/qanday/kalkulyator/`, inLanguage: 'uz',
+      isPartOf: { '@id': `${site}/#website` } },
+  });
+  pages.set('/qanday/kalkulyator/', calcPage);
+
   pages.set('/qanday/', hub(published, false));
   pages.set('/qanday/?qoralama', hub(tasks, true));
 

@@ -160,6 +160,32 @@ ol.steps li.next::before{box-shadow:0 0 0 5px var(--brand-soft),0 4px 12px rgba(
 .g-act{display:inline-flex;align-items:center;gap:7px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;color:var(--muted);background:var(--card);border:1px solid var(--line-2);border-radius:999px;padding:6px 13px;text-decoration:none}
 .g-act i{font-size:12px;color:var(--brand)}.g-act:hover{border-color:var(--brand);color:var(--text)}
 @media (max-width:640px){.g-actions .spacer{flex-basis:100%;height:0}.g-act{padding:7px 12px;font-size:12.5px}}
+.fact .som{display:inline-block;margin-top:3px;font-size:12.5px;font-weight:800;color:var(--brand);text-decoration:none;border-bottom:1px dashed currentColor}
+/* QR kod oynasi */
+.qr-dlg{width:min(340px,calc(100vw - 32px));padding:22px 20px 18px;border:1px solid var(--line-2);border-radius:22px;background:var(--card);color:var(--text);text-align:center}
+.qr-dlg::backdrop{background:rgba(15,23,42,.5)}.qr-dlg[open]{display:flex;flex-direction:column;align-items:center;gap:8px}
+.qr-dlg b{font-size:15.5px;line-height:1.3;padding:0 22px}.qr-dlg img{width:240px;height:240px;border-radius:12px;background:#fff;padding:6px;border:1px solid var(--line)}
+.qr-dlg small{font-size:12px;color:var(--soft);word-break:break-all}.qr-dlg p{margin:0;font-size:13px;color:var(--muted)}
+.qr-x{position:absolute;top:10px;right:10px;width:32px;height:32px;border-radius:50%;border:1px solid var(--line-2);background:var(--card-2);color:var(--muted);cursor:pointer}
+.qr-btns{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:6px}.qr-btns .tb-btn{text-decoration:none}
+.calc-link{display:flex;align-items:center;gap:12px;padding:14px 16px;margin:0 0 14px;text-decoration:none;color:var(--text)}
+.calc-link b{display:block;font-size:14.5px}.calc-link small{color:var(--soft);font-size:12.5px}.calc-link .ar{margin-left:auto;color:var(--brand)}.calc-link:hover{border-color:var(--brand)}
+/* Kalkulyatorlar */
+.calcs{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin-top:22px;align-items:start}
+.calc{padding:20px;scroll-margin-top:84px}.calc h2{display:flex;align-items:center;gap:11px;margin:0 0 10px;font-size:19px}
+.c-note{font-size:13px;color:var(--muted);margin:0 0 12px}.c-note a{color:var(--brand)}
+.c-f{display:block;margin:0 0 10px}.c-f span{display:block;font-size:12px;font-weight:700;color:var(--soft);margin-bottom:4px}
+.c-f input{width:100%;font:inherit;font-size:15px;color:var(--text);background:var(--card-2);border:1.5px solid var(--line-2);border-radius:12px;padding:10px 12px;outline:none}
+.c-f input:focus{border-color:var(--brand);box-shadow:0 0 0 3px var(--brand-soft)}
+.c-chk{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);margin:0 0 10px;cursor:pointer}
+.c-chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}.c-chips .g-chip{padding:5px 11px;font-size:12px}
+.c-out{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:4px 0 12px;padding:12px 14px;border-radius:14px;background:var(--brand-soft)}
+.c-out small{font-size:12px;font-weight:700;color:var(--brand-ink)}.c-out b{font-size:20px;font-weight:900;color:var(--brand-ink);text-align:right}
+.c-out.sm{background:var(--card-2);padding:9px 14px}.c-out.sm b{font-size:15px;color:var(--text)}
+.j-row{display:grid;grid-template-columns:1fr 1fr 36px;gap:8px;align-items:end}.j-row .c-f{margin-bottom:8px}
+.j-del{height:42px;margin-bottom:8px;border-radius:12px;border:1px solid var(--line-2);background:var(--card);color:var(--soft);cursor:pointer}.j-del:hover{color:#ef4444;border-color:#ef4444}
+#jAdd{margin:2px 0 12px}
+@media print{.qr-dlg,.calc-link,.views{display:none!important}}
 @media print{.sb,.topbar,.toc,.g-actions .g-act,.st-done,.st-progress,.fb,.rel,.cats,.after>h2,footer,.bg-app,[class*="yordam"],[id*="yordam"]{display:none!important}
 body,main{background:#fff!important;color:#000!important}main{max-width:none;padding:0}.g-layout{display:block;margin-top:12px}
 .card,.answer,.fact,details.faq{box-shadow:none!important}a.go{box-shadow:none;border-color:#999}a.go::after{content:" (" attr(href) ")";font-weight:400;font-size:11px;color:#555}
