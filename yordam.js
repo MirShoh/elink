@@ -9,6 +9,8 @@
 
   var script = document.currentScript;
   var BOTTOM = (script && +script.dataset.bottom) || 24;
+  // Telefonda tashriflar vidjeti pastdan 72px da turadi — tugma uning ostiga tushadi va uni yopmaydi
+  var BOTTOM_M = (script && script.dataset.bottomMobile != null && script.dataset.bottomMobile !== '') ? +script.dataset.bottomMobile : BOTTOM;
   var DRAFTS = /[?&]qoralama=1/.test(location.search);
   try { DRAFTS = DRAFTS || sessionStorage.getItem('elink_qoralama') === '1'; } catch (e) {}
   var KEY = 'elink_yordam_chat';
@@ -61,7 +63,8 @@
     '.dark .ey-card img{background:#fff;border-color:#1e2a44}.dark .ey-form,.dark .ey-note{background:#0d1326;border-color:#1e2a44}' +
     '.dark .ey-form input{background:#121a31;border-color:#1e2a44}.dark .ey-chip{color:#cbd5e1}' +
     '@media (max-width:640px){.ey-panel{right:0;bottom:0;width:100%;max-width:none;height:100%;max-height:100dvh;border-radius:0}' +
-    '.ey-launch{right:14px;padding:13px}.ey-launch span{display:none}}';
+    '.ey-launch{right:14px;padding:13px}.ey-launch span{display:none}}' +
+    '@media (max-width:768px){.ey-launch{bottom:' + BOTTOM_M + 'px}}';
 
   function esc(s) {
     return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');

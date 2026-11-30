@@ -291,14 +291,6 @@ const SHELL_JS = `
   if(ov)ov.addEventListener('click',close);
   document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
 
-  // Tashrifni hisoblash (katalogdagi vidjet bilan bir xil foydalanuvchi ID) — raqamlar faqat admin panelda ko'rinadi
-  setTimeout(function(){try{
-    var id=localStorage.getItem('lh_uid')||localStorage.getItem('elink_uid');
-    if(!id){id='u_'+Date.now().toString(36)+'_'+Math.random().toString(36).slice(2,8);localStorage.setItem('elink_uid',id)}
-    if(sessionStorage.getItem('elink_v_ping'))return;sessionStorage.setItem('elink_v_ping','1');
-    fetch('/api/supabase',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({path:'/rest/v1/rpc/upsert_visit',method:'POST',body:{p_user_id:id}})}).catch(function(){});
-  }catch(e){}},1500);
-
   // "Resurs taklif qilish" — katalogdagi forma bilan bir xil: bazaga (suggestions) va Telegram'ga
   var sg=document.getElementById('sg'),form=document.getElementById('sgForm'),err=document.getElementById('sgErr'),toast=document.getElementById('sgToast'),last;
   if(!sg||!form)return;

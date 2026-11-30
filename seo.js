@@ -167,7 +167,10 @@ ${body}
 <div class="sg-toast" id="sgToast" role="status" hidden><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span></span></div>
 <div class="sb-overlay" aria-hidden="true"></div>
 <script>${SHELL_JS}</script>
-<script src="/yordam.js?v=2" defer data-bottom="24"></script>
+<link rel="stylesheet" href="/widgets-style.min.css">
+<script>window.SUPA_PROXY='/api/supabase';</script>
+<script src="/widgets.min.js" defer></script>
+<script src="/yordam.js?v=2" defer data-bottom="84" data-bottom-mobile="14"></script>
 </body>
 </html>`;
 }
