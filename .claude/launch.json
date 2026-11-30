@@ -1,6 +1,7 @@
 {
   "version": "0.0.1",
   "configurations": [
-    { "name": "elink", "runtimeExecutable": "node", "runtimeArgs": ["-e", "process.env.STATIC_DIR=process.cwd();require('./server.js')"], "port": 3000 }
+    { "name": "elink", "runtimeExecutable": "node", "runtimeArgs": ["-e", "process.env.STATIC_DIR=process.cwd();require('./server.js')"], "port": 3000 },
+    { "name": "elink-admin-test", "runtimeExecutable": "node", "runtimeArgs": ["-e", "process.env.STATIC_DIR=process.cwd();process.env.PORT='3001';process.env.ADMIN_PASS='local-test-admin';require('./server.js')"], "port": 3001 }
   ]
 }

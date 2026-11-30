@@ -557,7 +557,7 @@ ${list.length ? `<div class="g-empty card" id="gEmpty" hidden>
   // Katalog ilovasi uchun qisqa ro'yxat (/qanday.json): menyu va resurs kartalaridagi "Qo'llanma" belgisi
   const indexOf = list => JSON.stringify(list.map(t => ({
     slug: t.slug, title: t.meta.title, cluster: t.meta.cluster || '', duration: t.meta.duration || '',
-    hosts: t.hosts, draft: !!t.meta.draft,
+    hosts: t.hosts, draft: !!t.meta.draft, checked: t.meta.checked || '',
   })));
 
   return { pages, published, drafts, json: indexOf(published), jsonAll: indexOf(tasks) };
