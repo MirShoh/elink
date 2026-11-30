@@ -33,6 +33,9 @@ try {
   console.error('[seo] sahifalar yaratilmadi:', e.message);
 }
 
+// ─── Tez yuklanish (assets.js): katalog, JS va CSS xotirada kichraytirilgan, brotli bilan siqilgan ───
+const ASSETS = require('./assets');
+
 // ─── eLink yordamchi (assistant.js): qo'llanmalar va katalog bo'yicha qidiruv, AI'siz ───
 const ASSIST = require('./assistant');
 let ASSIST_INDEX = null;
@@ -41,6 +44,8 @@ try {
 } catch (e) {
   console.error('[yordam] indeks yaratilmadi:', e.message);
 }
+// Sahifalar bir marta siqiladi va xotirada saqlanadi (har so'rovda qayta siqilmaydi)
+const _htmlZ = new Map();   // matn → { br, gz }
 function sendHtml(req, res, status, body, cache) {
   const buf = Buffer.isBuffer(body) ? body : Buffer.from(body);
   const headers = {
@@ -49,14 +54,20 @@ function sendHtml(req, res, status, body, cache) {
     'X-Content-Type-Options': 'nosniff',
     'Vary': 'Accept-Encoding',
   };
-  if ((req.headers['accept-encoding'] || '').includes('gzip')) {
-    headers['Content-Encoding'] = 'gzip';
-    res.writeHead(status, headers);
-    res.end(req.method === 'HEAD' ? undefined : zlib.gzipSync(buf));
-  } else {
-    res.writeHead(status, headers);
-    res.end(req.method === 'HEAD' ? undefined : buf);
+  const ae = String(req.headers['accept-encoding'] || '');
+  const br = /\bbr\b/.test(ae), gz = /\bgzip\b/.test(ae);
+  if (!br && !gz) { res.writeHead(status, headers); res.end(req.method === 'HEAD' ? undefined : buf); return; }
+  const key = typeof body === 'string' ? body : buf.toString('latin1');
+  let z = _htmlZ.get(key);
+  if (!z) {
+    z = {};
+    if (_htmlZ.size > 400) _htmlZ.delete(_htmlZ.keys().next().value);
+    _htmlZ.set(key, z);
   }
+  if (br) { z.br = z.br || zlib.brotliCompressSync(buf, { params: { [zlib.constants.BROTLI_PARAM_QUALITY]: 9 } }); headers['Content-Encoding'] = 'br'; }
+  else    { z.gz = z.gz || zlib.gzipSync(buf, { level: 9 }); headers['Content-Encoding'] = 'gzip'; }
+  res.writeHead(status, headers);
+  res.end(req.method === 'HEAD' ? undefined : (br ? z.br : z.gz));
 }
 
 // Mavjud bo'lmagan sahifa: ilova ochiladi, lekin Google uchun 404 (aks holda "soft 404" va dublikatlar)
@@ -415,21 +426,25 @@ function sendCompressed(req, res, data, headers) {
     return;
   }
   const etag = headers['ETag'];
-  if (etag && _gzCache.has(etag)) {
-    res.writeHead(200, { ...headers, 'Content-Encoding': 'gzip', 'Vary': 'Accept-Encoding' });
-    res.end(_gzCache.get(etag));
+  const enc  = /\bbr\b/.test(ae) ? 'br' : 'gzip';
+  const ck   = etag ? enc + etag : null;
+  if (ck && _gzCache.has(ck)) {
+    res.writeHead(200, { ...headers, 'Content-Encoding': enc, 'Vary': 'Accept-Encoding' });
+    res.end(_gzCache.get(ck));
     return;
   }
-  zlib.gzip(data, { level: 6 }, (err, gz) => {
+  const done = (err, z) => {
     if (err) { res.writeHead(200, headers); res.end(data); return; }
-    if (etag) _gzCache.set(etag, gz);
-    res.writeHead(200, { ...headers, 'Content-Encoding': 'gzip', 'Vary': 'Accept-Encoding' });
-    res.end(gz);
-  });
+    if (ck) { if (_gzCache.size > 300) _gzCache.delete(_gzCache.keys().next().value); _gzCache.set(ck, z); }
+    res.writeHead(200, { ...headers, 'Content-Encoding': enc, 'Vary': 'Accept-Encoding' });
+    res.end(z);
+  };
+  if (enc === 'br') zlib.brotliCompress(data, { params: { [zlib.constants.BROTLI_PARAM_QUALITY]: 9 } }, done);
+  else zlib.gzip(data, { level: 6 }, done);
 }
 
 // ─── Handler: statik fayllar ──────────────────────────────────
-const PRIVATE_FILES = new Set(['server.js', 'seo.js', 'seo-shell.js', 'qanday.js', 'qanday-check.js', 'assistant.js', 'qr.js', 'package.json',
+const PRIVATE_FILES = new Set(['server.js', 'seo.js', 'seo-shell.js', 'qanday.js', 'qanday-check.js', 'assistant.js', 'qr.js', 'assets.js', 'package.json',
   'package-lock.json', 'ecosystem.config.js', 'tailwind.config.js', 'input.css', '.env', '.gitignore']);
 
 // GET /api/yordam?q=...  — yordamchi uchun mos qo'llanmalar, kategoriyalar va resurslar
@@ -482,6 +497,9 @@ function handleStatic(req, res) {
       /^\/(node_modules|qanday)\//i.test(filePath)) {
     return sendNotFound(req, res);
   }
+
+  // Tayyorlangan (kichraytirilgan, siqilgan) fayllar — data.js, JS, CSS
+  if (ASSETS.serve(req, res, filePath, url.parse(req.url).query)) return;
 
   // WebP auto-serving: PNG/JPG so'rovida browser WebP qabul qilsa, .webp faylini yuboradi
   const ext = path.extname(absPath).toLowerCase();   // ← oldin e'lon qilish (serveOriginal ichida ham ishlatiladi)
@@ -639,12 +657,16 @@ server.keepAliveTimeout = 65000;   // 65s — nginx/LB dan yuqori
 server.headersTimeout   = 70000;
 server.maxHeadersCount  = 100;
 
-server.listen(CONFIG.PORT, () => {
-  console.log(`✅ eLink proxy server ishga tushdi → http://localhost:${CONFIG.PORT}`);
-  console.log(`   Statik fayllar: ${CONFIG.STATIC_DIR}`);
-  console.log(`   Supabase proxy: /.netlify/functions/supabase → ${CONFIG.SUPABASE_URL}`);
-  console.log(`   Gzip kompressiya: yoqilgan`);
-});
+// Fayllar tayyor bo'lgach tinglashni boshlaymiz (taxminan 1–2 soniya); xato bo'lsa — asl fayllar bilan
+ASSETS.build(CONFIG.STATIC_DIR)
+  .then(() => { if (INDEX_HTML) INDEX_HTML = Buffer.from(ASSETS.rewriteHtml(INDEX_HTML.toString('utf8'))); })
+  .catch(e => console.error('[assets] tayyorlanmadi, asl fayllar beriladi:', e.message))
+  .then(() => server.listen(CONFIG.PORT, () => {
+    console.log(`✅ eLink proxy server ishga tushdi → http://localhost:${CONFIG.PORT}`);
+    console.log(`   Statik fayllar: ${CONFIG.STATIC_DIR}`);
+    console.log(`   Supabase proxy: /.netlify/functions/supabase → ${CONFIG.SUPABASE_URL}`);
+    console.log(`   Siqish: brotli + gzip`);
+  }));
 
 server.on('error', err => {
   console.error('❌ Server xatosi:', err.message);

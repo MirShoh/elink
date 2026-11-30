@@ -9,6 +9,8 @@ function safeParse(key, fallback) {
 
 
 (function(){
+  // Server data.js ni tayyor ro'yxat (window.DATA=[...]) qilib beradi — ochish shart emas
+  if(Array.isArray(window.DATA) && window.DATA.length) return;
   if(typeof _D === 'undefined'){ window.DATA=[]; return; }
   try{
     const key = 'elink_uz_2026_secure';
