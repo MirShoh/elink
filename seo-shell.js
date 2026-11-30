@@ -45,8 +45,8 @@ a{color:var(--brand)}img{max-width:100%}.fa-solid,.fa-regular{line-height:1}
 .dark .sb-item em{background:rgba(51,65,85,.8);color:#64748b}
 .sb-item.on{background:linear-gradient(135deg,rgba(139,92,246,.14),rgba(217,70,239,.09));color:#8b5cf6;font-weight:700}.sb-item.on i{opacity:1}
 .sb-item.on em{background:#cbd5e1;color:#475569}.dark .sb-item.on em{background:#475569;color:#e2e8f0}
-.sb-item.guide{color:#6d28d9;font-weight:700;margin-top:2px}.sb-item.guide i{opacity:1;color:#8b5cf6}.dark .sb-item.guide{color:#c4b5fd}
-.sb-item.guide:hover{background:rgba(139,92,246,.1)}.sb-item.guide.on{background:linear-gradient(135deg,rgba(139,92,246,.14),rgba(217,70,239,.09))}
+.sb-item.gd{color:#6d28d9;font-weight:700;margin-top:2px}.sb-item.gd i{opacity:1;color:#8b5cf6}.dark .sb-item.gd{color:#c4b5fd}
+.sb-item.gd:hover{background:rgba(139,92,246,.1)}.sb-item.gd.on{background:linear-gradient(135deg,rgba(139,92,246,.14),rgba(217,70,239,.09))}
 .sb-item .new{font-size:9px;font-weight:800;padding:2px 6px;border-radius:999px;color:#fff;background:linear-gradient(135deg,#8b5cf6,#d946ef);flex:none}
 .sb-label{display:flex;align-items:center;gap:8px;margin:0 0 4px;padding:0 2px;font-size:9px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:#a78bfa}
 .dark .sb-label{color:#8b5cf6}
@@ -290,6 +290,14 @@ const SHELL_JS = `
   if(mb)mb.addEventListener('click',function(){var o=b.classList.toggle('sb-open');mb.setAttribute('aria-expanded',o?'true':'false')});
   if(ov)ov.addEventListener('click',close);
   document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
+
+  // Tashrifni hisoblash (katalogdagi vidjet bilan bir xil foydalanuvchi ID) — raqamlar faqat admin panelda ko'rinadi
+  setTimeout(function(){try{
+    var id=localStorage.getItem('lh_uid')||localStorage.getItem('elink_uid');
+    if(!id){id='u_'+Date.now().toString(36)+'_'+Math.random().toString(36).slice(2,8);localStorage.setItem('elink_uid',id)}
+    if(sessionStorage.getItem('elink_v_ping'))return;sessionStorage.setItem('elink_v_ping','1');
+    fetch('/api/supabase',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({path:'/rest/v1/rpc/upsert_visit',method:'POST',body:{p_user_id:id}})}).catch(function(){});
+  }catch(e){}},1500);
 
   // "Resurs taklif qilish" — katalogdagi forma bilan bir xil: bazaga (suggestions) va Telegram'ga
   var sg=document.getElementById('sg'),form=document.getElementById('sgForm'),err=document.getElementById('sgErr'),toast=document.getElementById('sgToast'),last;

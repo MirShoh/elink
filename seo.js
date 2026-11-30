@@ -84,7 +84,7 @@ function sidebar(active) {
 ${item('/?cat=my_apps', 'fa-folder-open', "Shaxsiy ro'yxat")}
 ${item('/?cat=favorites', 'fa-heart', 'Saqlanganlar')}
 ${item('/?cat=collections', 'fa-star', 'Tavsiyalar')}
-${item('/qanday/', 'fa-book-open', 'Qanday qilinadi?', '<b class="new">Yangi</b>', active === 'qanday', 'guide')}
+${item('/qanday/', 'fa-book-open', 'Qanday qilinadi?', '<b class="new">Yangi</b>', active === 'qanday', 'gd')}
 <div class="sb-hr"></div>
 <div class="sb-label">Kategoriyalar</div>
 ${item('/', 'fa-border-all', 'Barchasi', `<em>${NAV.total}</em>`)}
@@ -260,7 +260,7 @@ ${cats.map(c => `<h2><i class="fa-solid ${c.icon}" style="color:var(--brand);fon
 </style>
 <section class="seo-cats" aria-labelledby="seoCatsTitle">
 ${tasks.published.length ? `<h2>Qanday qilinadi?</h2>
-<ul style="margin-bottom:24px">${tasks.published.slice(0, 12).map(t => `<li><a href="/qanday/${t.slug}/">${esc(t.meta.title)}</a></li>`).join('')}<li><a href="/qanday/">Barcha qo'llanmalar →</a></li></ul>` : ''}
+<ul style="margin-bottom:24px">${tasks.published.map(t => `<li><a href="/qanday/${t.slug}/">${esc(t.meta.title)}</a></li>`).join('')}<li><a href="/qanday/">Barcha qo'llanmalar →</a></li></ul>` : ''}
 <h2 id="seoCatsTitle">Kategoriyalar bo'yicha resurslar</h2>
 <ul>${cats.map(c => `<li><a href="/kategoriya/${c.slug}/">${esc(c.name)} (${c.items.length})</a></li>`).join('')}</ul>
 </section>`;
