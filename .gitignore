@@ -28,3 +28,6 @@ desktop.ini
 dist/
 build/
 .cache/
+
+# Havolalar tekshiruvi natijalari (node tools/link-check.js)
+tekshiruv/
