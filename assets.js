@@ -34,15 +34,20 @@ function put(name, text, type) {
   assets.set('/' + name, {
     body, type,
     hash: crypto.createHash('sha1').update(body).digest('hex').slice(0, 10),
-    br: zlib.brotliCompressSync(body, { params: { [zlib.constants.BROTLI_PARAM_QUALITY]: 11,
+    // 11-daraja eng kichik fayl beradi, lekin ko'p xotira va vaqt oladi — katalog uchun 10, qolganlari uchun 9
+    br: zlib.brotliCompressSync(body, { params: { [zlib.constants.BROTLI_PARAM_QUALITY]: body.length > 200000 ? 10 : 9,
       [zlib.constants.BROTLI_PARAM_SIZE_HINT]: body.length } }),
     gz: zlib.gzipSync(body, { level: 9 }),
   });
 }
 
 async function build(staticDir, { exclude } = {}) {
+  // JS ni kichraytirish (terser) ko'p xotira oladi — Lixev Free tarifida jarayon "Killed" bo'ldi.
+  // Shuning uchun faqat ASSETS_MINIFY=1 muhit o'zgaruvchisi bo'lsa yoqiladi; brotli baribir yaxshi siqadi.
   let terser = null;
-  try { terser = require('terser'); } catch { console.warn('[assets] terser yo\'q — JS kichraytirilmaydi'); }
+  if (process.env.ASSETS_MINIFY === '1') {
+    try { terser = require('terser'); } catch { console.warn('[assets] terser yo\'q — JS kichraytirilmaydi'); }
+  }
   const read = f => { try { return fs.readFileSync(path.join(staticDir, f), 'utf8'); } catch { return null; } };
 
   const data = read('data.js');

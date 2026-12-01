@@ -21,17 +21,10 @@ const CONFIG = {
 };
 
 // ─── SEO sahifalari (seo.js): kategoriya sahifalari, sitemap, bosh sahifadagi havolalar ───
+// Sahifalar server tinglay boshlagandan keyin, bir marta quriladi (pastdagi "Ishga tushish" qismi).
+// Avval ikki marta qurilardi — Lixev Free tarifida xotira yetmay jarayon "Killed" bo'lardi.
 let SEO = null;
 let INDEX_HTML = null;   // bosh sahifa, kategoriya havolalari qo'yilgan holda
-try {
-  SEO = require('./seo').build(CONFIG.STATIC_DIR);
-  const raw = fs.readFileSync(path.join(CONFIG.STATIC_DIR, 'index.html'), 'utf8');
-  INDEX_HTML = Buffer.from(raw.replace('<!--SEO_CATEGORIES-->', SEO.homeBlock));
-  console.log(`   SEO: ${SEO.stats.categories} kategoriya sahifasi, ${SEO.stats.resources} resurs, ` +
-    `${SEO.stats.tasks} ta qo'llanma (+${SEO.stats.drafts} qoralama)`);
-} catch (e) {
-  console.error('[seo] sahifalar yaratilmadi:', e.message);
-}
 
 // ─── Tez yuklanish (assets.js): katalog, JS va CSS xotirada kichraytirilgan, brotli bilan siqilgan ───
 const ASSETS = require('./assets');
@@ -39,11 +32,6 @@ const ASSETS = require('./assets');
 // ─── eLink yordamchi (assistant.js): qo'llanmalar va katalog bo'yicha qidiruv, AI'siz ───
 const ASSIST = require('./assistant');
 let ASSIST_INDEX = null;
-try {
-  if (SEO) ASSIST_INDEX = ASSIST.buildIndex({ cats: SEO.cats, tasks: SEO.guideTasks, staticDir: CONFIG.STATIC_DIR });
-} catch (e) {
-  console.error('[yordam] indeks yaratilmadi:', e.message);
-}
 // Sahifalar bir marta siqiladi va xotirada saqlanadi (har so'rovda qayta siqilmaydi)
 const _htmlZ = new Map();   // matn → { br, gz }
 function sendHtml(req, res, status, body, cache) {
@@ -667,18 +655,28 @@ function fetchDeleted() {
   return Promise.race([req, timeout]).catch(e => { console.warn('[deleted] olinmadi:', e.message); return new Set(); });
 }
 
-// Fayllar tayyor bo'lgach tinglashni boshlaymiz; xato bo'lsa — asl fayllar bilan
+// ─── Ishga tushish ───
+// 1) Darhol tinglaymiz — platforma tekshiruvi kutib qolmaydi; bu soniyalarda bosh sahifa diskdagi index.html dan beriladi.
+// 2) Fonda: o'chirilgan resurslar → sahifalar (bir marta) → yordamchi indeksi → siqilgan fayllar.
+server.listen(CONFIG.PORT, () => {
+  console.log(`✅ eLink proxy server ishga tushdi → http://localhost:${CONFIG.PORT}`);
+  console.log(`   Statik fayllar: ${CONFIG.STATIC_DIR}`);
+  console.log(`   Supabase proxy: /.netlify/functions/supabase → ${CONFIG.SUPABASE_URL}`);
+});
+
 fetchDeleted()
   .then(exclude => {
-    if (exclude.size) {
-      try {
-        SEO = require('./seo').build(CONFIG.STATIC_DIR, { exclude });
-        const raw = fs.readFileSync(path.join(CONFIG.STATIC_DIR, 'index.html'), 'utf8');
-        INDEX_HTML = Buffer.from(raw.replace('<!--SEO_CATEGORIES-->', SEO.homeBlock));
-        ASSIST_INDEX = ASSIST.buildIndex({ cats: SEO.cats, tasks: SEO.guideTasks, staticDir: CONFIG.STATIC_DIR });
-        console.log(`   O'chirilgan resurslar hisobga olindi: ${exclude.size} ta → ${SEO.stats.resources} resurs`);
-      } catch (e) { console.error('[seo] qayta qurilmadi:', e.message); }
-    }
+    try {
+      const seo = require('./seo').build(CONFIG.STATIC_DIR, { exclude });
+      const raw = fs.readFileSync(path.join(CONFIG.STATIC_DIR, 'index.html'), 'utf8');
+      INDEX_HTML = Buffer.from(raw.replace('<!--SEO_CATEGORIES-->', seo.homeBlock));
+      SEO = seo;
+      console.log(`   SEO: ${SEO.stats.categories} kategoriya sahifasi, ${SEO.stats.resources} resurs, ` +
+        `${SEO.stats.tasks} ta qo'llanma (+${SEO.stats.drafts} qoralama)` + (exclude.size ? `, o'chirilgan: ${exclude.size}` : ''));
+    } catch (e) { console.error('[seo] sahifalar yaratilmadi:', e.message); }
+    try {
+      if (SEO) ASSIST_INDEX = ASSIST.buildIndex({ cats: SEO.cats, tasks: SEO.guideTasks, staticDir: CONFIG.STATIC_DIR });
+    } catch (e) { console.error('[yordam] indeks yaratilmadi:', e.message); }
     return ASSETS.build(CONFIG.STATIC_DIR, { exclude });
   })
   .then(() => {
@@ -687,14 +685,10 @@ fetchDeleted()
       const pre = ASSETS.prefetchTags();
       for (const [k, html] of SEO.pages) SEO.pages.set(k, ASSETS.rewriteHtml(html).replace('</head>', pre + '</head>'));
     }
+    const m = process.memoryUsage();
+    console.log(`   Tayyor. Xotira: ${Math.round(m.rss / 1048576)} MB`);
   })
-  .catch(e => console.error('[assets] tayyorlanmadi, asl fayllar beriladi:', e.message))
-  .then(() => server.listen(CONFIG.PORT, () => {
-    console.log(`✅ eLink proxy server ishga tushdi → http://localhost:${CONFIG.PORT}`);
-    console.log(`   Statik fayllar: ${CONFIG.STATIC_DIR}`);
-    console.log(`   Supabase proxy: /.netlify/functions/supabase → ${CONFIG.SUPABASE_URL}`);
-    console.log(`   Siqish: brotli + gzip`);
-  }));
+  .catch(e => console.error('[assets] tayyorlanmadi, asl fayllar beriladi:', e.message));
 
 server.on('error', err => {
   console.error('❌ Server xatosi:', err.message);
