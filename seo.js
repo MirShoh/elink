@@ -1,18 +1,22 @@
 // SEO: Google o'qiy oladigan statik sahifalar (server ishga tushganda xotirada yaratiladi).
 //
 // Katalog data.js ichida shifrlangan va brauzerda JavaScript bilan chiziladi — qidiruv tizimlari uni
-// deyarli ko'rmaydi. Shu modul har bir kategoriya uchun oddiy HTML sahifa (/kategoriya/<slug>/),
-// kategoriyalar ro'yxati (/kategoriya/), sitemap.xml va bosh sahifaga kategoriya havolalarini tayyorlaydi.
+// deyarli ko'rmaydi. Shu modul quyidagilarni tayyorlaydi (uch tilda: o'zbekcha /, ruscha /ru/, inglizcha /en/):
+//   /kategoriya/              — kategoriyalar ro'yxati
+//   /kategoriya/<slug>/       — kategoriya sahifasi
+//   /r/<slug>/                — har bir resurs uchun alohida sahifa (so'ralganda chiziladi, xotirada oz joy oladi)
+//   sitemap.xml va bosh sahifadagi kategoriya havolalari.
 // Fayl yozilmaydi: hammasi data.js dan har ishga tushishda qayta quriladi, shuning uchun doim mos.
 'use strict';
 const fs = require('fs');
 const path = require('path');
+const I = require('./i18n');
 
 const SITE = 'https://elink.uz';
 const KEY = 'elink_uz_2026_secure';
 
 // Har kategoriya uchun manzil (slug) va qisqa noyob tavsif. Yangi kategoriya qo'shilsa, slug sarlavhadan
-// avtomatik yasaladi; tavsifni bu yerga qo'shish tavsiya etiladi.
+// avtomatik yasaladi; tavsifni bu yerga (ruscha/inglizchasini i18n.js ga) qo'shish tavsiya etiladi.
 const META = {
   gov_uz:              ['davlat-xizmatlari', "O'zbekiston davlat xizmatlari portallari va ilovalari: my.gov.uz, soliq, pensiya, hujjatlar, kommunal to'lovlar va boshqa elektron xizmatlar bir joyda."],
   startups_uz:         ['milliy-startaplar', "O'zbekistonda yaratilgan startaplar va mahalliy onlayn servislar — yetkazib berish, taksi, ta'lim, moliya va kundalik hayot uchun ilovalar."],
@@ -51,7 +55,8 @@ const stripEmoji = s => String(s || '').replace(/[\u{1F000}-\u{1FFFF}\u{2600}-\u
 const slugify = s => stripEmoji(s).toLowerCase()
   .replace(/[ʻʼ'`‘’]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
 const safeUrl = u => /^https?:\/\//i.test(u || '') ? u : '';
-const host = u => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return ''; } };
+const host = u => { try { return new URL(u).hostname.replace(/^www\./, '').toLowerCase(); } catch { return ''; } };
+const cut = (s, n) => { s = String(s || '').trim(); if (s.length <= n) return s; const t = s.slice(0, n); return t.slice(0, Math.max(t.lastIndexOf(' '), n - 15)).replace(/[\s,.:;—-]+$/, '') + '…'; };
 
 function decodeData(staticDir) {
   const src = fs.readFileSync(path.join(staticDir, 'data.js'), 'utf8');
@@ -65,32 +70,63 @@ function decodeData(staticDir) {
 }
 
 const { CSS, THEME_HEAD, SHELL_JS } = require('./seo-shell');
-const favicon = host => `https://www.google.com/s2/favicons?domain=${encodeURIComponent(host)}&sz=64`;
+const SHELL = Object.fromEntries(I.LANGS.map(l => [l, SHELL_JS(I.UI[l])]));
+const favicon = (h, sz = 64) => `https://www.google.com/s2/favicons?domain=${encodeURIComponent(h)}&sz=${sz}`;
 
-// Chap menyu ma'lumotlari — build() to'ldiradi (kategoriyalar, jami resurslar, qo'llanmalar bormi)
-const NAV = { cats: [], total: 0, guides: false };
+// Resurs kartalari, til tugmalari va resurs sahifasi uchun qo'shimcha ko'rinish
+const CSS2 = `
+ul.res li.rc{position:relative;padding:0}
+ul.res .rc-main{display:flex;flex-direction:column;gap:6px;height:100%;padding:14px 44px 14px 16px;text-decoration:none;color:var(--text);border-radius:var(--r)}
+ul.res li.rc:hover{border-color:var(--brand)}
+.rc-ext{position:absolute;top:10px;right:10px;width:30px;height:30px;display:grid;place-items:center;border-radius:10px;color:var(--soft);background:var(--card-2);border:1px solid var(--line);text-decoration:none;font-size:11px}
+.rc-ext:hover{color:var(--brand);border-color:var(--brand)}
+.rc-g{display:inline-flex;align-items:center;gap:5px;align-self:flex-start;margin:-4px 16px 12px;font-size:11.5px;font-weight:700;color:var(--brand-ink);background:var(--brand-soft);border-radius:999px;padding:3px 10px;text-decoration:none}
+.rc-g:hover{filter:brightness(.95)}
+.lang-sw{display:inline-flex;flex:none;border:1px solid var(--line-2);border-radius:999px;background:var(--card);padding:2px}
+.lang-sw a{font-size:11.5px;font-weight:800;color:var(--muted);text-decoration:none;padding:5px 9px;border-radius:999px;letter-spacing:.03em}
+.lang-sw a:hover{color:var(--brand)}.lang-sw a.on{color:#fff;background:linear-gradient(135deg,var(--brand),var(--brand-2))}
+.rp-hero{display:flex;gap:20px;align-items:flex-start;padding:22px;margin:4px 0 14px}
+.rp-logo{width:72px;height:72px;border-radius:18px;background:#fff;border:1px solid var(--line);padding:8px;object-fit:contain;flex:none}
+.rp-hero h1{margin:0 0 6px}.rp-hero .lead{margin:0 0 12px}
+.rp-tags{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+.rp-tag{font-size:12px;font-weight:700;color:var(--muted);background:var(--card-2);border:1px solid var(--line);border-radius:999px;padding:3px 10px}
+.rp-tag.ok{color:var(--ok);background:var(--ok-soft);border-color:transparent}
+.rp-btns{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.rp-go{display:inline-flex;align-items:center;gap:9px;font-weight:800;font-size:15px;color:#fff;text-decoration:none;padding:11px 18px;border-radius:14px;background:linear-gradient(135deg,var(--brand),var(--brand-2));box-shadow:0 8px 22px rgba(139,92,246,.3)}
+.rp-go:hover{filter:brightness(1.06)}.rp-go i{font-size:12px}
+.rp-host{font-size:13px;color:var(--soft);word-break:break-all}
+.facts a{color:inherit;text-decoration:none;border-bottom:1px dashed var(--line-2)}.facts a:hover{color:var(--brand)}
+.fact>i{color:var(--brand);margin-top:4px;width:16px;text-align:center}
+@media (max-width:640px){.rp-hero{flex-direction:column;gap:12px;padding:18px}.rp-logo{width:56px;height:56px}.rp-go{flex:1 1 100%;justify-content:center}.rp-facts{grid-template-columns:1fr 1fr}.rp-facts .fact{padding:10px 12px}}
+@media (max-width:900px){.lang-sw a{padding:5px 7px}}`;
+
+// Chap menyu ma'lumotlari — build() to'ldiradi (kategoriyalar, jami resurslar)
+const NAV = { cats: [], total: 0 };
+const P = (lang, p) => I.PREFIX[lang] + p;   // tilga mos manzil: P('ru', '/kategoriya/') → '/ru/kategoriya/'
 
 // active: 'qanday' | 'kategoriyalar' | 'cat:<id>'
-function sidebar(active) {
+function sidebar(active, lang) {
+  const u = I.UI[lang];
   const item = (href, icon, label, extra = '', on = false, cls = '') =>
     `<a class="sb-item${on ? ' on' : ''}${cls ? ' ' + cls : ''}" href="${href}"${on ? ' aria-current="page"' : ''}><i class="fa-solid ${icon}" aria-hidden="true"></i><span>${esc(label)}</span>${extra}</a>`;
-  return `<aside class="sb glass" id="sb" aria-label="Asosiy menyu">
+  const home = P(lang, '/');
+  return `<aside class="sb glass" id="sb" aria-label="${esc(u.menu)}">
 <div class="sb-top">
-<a class="sb-brand" href="/"><img src="/images/eLink_Logo.png" alt="" width="36" height="36"><span><b>e<span>Link</span></b><small>${NAV.total} ta resurs</small></span></a>
-<form class="sb-search" action="/" method="get" role="search"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><input name="q" type="search" placeholder="Qidirish... (Ctrl+K)" aria-label="Resurslarni qidirish" autocomplete="off"></form>
-<div class="sb-chips"><a class="sb-chip c-free" href="/?f=bepul"><i class="fa-solid fa-check-circle" aria-hidden="true"></i>Bepul</a><a class="sb-chip c-app" href="/?f=mobil"><i class="fa-solid fa-mobile-screen-button" aria-hidden="true"></i>Ilova</a><a class="sb-chip c-web" href="/?f=web"><i class="fa-solid fa-globe" aria-hidden="true"></i>Veb</a></div>
+<a class="sb-brand" href="${home}"><img src="/images/eLink_Logo.png" alt="" width="36" height="36"><span><b>e<span>Link</span></b><small>${NAV.total} ${esc(u.resources)}</small></span></a>
+<form class="sb-search" action="${home}" method="get" role="search"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><input name="q" type="search" placeholder="${esc(u.search)}" aria-label="${esc(u.searchLabel)}" autocomplete="off"></form>
+<div class="sb-chips"><a class="sb-chip c-free" href="${home}?f=bepul"><i class="fa-solid fa-check-circle" aria-hidden="true"></i>${esc(u.free)}</a><a class="sb-chip c-app" href="${home}?f=mobil"><i class="fa-solid fa-mobile-screen-button" aria-hidden="true"></i>${esc(u.app)}</a><a class="sb-chip c-web" href="${home}?f=web"><i class="fa-solid fa-globe" aria-hidden="true"></i>${esc(u.web)}</a></div>
 </div>
 <nav class="sb-nav">
-${item('/?cat=my_apps', 'fa-folder-open', "Shaxsiy ro'yxat")}
-${item('/?cat=favorites', 'fa-heart', 'Saqlanganlar')}
-${item('/?cat=collections', 'fa-star', 'Tavsiyalar')}
-${item('/qanday/', 'fa-book-open', 'Qanday qilinadi?', '<b class="new">Yangi</b>', active === 'qanday', 'gd')}
+${item(home + '?cat=my_apps', 'fa-folder-open', u.myList)}
+${item(home + '?cat=favorites', 'fa-heart', u.saved)}
+${item(home + '?cat=collections', 'fa-star', u.picks)}
+${item(P(lang, '/qanday/'), 'fa-book-open', u.guides, `<b class="new">${esc(u.isNew)}</b>`, active === 'qanday', 'gd')}
 <div class="sb-hr"></div>
-<div class="sb-label">Kategoriyalar</div>
-${item('/', 'fa-border-all', 'Barchasi', `<em>${NAV.total}</em>`)}
-${NAV.cats.map(c => item(`/?cat=${encodeURIComponent(c.id)}`, c.icon || 'fa-folder', c.name, `<em>${c.items.length}</em>`, active === 'cat:' + c.id)).join('\n')}
+<div class="sb-label">${esc(u.cats)}</div>
+${item(home, 'fa-border-all', u.all, `<em>${NAV.total}</em>`)}
+${NAV.cats.map(c => item(`${home}?cat=${encodeURIComponent(c.id)}`, c.icon || 'fa-folder', I.catName(c.id, c.name, lang), `<em>${c.items.length}</em>`, active === 'cat:' + c.id)).join('\n')}
 </nav>
-<div class="sb-bottom"><button class="sb-cta" type="button" data-suggest><i class="fa-solid fa-lightbulb" aria-hidden="true"></i>Resurs taklif qilish</button></div>
+<div class="sb-bottom"><button class="sb-cta" type="button" data-suggest><i class="fa-solid fa-lightbulb" aria-hidden="true"></i>${esc(u.suggest)}</button></div>
 </aside>`;
 }
 
@@ -105,19 +141,26 @@ function crumbNav(crumbs) {
   return `<nav class="crumbs" aria-label="breadcrumb">${html}</nav>`;
 }
 
-function layout({ title, description, canonical, body, jsonld, robots, active, crumbs }) {
+// alt: { uz: '/r/x/', ru: '/ru/r/x/', en: '/en/r/x/' } — shu sahifaning boshqa tillardagi manzillari.
+// Berilmasa (qo'llanmalar faqat o'zbekcha) — til tugmalari o'sha tilning bosh sahifasiga olib boradi.
+function layout({ title, description, canonical, body, jsonld, robots, active, crumbs, lang = 'uz', alt }) {
+  const u = I.UI[lang];
+  const hreflang = alt ? I.LANGS.map(l => `<link rel="alternate" hreflang="${l}" href="${SITE}${alt[l]}">`).join('') +
+    `<link rel="alternate" hreflang="x-default" href="${SITE}${alt.uz}">` : '';
+  const sw = `<nav class="lang-sw" aria-label="${esc(u.lang)}">${I.LANGS.map(l => `<a href="${alt ? alt[l] : P(l, '/')}" hreflang="${l}" lang="${l}"${l === lang ? ' class="on" aria-current="true"' : ''} title="${I.LABEL[l]}">${l.toUpperCase()}</a>`).join('')}</nav>`;
   return `<!DOCTYPE html>
-<html lang="uz">
+<html lang="${lang}">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
 <link rel="canonical" href="${canonical}">
+${hreflang}
 <meta name="robots" content="${robots || 'index, follow, max-snippet:-1, max-image-preview:large'}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="eLink">
-<meta property="og:locale" content="uz_UZ">
+<meta property="og:locale" content="${I.LOCALE[lang]}">
 <meta property="og:url" content="${canonical}">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
@@ -131,42 +174,43 @@ ${THEME_HEAD}
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/fontawesome.min.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/solid.min.css">
-<style>${CSS}</style>
+<style>${CSS}${CSS2}</style>
 <script type="application/ld+json">${JSON.stringify(jsonld).replace(/</g, '\\u003c')}</script>
 </head>
 <body${active === 'qanday' ? ' class="focus"' : ''}>
 <div class="bg-app" aria-hidden="true"></div>
 <div class="shell">
-${sidebar(active)}
+${sidebar(active, lang)}
 <div class="col">
 <header class="topbar glass">
-<button class="tb-btn menu-btn" type="button" aria-label="Menyuni ochish" aria-controls="sb" aria-expanded="false"><i class="fa-solid fa-bars" aria-hidden="true"></i></button>
-<a class="tb-logo" href="/"><img src="/images/eLink_Logo.png" alt="" width="30" height="30"><b>e<span>Link</span></b></a>
+<button class="tb-btn menu-btn" type="button" aria-label="${esc(u.openMenu)}" aria-controls="sb" aria-expanded="false"><i class="fa-solid fa-bars" aria-hidden="true"></i></button>
+<a class="tb-logo" href="${P(lang, '/')}"><img src="/images/eLink_Logo.png" alt="" width="30" height="30"><b>e<span>Link</span></b></a>
 ${crumbs ? crumbNav(crumbs) : ''}
 <span class="spacer"></span>
-<button class="tb-btn" type="button" data-theme-btn><i class="fa-solid fa-moon" aria-hidden="true"></i><span class="lbl">Tungi rejim</span></button>
+${sw}
+<button class="tb-btn" type="button" data-theme-btn><i class="fa-solid fa-moon" aria-hidden="true"></i><span class="lbl">${esc(u.dark)}</span></button>
 </header>
 <main>
 ${body}
 </main>
-<footer>© eLink.uz — O'zbekiston uchun onlayn resurslar katalogi · <a href="/kategoriya/">Barcha kategoriyalar</a> · <a href="/qanday/">Qanday qilinadi?</a> · <a href="https://t.me/elink_uz" rel="noopener">Telegram</a></footer>
+<footer>© eLink.uz — ${esc(u.footer)} · <a href="${P(lang, '/kategoriya/')}">${esc(u.allCats)}</a> · <a href="${P(lang, '/qanday/')}">${esc(u.guides)}</a> · <a href="https://t.me/elink_uz" rel="noopener">Telegram</a></footer>
 </div>
 </div>
 <div class="sg-back" id="sg" hidden>
 <form class="sg-box" id="sgForm" role="dialog" aria-modal="true" aria-labelledby="sgTitle" novalidate>
 <div class="sg-head"><span class="sg-ic" aria-hidden="true"><i class="fa-solid fa-lightbulb"></i></span>
-<div><b id="sgTitle">Resurs taklif qilish</b><small>Foydali sayt yoki ilovani bilsangiz, katalogga qo'shamiz</small></div>
-<button class="sg-x" type="button" data-sg-close aria-label="Yopish"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button></div>
-<label><span>Sayt / ilova nomi <span class="req" aria-hidden="true">*</span></span><input name="name" required maxlength="200" placeholder="Masalan: Zoodpay" autocomplete="off"></label>
-<label><span>URL manzil <span class="req" aria-hidden="true">*</span></span><input name="url" required maxlength="500" placeholder="https://..." inputmode="url" autocomplete="off"></label>
-<label><span>Qisqacha tavsif</span><input name="desc" maxlength="1000" placeholder="Bu sayt nima uchun foydali?" autocomplete="off"></label>
-<label><span>Telegram / telefon <span class="opt">(ixtiyoriy)</span></span><input name="contact" maxlength="200" placeholder="@username yoki +998..." autocomplete="off"></label>
+<div><b id="sgTitle">${esc(u.suggest)}</b><small>${esc(u.sgSub)}</small></div>
+<button class="sg-x" type="button" data-sg-close aria-label="${esc(u.close)}"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button></div>
+<label><span>${esc(u.sgName)} <span class="req" aria-hidden="true">*</span></span><input name="name" required maxlength="200" placeholder="${esc(u.sgNamePh)}" autocomplete="off"></label>
+<label><span>${esc(u.sgUrl)} <span class="req" aria-hidden="true">*</span></span><input name="url" required maxlength="500" placeholder="https://..." inputmode="url" autocomplete="off"></label>
+<label><span>${esc(u.sgDesc)}</span><input name="desc" maxlength="1000" placeholder="${esc(u.sgDescPh)}" autocomplete="off"></label>
+<label><span>${esc(u.sgContact)} <span class="opt">${esc(u.optional)}</span></span><input name="contact" maxlength="200" placeholder="${esc(u.sgContactPh)}" autocomplete="off"></label>
 <p class="sg-err" id="sgErr" role="alert" hidden></p>
-<button class="sg-send" type="submit"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i><span>Yuborish</span></button>
+<button class="sg-send" type="submit"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i><span>${esc(u.send)}</span></button>
 </form></div>
 <div class="sg-toast" id="sgToast" role="status" hidden><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span></span></div>
 <div class="sb-overlay" aria-hidden="true"></div>
-<script>${SHELL_JS}</script>
+<script>${SHELL[lang]}</script>
 <link rel="stylesheet" href="/widgets-style.min.css">
 <script>window.SUPA_PROXY='/api/supabase';</script>
 <script src="/widgets.min.js" defer></script>
@@ -175,9 +219,13 @@ ${body}
 </html>`;
 }
 
+// Asosiy teglar (bepul, ilova, ...) — tanlangan tilda
+const mainTags = (t, lang) => (Array.isArray(t) ? t : []).filter(x => I.TAGS[x]).map(x => ({ k: x, label: I.TAGS[x][lang] }));
+
 // exclude: o'chirilgan resurslar nomlari (kichik harfda) — admin paneldan o'chirilganlar sahifalarda ham ko'rinmaydi
 function build(staticDir, { exclude } = {}) {
   const data = decodeData(staticDir);
+  I.loadDesc(staticDir);
   const gone = exclude instanceof Set ? exclude : new Set();
   const cats = data
     .filter(c => c && c.id !== 'my_apps' && Array.isArray(c.items) && c.items.length)
@@ -186,74 +234,222 @@ function build(staticDir, { exclude } = {}) {
       const name = stripEmoji(c.title);
       const items = c.items.filter(i => i && i.n && safeUrl(i.u) && !gone.has(String(i.n).toLowerCase()));
       return { id: c.id, name, icon: /^fa-[a-z0-9-]+$/.test(c.icon || '') ? c.icon : 'fa-folder', slug: meta[0] || slugify(c.title) || c.id, intro: meta[1] || '', items };
-    });
+    })
+    .filter(c => c.items.length);
   const total = cats.reduce((n, c) => n + c.items.length, 0);
   const pages = new Map();
   NAV.cats = cats; NAV.total = total;
-  const catLinks = cats.map(c => `<li><a href="/kategoriya/${c.slug}/"><i class="fa-solid ${c.icon}" aria-hidden="true"></i>${esc(c.name)} <span class="h">${c.items.length}</span></a></li>`).join('');
 
-  for (const c of cats) {
-    const url = `${SITE}/kategoriya/${c.slug}/`;
-    const title = `${c.name} — ${c.items.length} ta onlayn resurs | eLink.uz`;
-    const top = c.items.slice(0, 4).map(i => i.n).join(', ');
-    const description = c.intro
-      ? `${c.items.length} ta resurs. ${c.intro}`
-      : `${c.name}: ${c.items.length} ta foydali sayt va ilova — ${top} va boshqalar.`;
-    const list = c.items.map(i => {
-      const u = safeUrl(i.u);
-      const tags = Array.isArray(i.t) ? i.t.filter(t => typeof t === 'string').slice(0, 4).join(' · ') : '';
-      return `<li><a class="rc card" href="${esc(u)}" target="_blank" rel="noopener"><span class="rh"><img class="logo-img" src="${favicon(host(u))}" alt="" width="36" height="36" loading="lazy"><strong>${esc(i.n)}</strong></span>` +
-        (i.d ? `<p>${esc(i.d)}</p>` : '') +
-        `<span class="h">${esc(host(u))}${tags ? ` · <span class="tags">${esc(tags)}</span>` : ''}</span></a></li>`;
-    }).join('\n');
-    const crumbs = `<a href="/">eLink</a> › <a href="/kategoriya/">Kategoriyalar</a> › ${esc(c.name)}`;
-    const body = `<span class="chip"><i class="fa-solid ${c.icon}" aria-hidden="true"></i>${c.items.length} ta resurs</span>
-<h1>${esc(c.name)} — ${c.items.length} ta sayt va ilova</h1>
-<p class="lead">${esc(c.intro || `${c.name} bo'yicha eng foydali onlayn resurslar bir joyda.`)} Qidiruv, saralash va saqlash uchun <a href="/?cat=${encodeURIComponent(c.id)}">eLink katalogida oching</a>.</p>
-<ul class="res">
-${list}
-</ul>
-<h2>Boshqa kategoriyalar</h2>
-<ul class="cats">${catLinks}</ul>`;
-    const jsonld = {
-      '@context': 'https://schema.org',
-      '@graph': [
-        { '@type': 'CollectionPage', '@id': url + '#page', url, name: title, description, inLanguage: 'uz',
-          isPartOf: { '@id': `${SITE}/#website` },
-          mainEntity: { '@type': 'ItemList', numberOfItems: c.items.length,
-            itemListElement: c.items.slice(0, 100).map((i, k) => ({ '@type': 'ListItem', position: k + 1, name: i.n, url: safeUrl(i.u) })) } },
-        { '@type': 'BreadcrumbList', itemListElement: [
-          { '@type': 'ListItem', position: 1, name: 'eLink', item: `${SITE}/` },
-          { '@type': 'ListItem', position: 2, name: 'Kategoriyalar', item: `${SITE}/kategoriya/` },
-          { '@type': 'ListItem', position: 3, name: c.name, item: url } ] },
-      ],
-    };
-    pages.set(`/kategoriya/${c.slug}/`, layout({ title, description, canonical: url, body, jsonld, active: 'cat:' + c.id, crumbs }));
-  }
+  // ── Har bir resurs uchun barqaror manzil: /r/<nomdan-slug>/ (takrorlansa — domen qo'shiladi)
+  const RES = new Map();          // slug → { c, i, k }
+  const slugOf = new Map();       // item → slug
+  for (const c of cats) c.items.forEach((i, k) => {
+    const h = host(i.u);
+    let s = slugify(i.n) || slugify(h) || 'resurs';
+    if (s.length > 60) s = s.slice(0, 60).replace(/-+$/, '');
+    if (RES.has(s)) { const s2 = `${s}-${slugify(h)}`.slice(0, 80); s = s2; let n = 2; while (RES.has(s)) s = `${s2}-${n++}`; }
+    RES.set(s, { c, i, k }); slugOf.set(i, s);
+  });
+  const rHref = (lang, i) => P(lang, `/r/${slugOf.get(i)}/`);
 
-  // Kategoriyalar ro'yxati
-  {
-    const url = `${SITE}/kategoriya/`;
-    const title = `Barcha kategoriyalar — ${total}+ onlayn resurs | eLink.uz`;
-    const description = `O'zbekiston uchun onlayn resurslar katalogi: ${cats.length} ta kategoriya, ${total} ta sayt va ilova — davlat xizmatlari, banklar, ta'lim, AI vositalar, dizayn, dasturlash va boshqalar.`;
-    const crumbs = `<a href="/">eLink</a> › Kategoriyalar`;
-    const body = `<h1>Onlayn resurslar kategoriyalari</h1>
-<p class="lead">${esc(description)}</p>
-${cats.map(c => `<h2><i class="fa-solid ${c.icon}" style="color:var(--brand);font-size:17px;margin-right:6px" aria-hidden="true"></i><a href="/kategoriya/${c.slug}/">${esc(c.name)}</a> <span class="h">${c.items.length} ta</span></h2>
-<p class="lead">${esc(c.intro)} ${c.items.slice(0, 8).map(i => esc(i.n)).join(', ')}…</p>`).join('\n')}`;
-    const jsonld = { '@context': 'https://schema.org', '@type': 'CollectionPage', url, name: title, description, inLanguage: 'uz',
-      isPartOf: { '@id': `${SITE}/#website` } };
-    pages.set('/kategoriya/', layout({ title, description, canonical: url, body, jsonld, active: 'kategoriyalar', crumbs }));
-  }
-
-  // "Qanday qilinadi?" qo'llanmalari (qanday/*.md)
+  // ── "Qanday qilinadi?" qo'llanmalari (qanday/*.md) — resurs sahifalari va kartalarda ham ko'rsatiladi
   const catalogByName = new Map();
   cats.forEach(c => c.items.forEach(i => { const k = i.n.toLowerCase(); if (!catalogByName.has(k)) catalogByName.set(k, i); }));
-  const tasks = require('./qanday').build({ staticDir, site: SITE, esc, layout, catalogByName, catLinks, favicon });
-  tasks.pages.forEach((html, p) => pages.set(p, html));
+  const catLinksFor = lang => cats.map(c => `<li><a href="${P(lang, `/kategoriya/${c.slug}/`)}"><i class="fa-solid ${c.icon}" aria-hidden="true"></i>${esc(I.catName(c.id, c.name, lang))} <span class="h">${c.items.length}</span></a></li>`).join('');
+  const CATLINKS = Object.fromEntries(I.LANGS.map(l => [l, catLinksFor(l)]));
+  const Q = require('./qanday');
+  // O'zbekcha qo'llanmalar darhol quriladi. Ruscha/inglizchalarning faqat sarlavha qismi o'qiladi (ro'yxat, sitemap,
+  // yordamchi uchun), sahifalarning o'zi esa birinchi so'rovda chiziladi — Lixev Free'da xotira kam.
+  const TASKS = { uz: Q.build({ staticDir, site: SITE, esc, layout, catalogByName, catLinks: CATLINKS.uz, favicon, lang: 'uz' }) };
+  TASKS.uz.pages.forEach((html, p) => pages.set(p, html));
+  const tasks = TASKS.uz;
+  const uzBySlug = new Map(tasks.published.concat(tasks.drafts).map(t => [t.slug, t]));
+  for (const l of I.LANGS.filter(x => x !== 'uz')) {
+    const dir = path.join(staticDir, 'qanday', l);
+    const list = (fs.existsSync(dir) ? fs.readdirSync(dir) : []).filter(f => f.endsWith('.md') && uzBySlug.has(f.slice(0, -3))).sort()
+      .map(f => { const { meta, body } = Q.parseFrontmatter(fs.readFileSync(path.join(dir, f), 'utf8')); const slug = f.slice(0, -3);
+        return { slug, meta, body, hosts: uzBySlug.get(slug).hosts || [] }; })
+      .filter(t => t.meta.title);
+    const published = list.filter(t => !t.meta.draft);
+    TASKS[l] = { published, drafts: list.filter(t => t.meta.draft), built: false,
+      json: JSON.stringify(published.map(t => ({ slug: t.slug, title: t.meta.title, cluster: t.meta.cluster || '', duration: t.meta.duration || '',
+        href: `${P(l, `/qanday/${t.slug}/`)}`, hosts: t.hosts, draft: false, checked: t.meta.checked || '' }))) };
+  }
+  const guidePages = new Map();   // ruscha/inglizcha qo'llanma sahifalari (so'ralganda)
+  function buildGuides(l) {
+    if (!TASKS[l] || TASKS[l].built) return;
+    TASKS[l].built = true;
+    const b = Q.build({ staticDir, site: SITE, esc, layout, catalogByName, catLinks: CATLINKS[l], favicon, lang: l });
+    b.pages.forEach((html, p) => guidePages.set(p, api.post ? api.post(html) : html));
+  }
+  // Qo'llanma sarlavhasi tanlangan tilda (tarjimasi bo'lmasa — o'zbekcha)
+  const gTitle = (t, lang) => { const x = (TASKS[lang] || TASKS.uz).published.find(y => y.slug === t.slug); return x || t; };
+  const GUIDES_BY_HOST = new Map();
+  tasks.published.forEach(t => (t.hosts || []).forEach(h => {
+    if (!GUIDES_BY_HOST.has(h)) GUIDES_BY_HOST.set(h, []);
+    GUIDES_BY_HOST.get(h).push(t);
+  }));
+  const guidesOf = i => GUIDES_BY_HOST.get(host(i.u)) || [];
+
+  // Resurs kartasi (kategoriya va resurs sahifalarida): karta → resurs sahifasi, burchakdagi tugma → saytning o'zi
+  const card = (i, lang) => {
+    const u = safeUrl(i.u), h = host(u), ui = I.UI[lang], d = I.desc(i.d, lang);
+    const tags = mainTags(i.t, lang).slice(0, 3).map(t => t.label).join(' · ');
+    const g = guidesOf(i);
+    return `<li class="rc card"><a class="rc-main" href="${rHref(lang, i)}"><span class="rh"><img class="logo-img" src="${favicon(h)}" alt="" width="36" height="36" loading="lazy"><strong>${esc(i.n)}</strong></span>` +
+      (d ? `<p>${esc(d)}</p>` : '') +
+      `<span class="h">${esc(h)}${tags ? ` · <span class="tags">${esc(tags)}</span>` : ''}</span></a>` +
+      `<a class="rc-ext" href="${esc(u)}" target="_blank" rel="noopener" aria-label="${esc(ui.openSite)}: ${esc(i.n)}" title="${esc(ui.openSite)}"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>` +
+      (g.length ? `<a class="rc-g" href="${P(lang, `/qanday/${g[0].slug}/`)}"><i class="fa-solid fa-book-open" aria-hidden="true"></i>${esc(ui.guides)}</a>` : '') + `</li>`;
+  };
+
+  // Kategoriya sahifalari ham so'ralganda chiziladi (Lixev Free'da xotira kam)
+  const lazy = new Map();
+  const homeCrumb = lang => `<a href="${P(lang, '/')}">eLink</a>`;
+  const breadcrumbLd = list => ({ '@type': 'BreadcrumbList', itemListElement: list.map(([name, item], k) => ({ '@type': 'ListItem', position: k + 1, name, item })) });
+
+  for (const lang of I.LANGS) {
+    const ui = I.UI[lang];
+    // ── Kategoriya sahifalari
+    for (const c of cats) {
+      const p = `/kategoriya/${c.slug}/`;
+      lazy.set(P(lang, p), () => {
+      const name = I.catName(c.id, c.name, lang), intro = I.catIntro(c.id, c.intro, lang);
+      const url = SITE + P(lang, p);
+      const alt = Object.fromEntries(I.LANGS.map(l => [l, P(l, p)]));
+      const title = ui.catTitle(name, c.items.length);
+      const top = c.items.slice(0, 4).map(i => i.n).join(', ');
+      const description = intro ? `${ui.catChip(c.items.length)}. ${intro}` : ui.catDesc(name, c.items.length, top);
+      const crumbs = `${homeCrumb(lang)} › <a href="${P(lang, '/kategoriya/')}">${esc(ui.crumbCats)}</a> › ${esc(name)}`;
+      const body = `<span class="chip"><i class="fa-solid ${c.icon}" aria-hidden="true"></i>${esc(ui.catChip(c.items.length))}</span>
+<h1>${esc(ui.catH1(name, c.items.length))}</h1>
+<p class="lead">${esc(intro || ui.catLead(name))}${ui.catOpen(c.id)}</p>
+<ul class="res">
+${c.items.map(i => card(i, lang)).join('\n')}
+</ul>
+<h2>${esc(ui.otherCats)}</h2>
+<ul class="cats">${CATLINKS[lang]}</ul>`;
+      const jsonld = { '@context': 'https://schema.org', '@graph': [
+        { '@type': 'CollectionPage', '@id': url + '#page', url, name: title, description, inLanguage: lang,
+          isPartOf: { '@id': `${SITE}/#website` },
+          mainEntity: { '@type': 'ItemList', numberOfItems: c.items.length,
+            itemListElement: c.items.slice(0, 100).map((i, k) => ({ '@type': 'ListItem', position: k + 1, name: i.n, url: SITE + rHref(lang, i) })) } },
+        breadcrumbLd([['eLink', SITE + P(lang, '/')], [ui.crumbCats, SITE + P(lang, '/kategoriya/')], [name, url]]),
+      ] };
+      return layout({ title, description, canonical: url, body, jsonld, active: 'cat:' + c.id, crumbs, lang, alt });
+    });
+    }
+
+    // ── Kategoriyalar ro'yxati
+    lazy.set(P(lang, '/kategoriya/'), () => {
+      const p = '/kategoriya/', url = SITE + P(lang, p);
+      const alt = Object.fromEntries(I.LANGS.map(l => [l, P(l, p)]));
+      const title = ui.listTitle(total);
+      const description = ui.listDesc(cats.length, total);
+      const crumbs = `${homeCrumb(lang)} › ${esc(ui.crumbCats)}`;
+      const body = `<h1>${esc(ui.listH1)}</h1>
+<p class="lead">${esc(description)}</p>
+${cats.map(c => `<h2><i class="fa-solid ${c.icon}" style="color:var(--brand);font-size:17px;margin-right:6px" aria-hidden="true"></i><a href="${P(lang, `/kategoriya/${c.slug}/`)}">${esc(I.catName(c.id, c.name, lang))}</a> <span class="h">${esc(ui.count(c.items.length))}</span></h2>
+<p class="lead">${esc(I.catIntro(c.id, c.intro, lang))} ${c.items.slice(0, 8).map(i => `<a href="${rHref(lang, i)}">${esc(i.n)}</a>`).join(', ')}…</p>`).join('\n')}`;
+      const jsonld = { '@context': 'https://schema.org', '@type': 'CollectionPage', url, name: title, description, inLanguage: lang,
+        isPartOf: { '@id': `${SITE}/#website` } };
+      return layout({ title, description, canonical: url, body, jsonld, active: 'kategoriyalar', crumbs, lang, alt });
+    });
+  }
+
+  // ── Resurs sahifasi (so'ralganda chiziladi)
+  function renderResource(lang, slug) {
+    const r = RES.get(slug); if (!r) return null;
+    const { c, i, k } = r, ui = I.UI[lang];
+    const u = safeUrl(i.u), h = host(u), d = I.desc(i.d, lang) || i.n;
+    const name = I.catName(c.id, c.name, lang);
+    const p = `/r/${slug}/`, url = SITE + P(lang, p);
+    const alt = Object.fromEntries(I.LANGS.map(l => [l, P(l, p)]));
+    const tags = mainTags(i.t, lang);
+    const has = x => (i.t || []).includes(x);
+    const price = has('bepul') ? I.TAGS.bepul[lang] : has('pullik') ? I.TAGS.pullik[lang] : '';
+    const type = [has('web') && I.TAGS.web[lang], has('mobil') && I.TAGS.mobil[lang]].filter(Boolean).join(', ');
+    const g = guidesOf(i);
+    // O'xshashlar: shu bo'limda ro'yxatda yonma-yon turganlar (odatda mavzusi yaqin) — 12 ta
+    const near = [];
+    for (let s = 1; near.length < 12 && s < c.items.length; s++) {
+      if (c.items[k + s]) near.push(c.items[k + s]);
+      if (near.length < 12 && c.items[k - s]) near.push(c.items[k - s]);
+    }
+    const title = ui.resTitle(i.n, cut(d, 70));
+    const description = cut(ui.resDesc(i.n, d.replace(/[.!]+$/, ''), name), 300);
+    const crumbs = `${homeCrumb(lang)} › <a href="${P(lang, `/kategoriya/${c.slug}/`)}">${esc(name)}</a> › ${esc(i.n)}`;
+    const fact = (icon, label, val) => val ? `<div class="fact card"><i class="fa-solid ${icon}" aria-hidden="true"></i><div><small>${esc(label)}</small><span>${val}</span></div></div>` : '';
+    const body = `<div class="rp-hero card">
+<img class="rp-logo" src="${favicon(h, 128)}" alt="${esc(i.n)}" width="72" height="72">
+<div>
+<h1>${esc(i.n)}</h1>
+<p class="lead">${esc(d)}</p>
+${tags.length ? `<div class="rp-tags">${tags.map(t => `<span class="rp-tag${t.k === 'bepul' ? ' ok' : ''}">${esc(t.label)}</span>`).join('')}</div>` : ''}
+<div class="rp-btns"><a class="rp-go" href="${esc(u)}" target="_blank" rel="noopener">${esc(ui.visit)}<i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+<a class="g-act" href="${P(lang, '/')}?cat=${encodeURIComponent(c.id)}&amp;q=${encodeURIComponent(i.n)}"><i class="fa-solid fa-border-all" aria-hidden="true"></i>${esc(ui.openCatalog)}</a>
+<button class="g-act" type="button" data-share><i class="fa-solid fa-share-nodes" aria-hidden="true"></i>${esc(ui.share)}</button></div>
+</div>
+</div>
+<div class="facts rp-facts">
+${fact(c.icon, ui.category, `<a href="${P(lang, `/kategoriya/${c.slug}/`)}">${esc(name)}</a>`)}
+${fact('fa-globe', ui.address, `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(h)}</a>`)}
+${fact('fa-tag', ui.price, esc(price))}
+${fact('fa-mobile-screen-button', ui.type, esc(type))}
+</div>
+${g.length ? `<h2><i class="fa-solid fa-book-open" style="color:var(--brand);font-size:18px;margin-right:8px" aria-hidden="true"></i>${esc(ui.guidesFor(i.n))}${esc(ui.guideNote)}</h2>
+<ul class="rel">${g.map(t0 => { const t = gTitle(t0, lang); return `<li><a class="card" href="${P(lang, `/qanday/${t.slug}/`)}"><span>${esc(t.meta.title)}${t.meta.duration ? `<small>${esc(t.meta.duration)}</small>` : ''}</span><i class="fa-solid fa-arrow-right ar" aria-hidden="true"></i></a></li>`; }).join('')}</ul>` : ''}
+${near.length ? `<h2>${esc(ui.similar(name))}</h2>
+<ul class="res">
+${near.map(x => card(x, lang)).join('\n')}
+</ul>
+<p style="margin:14px 0 0"><a class="g-act" href="${P(lang, `/kategoriya/${c.slug}/`)}"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i>${esc(ui.allInCat(name, c.items.length))}</a></p>` : ''}
+<h2>${esc(ui.otherCats)}</h2>
+<ul class="cats">${CATLINKS[lang]}</ul>
+<p class="note" style="margin-top:24px"><i class="fa-solid fa-circle-info" aria-hidden="true"></i><span>${esc(ui.external)}</span></p>
+<script>(function(){var b=document.querySelector('[data-share]');if(!b)return;b.addEventListener('click',function(){var u=location.href.split('#')[0];
+if(navigator.share){navigator.share({title:document.title,url:u}).catch(function(){});return}
+(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(function(){var t=document.getElementById('sgToast');if(!t)return;t.lastElementChild.textContent=${JSON.stringify(ui.copied)};t.hidden=false;setTimeout(function(){t.hidden=true},2500)}).catch(function(){prompt('',u)})})})();</script>`;
+    const jsonld = { '@context': 'https://schema.org', '@graph': [
+      { '@type': 'WebPage', '@id': url + '#page', url, name: title, description, inLanguage: lang, isPartOf: { '@id': `${SITE}/#website` },
+        about: { '@type': 'Thing', name: i.n, url: u, description: d } },
+      breadcrumbLd([['eLink', SITE + P(lang, '/')], [name, SITE + P(lang, `/kategoriya/${c.slug}/`)], [i.n, url]]),
+    ] };
+    // Tavsifi hali tarjima qilinmagan ruscha/inglizcha sahifa — Google'ga ko'rsatilmaydi (o'zbekcha nusxa bilan takror bo'lmasin)
+    const robots = I.hasDesc(i.d, lang) ? undefined : 'noindex, follow';
+    return layout({ title, description, canonical: url, body, jsonld, robots, active: 'cat:' + c.id, crumbs, lang, alt });
+  }
+
+  // So'ralgan sahifa: tayyor sahifalar yoki resurs sahifasi (oxirgi ~150 tasi xotirada saqlanadi)
+  const cache = new Map();
+  const api = {
+    post: null,   // server.js beradi: tayyor JS/CSS manzillari va prefetch teglarini qo'yadi
+    has: p => pages.has(p) || lazy.has(p) || !!matchRes(p) || hasGuide(p),
+    get(p) {
+      if (pages.has(p)) return pages.get(p);
+      if (hasGuide(p)) return guidePages.get(p.replace(/\?.*$/, '')) || null;
+      if (cache.has(p)) { const v = cache.get(p); cache.delete(p); cache.set(p, v); return v; }
+      const m = lazy.has(p) ? null : matchRes(p);
+      if (!lazy.has(p) && !m) return null;
+      let html = lazy.has(p) ? lazy.get(p)() : renderResource(m.lang, m.slug); if (!html) return null;
+      if (api.post) html = api.post(html);
+      if (api.post) cache.set(p, html); if (cache.size > 150) cache.delete(cache.keys().next().value);
+      return html;
+    },
+  };
+  function hasGuide(p) {
+    const m = /^\/(ru|en)\/qanday\//.exec(p);
+    if (!m) return false;
+    buildGuides(m[1]);
+    return guidePages.has(p);
+  }
+  function matchRes(p) {
+    const m = /^(?:\/(ru|en))?\/r\/([a-z0-9-]+)\/$/.exec(p);
+    return m && RES.has(m[2]) ? { lang: m[1] || 'uz', slug: m[2] } : null;
+  }
 
   // Bosh sahifa uchun ko'rinadigan kategoriya havolalari (index.html dagi <!--SEO_CATEGORIES--> o'rniga)
-  const homeBlock = `<style>
+  const homeBlock = lang => `<style>
 .seo-cats{padding:40px 16px 96px;font-size:13px;color:#64748b}
 .seo-cats h2{font-size:15px;font-weight:900;color:#334155;margin:0 0 10px}
 .seo-cats ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
@@ -262,25 +458,32 @@ ${cats.map(c => `<h2><i class="fa-solid ${c.icon}" style="color:var(--brand);fon
 .dark .seo-cats{color:#94a3b8}.dark .seo-cats h2{color:#e2e8f0}.dark .seo-cats a{border-color:#334155}
 </style>
 <section class="seo-cats" aria-labelledby="seoCatsTitle">
-${tasks.published.length ? `<h2>Qanday qilinadi?</h2>
-<ul style="margin-bottom:24px">${tasks.published.map(t => `<li><a href="/qanday/${t.slug}/">${esc(t.meta.title)}</a></li>`).join('')}<li><a href="/qanday/">Barcha qo'llanmalar →</a></li></ul>` : ''}
-<h2 id="seoCatsTitle">Kategoriyalar bo'yicha resurslar</h2>
-<ul>${cats.map(c => `<li><a href="/kategoriya/${c.slug}/">${esc(c.name)} (${c.items.length})</a></li>`).join('')}</ul>
+${TASKS[lang].published.length ? `<h2>${esc(I.UI[lang].guides)}</h2>
+<ul style="margin-bottom:24px">${TASKS[lang].published.map(t => `<li><a href="${P(lang, `/qanday/${t.slug}/`)}">${esc(t.meta.title)}</a></li>`).join('')}<li><a href="${P(lang, '/qanday/')}">${esc(I.UI[lang].allGuides)} →</a></li></ul>` : ''}
+<h2 id="seoCatsTitle">${esc(I.UI[lang].allCats)}</h2>
+<ul>${cats.map(c => `<li><a href="${P(lang, `/kategoriya/${c.slug}/`)}">${esc(I.catName(c.id, c.name, lang))} (${c.items.length})</a></li>`).join('')}</ul>
 </section>`;
 
   const today = new Date().toISOString().slice(0, 10);
-  const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>${SITE}/</loc><lastmod>${today}</lastmod><changefreq>daily</changefreq><priority>1.0</priority></url>
-  <url><loc>${SITE}/kategoriya/</loc><lastmod>${today}</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
-${cats.map(c => `  <url><loc>${SITE}/kategoriya/${c.slug}/</loc><lastmod>${today}</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>`).join('\n')}
-${tasks.published.length ? `  <url><loc>${SITE}/qanday/</loc><lastmod>${today}</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>\n  <url><loc>${SITE}/qanday/kalkulyator/</loc><lastmod>${today}</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>\n` : ''}${tasks.published.map(t => `  <url><loc>${SITE}/qanday/${t.slug}/</loc><lastmod>${/^\d{4}-\d{2}-\d{2}$/.test(t.meta.checked || '') ? t.meta.checked : today}</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>`).join('\n')}
-</urlset>
-`;
+  const url = (loc, freq, pr, mod = today) => `  <url><loc>${SITE}${loc}</loc><lastmod>${mod}</lastmod><changefreq>${freq}</changefreq><priority>${pr}</priority></url>`;
+  const sm = [];
+  for (const lang of I.LANGS) {
+    sm.push(url(P(lang, '/'), 'daily', lang === 'uz' ? '1.0' : '0.9'));
+    sm.push(url(P(lang, '/kategoriya/'), 'weekly', '0.9'));
+    cats.forEach(c => sm.push(url(P(lang, `/kategoriya/${c.slug}/`), 'weekly', '0.8')));
+  }
+  for (const lang of I.LANGS) if (TASKS[lang].published.length) {
+    sm.push(url(P(lang, '/qanday/'), 'weekly', '0.9'), url(P(lang, '/qanday/kalkulyator/'), 'monthly', '0.7'));
+    TASKS[lang].published.forEach(t => sm.push(url(P(lang, `/qanday/${t.slug}/`), 'monthly', '0.9', /^\d{4}-\d{2}-\d{2}$/.test(t.meta.checked || '') ? t.meta.checked : today)));
+  }
+  for (const lang of I.LANGS) for (const [s, r] of RES) if (I.hasDesc(r.i.d, lang)) sm.push(url(P(lang, `/r/${s}/`), 'monthly', '0.6'));
+  const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sm.join('\n')}\n</urlset>\n`;
 
-  return { pages, sitemap, homeBlock, guidesJson: tasks.json, guidesJsonAll: tasks.jsonAll,
-    cats, guideTasks: tasks.published.concat(tasks.drafts),
-    stats: { categories: cats.length, resources: total, tasks: tasks.published.length, drafts: tasks.drafts.length } };
+  return Object.assign(api, { pages, sitemap, homeBlocks: Object.fromEntries(I.LANGS.map(l => [l, homeBlock(l)])),
+    homeBlock: homeBlock('uz'), guidesJson: tasks.json, guidesJsonAll: tasks.jsonAll,
+    guidesJsonL: Object.fromEntries(I.LANGS.map(l => [l, TASKS[l].json])),
+    cats, guideTasks: tasks.published.concat(tasks.drafts), guideTasksL: Object.fromEntries(I.LANGS.map(l => [l, TASKS[l].published.concat(TASKS[l].drafts)])), resSlug: i => slugOf.get(i),
+    stats: { categories: cats.length, resources: total, resourcePages: RES.size, tasks: tasks.published.length, drafts: tasks.drafts.length } });
 }
 
 module.exports = { build };

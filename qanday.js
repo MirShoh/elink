@@ -65,10 +65,10 @@ function extractStructured(body) {
   let section = '', q = null;
   for (const t of tokens) {
     if (t.type === 'heading' && t.depth === 2) { section = t.text.toLowerCase(); q = null; continue; }
-    if (section.startsWith('qadamma-qadam') && t.type === 'list' && t.ordered) {
+    if (/^(qadamma-qadam|пошагово|step by step)/.test(section) && t.type === 'list' && t.ordered) {
       t.items.forEach(it => steps.push(textOf(marked.parseInline(it.text.split('\n')[0]))));
     }
-    if (section.startsWith('tez-tez')) {
+    if (/^(tez-tez|частые вопросы|faq)/.test(section)) {
       if (t.type === 'heading' && t.depth === 3) { q = { q: textOf(marked.parseInline(t.text)), a: '' }; faq.push(q); }
       else if (q && t.raw.trim()) q.a += (q.a ? ' ' : '') + textOf(marked.parse(t.raw));
     }
@@ -96,8 +96,8 @@ function extractLists(body) {
     if (t.type === 'heading' && t.depth === 2) { section = t.text.toLowerCase().replace(/[ʻʼ‘’`]/g, "'"); continue; }
     if (t.type !== 'list') continue;
     const items = t.items.map(it => textOf(marked.parseInline(it.text.split('\n')[0])));
-    if (/^kerakli/.test(section) && !need.length) need.push(...items);
-    if (/^qadamma-qadam/.test(section) && !steps.length) steps.push(...items);
+    if (/^(kerakli|что понадобится|what you need)/.test(section) && !need.length) need.push(...items);
+    if (/^(qadamma-qadam|пошагово|step by step)/.test(section) && !steps.length) steps.push(...items);
   }
   return { need, steps };
 }
@@ -106,12 +106,24 @@ function extractLists(body) {
 const CALC_FOR = { 'ish-stajini-tekshirish': 'staj', 'pensiyaga-chiqish': 'staj', 'kredit-tarixini-tekshirish': 'kredit' };
 const CALC_NAMES = { bhm: "BHM → so'm kalkulyatori", staj: 'Ish stajini hisoblash', kredit: "Kredit bo'yicha oylik to'lov" };
 
-function build({ staticDir, site, esc, layout, catalogByName, catLinks, favicon }) {
-  const dir = path.join(staticDir, 'qanday');
+// lang: 'uz' (qanday/*.md) yoki 'ru' / 'en' (qanday/ru/*.md, qanday/en/*.md — o'sha nomli tarjimalar).
+// Ruscha/inglizcha sahifalar o'sha shablondan quriladi, interfeys matnlari i18n/guides-ui.json bo'yicha almashtiriladi.
+function build({ staticDir, site, esc, layout: layoutUz, catalogByName, catLinks, favicon, lang = 'uz' }) {
+  const I = require('./i18n');
+  const PFX = I.PREFIX[lang];
+  const L = html => I.localizeGuide(html, lang, staticDir);
+  const layout = o => {
+    const p = String(o.canonical || '').replace(site, '');
+    const alt = Object.fromEntries(I.LANGS.map(l => [l, I.PREFIX[l] + p]));
+    const jsonld = lang === 'uz' ? o.jsonld : JSON.parse(L(JSON.stringify(o.jsonld)));
+    return layoutUz(Object.assign({}, o, { lang, alt, title: L(o.title), description: L(o.description), body: L(o.body), crumbs: L(o.crumbs),
+      canonical: lang === 'uz' ? o.canonical : site + PFX + p, jsonld }));
+  };
+  const dir = path.join(staticDir, 'qanday', lang === 'uz' ? '' : lang);
   if (!fs.existsSync(dir)) return { pages: new Map(), published: [], drafts: [], json: '[]', jsonAll: '[]' };
 
   const tasks = fs.readdirSync(dir)
-    .filter(f => f.endsWith('.md') && !f.startsWith('_'))
+    .filter(f => f.endsWith('.md') && !f.startsWith('_') && (lang === 'uz' || fs.existsSync(path.join(staticDir, 'qanday', f))))
     .map(f => {
       const { meta, body } = parseFrontmatter(fs.readFileSync(path.join(dir, f), 'utf8'));
       return { slug: f.replace(/\.md$/, ''), meta, body };
@@ -133,16 +145,18 @@ function build({ staticDir, site, esc, layout, catalogByName, catLinks, favicon 
 
   // Bo'lim turini sarlavhasidan aniqlaymiz → har biriga mos ko'rinish va belgi
   const KINDS = [
-    [/^qadamma-qadam/, 'steps', 'fa-list-ol'], [/^kerakli/, 'need', 'fa-clipboard-check'], [/^ko'p uchraydigan xatolar|^xatolar/, 'warns', 'fa-triangle-exclamation'],
-    [/^tez-tez|^savol/, 'faq', 'fa-circle-question'], [/^kimga kerak/, 'prose', 'fa-user-check'], [/^narx/, 'prose', 'fa-coins'], [/^amal qilish/, 'prose', 'fa-calendar-days'],
-    [/^akkaunt|^tasdiq/, 'prose', 'fa-shield-halved'],
+    [/^qadamma-qadam|^пошагово|^step by step/, 'steps', 'fa-list-ol'], [/^kerakli|^что понадобится|^what you need/, 'need', 'fa-clipboard-check'],
+    [/^ko'p uchraydigan xatolar|^xatolar|^частые ошибки|^common mistakes/, 'warns', 'fa-triangle-exclamation'],
+    [/^tez-tez|^savol|^частые вопросы|^faq/, 'faq', 'fa-circle-question'], [/^kimga kerak|^кому нужно|^who needs/, 'prose', 'fa-user-check'],
+    [/^narx|^стоимость|^цена|^price|^cost/, 'prose', 'fa-coins'], [/^amal qilish|^срок действия|^validity/, 'prose', 'fa-calendar-days'],
+    [/^akkaunt|^tasdiq|^подтвержд|^verif/, 'prose', 'fa-shield-halved'],
   ];
   const kindOf = title => {
     const t = title.toLowerCase().replace(/[ʻʼ‘’`]/g, "'");
     for (const [re, kind, icon] of KINDS) if (re.test(t)) return { kind, icon };
     return { kind: 'prose', icon: 'fa-file-lines' };
   };
-  const idOf = title => title.toLowerCase().replace(/[ʻʼ‘’'`]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'bolim';
+  const idOf = title => norm(title).replace(/ /g, '-') || 'bolim';   // kirill sarlavhalar ham lotin manzilga
   const parse = tokens => { const t = tokens.slice(); t.links = {}; return marked.parser(t); };
 
   function renderSections(md, slug) {
@@ -376,20 +390,20 @@ ${related.length ? `<h2>O'xshash qo'llanmalar</h2><ul class="rel">${related.map(
     if (faq.length) graph.push({ '@type': 'FAQPage', mainEntity: faq.map(f => ({
       '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) });
 
-    pages.set(`/qanday/${t.slug}/`, layout({
+    pages.set(`${PFX}/qanday/${t.slug}/`, layout({
       title: `${m.title} — qadamma-qadam qo'llanma | eLink.uz`,
       description: m.description || m.short || m.title,
       canonical: url, body, robots: m.draft ? 'noindex, nofollow' : undefined, active: 'qanday', crumbs,
       jsonld: { '@context': 'https://schema.org', '@graph': graph },
     }));
-    if (lists.need.length || lists.steps.length) pages.set(`/qanday/${t.slug}/royxat/`, printSheet(t, url, lists, facts, priceSom));
+    if (lists.need.length || lists.steps.length) pages.set(`${PFX}/qanday/${t.slug}/royxat/`, L(printSheet(t, url, lists, facts, priceSom)));
   }
 
   const published = tasks.filter(t => !t.meta.draft);
   const drafts = tasks.filter(t => t.meta.draft);
 
   // ── Qidiruv: o'zbekcha apostroflar va kirill harflari bir xil ko'rinishga keltiriladi ("o'" = "o‘" = "оʻ")
-  const isFree = t => /bepul/i.test(t.meta.price || '');
+  const isFree = t => /bepul|бесплат|free/i.test(t.meta.price || '');
   const searchText = t => norm([t.meta.title, t.meta.short, t.meta.description, t.meta.cluster,
     ...(t.meta.keywords || []), ...(t.hosts || [])].join(' '));
 
@@ -549,14 +563,14 @@ ${list.length ? `<div class="g-empty card" id="gEmpty" hidden>
     jsonld: { '@context': 'https://schema.org', '@type': 'WebPage', name: 'Kalkulyatorlar', url: `${site}/qanday/kalkulyator/`, inLanguage: 'uz',
       isPartOf: { '@id': `${site}/#website` } },
   });
-  pages.set('/qanday/kalkulyator/', calcPage);
+  pages.set(`${PFX}/qanday/kalkulyator/`, calcPage);
 
-  pages.set('/qanday/', hub(published, false));
-  pages.set('/qanday/?qoralama', hub(tasks, true));
+  pages.set(`${PFX}/qanday/`, hub(published, false));
+  pages.set(`${PFX}/qanday/?qoralama`, hub(tasks, true));
 
   // Katalog ilovasi uchun qisqa ro'yxat (/qanday.json): menyu va resurs kartalaridagi "Qo'llanma" belgisi
   const indexOf = list => JSON.stringify(list.map(t => ({
-    slug: t.slug, title: t.meta.title, cluster: t.meta.cluster || '', duration: t.meta.duration || '',
+    slug: t.slug, title: t.meta.title, cluster: t.meta.cluster || '', duration: t.meta.duration || '', href: `${PFX}/qanday/${t.slug}/`,
     hosts: t.hosts, draft: !!t.meta.draft, checked: t.meta.checked || '',
   })));
 

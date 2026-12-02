@@ -13,8 +13,40 @@
   var BOTTOM_M = (script && script.dataset.bottomMobile != null && script.dataset.bottomMobile !== '') ? +script.dataset.bottomMobile : BOTTOM;
   var DRAFTS = /[?&]qoralama=1/.test(location.search);
   try { DRAFTS = DRAFTS || sessionStorage.getItem('elink_qoralama') === '1'; } catch (e) {}
-  var KEY = 'elink_yordam_chat';
-  var QUICK = ['Pasport olish', 'Elektron imzo (ERI)', 'Soliq to\'lash', 'Kommunal to\'lov', 'Ingliz tili o\'rganish', 'Rasm chizadigan AI'];
+  // Til: sahifaning <html lang> qiymati (uz / ru / en). Javoblar ham shu tilda keladi (/api/yordam?lang=..)
+  var LANG = /^(ru|en)/.test(document.documentElement.lang || '') ? document.documentElement.lang.slice(0, 2) : 'uz';
+  var PFX = LANG === 'uz' ? '' : '/' + LANG;
+  var TR = {
+    ru: { 'Yordamchi': 'Помощник', 'eLink yordamchini ochish': 'Открыть помощника eLink', 'eLink yordamchi': 'Помощник eLink',
+      'Nima qilmoqchisiz? Kerakli qo\'llanma va saytni topaman': 'Что нужно сделать? Найду инструкцию и нужный сайт',
+      'Suhbatni tozalash': 'Очистить чат', 'Yopish': 'Закрыть', 'Masalan: zagranpasport qanday olinadi?': 'Например: как получить загранпаспорт?',
+      'Savolingiz': 'Ваш вопрос', 'Yuborish': 'Отправить', 'Javoblar eLink qo\'llanmalari va katalogidan olinadi': 'Ответы берутся из инструкций и каталога eLink',
+      'Salom! 👋 Men eLink yordamchisiman. Qaysi ishni bajarmoqchi yoki qanday sayt kerakligini yozing — mos qo\'llanma va saytlarni topib beraman.': 'Здравствуйте! 👋 Я помощник eLink. Напишите, что нужно сделать или какой сайт ищете — подберу инструкции и сайты.',
+      'Batafsil': 'Подробнее', 'Batafsil: ': 'Подробнее: ', 'Foydali bo\'lishi mumkin': 'Может пригодиться',
+      'Afsuski, bu bo\'yicha hozircha hech narsa topa olmadim. 🙁 Savolingizni qayd qildim — shunday qo\'llanmalarni navbatda qo\'shamiz.': 'К сожалению, пока ничего не нашёл. 🙁 Я сохранил вопрос — добавим такую инструкцию в очередь.',
+      'Boshqa so\'z bilan yozib ko\'ring yoki katalogdan qidiring:': 'Попробуйте другими словами или поищите в каталоге:',
+      'Katalogda qidirish': 'Искать в каталоге', 'Barcha qo\'llanmalar': 'Все инструкции',
+      'Mana bu bo\'yicha qadamma-qadam qo\'llanma bor:': 'Вот пошаговая инструкция:', 'Mana topganlarim:': 'Вот что я нашёл:',
+      'Kerakli saytlar': 'Нужные сайты', 'Mos saytlar': 'Подходящие сайты', 'Bo\'limlar': 'Разделы', 'Qidirilmoqda': 'Ищу' },
+    en: { 'Yordamchi': 'Assistant', 'eLink yordamchini ochish': 'Open the eLink assistant', 'eLink yordamchi': 'eLink assistant',
+      'Nima qilmoqchisiz? Kerakli qo\'llanma va saytni topaman': 'What do you need to do? I will find the guide and the site',
+      'Suhbatni tozalash': 'Clear chat', 'Yopish': 'Close', 'Masalan: zagranpasport qanday olinadi?': 'e.g. how do I get a passport?',
+      'Savolingiz': 'Your question', 'Yuborish': 'Send', 'Javoblar eLink qo\'llanmalari va katalogidan olinadi': 'Answers come from eLink guides and catalog',
+      'Salom! 👋 Men eLink yordamchisiman. Qaysi ishni bajarmoqchi yoki qanday sayt kerakligini yozing — mos qo\'llanma va saytlarni topib beraman.': 'Hi! 👋 I am the eLink assistant. Tell me what you need to do or which site you are looking for — I will find guides and sites.',
+      'Batafsil': 'Details', 'Batafsil: ': 'More: ', 'Foydali bo\'lishi mumkin': 'You may also need',
+      'Afsuski, bu bo\'yicha hozircha hech narsa topa olmadim. 🙁 Savolingizni qayd qildim — shunday qo\'llanmalarni navbatda qo\'shamiz.': 'Sorry, I could not find anything yet. 🙁 I saved your question — we will add a guide for it.',
+      'Boshqa so\'z bilan yozib ko\'ring yoki katalogdan qidiring:': 'Try other words or search the catalog:',
+      'Katalogda qidirish': 'Search the catalog', 'Barcha qo\'llanmalar': 'All guides',
+      'Mana bu bo\'yicha qadamma-qadam qo\'llanma bor:': 'Here is a step-by-step guide:', 'Mana topganlarim:': 'Here is what I found:',
+      'Kerakli saytlar': 'Useful sites', 'Mos saytlar': 'Matching sites', 'Bo\'limlar': 'Sections', 'Qidirilmoqda': 'Searching' }
+  };
+  function t(x) { return (TR[LANG] && TR[LANG][x]) || x; }
+  var KEY = 'elink_yordam_chat' + (LANG === 'uz' ? '' : '_' + LANG);
+  var QUICK = {
+    uz: ['Pasport olish', 'Elektron imzo (ERI)', 'Soliq to\'lash', 'Kommunal to\'lov', 'Ingliz tili o\'rganish', 'Rasm chizadigan AI'],
+    ru: ['Получить паспорт', 'Электронная подпись (ЭЦП)', 'Оплатить налог', 'Коммунальные платежи', 'Учить английский', 'AI для изображений'],
+    en: ['Get a passport', 'E-signature (ERI)', 'Pay taxes', 'Utility bills', 'Learn English', 'AI image tools']
+  }[LANG];
 
   var css = '' +
     '.ey-launch{position:fixed;right:20px;bottom:' + BOTTOM + 'px;z-index:950;display:flex;align-items:center;gap:9px;border:0;cursor:pointer;' +
@@ -71,7 +103,7 @@
   }
   function safeUrl(u) { return /^https?:\/\//i.test(u || '') ? u : '#'; }
   function favicon(h) { return 'https://www.google.com/s2/favicons?domain=' + encodeURIComponent(h) + '&sz=64'; }
-  function guideHref(slug) { return '/qanday/' + encodeURIComponent(slug) + '/'; }
+  function guideHref(slug) { return PFX + '/qanday/' + encodeURIComponent(slug) + '/'; }
 
   var style = document.createElement('style');
   style.textContent = css;
@@ -80,8 +112,8 @@
   var launch = document.createElement('button');
   launch.type = 'button';
   launch.className = 'ey-launch';
-  launch.setAttribute('aria-label', 'eLink yordamchini ochish');
-  launch.innerHTML = '<i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i><span>Yordamchi</span>';
+  launch.setAttribute('aria-label', t('eLink yordamchini ochish'));
+  launch.innerHTML = '<i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i><span>' + t('Yordamchi') + '</span>';
   document.body.appendChild(launch);
 
   var panel, log, input, history = [];
@@ -92,16 +124,16 @@
     panel = document.createElement('section');
     panel.className = 'ey-panel';
     panel.setAttribute('role', 'dialog');
-    panel.setAttribute('aria-label', 'eLink yordamchi');
+    panel.setAttribute('aria-label', t('eLink yordamchi'));
     panel.innerHTML =
       '<div class="ey-head"><span class="ey-av" aria-hidden="true"><i class="fa-solid fa-wand-magic-sparkles"></i></span>' +
-      '<div><b>eLink yordamchi</b><small>Nima qilmoqchisiz? Kerakli qo\'llanma va saytni topaman</small></div>' +
-      '<button type="button" class="ey-clear" aria-label="Suhbatni tozalash" title="Suhbatni tozalash"><i class="fa-solid fa-rotate-left" aria-hidden="true"></i></button>' +
-      '<button type="button" class="ey-x" aria-label="Yopish"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button></div>' +
+      '<div><b>' + t('eLink yordamchi') + '</b><small>' + t('Nima qilmoqchisiz? Kerakli qo\'llanma va saytni topaman') + '</small></div>' +
+      '<button type="button" class="ey-clear" aria-label="' + t('Suhbatni tozalash') + '" title="' + t('Suhbatni tozalash') + '"><i class="fa-solid fa-rotate-left" aria-hidden="true"></i></button>' +
+      '<button type="button" class="ey-x" aria-label="' + t('Yopish') + '"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button></div>' +
       '<div class="ey-log" aria-live="polite"></div>' +
-      '<form class="ey-form"><input type="text" maxlength="200" placeholder="Masalan: zagranpasport qanday olinadi?" aria-label="Savolingiz" autocomplete="off" enterkeyhint="send">' +
-      '<button class="ey-send" type="submit" aria-label="Yuborish"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i></button></form>' +
-      '<div class="ey-note">Javoblar eLink qo\'llanmalari va katalogidan olinadi</div>';
+      '<form class="ey-form"><input type="text" maxlength="200" placeholder="' + t('Masalan: zagranpasport qanday olinadi?') + '" aria-label="' + t('Savolingiz') + '" autocomplete="off" enterkeyhint="send">' +
+      '<button class="ey-send" type="submit" aria-label="' + t('Yuborish') + '"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i></button></form>' +
+      '<div class="ey-note">' + t('Javoblar eLink qo\'llanmalari va katalogidan olinadi') + '</div>';
     document.body.appendChild(panel);
     log = panel.querySelector('.ey-log');
     input = panel.querySelector('input');
@@ -117,7 +149,7 @@
   }
 
   function greeting() {
-    return '<p>Salom! 👋 Men eLink yordamchisiman. Qaysi ishni bajarmoqchi yoki qanday sayt kerakligini yozing — mos qo\'llanma va saytlarni topib beraman.</p>' +
+    return '<p>' + t('Salom! 👋 Men eLink yordamchisiman. Qaysi ishni bajarmoqchi yoki qanday sayt kerakligini yozing — mos qo\'llanma va saytlarni topib beraman.') + '</p>' +
       '<div class="ey-chips">' + QUICK.map(function (q) {
         return '<button type="button" class="ey-chip" data-ask="' + esc(q) + '"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>' + esc(q) + '</button>';
       }).join('') + '</div>';
@@ -127,7 +159,7 @@
   function quickHtml(a) {
     return '<div class="ey-ans"><b><i class="fa-solid fa-lightbulb" aria-hidden="true"></i> ' + esc(a.q) + '</b><p>' + esc(a.a) + '</p>' +
       (a.link ? '<a href="' + esc(/^\//.test(a.link) || /^https?:\/\//.test(a.link) ? a.link : '#') + '"' + (/^https?:/.test(a.link) ? ' target="_blank" rel="noopener"' : '') + '>' +
-        (a.title ? 'Batafsil: ' + esc(a.title) : 'Batafsil') + ' <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>' : '') + '</div>';
+        (a.title ? t('Batafsil: ') + esc(a.title) : t('Batafsil')) + ' <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>' : '') + '</div>';
   }
 
   function answerHtml(q, r) {
@@ -136,16 +168,16 @@
       var rest = '';
       // Javob qo'llanmadan olingan bo'lsa, o'sha qo'llanma kartasini qayta ko'rsatmaymiz
       g = g.filter(function (x) { return a[0].link !== guideHref(x.slug); });
-      if (g.length || s.length) rest = answerHtml(q, { guides: g, resources: s.slice(0, 3), categories: [] }).replace(/^<p>[^<]*<\/p>/, '<div class="ey-sec">Foydali bo\'lishi mumkin</div>');
+      if (g.length || s.length) rest = answerHtml(q, { guides: g, resources: s.slice(0, 3), categories: [] }).replace(/^<p>[^<]*<\/p>/, '<div class="ey-sec">' + t('Foydali bo\'lishi mumkin') + '</div>');
       return quickHtml(a[0]) + rest;
     }
     if (!g.length && !c.length && !s.length) {
-      return '<p>Afsuski, bu bo\'yicha hozircha hech narsa topa olmadim. 🙁 Savolingizni qayd qildim — shunday qo\'llanmalarni navbatda qo\'shamiz.</p>' +
-        '<p>Boshqa so\'z bilan yozib ko\'ring yoki katalogdan qidiring:</p>' +
-        '<div class="ey-chips"><a class="ey-chip" href="/?q=' + encodeURIComponent(q) + '"><i class="fa-solid fa-grip" aria-hidden="true"></i>Katalogda qidirish</a>' +
-        '<a class="ey-chip" href="/qanday/"><i class="fa-solid fa-book-open" aria-hidden="true"></i>Barcha qo\'llanmalar</a></div>';
+      return '<p>' + t('Afsuski, bu bo\'yicha hozircha hech narsa topa olmadim. 🙁 Savolingizni qayd qildim — shunday qo\'llanmalarni navbatda qo\'shamiz.') + '</p>' +
+        '<p>' + t('Boshqa so\'z bilan yozib ko\'ring yoki katalogdan qidiring:') + '</p>' +
+        '<div class="ey-chips"><a class="ey-chip" href="' + PFX + '/?q=' + encodeURIComponent(q) + '"><i class="fa-solid fa-grip" aria-hidden="true"></i>' + t('Katalogda qidirish') + '</a>' +
+        '<a class="ey-chip" href="' + PFX + '/qanday/"><i class="fa-solid fa-book-open" aria-hidden="true"></i>' + t('Barcha qo\'llanmalar') + '</a></div>';
     }
-    var h = '<p>' + (g.length ? 'Mana bu bo\'yicha qadamma-qadam qo\'llanma bor:' : 'Mana topganlarim:') + '</p>';
+    var h = '<p>' + (g.length ? t('Mana bu bo\'yicha qadamma-qadam qo\'llanma bor:') : t('Mana topganlarim:')) + '</p>';
     if (g.length) {
       h += g.map(function (x) {
         return '<a class="ey-card" href="' + guideHref(x.slug) + '"><span class="ic" aria-hidden="true"><i class="fa-solid fa-book-open"></i></span>' +
@@ -154,14 +186,14 @@
       }).join('');
     }
     if (s.length) {
-      h += '<div class="ey-sec">' + (g.length ? 'Kerakli saytlar' : 'Mos saytlar') + '</div>' + s.map(function (x) {
+      h += '<div class="ey-sec">' + (g.length ? t('Kerakli saytlar') : t('Mos saytlar')) + '</div>' + s.map(function (x) {
         return '<a class="ey-card" href="' + esc(safeUrl(x.u)) + '" target="_blank" rel="noopener"><img src="' + favicon(x.host) + '" alt="" loading="lazy">' +
           '<span><b>' + esc(x.n) + '</b><small>' + esc(x.d || x.host) + '</small></span><i class="fa-solid fa-arrow-up-right-from-square ar" aria-hidden="true"></i></a>';
       }).join('');
     }
     if (c.length) {
-      h += '<div class="ey-sec">Bo\'limlar</div><div class="ey-chips">' + c.map(function (x) {
-        return '<a class="ey-chip" href="/kategoriya/' + encodeURIComponent(x.slug) + '/"><i class="fa-solid ' + esc(x.icon || 'fa-folder') + '" aria-hidden="true"></i>' +
+      h += '<div class="ey-sec">' + t('Bo\'limlar') + '</div><div class="ey-chips">' + c.map(function (x) {
+        return '<a class="ey-chip" href="' + PFX + '/kategoriya/' + encodeURIComponent(x.slug) + '/"><i class="fa-solid ' + esc(x.icon || 'fa-folder') + '" aria-hidden="true"></i>' +
           esc(x.name) + ' · ' + (+x.count || 0) + '</a>';
       }).join('') + '</div>';
     }
@@ -187,11 +219,11 @@
     render();
     var typing = document.createElement('div');
     typing.className = 'ey-msg ey-bot';
-    typing.innerHTML = '<span class="ey-typing" aria-label="Qidirilmoqda"><span></span><span></span><span></span></span>';
+    typing.innerHTML = '<span class="ey-typing" aria-label="' + t('Qidirilmoqda') + '"><span></span><span></span><span></span></span>';
     log.appendChild(typing);
     log.scrollTop = log.scrollHeight;
     var t0 = Date.now();
-    fetch('/api/yordam?q=' + encodeURIComponent(q) + (DRAFTS ? '&qoralama=1' : ''))
+    fetch('/api/yordam?q=' + encodeURIComponent(q) + (DRAFTS ? '&qoralama=1' : '') + (LANG === 'uz' ? '' : '&lang=' + LANG))
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
       .catch(function () { return { guides: [], resources: [], categories: [], error: true }; })
       .then(function (r) {

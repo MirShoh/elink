@@ -25,6 +25,9 @@ const CONFIG = {
 // Avval ikki marta qurilardi — Lixev Free tarifida xotira yetmay jarayon "Killed" bo'lardi.
 let SEO = null;
 let INDEX_HTML = null;   // bosh sahifa, kategoriya havolalari qo'yilgan holda
+let INDEX_LANG = {};     // /ru/ va /en/ — katalog ilovasi shu tilda (i18n.js tarjimoni bilan)
+let I18N_JS = {};        // { ru: { body, hash }, en: ... } — /i18n-ru.js
+const I18N = require('./i18n');
 
 // ─── Tez yuklanish (assets.js): katalog, JS va CSS xotirada kichraytirilgan, brotli bilan siqilgan ───
 const ASSETS = require('./assets');
@@ -32,6 +35,7 @@ const ASSETS = require('./assets');
 // ─── eLink yordamchi (assistant.js): qo'llanmalar va katalog bo'yicha qidiruv, AI'siz ───
 const ASSIST = require('./assistant');
 let ASSIST_INDEX = null;
+let ASSIST_L = {};   // ruscha / inglizcha yordamchi indekslari
 // Sahifalar bir marta siqiladi va xotirada saqlanadi (har so'rovda qayta siqilmaydi)
 const _htmlZ = new Map();   // matn → { br, gz }
 function sendHtml(req, res, status, body, cache) {
@@ -432,7 +436,7 @@ function sendCompressed(req, res, data, headers) {
 }
 
 // ─── Handler: statik fayllar ──────────────────────────────────
-const PRIVATE_FILES = new Set(['server.js', 'seo.js', 'seo-shell.js', 'qanday.js', 'qanday-check.js', 'assistant.js', 'qr.js', 'assets.js', 'package.json',
+const PRIVATE_FILES = new Set(['server.js', 'seo.js', 'seo-shell.js', 'i18n.js', 'qanday.js', 'qanday-check.js', 'assistant.js', 'qr.js', 'assets.js', 'package.json',
   'package-lock.json', 'ecosystem.config.js', 'tailwind.config.js', 'input.css', '.env', '.gitignore']);
 
 // GET /api/yordam?q=...  — yordamchi uchun mos qo'llanmalar, kategoriyalar va resurslar
@@ -448,7 +452,16 @@ function handleYordam(req, res) {
   const params = new url.URL(req.url, 'http://x').searchParams;
   const q = String(params.get('q') || '').slice(0, 200).trim();
   if (!ASSIST_INDEX || !q) { res.writeHead(200, headers); res.end(JSON.stringify({ guides: [], resources: [], categories: [] })); return; }
-  const result = ASSIST.search(ASSIST_INDEX, q, { drafts: params.get('qoralama') === '1' });
+  const lang = /^(ru|en)$/.test(params.get('lang') || '') ? params.get('lang') : null;
+  // Ruscha/inglizcha indeks birinchi savolda quriladi (xotira tejaladi — ko'p tashrif o'zbekcha)
+  if (lang && !ASSIST_L[lang] && SEO) {
+    try {
+      const cats = SEO.cats.map(c => Object.assign({}, c, { name: I18N.catName(c.id, c.name, lang), intro: I18N.catIntro(c.id, c.intro, lang),
+        items: c.items.map(i => Object.assign({}, i, { d: I18N.desc(i.d, lang) })) }));
+      ASSIST_L[lang] = ASSIST.buildIndex({ cats, tasks: SEO.guideTasksL[lang], staticDir: CONFIG.STATIC_DIR, lang, prefix: '/' + lang });
+    } catch (e) { console.error('[yordam] ' + lang + ' indeksi yaratilmadi:', e.message); }
+  }
+  const result = ASSIST.search((lang && ASSIST_L[lang]) || ASSIST_INDEX, q, { drafts: params.get('qoralama') === '1' });
   res.writeHead(200, headers);
   res.end(JSON.stringify(result));
   // Javobi topilmagan savollar admin panelga (shikoyatlar ro'yxatiga) — yangi qo'llanma mavzulari uchun
@@ -482,7 +495,7 @@ function handleStatic(req, res) {
   }
   // Server kodi, sozlamalar va manba fayllari brauzerga berilmaydi
   if (PRIVATE_FILES.has(path.basename(filePath).toLowerCase()) || /\.(md|conf|lock|log)$/i.test(filePath) ||
-      /^\/(node_modules|qanday)\//i.test(filePath)) {
+      /^\/(node_modules|qanday|i18n|tools|tekshiruv)\//i.test(filePath)) {
     return sendNotFound(req, res);
   }
 
@@ -596,24 +609,39 @@ const server = http.createServer(async (req, res) => {
       const all = /[?&]qoralama=1/.test(req.url);
       res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8',
         'Cache-Control': all ? 'no-cache' : 'public, max-age=300, stale-while-revalidate=86400' });
-      res.end(req.method === 'HEAD' ? undefined : (all ? SEO.guidesJsonAll : SEO.guidesJson)); return;
+      const gl = (/[?&]lang=(ru|en)(&|$)/.exec(req.url) || [])[1];
+      res.end(req.method === 'HEAD' ? undefined : (all ? SEO.guidesJsonAll : gl ? SEO.guidesJsonL[gl] : SEO.guidesJson)); return;
     }
     if (reqPath === '/sitemap.xml') {
       res.writeHead(200, { 'Content-Type': 'application/xml; charset=utf-8', 'Cache-Control': 'public, max-age=3600' });
       res.end(req.method === 'HEAD' ? undefined : SEO.sitemap); return;
     }
-    if (/^\/(kategoriya|qanday)(\/|$)/.test(reqPath)) {
+    // Katalog ilovasi ruscha / inglizcha
+    const lm = /^\/(ru|en)(\/?)$/.exec(reqPath);
+    if (lm && INDEX_LANG[lm[1]]) {
+      if (!lm[2]) { res.writeHead(301, { Location: '/' + lm[1] + '/' + (url.parse(req.url).search || '') }); res.end(); return; }
+      return sendHtml(req, res, 200, INDEX_LANG[lm[1]], 'public, no-cache');
+    }
+    const im = /^\/i18n-(ru|en)\.js$/.exec(reqPath);
+    if (im && I18N_JS[im[1]]) {
+      const versioned = /[?&]v=/.test(req.url);
+      return sendCompressed(req, res, I18N_JS[im[1]].body, { 'Content-Type': 'application/javascript; charset=utf-8',
+        'Cache-Control': versioned ? 'public, max-age=31536000, immutable' : 'public, max-age=300', 'X-Content-Type-Options': 'nosniff',
+        'ETag': '"i18n-' + I18N_JS[im[1]].hash + '"' });
+    }
+    if (/^(\/(ru|en))?\/(kategoriya|r|qanday)(\/|$)/.test(reqPath)) {
       const slashed = reqPath.endsWith('/') ? reqPath : reqPath + '/';
       // /qanday/?qoralama=1 — qoralamalar bilan ro'yxat (tekshiruv uchun, noindex)
       if (slashed === '/qanday/' && reqPath === slashed && /[?&]qoralama=1/.test(req.url) && SEO.pages.has('/qanday/?qoralama')) {
         return sendHtml(req, res, 200, SEO.pages.get('/qanday/?qoralama'), 'no-cache');
       }
-      if (SEO.pages.has(slashed)) {
+      if (SEO.has(slashed)) {
         if (slashed !== reqPath) {
           const qs = url.parse(req.url).search || '';
           res.writeHead(301, { Location: slashed + qs }); res.end(); return;
         }
-        return sendHtml(req, res, 200, SEO.pages.get(slashed));
+        const html = SEO.get(slashed);
+        if (html) return sendHtml(req, res, 200, html);
       }
       return sendNotFound(req, res);
     }
@@ -655,6 +683,30 @@ function fetchDeleted() {
   return Promise.race([req, timeout]).catch(e => { console.warn('[deleted] olinmadi:', e.message); return new Set(); });
 }
 
+// Bosh sahifaning ruscha / inglizcha nusxasi: til, sarlavha, canonical/hreflang, tarjimon skripti
+const HOME_META = {
+  ru: { title: 'eLink — каталог онлайн-ресурсов Узбекистана | elink.uz',
+    desc: 'eLink.uz — 3000+ онлайн-ресурсов в одном месте: госуслуги (my.gov.uz), банки и платежи, образование, AI-инструменты, узбекские стартапы и приложения. Находите быстро!' },
+  en: { title: 'eLink — catalog of online resources for Uzbekistan | elink.uz',
+    desc: 'eLink.uz — 3000+ online resources in one place: Uzbek government services (my.gov.uz), banks and payments, education, AI tools, local startups and apps. Find it fast!' },
+};
+function langIndex(raw, lang, homeBlock, hash) {
+  const m = HOME_META[lang], site = 'https://elink.uz', url = site + '/' + lang + '/';
+  const attr = s => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+  return raw.replace('<!--SEO_CATEGORIES-->', homeBlock)
+    .replace(/<html lang="uz" xml:lang="uz"/, `<html lang="${lang}" xml:lang="${lang}"`)
+    .replace(/<title>[^<]*<\/title>/, `<title>${attr(m.title)}</title>`)
+    .replace(/(<meta (?:name|property)="(?:description|og:description|twitter:description)" content=")[^"]*"/g, (_, a) => a + attr(m.desc) + '"')
+    .replace(/(<meta (?:property|name)="(?:og:title|twitter:title)" content=")[^"]*"/g, (_, a) => a + attr(m.title) + '"')
+    .replace(/(<link rel="canonical" href=")[^"]*"/, '$1' + url + '"')
+    .replace(/(<meta (?:property|name)="(?:og:url|twitter:url)" content=")[^"]*"/g, '$1' + url + '"')
+    .replace(/<meta property="og:locale" content="[^"]*">/, `<meta property="og:locale" content="${I18N.LOCALE[lang]}">`)
+    .replace(/<meta name="(?:language|content-language|DC\.language)" content="[^"]*">\n?/g, '')
+    .replace(/(src|href)="images\//g, '$1="/images/')
+    .split('data-lang="uz" class="on"').join('data-lang="uz"').split(`data-lang="${lang}"`).join(`data-lang="${lang}" class="on"`)
+    .replace(/(<script src="\/?data\.js[^"]*" defer><\/script>)/, `$1\n<script src="/i18n-${lang}.js?v=${hash}" defer></script>`);
+}
+
 // ─── Ishga tushish ───
 // 1) Darhol tinglaymiz — platforma tekshiruvi kutib qolmaydi; bu soniyalarda bosh sahifa diskdagi index.html dan beriladi.
 // 2) Fonda: o'chirilgan resurslar → sahifalar (bir marta) → yordamchi indeksi → siqilgan fayllar.
@@ -671,6 +723,12 @@ fetchDeleted()
       const raw = fs.readFileSync(path.join(CONFIG.STATIC_DIR, 'index.html'), 'utf8');
       INDEX_HTML = Buffer.from(raw.replace('<!--SEO_CATEGORIES-->', seo.homeBlock));
       SEO = seo;
+      I18N.loadSpa(CONFIG.STATIC_DIR);
+      for (const l of ['ru', 'en']) {
+        const body = Buffer.from(I18N.clientScript(l));
+        I18N_JS[l] = { body, hash: require('crypto').createHash('sha1').update(body).digest('hex').slice(0, 10) };
+        INDEX_LANG[l] = Buffer.from(langIndex(raw, l, seo.homeBlocks[l], I18N_JS[l].hash));
+      }
       console.log(`   SEO: ${SEO.stats.categories} kategoriya sahifasi, ${SEO.stats.resources} resurs, ` +
         `${SEO.stats.tasks} ta qo'llanma (+${SEO.stats.drafts} qoralama)` + (exclude.size ? `, o'chirilgan: ${exclude.size}` : ''));
     } catch (e) { console.error('[seo] sahifalar yaratilmadi:', e.message); }
@@ -681,9 +739,11 @@ fetchDeleted()
   })
   .then(() => {
     if (INDEX_HTML) INDEX_HTML = Buffer.from(ASSETS.rewriteHtml(INDEX_HTML.toString('utf8')));
+    for (const l of Object.keys(INDEX_LANG)) INDEX_LANG[l] = Buffer.from(ASSETS.rewriteHtml(INDEX_LANG[l].toString('utf8')));
     if (SEO) {
       const pre = ASSETS.prefetchTags();
-      for (const [k, html] of SEO.pages) SEO.pages.set(k, ASSETS.rewriteHtml(html).replace('</head>', pre + '</head>'));
+      SEO.post = html => ASSETS.rewriteHtml(html).replace('</head>', pre + '</head>');
+      for (const [k, html] of SEO.pages) SEO.pages.set(k, SEO.post(html));
     }
     const m = process.memoryUsage();
     console.log(`   Tayyor. Xotira: ${Math.round(m.rss / 1048576)} MB`);

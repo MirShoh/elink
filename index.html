@@ -2,6 +2,17 @@
 <html lang="uz" xml:lang="uz" prefix="og: https://ogp.me/ns#">
 <head>
 <meta charset="UTF-8">
+<script>(function(){try{var p=location.pathname,l=localStorage.getItem('elink_lang');
+// Til: avval tanlangani; tanlanmagan bo'lsa — O'zbekistonda o'zbekcha, MDH hududi yoki rus brauzeri — ruscha, boshqa joyda — inglizcha
+if(!l){var tz='',ls=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).toLowerCase()});
+  try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(x){}
+  if(/^Asia\/(Tashkent|Samarkand)$/.test(tz)||ls.some(function(x){return x.indexOf('uz')===0}))l='uz';
+  else if(/^ru|^kk|^ky|^tg|^be|^uk/.test(ls[0]||'')||/^(Europe\/(Moscow|Minsk|Kiev|Kyiv|Kaliningrad|Samara|Volgograd)|Asia\/(Almaty|Bishkek|Dushanbe|Ashgabat|Baku|Tbilisi|Yerevan|Yekaterinburg|Novosibirsk|Omsk|Krasnoyarsk|Irkutsk|Vladivostok|Qyzylorda|Aqtobe|Aqtau|Oral|Atyrau))$/.test(tz))l='ru';
+  else if(tz)l='en';}
+if((p==='/'||p==='/index.html')&&(l==='ru'||l==='en')&&!/[?&]lang=uz/.test(location.search)&&!/bot|crawl|spider|lighthouse/i.test(navigator.userAgent))location.replace('/'+l+'/'+location.search);}catch(e){}
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-lang]');if(!a)return;
+try{localStorage.setItem('elink_lang',a.getAttribute('data-lang'))}catch(x){}var q=location.search.replace(/([?&])lang=uz&?/,'$1').replace(/[?&]$/,'');
+a.setAttribute('href',a.getAttribute('href').split('?')[0]+q);},true);})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <!-- ═══════════════════ SEO — Primary ═══════════════════════ -->
@@ -22,6 +33,8 @@
 <!-- Canonical & hreflang -->
 <link rel="canonical" href="https://elink.uz/">
 <link rel="alternate" hreflang="uz" href="https://elink.uz/">
+<link rel="alternate" hreflang="ru" href="https://elink.uz/ru/">
+<link rel="alternate" hreflang="en" href="https://elink.uz/en/">
 <link rel="alternate" hreflang="x-default" href="https://elink.uz/">
 
 <!-- Geo targeting -->
@@ -438,6 +451,21 @@ window.addEventListener('load',function(){
 },{ once: true });
 </script>
 
+<style>
+.lang-sw{display:inline-flex;flex:none;border:1px solid #e2e8f0;border-radius:999px;background:#fff;padding:2px}
+.dark .lang-sw{background:#1e293b;border-color:#334155}
+.lang-sw a{font-size:11px;font-weight:800;color:#64748b;text-decoration:none;padding:5px 9px;border-radius:999px;letter-spacing:.03em;line-height:1}
+.lang-sw a:hover{color:#8b5cf6}.lang-sw a.on{color:#fff;background:linear-gradient(135deg,#8b5cf6,#d946ef)}
+.lang-sw-sm a{padding:5px 7px;font-size:10px}
+/* Intro tugagach — sahifaga kirish animatsiyasi */
+.el-enter #mainContent,.el-enter aside,.el-enter header{animation:elIn .9s cubic-bezier(.2,.7,.2,1) both}
+.el-enter aside{animation-delay:.08s}
+.el-rise{animation:elRise .7s cubic-bezier(.2,.7,.2,1) both}
+.el-glow{position:fixed;inset:0;z-index:90;pointer-events:none;background:radial-gradient(circle at 50% 45%,rgba(167,139,250,.55) 0,rgba(217,70,239,.25) 22%,rgba(14,165,233,.12) 42%,transparent 62%);animation:elGlow 1.6s ease-out both;mix-blend-mode:screen}
+@keyframes elIn{from{opacity:0;filter:blur(8px);transform:scale(.985) translateY(10px)}to{opacity:1;filter:none;transform:none}}
+@keyframes elRise{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes elGlow{0%{opacity:0;transform:scale(.4)}25%{opacity:1}100%{opacity:0;transform:scale(2.2)}}
+</style>
 </head>
 
 <body class="text-slate-800 dark:text-slate-200 antialiased overflow-hidden h-screen flex relative">
@@ -515,6 +543,7 @@ window.addEventListener('load',function(){
         </div>
       </div>
       <div class="flex gap-2 items-center">
+        <nav class="lang-sw lang-sw-sm" aria-label="Til / Язык / Language"><a href="/" hreflang="uz" data-lang="uz" class="on">UZ</a><a href="/ru/" hreflang="ru" data-lang="ru">RU</a><a href="/en/" hreflang="en" data-lang="en">EN</a></nav>
         <button id="themeBtnMob" aria-label="Tungi/Kunduzgi rejim" class="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-600 dark:text-slate-300 transition-colors">
           <i id="themeIcoMob" class="fa-solid fa-moon text-sm" aria-hidden="true"></i>
         </button>
@@ -567,6 +596,7 @@ window.addEventListener('load',function(){
           </div>
         </div>
         <div class="flex items-center gap-2 shrink-0">
+          <nav class="lang-sw " aria-label="Til / Язык / Language"><a href="/" hreflang="uz" data-lang="uz" class="on">UZ</a><a href="/ru/" hreflang="ru" data-lang="ru">RU</a><a href="/en/" hreflang="en" data-lang="en">EN</a></nav>
           <button id="themeBtnTop" aria-label="Tungi/Kunduzgi rejim" class="ew-theme-btn">
             <i id="themeIcoTop" class="fa-solid fa-moon text-sm" aria-hidden="true"></i>
             <span class="hidden sm:inline text-xs font-bold">Tungi rejim</span>

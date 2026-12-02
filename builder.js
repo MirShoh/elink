@@ -1115,7 +1115,8 @@ detectShareHash();
     ico.innerHTML=`<i class="fa-solid ${s.iconFA} text-white text-2xl"></i>`; anim(ico);
 
     const ttl=document.getElementById('obTitle');
-    ttl.innerHTML=s.title.replace('\n','<br>'); anim(ttl);
+    const T=window.elinkT||(x=>x);   // /ru/, /en/ sahifalarida tarjima (i18n.js)
+    ttl.innerHTML=T(s.title).replace('\n','<br>'); anim(ttl);
 
     const sub=document.getElementById('obSubtitle');
     sub.textContent=s.subtitle; anim(sub);
@@ -1151,8 +1152,21 @@ detectShareHash();
     const box=document.getElementById('onboardBox');
     box.style.transform='translateY(16px) scale(0.97)';
     box.style.opacity='0';
-    setTimeout(()=>{modal.classList.add('hidden');modal.classList.remove('flex');},300);
+    setTimeout(()=>{modal.classList.add('hidden');modal.classList.remove('flex');enterAtmosphere();},300);
   };
+
+  // Intro tugagach: sahifa yumshoq yorug'lik to'lqini bilan "ochiladi" — yangi muhitga kirgandek
+  function enterAtmosphere(){
+    if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const glow=document.createElement('div');
+    glow.className='el-glow';
+    document.body.appendChild(glow);
+    document.body.classList.add('el-enter');
+    const cards=[...document.querySelectorAll('#mainContent .card, #mainContent [data-card], #mainContent article')].slice(0,18);
+    cards.forEach((c,i)=>{c.style.animationDelay=(0.25+i*0.035)+'s';c.classList.add('el-rise');});
+    setTimeout(()=>{glow.remove();document.body.classList.remove('el-enter');
+      cards.forEach(c=>{c.classList.remove('el-rise');c.style.animationDelay='';});},1800);
+  }
 
   document.addEventListener('keydown',e=>{
     const modal=document.getElementById('onboardModal');

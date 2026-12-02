@@ -16,11 +16,20 @@ const STOP = new Set(('qanday qilib qilish qilaman qilsam qilsa kerak kerakmi uc
   + 'olaman olsam olmoqchiman ochaman ochsam ochish ochmoqchiman tolayman tolasam tolamoqchiman qidiryapman qidiraman qidirish topaman '
   + 'topsam topish bilmoqchiman bilsam istayman xohlayman '
   + 'kak gde chto dlya ili eto mne nado mozhno pomogite poluchit oformit sdelat nayti kupit oplatit hochu khochu kuda '
+  + 'uchit izuchit izuchat vyuchit nauchitsya skachat '
   + 'how what where to the a an for in of is get').split(' '));
 
 // So'z boshi (qo'shimchalarsiz): "pasportni" → "pasport", "soliqqa" → "soliq"
 const SUFFIX = /(larning|larini|lardan|larga|larda|ning|lari|imiz|ingiz|dagi|niki|lar|dan|ga|ka|qa|da|ni|ini|im|ing|si|i)$/;
-const stem = w => (w.length > 5 ? w.replace(SUFFIX, '') : w);
+// Ruscha qo'shimchalar (kirilldan lotinga o'girilgan ko'rinishda): "английского" → "angliysk", "налоги" → "nalog"
+const RU_SUFFIX = /(iyami|yami|ami|ogo|ego|omu|emu|iyu|uyu|yuyu|aya|yaya|iye|oye|iy|yy|oy|ey|ov|ev|am|yam|om|em|ax|yax|ix|ie|oe|ye|a|ya|o|e|i|u|yu)$/;
+const stem = w => {
+  if (w.length <= 5) return w;
+  const uz = w.replace(SUFFIX, '');
+  if (uz !== w) return uz;
+  const ru = w.replace(RU_SUFFIX, '');
+  return ru.length >= 4 ? ru : w;
+};
 
 function tokens(s) {
   return norm(s).split(' ').filter(w => w.length > 1 && !STOP.has(w)).map(stem).filter(w => w.length > 1);
@@ -76,16 +85,17 @@ function loadQuickFaq(staticDir) {
 const plain = s => String(s || '').replace(/\[\[([^\]|]+)(\|[^\]]+)?\]\]/g, '$1').replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
   .replace(/[*_`>#]/g, '').replace(/\s+/g, ' ').trim();
 
-function buildIndex({ cats, tasks, staticDir }) {
+// lang: 'uz' | 'ru' | 'en' — qo'llanmalar va katalog o'sha tilda; umumiy savollar fayli (_savollar.md) faqat o'zbekcha
+function buildIndex({ cats, tasks, staticDir, lang = 'uz', prefix = '' }) {
   // Tezkor javoblar: umumiy savollar fayli + har bir qo'llanmadagi "Tez-tez beriladigan savollar"
-  const answers = loadQuickFaq(staticDir).map(f => ({ q: f.q, a: plain(f.a), link: f.link, title: '',
+  const answers = (lang === 'uz' ? loadQuickFaq(staticDir) : []).map(f => ({ q: f.q, a: plain(f.a), link: f.link, title: '',
     doc: makeDoc([[f.q, 6], [f.keys, 5], [f.a, 1]]) }));
   let extract = null;
   try { extract = require('./qanday').extractStructured; } catch { extract = null; }
   if (extract) for (const t of tasks) {
     if (t.meta.draft) continue;
     for (const f of extract(t.body).faq) {
-      answers.push({ q: f.q, a: plain(f.a), link: `/qanday/${t.slug}/`, title: t.meta.title,
+      answers.push({ q: f.q, a: plain(f.a), link: `${prefix}/qanday/${t.slug}/`, title: t.meta.title,
         doc: makeDoc([[f.q, 6], [t.meta.title, 2], [(t.meta.keywords || []).join(' '), 2], [f.a, 1]]) });
     }
   }
@@ -97,7 +107,8 @@ function buildIndex({ cats, tasks, staticDir }) {
   const resources = [];
   for (const c of cats) for (const i of c.items) {
     resources.push({ n: i.n, u: i.u, d: i.d || '', cat: c.name, host: hostOf(i.u),
-      doc: makeDoc([[i.n, 5], [hostOf(i.u).replace(/\./g, ' '), 3], [c.name, 3], [i.d, 1.5], [(i.t || []).join(' '), 0.5]]) });
+      // Ruscha/inglizcha nomlar ko'pincha brend — asosiy ma'no tavsifda, shuning uchun uning og'irligi kattaroq
+      doc: makeDoc([[i.n, 5], [hostOf(i.u).replace(/\./g, ' '), 3], [c.name, 3], [i.d, lang === 'uz' ? 1.5 : 3.2], [(i.t || []).join(' '), 0.5]]) });
   }
   const categories = cats.map(c => ({ slug: c.slug, name: c.name, icon: c.icon, count: c.items.length,
     doc: makeDoc([[c.name, 5], [c.intro, 1]]) }));

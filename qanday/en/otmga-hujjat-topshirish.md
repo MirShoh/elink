@@ -1,0 +1,58 @@
+---
+title: Applying online to a university (my.uzbmb.uz)
+description: How to apply online to a higher education institution (OTM) via my.uzbmb.uz: creating a personal account, registering for the test, choosing a program and tracking the result.
+cluster: Ta'lim
+short: Applicants create a personal account on my.uzbmb.uz with their passport, PINFL (JShShIR) and phone number, and apply in the "Admission to higher and professional education institutions" section. Admission starts every summer (in 2026 — from 5 June), and there is no need to visit the university (OTM).
+price: Test fee is shown on the portal
+duration: 20–30 minutes
+where: Online — my.uzbmb.uz
+checked: 2026-11-28
+draft: false
+keywords: [university admission, apply to university online, higher education, college, institute, uzbmb, dtm, applicant, entrance test, contract, grant]
+related: [birinchi-sinfga-ariza-berish, oneid-royxatdan-otish]
+sources:
+  - Agency for Assessment of Knowledge and Qualifications — personal account | https://my.uzbmb.uz/
+  - Agency for Assessment of Knowledge and Qualifications | https://uzbmb.uz/
+  - Advice.uz: guide to university admission | https://advice.uz/oz/document/4698
+---
+## Who needs it
+
+School, lyceum or technical college graduates who want to enter a state higher education institution (OTM) on a grant or contract basis.
+
+## What you need
+
+- Passport or ID card (series and number)
+- PINFL (JShShIR)
+- An active phone number in your own name
+- If you have any benefits or certificates (IELTS, national certificate, etc.) — their details
+
+## Step by step
+
+1. Open the my.uzbmb.uz site: [[my.uzbmb.uz|https://my.uzbmb.uz/]]
+2. Register: enter your passport series and number, PINFL (JShShIR) and phone number, create a password and confirm the SMS code.
+3. In your account, open the "Admission to higher and professional education institutions" section.
+4. Check and complete your personal details, educational institution and certificates.
+5. Choose the test language, the subject set and the region where you will take the test, then pay the test fee.
+6. Submit the application and download the test date and admission pass from your account.
+7. After the test, within the set deadline, choose the university (OTM), program and form of study in your account — those who do not choose do not take part in the competition.
+8. When the result (mandate) is announced, you will see in your account which university (OTM) you were recommended to.
+
+## Common mistakes
+
+- **Not choosing a program on time** — even with a good test score, if you do not choose a university (OTM) and program, you will not be recommended for enrollment.
+- **Someone else's phone number** — password recovery and notifications are sent to that number. Enter only your own number.
+- **Paying scammers** — do not trust anyone who promises to "get you a grant". Admission is fully automated.
+
+## FAQ
+
+### What if I do not yet have my certificate or diploma in hand?
+
+Graduates' data is transferred into the system automatically — you can apply without waiting for the certificate.
+
+### Do I need to take documents to the university (OTM) after being accepted?
+
+You do not need to go separately before studies begin — you bring the required documents when classes start.
+
+### Can I appeal the test result?
+
+Yes, after the result is announced, an appeal is submitted through your account within the set deadline.

@@ -66,13 +66,14 @@ const GUIDE_DRAFTS = (function(){
     return sessionStorage.getItem('elink_qoralama') === '1';
   } catch (e) { return /[?&]qoralama=1/.test(location.search); }
 })();
-function guidesHref(slug){ return '/qanday/' + (slug ? slug + '/' : (GUIDE_DRAFTS ? '?qoralama=1' : '')); }
+const GUIDE_PFX = window.ELINK_LANG ? '/' + window.ELINK_LANG : '';   // /ru/, /en/ katalogida qo'llanmalar ham shu tilda
+function guidesHref(slug){ return GUIDE_PFX + '/qanday/' + (slug ? slug + '/' : (GUIDE_DRAFTS ? '?qoralama=1' : '')); }
 function _hostOf(u){ try { return new URL(u).hostname.replace(/^www\./,'').toLowerCase(); } catch(e){ return ''; } }
 function guidesFor(item){ return (item && !item.isCustom && GUIDE_BY_HOST.get(_hostOf(item.u))) || null; }
 
 async function loadGuides(){
   try {
-    const r = await fetch('/qanday.json' + (GUIDE_DRAFTS ? '?qoralama=1' : ''));
+    const r = await fetch('/qanday.json' + (GUIDE_DRAFTS ? '?qoralama=1' : (window.ELINK_LANG ? '?lang=' + window.ELINK_LANG : '')));
     if(!r.ok) return;
     const list = await r.json();
     if(!Array.isArray(list)) return;

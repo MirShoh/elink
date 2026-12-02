@@ -272,7 +272,8 @@ ul.tasks .meta .vw i{color:var(--brand)}ul.tasks .meta .vw b{font-weight:700}
 const THEME_HEAD = `<script>(function(){var d=document.documentElement;try{var t=localStorage.getItem('lh_theme');
 if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))d.classList.add('dark');}catch(e){}})();</script>`;
 
-const SHELL_JS = `
+const q = v => JSON.stringify(String(v)).replace(/</g, '\u003c');
+const SHELL_JS = u => `
 (function(){
   var d=document.documentElement,b=document.body;
   // Tekshiruv rejimi (?qoralama=1) boshqa sahifalarga o'tganda ham saqlansin: "Qanday qilinadi?" havolalari qoralamalarni ko'rsatadi
@@ -280,8 +281,8 @@ const SHELL_JS = `
     if(/[?&]qoralama=0/.test(location.search))sessionStorage.removeItem('elink_qoralama');
     if(sessionStorage.getItem('elink_qoralama')==='1')document.querySelectorAll('a[href="/qanday/"]').forEach(function(a){a.setAttribute('href','/qanday/?qoralama=1')});}catch(e){}
   function sync(){var dark=d.classList.contains('dark');document.querySelectorAll('[data-theme-btn]').forEach(function(x){
-    x.querySelector('i').className='fa-solid '+(dark?'fa-sun':'fa-moon');var l=x.querySelector('.lbl');if(l)l.textContent=dark?'Kunduzgi rejim':'Tungi rejim';
-    x.setAttribute('aria-label',dark?'Kunduzgi rejimga o\\'tish':'Tungi rejimga o\\'tish');});}
+    x.querySelector('i').className='fa-solid '+(dark?'fa-sun':'fa-moon');var l=x.querySelector('.lbl');if(l)l.textContent=dark?${q(u.light)}:${q(u.dark)};
+    x.setAttribute('aria-label',dark?${q(u.toLight)}:${q(u.toDark)});});}
   document.querySelectorAll('[data-theme-btn]').forEach(function(x){x.addEventListener('click',function(){
     var dark=d.classList.toggle('dark');try{localStorage.setItem('lh_theme',dark?'dark':'light')}catch(e){}sync();});});
   sync();
@@ -303,15 +304,15 @@ const SHELL_JS = `
   form.addEventListener('submit',function(e){
     e.preventDefault();
     var name=form.name.value.trim(),url=form.url.value.trim(),desc=form.desc.value.trim(),contact=form.contact.value.trim();
-    if(!name||!url){err.textContent='Nomi va URL kiritilishi shart';err.hidden=false;(name?form.url:form.name).focus();return}
+    if(!name||!url){err.textContent=${q(u.sgNeed)};err.hidden=false;(name?form.url:form.name).focus();return}
     if(!/^https?:/i.test(url))url='https://'+url;
-    var btn=form.querySelector('.sg-send');btn.disabled=true;btn.lastElementChild.textContent='Yuborilmoqda...';
+    var btn=form.querySelector('.sg-send');btn.disabled=true;btn.lastElementChild.textContent=${q(u.sending)};
     post('/api/supabase',{path:'/rest/v1/suggestions',method:'POST',body:{name:name,url:url,description:desc,contact:contact}})
       .then(function(r){if(!r.ok)throw new Error(r.status);post('/api/telegram',{type:'suggest',name:name,url:url,desc:desc,contact:contact}).catch(function(){});
-        form.reset();closeSg();toast.lastElementChild.textContent="Taklifingiz qabul qilindi! Tez orada ko'rib chiqamiz.";toast.hidden=false;
+        form.reset();closeSg();toast.lastElementChild.textContent=${q(u.sgOk)};toast.hidden=false;
         setTimeout(function(){toast.hidden=true},3500)})
-      .catch(function(){err.textContent="Yuborib bo'lmadi, birozdan keyin qayta urinib ko'ring";err.hidden=false})
-      .then(function(){btn.disabled=false;btn.lastElementChild.textContent='Yuborish'});
+      .catch(function(){err.textContent=${q(u.sgFail)};err.hidden=false})
+      .then(function(){btn.disabled=false;btn.lastElementChild.textContent=${q(u.send)}});
   });
 })();`;
 
