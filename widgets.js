@@ -1,3 +1,6 @@
+// Tashrif vidjeti matnlari sahifa tiliga qarab (uz / ru / en)
+var _WL = (document.documentElement.lang || 'uz').slice(0, 2);
+function _wt(k) { var t = { ru: { onlayn: 'онлайн', bugun: 'сегодня', jami: 'всего' }, en: { onlayn: 'online', bugun: 'today', jami: 'total' } }; return (t[_WL] && t[_WL][k]) || k; }
 /* ── BLOK 1: STATISTIKA PILL (o'ng pastki) ───────────────────────── */
 (function () {
   'use strict';
@@ -35,11 +38,11 @@
     var el = document.createElement('div');
     el.id = 'elinkStatsFloat';
     el.innerHTML =
-      '<div class="esf-cell"><div class="esf-icon esf-icon-green"><svg viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="3.2" fill="currentColor"/><circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.4" opacity=".35"/></svg></div><div class="esf-info"><b id="esfOnline">—</b><span>onlayn</span></div></div>' +
+      '<div class="esf-cell"><div class="esf-icon esf-icon-green"><svg viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="3.2" fill="currentColor"/><circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.4" opacity=".35"/></svg></div><div class="esf-info"><b id="esfOnline">—</b><span>' + _wt('onlayn') + '</span></div></div>' +
       '<div class="esf-sep"></div>' +
-      '<div class="esf-cell"><div class="esf-icon esf-icon-violet"><svg viewBox="0 0 16 16" fill="none"><rect x="1.5" y="3" width="13" height="11.5" rx="2" stroke="currentColor" stroke-width="1.4"/><path d="M1.5 6.5h13" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><path d="M5 1.5v2M11 1.5v2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><rect x="4" y="9" width="2" height="2" rx=".5" fill="currentColor"/><rect x="7" y="9" width="2" height="2" rx=".5" fill="currentColor"/><rect x="10" y="9" width="2" height="2" rx=".5" fill="currentColor"/></svg></div><div class="esf-info"><b id="esfToday">—</b><span>bugun</span></div></div>' +
+      '<div class="esf-cell"><div class="esf-icon esf-icon-violet"><svg viewBox="0 0 16 16" fill="none"><rect x="1.5" y="3" width="13" height="11.5" rx="2" stroke="currentColor" stroke-width="1.4"/><path d="M1.5 6.5h13" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><path d="M5 1.5v2M11 1.5v2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><rect x="4" y="9" width="2" height="2" rx=".5" fill="currentColor"/><rect x="7" y="9" width="2" height="2" rx=".5" fill="currentColor"/><rect x="10" y="9" width="2" height="2" rx=".5" fill="currentColor"/></svg></div><div class="esf-info"><b id="esfToday">—</b><span>' + _wt('bugun') + '</span></div></div>' +
       '<div class="esf-sep"></div>' +
-      '<div class="esf-cell"><div class="esf-icon esf-icon-blue"><svg viewBox="0 0 16 16" fill="none"><circle cx="6" cy="5.5" r="2.2" stroke="currentColor" stroke-width="1.4"/><path d="M1.5 13.5c0-2.5 2-4 4.5-4s4.5 1.5 4.5 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><circle cx="11.5" cy="5" r="1.8" stroke="currentColor" stroke-width="1.3"/><path d="M13.5 13c0-2-1.2-3.2-3-3.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></div><div class="esf-info"><b id="esfTotal">—</b><span>jami</span></div></div>';
+      '<div class="esf-cell"><div class="esf-icon esf-icon-blue"><svg viewBox="0 0 16 16" fill="none"><circle cx="6" cy="5.5" r="2.2" stroke="currentColor" stroke-width="1.4"/><path d="M1.5 13.5c0-2.5 2-4 4.5-4s4.5 1.5 4.5 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><circle cx="11.5" cy="5" r="1.8" stroke="currentColor" stroke-width="1.3"/><path d="M13.5 13c0-2-1.2-3.2-3-3.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></div><div class="esf-info"><b id="esfTotal">—</b><span>' + _wt('jami') + '</span></div></div>';
     document.body.appendChild(el);
   }
 

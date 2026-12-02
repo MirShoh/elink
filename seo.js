@@ -100,6 +100,11 @@ ul.res li.rc:hover{border-color:var(--brand)}
 @media (max-width:640px){.rp-hero{flex-direction:column;gap:12px;padding:18px}.rp-logo{width:56px;height:56px}.rp-go{flex:1 1 100%;justify-content:center}.rp-facts{grid-template-columns:1fr 1fr}.rp-facts .fact{padding:10px 12px}}
 @media (max-width:900px){.lang-sw a{padding:5px 7px}}`;
 
+// Statik sahifalar uslubi — bitta fayl (/seo.css?v=hash), bir yilga keshlanadi
+const PAGE_CSS = CSS + CSS2;
+const PAGE_CSS_HASH = require('crypto').createHash('sha1').update(PAGE_CSS).digest('hex').slice(0, 10);
+const PAGE_CSS_FULL = () => PAGE_CSS;
+
 // Chap menyu ma'lumotlari — build() to'ldiradi (kategoriyalar, jami resurslar)
 const NAV = { cats: [], total: 0 };
 const P = (lang, p) => I.PREFIX[lang] + p;   // tilga mos manzil: P('ru', '/kategoriya/') → '/ru/kategoriya/'
@@ -174,7 +179,7 @@ ${THEME_HEAD}
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/fontawesome.min.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/solid.min.css">
-<style>${CSS}${CSS2}</style>
+<link rel="stylesheet" href="/seo.css?v=${PAGE_CSS_HASH}">
 <script type="application/ld+json">${JSON.stringify(jsonld).replace(/</g, '\\u003c')}</script>
 </head>
 <body${active === 'qanday' ? ' class="focus"' : ''}>
@@ -223,8 +228,9 @@ ${body}
 const mainTags = (t, lang) => (Array.isArray(t) ? t : []).filter(x => I.TAGS[x]).map(x => ({ k: x, label: I.TAGS[x][lang] }));
 
 // exclude: o'chirilgan resurslar nomlari (kichik harfda) — admin paneldan o'chirilganlar sahifalarda ham ko'rinmaydi
-function build(staticDir, { exclude } = {}) {
+function build(staticDir, { exclude, siteRes } = {}) {
   const data = decodeData(staticDir);
+  if (siteRes) require('./catalog-merge').applySiteResources(data, siteRes);   // admin qo'shganlar ham sahifalarda
   I.loadDesc(staticDir);
   const gone = exclude instanceof Set ? exclude : new Set();
   const cats = data
@@ -486,4 +492,4 @@ ${TASKS[lang].published.length ? `<h2>${esc(I.UI[lang].guides)}</h2>
     stats: { categories: cats.length, resources: total, resourcePages: RES.size, tasks: tasks.published.length, drafts: tasks.drafts.length } });
 }
 
-module.exports = { build };
+module.exports = { build, pageCss: () => ({ body: PAGE_CSS_FULL(), hash: PAGE_CSS_HASH }) };

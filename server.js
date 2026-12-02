@@ -27,6 +27,7 @@ let SEO = null;
 let INDEX_HTML = null;   // bosh sahifa, kategoriya havolalari qo'yilgan holda
 let INDEX_LANG = {};     // /ru/ va /en/ — katalog ilovasi shu tilda (i18n.js tarjimoni bilan)
 let I18N_JS = {};        // { ru: { body, hash }, en: ... } — /i18n-ru.js
+let SEO_CSS = null;      // /seo.css — statik sahifalar uslubi
 const I18N = require('./i18n');
 
 // ─── Tez yuklanish (assets.js): katalog, JS va CSS xotirada kichraytirilgan, brotli bilan siqilgan ───
@@ -53,11 +54,12 @@ function sendHtml(req, res, status, body, cache) {
   let z = _htmlZ.get(key);
   if (!z) {
     z = {};
-    if (_htmlZ.size > 400) _htmlZ.delete(_htmlZ.keys().next().value);
+    if (_htmlZ.size > 150) _htmlZ.delete(_htmlZ.keys().next().value);
     _htmlZ.set(key, z);
   }
-  if (br) { z.br = z.br || zlib.brotliCompressSync(buf, { params: { [zlib.constants.BROTLI_PARAM_QUALITY]: 9 } }); headers['Content-Encoding'] = 'br'; }
-  else    { z.gz = z.gz || zlib.gzipSync(buf, { level: 9 }); headers['Content-Encoding'] = 'gzip'; }
+  // 5-daraja: 9 dan ~10 marta tez, hajmi deyarli bir xil — Lixev Free (0.1 CPU) da robotlar ko'p sahifa so'raganda server qulamasin
+  if (br) { z.br = z.br || zlib.brotliCompressSync(buf, { params: { [zlib.constants.BROTLI_PARAM_QUALITY]: 5 } }); headers['Content-Encoding'] = 'br'; }
+  else    { z.gz = z.gz || zlib.gzipSync(buf, { level: 6 }); headers['Content-Encoding'] = 'gzip'; }
   res.writeHead(status, headers);
   res.end(req.method === 'HEAD' ? undefined : (br ? z.br : z.gz));
 }
@@ -436,7 +438,7 @@ function sendCompressed(req, res, data, headers) {
 }
 
 // ─── Handler: statik fayllar ──────────────────────────────────
-const PRIVATE_FILES = new Set(['server.js', 'seo.js', 'seo-shell.js', 'i18n.js', 'qanday.js', 'qanday-check.js', 'assistant.js', 'qr.js', 'assets.js', 'package.json',
+const PRIVATE_FILES = new Set(['server.js', 'catalog-merge.js', 'seo.js', 'seo-shell.js', 'i18n.js', 'qanday.js', 'qanday-check.js', 'assistant.js', 'qr.js', 'assets.js', 'package.json',
   'package-lock.json', 'ecosystem.config.js', 'tailwind.config.js', 'input.css', '.env', '.gitignore']);
 
 // GET /api/yordam?q=...  — yordamchi uchun mos qo'llanmalar, kategoriyalar va resurslar
@@ -444,6 +446,29 @@ const _yordamRate = makeLimiter(40, 60_000);
 const _qrRate = makeLimiter(60, 60_000);
 const QR = require('./qr');
 const _missRate = makeLimiter(10, 60 * 60_000);
+const _searchMissRate = makeLimiter(30, 60 * 60_000);
+
+// Natija topilmagan so'rovni admin panelga yozish (reports jadvali, site_name: "Qidiruv" yoki "Yordamchi")
+function logMiss(source, q, lang) {
+  if (!CONFIG.SUPABASE_URL || /XXXX/i.test(CONFIG.SUPABASE_URL)) return;
+  const body = JSON.stringify({ site_name: source, site_url: 'https://elink.uz/' + (lang === 'ru' || lang === 'en' ? lang + '/' : ''),
+    reason: 'Topilmadi: ' + q, created_at: new Date().toISOString() });
+  httpsRequest(CONFIG.SUPABASE_URL + '/rest/v1/reports', { method: 'POST', headers: {
+    'apikey': CONFIG.SUPABASE_KEY, 'Authorization': 'Bearer ' + CONFIG.SUPABASE_KEY, 'Content-Type': 'application/json',
+    'Prefer': 'return=minimal', 'Content-Length': Buffer.byteLength(body) } }, body)
+    .catch(e => console.warn('[' + source + '] so\'rov yozilmadi:', e.message));
+}
+
+// POST /api/miss  { q, lang } — katalog qidiruvida hech narsa topilmadi
+async function handleMiss(req, res) {
+  const headers = { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', ...corsHeaders(req) };
+  if (req.method !== 'POST') { res.writeHead(405, headers); res.end('{}'); return; }
+  const b = await readBody(req).catch(() => ({}));
+  const q = String((b && b.q) || '').replace(/\s+/g, ' ').trim().slice(0, 120);
+  const lang = String((b && b.lang) || 'uz');
+  res.writeHead(204, headers); res.end();
+  if (q.length >= 2 && /[\p{L}\p{N}]/u.test(q) && _searchMissRate(clientIp(req))) logMiss('Qidiruv', q, lang);
+}
 function handleYordam(req, res) {
   const headers = { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', ...corsHeaders(req) };
   if (req.method !== 'GET') { res.writeHead(405, headers); res.end('{}'); return; }
@@ -466,12 +491,7 @@ function handleYordam(req, res) {
   res.end(JSON.stringify(result));
   // Javobi topilmagan savollar admin panelga (shikoyatlar ro'yxatiga) — yangi qo'llanma mavzulari uchun
   if (!result.guides.length && !result.resources.length && !result.categories.length && !(result.answers || []).length && q.length >= 3 && _missRate(ip)) {
-    const body = JSON.stringify({ site_name: 'Yordamchi', site_url: 'https://elink.uz/', reason: 'Topilmadi: ' + q,
-      created_at: new Date().toISOString() });
-    httpsRequest(CONFIG.SUPABASE_URL + '/rest/v1/reports', { method: 'POST', headers: {
-      'apikey': CONFIG.SUPABASE_KEY, 'Authorization': 'Bearer ' + CONFIG.SUPABASE_KEY, 'Content-Type': 'application/json',
-      'Prefer': 'return=minimal', 'Content-Length': Buffer.byteLength(body) } }, body)
-      .catch(e => console.warn('[yordam] savol yozilmadi:', e.message));
+    logMiss('Yordamchi', q, lang);
   }
 }
 
@@ -622,6 +642,11 @@ const server = http.createServer(async (req, res) => {
       if (!lm[2]) { res.writeHead(301, { Location: '/' + lm[1] + '/' + (url.parse(req.url).search || '') }); res.end(); return; }
       return sendHtml(req, res, 200, INDEX_LANG[lm[1]], 'public, no-cache');
     }
+    if (reqPath === '/seo.css') {
+      const c = SEO_CSS || (SEO_CSS = { body: Buffer.from(require('./seo').pageCss().body), hash: require('./seo').pageCss().hash });
+      return sendCompressed(req, res, c.body, { 'Content-Type': 'text/css; charset=utf-8', 'X-Content-Type-Options': 'nosniff',
+        'Cache-Control': /[?&]v=/.test(req.url) ? 'public, max-age=31536000, immutable' : 'public, max-age=3600', 'ETag': '"seo-' + c.hash + '"' });
+    }
     const im = /^\/i18n-(ru|en)\.js$/.exec(reqPath);
     if (im && I18N_JS[im[1]]) {
       const versioned = /[?&]v=/.test(req.url);
@@ -647,7 +672,9 @@ const server = http.createServer(async (req, res) => {
     }
   }
 
-  if (reqPath === '/api/supabase' || reqPath === '/.netlify/functions/supabase') {
+  if (reqPath === '/api/miss') {
+    await handleMiss(req, res);
+} else if (reqPath === '/api/supabase' || reqPath === '/.netlify/functions/supabase') {
     await handleSupabase(req, res);
 } else if (reqPath === '/api/telegram' || reqPath === '/.netlify/functions/telegram') {
     await handleTelegram(req, res);
@@ -683,6 +710,19 @@ function fetchDeleted() {
   return Promise.race([req, timeout]).catch(e => { console.warn('[deleted] olinmadi:', e.message); return new Set(); });
 }
 
+// Admin paneldan qo'shilgan / o'zgartirilgan resurslar (site_resources) — data.js va sahifalarga oldindan qo'shiladi,
+// shunda sahifa ochilganda resurslar soni bir xil ko'rinadi va katalog keyin qayta chizilmaydi
+function fetchSiteResources() {
+  if (!CONFIG.SUPABASE_URL || !CONFIG.SUPABASE_KEY || /XXXX/i.test(CONFIG.SUPABASE_URL)) return Promise.resolve(null);
+  const req = httpsRequest(CONFIG.SUPABASE_URL + '/rest/v1/site_resources?select=*', { method: 'GET', headers: {
+    'apikey': CONFIG.SUPABASE_KEY, 'Authorization': 'Bearer ' + CONFIG.SUPABASE_KEY } })
+    .then(r => { const rows = JSON.parse(r.body); return Array.isArray(rows) ? rows : null; });
+  const timeout = new Promise(res => setTimeout(() => res(null), 6000));
+  return Promise.race([req, timeout]).catch(e => { console.warn('[site_resources] olinmadi:', e.message); return null; });
+}
+// Qo'llanmalar ro'yxati sahifaga o'rnatiladi — katalog ularni alohida so'rovsiz, birinchi chizishdayoq ko'rsatadi
+const inlineGuides = (html, json) => json ? html.replace(/(<script src="\/?data\.js)/, `<script>window.__QJSON=${json.replace(/</g, '\\u003c')};</script>\n$1`) : html;
+
 // Bosh sahifaning ruscha / inglizcha nusxasi: til, sarlavha, canonical/hreflang, tarjimon skripti
 const HOME_META = {
   ru: { title: 'eLink — каталог онлайн-ресурсов Узбекистана | elink.uz',
@@ -716,18 +756,20 @@ server.listen(CONFIG.PORT, () => {
   console.log(`   Supabase proxy: /.netlify/functions/supabase → ${CONFIG.SUPABASE_URL}`);
 });
 
-fetchDeleted()
-  .then(exclude => {
+let SITE_RES = null;
+Promise.all([fetchDeleted(), fetchSiteResources()])
+  .then(([exclude, siteRes]) => {
+    SITE_RES = siteRes;
     try {
-      const seo = require('./seo').build(CONFIG.STATIC_DIR, { exclude });
+      const seo = require('./seo').build(CONFIG.STATIC_DIR, { exclude, siteRes });
       const raw = fs.readFileSync(path.join(CONFIG.STATIC_DIR, 'index.html'), 'utf8');
-      INDEX_HTML = Buffer.from(raw.replace('<!--SEO_CATEGORIES-->', seo.homeBlock));
+      INDEX_HTML = Buffer.from(inlineGuides(raw.replace('<!--SEO_CATEGORIES-->', seo.homeBlock), seo.guidesJson));
       SEO = seo;
       I18N.loadSpa(CONFIG.STATIC_DIR);
       for (const l of ['ru', 'en']) {
         const body = Buffer.from(I18N.clientScript(l));
         I18N_JS[l] = { body, hash: require('crypto').createHash('sha1').update(body).digest('hex').slice(0, 10) };
-        INDEX_LANG[l] = Buffer.from(langIndex(raw, l, seo.homeBlocks[l], I18N_JS[l].hash));
+        INDEX_LANG[l] = Buffer.from(inlineGuides(langIndex(raw, l, seo.homeBlocks[l], I18N_JS[l].hash), seo.guidesJsonL[l]));
       }
       console.log(`   SEO: ${SEO.stats.categories} kategoriya sahifasi, ${SEO.stats.resources} resurs, ` +
         `${SEO.stats.tasks} ta qo'llanma (+${SEO.stats.drafts} qoralama)` + (exclude.size ? `, o'chirilgan: ${exclude.size}` : ''));
@@ -735,7 +777,7 @@ fetchDeleted()
     try {
       if (SEO) ASSIST_INDEX = ASSIST.buildIndex({ cats: SEO.cats, tasks: SEO.guideTasks, staticDir: CONFIG.STATIC_DIR });
     } catch (e) { console.error('[yordam] indeks yaratilmadi:', e.message); }
-    return ASSETS.build(CONFIG.STATIC_DIR, { exclude });
+    return ASSETS.build(CONFIG.STATIC_DIR, { exclude, siteRes: SITE_RES });
   })
   .then(() => {
     if (INDEX_HTML) INDEX_HTML = Buffer.from(ASSETS.rewriteHtml(INDEX_HTML.toString('utf8')));

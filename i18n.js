@@ -210,14 +210,16 @@ function clientScript(lang, cats) {
   return `(function(){var X=${payload};
 var N=function(s){return String(s||'').replace(/\\s+/g,' ').trim()};
 
-if(window.DATA&&window.DATA.forEach)window.DATA.forEach(function(c){if(X.C[c.id])c.title=X.C[c.id];
-  (c.items||[]).forEach(function(i){var t=X.D[N(i.d)];if(t)i.d=t;});});
+// Asl o'zbekcha matn _t0/_d0 da qoladi — qidiruv o'zbekcha so'z bilan ham topadi
+if(window.DATA&&window.DATA.forEach)window.DATA.forEach(function(c){c._t0=c.title;if(X.C[c.id])c.title=X.C[c.id];
+  (c.items||[]).forEach(function(i){var t=X.D[N(i.d)];if(t){i._d0=i.d;i.d=t;}});});
 var RE=X.R.map(function(r){return[new RegExp('^'+r[0]+'$'),r[1]]});
 // "ресурс|ресурса|ресурсов" — songa qarab kerakli shakl (ruscha ko'plik)
 function pl(v,num){if(v.indexOf('|')<0)return v;var f=v.split('|'),n=Math.abs(parseInt(String(num).replace(/\\D/g,''),10))||0,
   k=X.L!=='ru'?(n===1?0:1):(n%10===1&&n%100!==11?0:(n%10>=2&&n%10<=4&&(n%100<10||n%100>=20)?1:2));return f[Math.min(k,f.length-1)]}
 function tr(s){var n=N(s);if(!n)return null;var t=X.U[n];if(t)return pl(t,1);
-  for(var i=0;i<RE.length;i++){var r=RE[i][0].exec(n);if(r)return n.replace(RE[i][0],RE[i][1]);}
+  // Andoza: "$1" ichidagi qism ham lug'atda bo'lsa tarjima qilinadi ("Saqlanganlar ichida qidirish..." → "Поиск: Избранное...")
+  for(var i=0;i<RE.length;i++){var r=RE[i][0].exec(n);if(r)return RE[i][1].replace(/\\$(\\d)/g,function(_,k){var g=r[+k]||'';return X.U[N(g)]?pl(X.U[N(g)],1):g});}
   var m=/^([^\\w\\s]*\\s*)([\\d][\\d\\s.,]*\\+?)\\s+(.+)$/.exec(n);if(m&&X.U[m[3]])return m[1]+m[2].trim()+' '+pl(X.U[m[3]],m[2]);
   m=/^(.+?)\\s*\\((\\d+)(?: ta)?\\)$/.exec(n);if(m){var a=X.U[m[1]];if(a||/ ta\\)$/.test(n))return (a?pl(a,1):m[1])+' ('+m[2]+')';}
   m=/^(\\d[\\d\\s]*) ta$/.exec(n);if(m)return m[1];

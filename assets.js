@@ -17,13 +17,15 @@ const CSS_FILES = ['style.min.css', 'widgets-style.min.css', 'tailwind.css'];
 
 const assets = new Map();   // '/name' → { body, br, gz, hash, type }
 
-function decodeData(src, exclude) {
+function decodeData(src, exclude, siteRes) {
   const m = src.match(/_D\s*=\s*"([^"]+)"/);
   if (!m) throw new Error('_D topilmadi');
   const b = Buffer.from(m[1], 'base64');
   for (let i = 0; i < b.length; i++) b[i] ^= DATA_KEY.charCodeAt(i % DATA_KEY.length);
   const data = JSON.parse(b.toString('utf8'));
   if (!Array.isArray(data) || !data.length) throw new Error("bo'sh katalog");
+  // Admin paneldan qo'shilgan resurslar avval, keyin o'chirilganlar — brauzerdagi tartib bilan bir xil
+  if (siteRes) require('./catalog-merge').applySiteResources(data, siteRes);
   if (exclude && exclude.size) data.forEach(c => { if (Array.isArray(c.items)) c.items = c.items.filter(i => !exclude.has(String(i && i.n || '').toLowerCase())); });
   // "</script" ichkarida bo'lsa ham xavfsiz bo'lishi uchun "<" ni qochiramiz
   return 'window.DATA=' + JSON.stringify(data).replace(/</g, '\\u003c') + ';';
@@ -41,7 +43,7 @@ function put(name, text, type) {
   });
 }
 
-async function build(staticDir, { exclude } = {}) {
+async function build(staticDir, { exclude, siteRes } = {}) {
   // JS ni kichraytirish (terser) ko'p xotira oladi — Lixev Free tarifida jarayon "Killed" bo'ldi.
   // Shuning uchun faqat ASSETS_MINIFY=1 muhit o'zgaruvchisi bo'lsa yoqiladi; brotli baribir yaxshi siqadi.
   let terser = null;
@@ -52,7 +54,7 @@ async function build(staticDir, { exclude } = {}) {
 
   const data = read('data.js');
   if (data) {
-    try { put('data.js', decodeData(data, exclude), 'application/javascript; charset=utf-8'); }
+    try { put('data.js', decodeData(data, exclude, siteRes), 'application/javascript; charset=utf-8'); }
     catch (e) { console.error('[assets] data.js ochilmadi, asl holicha beriladi:', e.message); }
   }
   for (const f of JS_FILES) {

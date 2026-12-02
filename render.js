@@ -1,3 +1,120 @@
+// ─── Aqlli qidiruv: o'zbek / rus / ingliz tillarida, kirill ↔ lotin, imlo xatolari, qo'shimchalar va sinonimlar ───
+// Har bir resurs uchun so'zlar ro'yxati bir marta tuziladi (nom, domen, tavsif, bo'lim, teglar; ruscha/inglizcha
+// sahifada o'zbekcha asl tavsif ham). Savol so'zlari: aniq mos → boshlanishi mos → 1–2 harf xato bilan mos.
+// Natija: 0 (mos emas) yoki ball (qanchalik yuqori — shuncha oldinda).
+const SEARCH = (function(){
+  const CYR = {'а':'a','б':'b','в':'v','г':'g','д':'d','е':'e','ё':'yo','ж':'j','з':'z','и':'i','й':'y','к':'k','л':'l','м':'m','н':'n','о':'o',
+    'п':'p','р':'r','с':'s','т':'t','у':'u','ф':'f','х':'x','ц':'ts','ч':'ch','ш':'sh','щ':'sh','ъ':'','ы':'i','ь':'','э':'e','ю':'yu','я':'ya',
+    'ў':'o','қ':'q','ғ':'g','ҳ':'h'};
+  const norm = s => String(s || '').toLowerCase().replace(/[а-яёўқғҳ]/g, c => CYR[c] || c)
+    .replace(/[ʻʼ‘’'`´]/g, '').replace(/[^a-z0-9+#]+/g, ' ').trim();
+  const STOP = new Set(('va bilan uchun ham yoki bu shu qanday qilib nima qayerda kerak bor eng ' +
+    'i v na s dlya ili kak gde chto eto po ot do iz za the a an and or for to of in on with best top free').split(' '));
+  const UZ_SUF = /(larning|larini|lardan|larga|larda|ning|lari|dagi|lar|dan|ga|ka|qa|da|ni|ini|si)$/;
+  const RU_SUF = /(iyami|yami|ami|ogo|ego|omu|emu|iyu|uyu|aya|yaya|iye|oye|iy|yy|oy|ey|ov|ev|am|yam|om|em|ax|yax|ix|ie|oe|ye|a|ya|o|e|i|u|yu)$/;
+  const EN_SUF = /(ing|ers|er|es|s)$/;
+  const stem = w => {
+    if (w.length <= 4) return w;
+    let r = w.replace(UZ_SUF, '');
+    if (r === w) r = w.replace(RU_SUF, '');
+    if (r === w) r = w.replace(EN_SUF, '');
+    return r.length >= 3 ? r : w;
+  };
+  // Bir ma'noli so'zlar guruhi (o'zbek / rus / ingliz) — "паспорт" deb yozsa "pasport" ham topiladi
+  const SYN = [
+    'pasport pasporti passport pasportni zagranpasport zagran', 'soliq nalog tax taxes soliqqa', 'kredit loan qarz zaym kreditni',
+    'bank banki banking', 'tolov oplata payment pay tolash platezh', 'ish rabota job jobs vakansiya vakansii vacancy career',
+    'tarjima perevod translate translator perevodchik tarjimon', 'rasm kartinka izobrazhenie image images photo foto surat',
+    'video videolar rolik', 'musiqa muzyka music qoshiq pesni', 'kino film filmy movie movies serial', 'taksi taxi',
+    'ovqat eda food yetkazib dostavka delivery', 'dars urok lesson darslar uroki', 'til yazyk language tillar',
+    'ingliz angliyskiy english ingliz tili', 'rus russkiy russian', 'maktab shkola school', 'universitet vuz university otm oliygoh',
+    'kitob kniga book books', 'obhavo havo pogoda weather prognoz', 'xarita karta map maps', 'hamyon koshelek wallet',
+    'kripto kriptovalyuta crypto bitcoin', 'dizayn design', 'dasturlash programmirovanie programming code kod dasturchi razrabotka developer',
+    'suniy intellekt ai ii neyroset neural', 'moy my mening mine', 'pochta email mail', 'shifokor vrach doctor', 'kasalxona bolnitsa hospital klinika clinic',
+    'dori lekarstvo apteka pharmacy dorixona', 'sugurta strahovka insurance', 'avto avtomobil mashina car auto', 'uy kvartira house apartment uy joy',
+    'sayohat puteshestvie travel tur', 'aviachipta aviabilet flight chipta bilet ticket', 'poyezd poezd train', 'yangilik novosti news',
+    'oyin igra game games', 'kurs kursy course courses', 'test testy exam imtihon ekzamen', 'davlat gos government', 'xizmat usluga service',
+    'ariza zayavlenie application', 'hujjat dokument document', 'elektron imzo eri ecp signature', 'yordam pomosh help', 'bepul besplatno free',
+    'telefon phone mobil', 'internet', 'vpn', 'chat', 'prezentatsiya prezentatsii presentation slides slayd', 'jadval tablitsa spreadsheet excel',
+    'rezyume rezume resume cv', 'frilans freelance', 'savdo torgovlya shop magazin dokon store', 'kiyim odezhda clothes'
+  ].map(g => g.split(' ').map(stem));
+  const SYN_OF = new Map();
+  SYN.forEach(g => g.forEach(w => { const s = SYN_OF.get(w) || new Set(); g.forEach(x => s.add(x)); SYN_OF.set(w, s); }));
+
+  const words = s => norm(s).split(' ').filter(w => w && !STOP.has(w));
+  const host = u => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch (e) { return ''; } };
+  const docs = new WeakMap();
+  function docOf(item, cat) {
+    let d = docs.get(item);
+    if (d) return d;
+    const f = (text, w) => ({ w, words: words(text).map(stem) });
+    d = {
+      name: norm(item.n),
+      fields: [f(item.n, 6), f(host(item.u).replace(/\./g, ' '), 4), f(item.d, 2.2), f(item._d0, 1.6),
+        f(cat ? cat.title : '', 1.4), f(cat ? cat._t0 : '', 1), f((item.t || []).join(' '), 0.6)]
+    };
+    docs.set(item, d);
+    return d;
+  }
+  function lev1(a, b, max) {   // tahrir masofasi (max dan oshsa — max+1)
+    if (Math.abs(a.length - b.length) > max) return max + 1;
+    let prev = Array.from({ length: b.length + 1 }, (_, i) => i);
+    for (let i = 1; i <= a.length; i++) {
+      const cur = [i]; let best = i;
+      for (let j = 1; j <= b.length; j++) {
+        cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+        if (cur[j] < best) best = cur[j];
+      }
+      if (best > max) return max + 1;
+      prev = cur;
+    }
+    return prev[b.length];
+  }
+  function tokScore(t, w) {
+    if (w === t) return 1;
+    if (t.length >= 2 && w.startsWith(t)) return t.length <= 3 && w.length > t.length ? 0.55 : 0.85;   // qisqa so'z boshqa so'zning boshi bo'lsa — kuchsizroq
+    if (t.length >= 4 && w.length >= 4 && t.startsWith(w)) return 0.7;
+    // Imlo xatosi: 6+ harfli so'zda 1 ta, 9+ harflida 2 ta xato; birinchi harf bir xil bo'lishi kerak
+    if (t.length >= 6 && w[0] === t[0]) { const max = t.length >= 9 ? 2 : 1; const d = lev1(t, w.slice(0, t.length + max), max); if (d <= max) return d === 1 ? 0.6 : 0.45; }
+    if (t.length >= 3 && w.length > t.length && w.endsWith(t)) return 0.5;   // qo'shma nom: "vpn" → "protonvpn"
+    if (t.length >= 6 && w.length >= 5 && w.startsWith(t.slice(0, t.length - 2))) return 0.45;   // umumiy o'zak: "udalit" → "udalenie"
+    return 0;
+  }
+  let lastQ = null, qTokens = [], qNorm = '', cache = new WeakMap();
+  function prepare(q) {
+    if (q === lastQ) return;
+    lastQ = q; cache = new WeakMap(); qNorm = norm(q);
+    qTokens = words(q).map(stem).map(t => ({ t, syn: [...(SYN_OF.get(t) || [])].filter(x => x !== t) }));
+  }
+  function score(item, cat, q) {
+    prepare(q != null ? q : (query || ''));
+    if (!qTokens.length && !qNorm) return 1;
+    if (cache.has(item)) return cache.get(item);
+    const d = docOf(item, cat);
+    let total = 0, hit = 0;
+    for (const { t, syn } of qTokens) {
+      let best = 0;
+      for (const fl of d.fields) for (const w of fl.words) {
+        let s = tokScore(t, w);
+        if (s < 0.85) for (const x of syn) { if (w === x || (x.length >= 3 && w.startsWith(x))) { s = Math.max(s, 0.8); break; } }
+        if (s * fl.w > best) best = s * fl.w;
+      }
+      if (best > 0) hit++;
+      total += best;
+    }
+    let s = 0;
+    if (qTokens.length && hit === qTokens.length) s = total;                      // hamma so'z topildi
+    else if (qTokens.length >= 3 && hit >= qTokens.length - 1) s = total * 0.5;   // uzun savolda bitta so'z yetmasa ham
+    // Nomning o'zi bilan moslik — eng oldinga
+    if (qNorm && d.name === qNorm) s += 30;
+    else if (qNorm && d.name.startsWith(qNorm)) s += 15;
+    else if (qNorm.length >= 3 && (' ' + d.name + ' ').includes(' ' + qNorm + ' ')) s += 8;
+    cache.set(item, s);
+    return s;
+  }
+  return { score, norm };
+})();
+
 function renderTrending() {
   const sec = $('trendingSection'), grid = $('trendingGrid');
   if (query && query.trim()) { sec.classList.add('hidden'); return; }
@@ -41,9 +158,25 @@ const rx = new RegExp(`(${safeQ.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')})`, 'gi');
 return safe.replace(rx,'<mark>$1</mark>');
 }
 
+// Hech narsa topilmagan qidiruvlar admin panelga ("Topilmagan qidiruvlar") — yangi resurs qo'shish uchun
+let _missT = null; const _missSent = new Set();
+function _logMiss(q){
+  q = String(q || '').replace(/\s+/g, ' ').trim();
+  if (q.length < 2 || q.length > 120) return;
+  clearTimeout(_missT);
+  _missT = setTimeout(() => {
+    if (query.trim() !== q) return;   // foydalanuvchi hali yozyapti
+    const k = q.toLowerCase(); if (_missSent.has(k)) return;
+    // Bo'lim ichida topilmasa — butun katalogda bormi? Bor bo'lsa, bu "topilmagan" emas
+    if (DATA.some(c => c.id !== 'my_apps' && (c.items || []).some(i => SEARCH.score(i, c, q) > 0))) return;
+    _missSent.add(k);
+    fetch('/api/miss', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ q, lang: window.ELINK_LANG || 'uz' }) }).catch(() => {});
+  }, 1800);
+}
 function matchItem(item, cat){
-const q2=query.toLowerCase().trim();
-const textOk=!q2||item.n.toLowerCase().includes(q2)||(item.d||'').toLowerCase().includes(q2)||(cat?.title||'').toLowerCase().includes(q2);
+const q2=query.trim();
+const textOk=!q2||SEARCH.score(item,cat)>0;
 const tagOk=!filters.length||filters.every(f=>item.t&&item.t.includes(f));
 return textOk&&tagOk;
 }
@@ -51,6 +184,8 @@ function sortItems(arr){
 if(sortMode==='az') return [...arr].sort((a,b)=>a.n.localeCompare(b.n));
 if(sortMode==='za') return [...arr].sort((a,b)=>b.n.localeCompare(a.n));
 if(sortMode==='popular') return [...arr].sort((a,b)=>getClicks(b.n)-getClicks(a.n));
+// Qidiruvda — eng mos natijalar oldinda
+if(query.trim()) return [...arr].sort((a,b)=>SEARCH.score(b)-SEARCH.score(a));
 return arr;
 }
 
@@ -73,9 +208,13 @@ function guidesFor(item){ return (item && !item.isCustom && GUIDE_BY_HOST.get(_h
 
 async function loadGuides(){
   try {
-    const r = await fetch('/qanday.json' + (GUIDE_DRAFTS ? '?qoralama=1' : (window.ELINK_LANG ? '?lang=' + window.ELINK_LANG : '')));
-    if(!r.ok) return;
-    const list = await r.json();
+    // Server ro'yxatni sahifaga o'rnatgan bo'lsa (window.__QJSON) — so'rovsiz, birinchi chizishdayoq
+    let list = !GUIDE_DRAFTS && Array.isArray(window.__QJSON) ? window.__QJSON : null;
+    if (!list) {
+      const r = await fetch('/qanday.json' + (GUIDE_DRAFTS ? '?qoralama=1' : (window.ELINK_LANG ? '?lang=' + window.ELINK_LANG : '')));
+      if(!r.ok) return;
+      list = await r.json();
+    }
     if(!Array.isArray(list)) return;
     GUIDES = list;
     GUIDE_BY_HOST = new Map();
@@ -1311,6 +1450,7 @@ setTimeout(()=>{
   if(skelEl) skelEl.remove();
 
   if(totalFound===0){
+    _logMiss(query);
     container.innerHTML='';
     $('resultCount').textContent='';
     $('appsContainer').classList.add('hidden');
@@ -1325,6 +1465,8 @@ setTimeout(()=>{
   if (_gs) container.appendChild(_gs);
 
 
+  // Qidiruvda bo'limlar ham eng mos natijasi bo'yicha tartiblanadi
+  if(query.trim() && sortMode==='def') sections.sort((a,b)=>SEARCH.score(b.items[0])-SEARCH.score(a.items[0]));
   _renderSectionsProgressively(sections, container, myToken);
 }, 0);
 }
@@ -1580,19 +1722,17 @@ function buildDropHTML(q){
       DATA.forEach(c => {
         if(c.id === 'my_apps') return;
         c.items.forEach(i => {
-          const nm  = i.n.toLowerCase();
-          const dsc = (i.d||'').toLowerCase();
-          const qL  = q.toLowerCase();
-          const score = nm.startsWith(qL) ? 3 : nm.includes(qL) ? 2 : dsc.includes(qL) ? 1 : 0;
+          const score = SEARCH.score(i, c, q);
           if(!score) return;
           if(isGlobal || c.id === activeCat){
-            if(catSugg.length < 8) catSugg.push({...i, _c:c, _score:score});
+            catSugg.push({...i, _c:c, _score:score});
           } else {
             if(otherSugg.length < 3) otherSugg.push({...i, _c:c, _score:score});
           }
         });
       });
       catSugg.sort((a,b) => (b._score||0) - (a._score||0));
+      catSugg = catSugg.slice(0, 8);
     }
   }
 
