@@ -112,7 +112,7 @@ function sidebar(active, lang) {
   const home = P(lang, '/');
   return `<aside class="sb glass" id="sb" aria-label="${esc(u.menu)}">
 <div class="sb-top">
-<a class="sb-brand" href="${home}"><img src="/images/eLink_Logo.png" alt="" width="36" height="36"><span><b>e<span>Link</span></b><small>${NAV.total} ${esc(u.resources)}</small></span></a>
+<a class="sb-brand" href="${home}"><img src="/images/eLink_Logo-128.png" alt="" width="36" height="36"><span><b>e<span>Link</span></b><small>${NAV.total} ${esc(u.resources)}</small></span></a>
 <form class="sb-search" action="${home}" method="get" role="search"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><input name="q" type="search" placeholder="${esc(u.search)}" aria-label="${esc(u.searchLabel)}" autocomplete="off"></form>
 <div class="sb-chips"><a class="sb-chip c-free" href="${home}?f=bepul"><i class="fa-solid fa-check-circle" aria-hidden="true"></i>${esc(u.free)}</a><a class="sb-chip c-app" href="${home}?f=mobil"><i class="fa-solid fa-mobile-screen-button" aria-hidden="true"></i>${esc(u.app)}</a><a class="sb-chip c-web" href="${home}?f=web"><i class="fa-solid fa-globe" aria-hidden="true"></i>${esc(u.web)}</a></div>
 </div>
@@ -184,7 +184,7 @@ ${sidebar(active, lang)}
 <div class="col">
 <header class="topbar glass">
 <button class="tb-btn menu-btn" type="button" aria-label="${esc(u.openMenu)}" aria-controls="sb" aria-expanded="false"><i class="fa-solid fa-bars" aria-hidden="true"></i></button>
-<a class="tb-logo" href="${P(lang, '/')}"><img src="/images/eLink_Logo.png" alt="" width="30" height="30"><b>e<span>Link</span></b></a>
+<a class="tb-logo" href="${P(lang, '/')}"><img src="/images/eLink_Logo-128.png" alt="" width="30" height="30"><b>e<span>Link</span></b></a>
 ${crumbs ? crumbNav(crumbs) : ''}
 <span class="spacer"></span>
 ${sw}

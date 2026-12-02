@@ -2555,22 +2555,33 @@ function init() {
 
   const idle = typeof requestIdleCallback !== 'undefined' ? requestIdleCallback : cb => setTimeout(cb, 80);
 
-  // Loader ko'rsatib turadi, Supabase kutiladi (max 2.5s)
-  const _timeout = new Promise(res => setTimeout(res, 2500));
+  // Katalog data.js dan DARHOL chiziladi. Supabase (admin o'zgarishlari, o'chirilganlar, foydalanuvchi
+  // ma'lumotlari) va qo'llanmalar fonda keladi; kelgach ro'yxat o'zgargan bo'lsa — jimgina qayta chiziladi.
+  // Avval loader shularni 2.5s gacha kutardi — birinchi ochilish shu sababli sekin edi.
+  const _sig = () => DATA.map(c => c.id + ':' + (c.items || []).map(i => i.n + '|' + i.u + '|' + (i.d || '') + '|' + (i.logoUrl || '')).join('~')).join('#') + '#' + favorites.length;
+  let _sigBefore = '';
 
-  let _firstRenderDone = false;
+  // Qo'llanmalar boshqa so'rovlardan oldin kelsa — kartalardagi belgilar uchun darhol yangilaymiz
   const _guidesLoaded = loadGuides();
-  // Qo'llanmalar ro'yxati kech kelsa (sekin internet) — keyin menyu va kartalarni yangilaymiz
-  _guidesLoaded.then(() => { if (_firstRenderDone && GUIDES.length) { renderNav(); renderContent(); } });
+  let _guidesShown = false;
 
-  Promise.race([
-    Promise.all([_syncUserData(), _syncSiteResources(), _guidesLoaded])
-      .then(() => applyDeletedResources()),
-    _timeout
-  ])
-  .catch(() => {})
-  .finally(() => {
-    _firstRenderDone = true;
+  const _rerender = () => {
+    const main = $('mainContent'), top = main ? main.scrollTop : 0;
+    renderNav();
+    renderContent();
+    if (main) main.scrollTop = top;
+    if (typeof updateSidebarStats === 'function') updateSidebarStats();
+  };
+
+  Promise.allSettled([_syncUserData(), _syncSiteResources()])
+    .then(() => applyDeletedResources())
+    .catch(() => {})
+    .then(() => _guidesLoaded)
+    .finally(() => {
+      if (_sig() !== _sigBefore || (GUIDES.length && !_guidesShown)) _rerender();
+    });
+
+  {
     // Havoladan kelgan kategoriya / qidiruv: elink.uz/?cat=ai_chat , elink.uz/?q=payme
     try {
       const sp = new URLSearchParams(location.search);
@@ -2582,9 +2593,10 @@ function init() {
       const f = sp.get('f');
       if (['bepul', 'mobil', 'web'].includes(f) && typeof window.toggleFilter === 'function') window.toggleFilter(f);
     } catch (e) {}
-    // Faqat 1 marta render — barcha ma'lumot tayyor
     renderNav();
     renderContent();
+    _sigBefore = _sig();
+    _guidesShown = GUIDES.length > 0;
     if (typeof window._hideLoader === 'function') window._hideLoader();
     idle(() => {
       renderTrending();
@@ -2592,7 +2604,7 @@ function init() {
       initGlobalClicks();
       updateSidebarStats();
     });
-  });
+  }
 }
 init();
 
