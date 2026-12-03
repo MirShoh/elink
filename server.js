@@ -209,20 +209,28 @@ function publicSupabaseRequest(supaPath, method, body) {
 }
 
 // ─── Yordamchi: tashqi HTTPS so'rov ───────────────────────────
+// O'z serverimizdagi baza (MyServer): SUPABASE_URL=http://rest:3000 va SUPABASE_PATH_STRIP=/rest/v1 bo'lsa,
+// so'rov ichki tarmoq orqali PostgREST'ga boradi (u /rest/v1 prefiksisiz ishlaydi). Sozlama bo'lmasa, avvalgidek Supabase.
+const PATH_STRIP = process.env.SUPABASE_PATH_STRIP || '';
 function httpsRequest(reqUrl, options, postData) {
   return new Promise((resolve, reject) => {
     const parsed = new url.URL(reqUrl);
+    let reqPath = parsed.pathname + parsed.search;
+    if (PATH_STRIP && CONFIG.SUPABASE_URL && reqUrl.startsWith(CONFIG.SUPABASE_URL + PATH_STRIP)) reqPath = reqPath.slice(PATH_STRIP.length);
     const opts = {
       hostname: parsed.hostname,
-      path:     parsed.pathname + parsed.search,
+      port:     parsed.port || undefined,
+      path:     reqPath,
       method:   options.method || 'GET',
       headers:  options.headers || {},
+      timeout:  15000,
     };
-    const req = https.request(opts, res => {
+    const req = (parsed.protocol === 'http:' ? http : https).request(opts, res => {
       let body = '';
       res.on('data', chunk => { body += chunk; });
       res.on('end',  () => resolve({ status: res.statusCode, body }));
     });
+    req.on('timeout', () => req.destroy(new Error('upstream timeout')));
     req.on('error', reject);
     if (postData) req.write(postData);
     req.end();
