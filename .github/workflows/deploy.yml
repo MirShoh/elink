@@ -1,5 +1,6 @@
-# Sayt Lixev'da ishlaydi (elink.uz → edge.lixev.uz); deploy Lixev panelidan qilinadi.
-# Bu workflow faqat har push'da qo'llanmalarni tekshiradi.
+# Sayt 2026-12-03 dan uy serverida (MyServer) ishlaydi: Cloudflare tunnel → Traefik → konteyner.
+# main'ga har push'ni server o'zi ~1 daqiqada sezadi, image quradi va uzilishsiz (blue-green) almashtiradi.
+# Bu workflow deploy qilmaydi, faqat har push'da qo'llanmalarni tekshiradi.
 name: Check elink.uz
 
 on:
