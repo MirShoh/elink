@@ -111,6 +111,9 @@ function readBody(req) {
 
 // ─── Mijoz IP manzili (eng o'ngdagi proxy yozgan qiymat — mijoz uni soxtalashtira olmaydi) ───
 function clientIp(req) {
+  // Cloudflare tunnel orqali (MyServer): haqiqiy IP shu sarlavhada — uni Cloudflare o'zi yozadi.
+  // Faqat TRUST_CF_IP=1 bo'lgan serverda ishonamiz (to'g'ridan-to'g'ri ochiq serverda soxtalashtirish mumkin).
+  if (process.env.TRUST_CF_IP === '1' && req.headers['cf-connecting-ip']) return String(req.headers['cf-connecting-ip']).trim();
   const xff = String(req.headers['x-forwarded-for'] || '').split(',').map(s => s.trim()).filter(Boolean);
   return xff.length ? xff[xff.length - 1] : (req.socket.remoteAddress || '');
 }
