@@ -1563,10 +1563,12 @@ setTimeout(()=>{
     _renderMyApps(container, myToken);
     return;
   } else if(_isHomeView()){
+    _setSearchTitle();
     _renderHome(container);
     return;
   } else {
     const _all = activeCat==='all' || activeCat==='home';
+    if(_all) _setSearchTitle();
     DATA.forEach(c=>{
       if(!_all&&activeCat!==c.id) return;
       const items=sortItems(c.items.filter(i=>matchItem(i,c)));
@@ -1584,6 +1586,17 @@ setTimeout(()=>{
   if(skelEl) skelEl.remove();
 
   if(totalFound===0){
+    // Resurs topilmasa ham mos qo'llanma bo'lsa ("jarima") — "hech narsa topilmadi" o'rniga qo'llanmalar
+    const _gs0 = query.trim() ? _buildGuideStrip() : null;
+    if(_gs0){
+      container.innerHTML='';
+      container.appendChild(_gs0);
+      $('resultCount').textContent='';
+      $('appsContainer').classList.remove('hidden');
+      $('noResults').classList.add('hidden');
+      $('noResults').classList.remove('flex');
+      return;
+    }
     _logMiss(query);
     container.innerHTML='';
     $('resultCount').textContent='';
@@ -1753,10 +1766,21 @@ const GUIDE_CAT_CLUSTERS = {
   banks_uz: ["Moliya va to'lovlar"],
   education: ["Ta'lim"],
 };
+// Bosh sahifa / Barchasi'da qidirilganda sarlavha "Bosh sahifa" bo'lib qolmasin
+function _setSearchTitle(){
+  const pt = $('pageTitle'); if(!pt || (activeCat !== 'home' && activeCat !== 'all')) return;
+  pt.textContent = (query || '').trim() ? 'Qidiruv natijalari' : (activeCat === 'home' ? 'Bosh sahifa' : 'Barcha resurslar');
+}
+
 function _buildGuideStrip(){
-  if (!GUIDES.length || (query && query.trim())) return null;
+  if (!GUIDES.length) return null;
+  const q = (query || '').trim();
   let list;
-  if (activeCat === 'all' || activeCat === 'home') {
+  if (q) {
+    // Qidiruvda: sarlavhasi so'rovga mos qo'llanmalar ("pasport" → "Biometrik pasport olish")
+    list = GUIDES.map(g => ({ g, sc: SEARCH.score(_guideDoc(g), null, q) })).filter(x => x.sc > 0)
+      .sort((a, b) => b.sc - a.sc).slice(0, 6).map(x => x.g);
+  } else if (activeCat === 'all' || activeCat === 'home') {
     list = GUIDE_TOP.map(s => GUIDES.find(g => g.slug === s)).filter(Boolean);
     GUIDES.forEach(g => { if (list.length < 6 && !list.includes(g)) list.push(g); });
   } else {
@@ -1774,7 +1798,7 @@ function _buildGuideStrip(){
   el.className = 'gs animate-fade-up';
   el.setAttribute('aria-label', "Qanday qilinadi? — qo'llanmalar");
   el.innerHTML = `<div class="gs-head"><span class="gs-ic" aria-hidden="true"><i class="fa-solid fa-book-open"></i></span>
-    <div><b>Qanday qilinadi?</b><small>Davlat xizmatlarini onlayn bajarish — qadamma-qadam</small></div>
+    <div><b>${q ? "Mos qo'llanmalar" : 'Qanday qilinadi?'}</b><small>${q ? `"${escHtml(q.slice(0, 40))}" bo'yicha qadamma-qadam yo'riqnoma` : 'Davlat xizmatlarini onlayn bajarish — qadamma-qadam'}</small></div>
     <a class="gs-all" href="${guidesHref()}">Hammasi ${GUIDES.length} <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></div>
     <div class="gs-row">${list.map(g => `<a class="gs-card" href="${guidesHref(g.slug)}"><i class="fa-solid ${GUIDE_ICONS[g.cluster] || 'fa-book-open'} gs-ci" aria-hidden="true"></i>
       <span class="gs-t">${escHtml(g.title)}</span>${g.duration ? `<span class="gs-d"><i class="fa-solid fa-clock" aria-hidden="true"></i>${escHtml(g.duration.length > 34 ? g.duration.slice(0, 32) + '…' : g.duration)}</span>` : ''}</a>`).join('')}</div>`;
