@@ -294,6 +294,8 @@ async function handleSupabase(req, res) {
     }
 
     const result = await httpsRequest(targetUrl, { method: method.toUpperCase(), headers }, postData);
+    // Admin resurslarni o'zgartirdi — server katalogi ham yangilansin (aks holda sahifa eski son bilan ochilardi)
+    if (method !== 'GET' && result.status < 300 && /^\/rest\/v1\/(site_resources|deleted_resources)(\?|$)/.test(supaPath)) scheduleCatalogRefresh('admin');
 
     res.writeHead(result.status, {
       'Content-Type': 'application/json',
@@ -806,39 +808,76 @@ server.listen(CONFIG.PORT, () => {
   console.log(`   Supabase proxy: /.netlify/functions/supabase → ${CONFIG.SUPABASE_URL}`);
 });
 
-let SITE_RES = null;
-Promise.all([fetchDeleted(), fetchSiteResources()])
-  .then(([exclude, siteRes]) => {
-    SITE_RES = siteRes;
-    try {
-      const seo = require('./seo').build(CONFIG.STATIC_DIR, { exclude, siteRes });
-      const raw = fs.readFileSync(path.join(CONFIG.STATIC_DIR, 'index.html'), 'utf8');
-      INDEX_HTML = Buffer.from(inlineGuides(raw.replace('<!--SEO_CATEGORIES-->', seo.homeBlock), seo.guidesJson));
-      SEO = seo;
-      I18N.loadSpa(CONFIG.STATIC_DIR);
-      for (const l of ['ru', 'en']) {
-        const body = Buffer.from(I18N.clientScript(l));
-        I18N_JS[l] = { body, hash: require('crypto').createHash('sha1').update(body).digest('hex').slice(0, 10) };
-        INDEX_LANG[l] = Buffer.from(inlineGuides(langIndex(raw, l, seo.homeBlocks[l], I18N_JS[l].hash), seo.guidesJsonL[l]));
-      }
-      console.log(`   SEO: ${SEO.stats.categories} kategoriya sahifasi, ${SEO.stats.resources} resurs, ` +
-        `${SEO.stats.tasks} ta qo'llanma (+${SEO.stats.drafts} qoralama)` + (exclude.size ? `, o'chirilgan: ${exclude.size}` : ''));
-    } catch (e) { console.error('[seo] sahifalar yaratilmadi:', e.message); }
-    try {
-      if (SEO) ASSIST_INDEX = ASSIST.buildIndex({ cats: SEO.cats, tasks: SEO.guideTasks, staticDir: CONFIG.STATIC_DIR });
-    } catch (e) { console.error('[yordam] indeks yaratilmadi:', e.message); }
-    return ASSETS.build(CONFIG.STATIC_DIR, { exclude, siteRes: SITE_RES });
-  })
-  .then(() => {
-    if (INDEX_HTML) INDEX_HTML = Buffer.from(ASSETS.rewriteHtml(INDEX_HTML.toString('utf8')));
-    for (const l of Object.keys(INDEX_LANG)) INDEX_LANG[l] = Buffer.from(ASSETS.rewriteHtml(INDEX_LANG[l].toString('utf8')));
-    if (SEO) {
-      const pre = ASSETS.prefetchTags();
-      SEO.post = html => ASSETS.rewriteHtml(html).replace('</head>', pre + '</head>');
-      for (const [k, html] of SEO.pages) SEO.pages.set(k, SEO.post(html));
+let SITE_RES = null, RES_SIG = null;
+const resSig = (exclude, siteRes) => JSON.stringify([[...(exclude || [])].sort(), siteRes || null]);
+
+// Katalog, SEO sahifalar, /ru/ /en/ va data.js ni tayyorlash. Ishga tushishda (full) va admin paneldan resurs
+// qo'shilgan / o'zgartirilgan / o'chirilganda (faqat data.js qayta yig'iladi). Yangi nusxalar tayyor bo'lgach
+// bir zumda almashtiriladi — shu orada sahifalar eskisidan beriladi.
+async function buildAll(exclude, siteRes, full) {
+  SITE_RES = siteRes; RES_SIG = resSig(exclude, siteRes);
+  let seo = null, idx = null, assist = null;
+  const lang = {}, i18n = {};
+  try {
+    seo = require('./seo').build(CONFIG.STATIC_DIR, { exclude, siteRes });
+    const raw = fs.readFileSync(path.join(CONFIG.STATIC_DIR, 'index.html'), 'utf8');
+    idx = inlineGuides(raw.replace('<!--SEO_CATEGORIES-->', seo.homeBlock), seo.guidesJson);
+    I18N.loadSpa(CONFIG.STATIC_DIR);
+    for (const l of ['ru', 'en']) {
+      const body = Buffer.from(I18N.clientScript(l));
+      i18n[l] = { body, hash: require('crypto').createHash('sha1').update(body).digest('hex').slice(0, 10) };
+      lang[l] = inlineGuides(langIndex(raw, l, seo.homeBlocks[l], i18n[l].hash), seo.guidesJsonL[l]);
     }
+    console.log(`   SEO: ${seo.stats.categories} kategoriya sahifasi, ${seo.stats.resources} resurs, ` +
+      `${seo.stats.tasks} ta qo'llanma (+${seo.stats.drafts} qoralama)` + (exclude.size ? `, o'chirilgan: ${exclude.size}` : ''));
+  } catch (e) { console.error('[seo] sahifalar yaratilmadi:', e.message); seo = null; }
+  try {
+    if (seo) assist = ASSIST.buildIndex({ cats: seo.cats, tasks: seo.guideTasks, staticDir: CONFIG.STATIC_DIR });
+  } catch (e) { console.error('[yordam] indeks yaratilmadi:', e.message); }
+  try {
+    if (full) await ASSETS.build(CONFIG.STATIC_DIR, { exclude, siteRes });
+    else ASSETS.buildData(CONFIG.STATIC_DIR, { exclude, siteRes });
+  } catch (e) { console.error('[assets] tayyorlanmadi, asl fayllar beriladi:', e.message); }
+  if (seo) {
+    const pre = ASSETS.prefetchTags();
+    seo.post = html => ASSETS.rewriteHtml(html).replace('</head>', pre + '</head>');
+    for (const [k, html] of seo.pages) seo.pages.set(k, seo.post(html));
+    INDEX_HTML = Buffer.from(ASSETS.rewriteHtml(idx));
+    for (const l of Object.keys(lang)) { I18N_JS[l] = i18n[l]; INDEX_LANG[l] = Buffer.from(ASSETS.rewriteHtml(lang[l])); }
+    SEO = seo;
+    if (assist) ASSIST_INDEX = assist;
+  }
+}
+
+// Admin resurslari o'zgarganini tekshirib, o'zgargan bo'lsa qayta tayyorlash (bir vaqtda faqat bittasi)
+let _rebuilding = false, _rebuildAgain = false, _rebuildTimer = null;
+async function refreshCatalog(reason) {
+  if (_rebuilding) { _rebuildAgain = true; return; }
+  _rebuilding = true;
+  try {
+    const [exclude, siteRes] = await Promise.all([fetchDeleted(), fetchSiteResources()]);
+    if (siteRes && resSig(exclude, siteRes) !== RES_SIG) {
+      const t = Date.now();
+      await buildAll(exclude, siteRes, false);
+      console.log(`[katalog] yangilandi (${reason}), ${Date.now() - t} ms`);
+    }
+  } catch (e) { console.error('[katalog] yangilanmadi:', e.message); }
+  _rebuilding = false;
+  if (_rebuildAgain) { _rebuildAgain = false; refreshCatalog(reason); }
+}
+// Admin paneldan yozilgandan 2 soniya keyin (bir nechta o'zgarish birga), va har 5 daqiqada (boshqa yo'l bilan
+// kiritilgan o'zgarishlar uchun) — sahifa ochilganda resurslar soni darhol to'g'ri chiqadi
+function scheduleCatalogRefresh(reason) {
+  clearTimeout(_rebuildTimer);
+  _rebuildTimer = setTimeout(() => refreshCatalog(reason), 2000);
+}
+
+Promise.all([fetchDeleted(), fetchSiteResources()])
+  .then(([exclude, siteRes]) => buildAll(exclude, siteRes, true))
+  .then(() => {
     const m = process.memoryUsage();
     console.log(`   Tayyor. Xotira: ${Math.round(m.rss / 1048576)} MB`);
+    setInterval(() => refreshCatalog('5 daqiqalik tekshiruv'), 5 * 60 * 1000).unref();
   })
   .catch(e => console.error('[assets] tayyorlanmadi, asl fayllar beriladi:', e.message));
 

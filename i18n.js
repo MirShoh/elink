@@ -24,6 +24,8 @@ const CATS = {
     'Mobile operators', 'Personal accounts, plans and apps of Uzbek mobile operators and internet providers.'],
   education: ['Образование', 'Онлайн-платформы обучения: системы вузов и школ (HEMIS, eMaktab), видеоуроки, курсы и подготовка к экзаменам.',
     'Education', 'Online learning platforms: university and school systems (HEMIS, eMaktab), video lessons, courses and exam preparation.'],
+  otm_uz: ['Вузы', 'Университеты и институты Узбекистана: государственные и частные вузы, международные университеты в Ташкенте и каталог Mentalaba.',
+    'Universities', 'Universities and institutes of Uzbekistan: state and private universities, international universities in Tashkent and the Mentalaba catalog.'],
   tools: ['Полезные инструменты', 'Бесплатные онлайн-инструменты на каждый день: конвертеры файлов, PDF, работа с фото и видео, текст, калькуляторы и другое.',
     'Useful tools', 'Free everyday online tools: file converters, PDF, photo and video editing, text, calculators and more.'],
   languages: ['Изучение языков', 'Приложения и сайты для изучения английского, русского, корейского и других языков: словари, переводчики, подготовка к IELTS и разговорная практика.',

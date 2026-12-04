@@ -43,6 +43,14 @@ function put(name, text, type) {
   });
 }
 
+// Faqat katalog (data.js) — admin resurslari o'zgarganda server shuni qayta tayyorlaydi (boshqa fayllar o'zgarmaydi)
+function buildData(staticDir, { exclude, siteRes } = {}) {
+  let data = null;
+  try { data = fs.readFileSync(path.join(staticDir, 'data.js'), 'utf8'); } catch { return; }
+  try { put('data.js', decodeData(data, exclude, siteRes), 'application/javascript; charset=utf-8'); }
+  catch (e) { console.error('[assets] data.js ochilmadi, asl holicha beriladi:', e.message); }
+}
+
 async function build(staticDir, { exclude, siteRes } = {}) {
   // JS ni kichraytirish (terser) ko'p xotira oladi — Lixev Free tarifida jarayon "Killed" bo'ldi.
   // Shuning uchun faqat ASSETS_MINIFY=1 muhit o'zgaruvchisi bo'lsa yoqiladi; brotli baribir yaxshi siqadi.
@@ -52,11 +60,7 @@ async function build(staticDir, { exclude, siteRes } = {}) {
   }
   const read = f => { try { return fs.readFileSync(path.join(staticDir, f), 'utf8'); } catch { return null; } };
 
-  const data = read('data.js');
-  if (data) {
-    try { put('data.js', decodeData(data, exclude, siteRes), 'application/javascript; charset=utf-8'); }
-    catch (e) { console.error('[assets] data.js ochilmadi, asl holicha beriladi:', e.message); }
-  }
+  buildData(staticDir, { exclude, siteRes });
   for (const f of JS_FILES) {
     const src = read(f); if (src == null) continue;
     let out = src;
@@ -115,4 +119,4 @@ function serve(req, res, pathname, query) {
   return true;
 }
 
-module.exports = { build, rewriteHtml, prefetchTags, serve, assets, decodeData };
+module.exports = { build, buildData, rewriteHtml, prefetchTags, serve, assets, decodeData };

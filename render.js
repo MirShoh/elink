@@ -1773,6 +1773,7 @@ const GUIDE_CAT_CLUSTERS = {
   gov_uz: null,
   banks_uz: ["Moliya va to'lovlar"],
   education: ["Ta'lim"],
+  otm_uz: ["Ta'lim"],
 };
 // Bosh sahifa / Barchasi'da qidirilganda sarlavha "Bosh sahifa" bo'lib qolmasin
 function _setSearchTitle(){
