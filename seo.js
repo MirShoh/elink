@@ -121,14 +121,17 @@ function sidebar(active, lang) {
 <form class="sb-search" action="${home}" method="get" role="search"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><input name="q" type="search" placeholder="${esc(u.search)}" aria-label="${esc(u.searchLabel)}" autocomplete="off"></form>
 <div class="sb-chips"><a class="sb-chip c-free" href="${home}?f=bepul"><i class="fa-solid fa-check-circle" aria-hidden="true"></i>${esc(u.free)}</a><a class="sb-chip c-app" href="${home}?f=mobil"><i class="fa-solid fa-mobile-screen-button" aria-hidden="true"></i>${esc(u.app)}</a><a class="sb-chip c-web" href="${home}?f=web"><i class="fa-solid fa-globe" aria-hidden="true"></i>${esc(u.web)}</a></div>
 </div>
-<nav class="sb-nav">
-${item(home + '?cat=my_apps', 'fa-folder-open', u.myList)}
-${item(home + '?cat=favorites', 'fa-heart', u.saved)}
-${item(home + '?cat=collections', 'fa-star', u.picks)}
+<div class="sb-pin">
+${item(home, 'fa-house', u.home)}
+${item(home + '?cat=my_apps', 'fa-folder-open', u.myList, '<em data-cnt="my" hidden></em>')}
+${item(home + '?cat=favorites', 'fa-heart', u.saved, '<em class="fav" data-cnt="fav" hidden></em>')}
+${item(home + '?cat=collections', 'fa-star', u.picks, '<em data-cnt="picks" hidden></em>')}
 ${item(P(lang, '/qanday/'), 'fa-book-open', u.guides, `<b class="new">${esc(u.isNew)}</b>`, active === 'qanday', 'gd')}
 <div class="sb-hr"></div>
+</div>
 <div class="sb-label">${esc(u.cats)}</div>
-${item(home, 'fa-border-all', u.all, `<em>${NAV.total}</em>`)}
+<nav class="sb-nav" aria-label="${esc(u.cats)}">
+${item(home + '?cat=all', 'fa-border-all', u.all, `<em class="all">${NAV.total}</em>`)}
 ${NAV.cats.map(c => item(`${home}?cat=${encodeURIComponent(c.id)}`, c.icon || 'fa-folder', I.catName(c.id, c.name, lang), `<em>${c.items.length}</em>`, active === 'cat:' + c.id)).join('\n')}
 </nav>
 <div class="sb-bottom"><button class="sb-cta" type="button" data-suggest><i class="fa-solid fa-lightbulb" aria-hidden="true"></i>${esc(u.suggest)}</button></div>
@@ -180,6 +183,8 @@ ${THEME_HEAD}
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/fontawesome.min.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/solid.min.css">
 <link rel="stylesheet" href="/seo.css?v=${PAGE_CSS_HASH}">
+<!-- Tez o'tish: sichqoncha havola ustiga kelganda sahifa oldindan tayyorlanadi (Chrome/Edge) -->
+<script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/api/*"}},{"not":{"href_matches":"/*?*qoralama*"}},{"not":{"selector_matches":"[target=_blank],[download],[data-no-prerender]"}}]},"eagerness":"moderate"}]}</script>
 <script type="application/ld+json">${JSON.stringify(jsonld).replace(/</g, '\\u003c')}</script>
 </head>
 <body${active === 'qanday' ? ' class="focus"' : ''}>

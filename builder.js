@@ -1012,7 +1012,7 @@ window.doImport = function(){
   const src = data._code ? 'share-' + data._code : null;
   let folder = src ? myFolders.find(f => f.src === src) : null;
   if(!folder){
-    let name = (document.getElementById('slFolder')?.value || '').trim().slice(0, 40) || unEnt(data.title || "Ulashilgan ro'yxat").slice(0, 40);
+    let name = cleanName(document.getElementById('slFolder')?.value || '') || cleanName(data.title || '') || "Ulashilgan ro'yxat";
     const base = name; let k = 2;
     while(myFolders.some(f => f.name.toLowerCase() === name.toLowerCase())) name = (base.slice(0, 36) + ' (' + (k++) + ')');
     folder = { id: _newFolderId(), name, ts: Date.now(), ...(src ? {src} : {}) };

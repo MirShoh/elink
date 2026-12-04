@@ -35,7 +35,9 @@ a{color:var(--brand)}img{max-width:100%}.fa-solid,.fa-regular{line-height:1}
 .sb-chip.c-free{background:#ecfdf5;border-color:#a7f3d0;color:#047857}.sb-chip.c-app{background:#f0f9ff;border-color:#bae6fd;color:#0369a1}.sb-chip.c-web{background:#eff6ff;border-color:#bfdbfe;color:#1d4ed8}
 .dark .sb-chip.c-free{background:rgba(16,185,129,.1);border-color:rgba(16,185,129,.3);color:#34d399}.dark .sb-chip.c-app{background:rgba(14,165,233,.1);border-color:rgba(14,165,233,.3);color:#38bdf8}.dark .sb-chip.c-web{background:rgba(59,130,246,.1);border-color:rgba(59,130,246,.3);color:#60a5fa}
 .sb-search input:focus{border-color:var(--brand);box-shadow:0 0 0 3px var(--brand-soft)}
-.sb-nav{flex:1;overflow-y:auto;padding:4px 12px 8px;scrollbar-width:thin}
+.sb-pin{flex:none;padding:4px 12px 4px}.sb-pin .sb-hr{margin:6px 0 2px}
+.sb-pin+.sb-label{flex:none;margin:0;padding:8px 14px 6px}
+.sb-nav{flex:1;min-height:0;overflow-y:auto;padding:0 12px 8px;scrollbar-width:thin}
 .sb-item{display:flex;align-items:center;gap:10px;height:32px;padding:4px 12px;border-radius:12px;color:#475569;text-decoration:none;font-size:14px;line-height:20px;font-weight:400}
 .dark .sb-item{color:#94a3b8}
 .sb-item:hover{background:#f1f5f9}.dark .sb-item:hover{background:rgba(30,41,59,.5)}
@@ -43,6 +45,10 @@ a{color:var(--brand)}img{max-width:100%}.fa-solid,.fa-regular{line-height:1}
 .sb-item span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .sb-item em{font-style:normal;font-size:9px;line-height:13.5px;font-weight:700;padding:2px 6px;border-radius:999px;background:#e2e8f0;color:#64748b;flex:none}
 .dark .sb-item em{background:rgba(51,65,85,.8);color:#64748b}
+.sb-nav .sb-item em{background:#f1f5f9;color:#94a3b8}.dark .sb-nav .sb-item em{background:rgba(30,41,59,.8);color:#94a3b8}
+.sb-nav .sb-item em.all{background:#e2e8f0;color:#64748b}.dark .sb-nav .sb-item em.all{background:rgba(51,65,85,.8);color:#64748b}
+.sb-item em.fav{background:#ffe4e6;color:#f43f5e}.dark .sb-item em.fav{background:rgba(244,63,94,.2);color:#f43f5e}
+.sb-item em[hidden]{display:none}
 .sb-item.on{background:linear-gradient(135deg,rgba(139,92,246,.14),rgba(217,70,239,.09));color:#8b5cf6;font-weight:700}.sb-item.on i{opacity:1}
 .sb-item.on em{background:#cbd5e1;color:#475569}.dark .sb-item.on em{background:#475569;color:#e2e8f0}
 .sb-item.gd{color:#6d28d9;font-weight:700;margin-top:2px}.sb-item.gd i{opacity:1;color:#8b5cf6}.dark .sb-item.gd{color:#c4b5fd}
@@ -272,6 +278,12 @@ ul.tasks .meta .vw i{color:var(--brand)}ul.tasks .meta .vw b{font-weight:700}
 const THEME_HEAD = `<script>(function(){var d=document.documentElement;try{var t=localStorage.getItem('lh_theme');
 if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))d.classList.add('dark');}catch(e){}})();</script>`;
 
+// Tayyor tavsiyalar soni (render.js → DEFAULT_COLLECTIONS) — menyudagi "Tavsiyalar" soni katalogdagidek chiqishi uchun
+const DEFAULT_PICKS = (() => { try {
+  const src = require('fs').readFileSync(require('path').join(__dirname, 'render.js'), 'utf8');
+  const block = src.slice(src.indexOf('const DEFAULT_COLLECTIONS'), src.indexOf('let userCollections'));
+  return (block.match(/^\s*\{\s*id:'/gm) || []).length || 11;
+} catch (e) { return 11; } })();
 const q = v => JSON.stringify(String(v)).replace(/</g, '\u003c');
 const SHELL_JS = u => `
 (function(){
@@ -286,6 +298,10 @@ const SHELL_JS = u => `
   document.querySelectorAll('[data-theme-btn]').forEach(function(x){x.addEventListener('click',function(){
     var dark=d.classList.toggle('dark');try{localStorage.setItem('lh_theme',dark?'dark':'light')}catch(e){}sync();});});
   sync();
+  // Chap menyudagi sonlar — katalog bilan bir xil (shaxsiy ro'yxat, saqlanganlar, tavsiyalar)
+  try{var L=function(k){try{var v=JSON.parse(localStorage.getItem(k)||'[]');return Array.isArray(v)?v.length:0}catch(e){return 0}},
+    n={my:L('lh_custom_apps'),fav:L('lh_favs'),picks:${DEFAULT_PICKS}+L('lh_collections')};
+    document.querySelectorAll('[data-cnt]').forEach(function(x){var v=n[x.getAttribute('data-cnt')];if(v){x.textContent=v;x.hidden=false}});}catch(e){}
   var mb=document.querySelector('.menu-btn'),ov=document.querySelector('.sb-overlay');
   function close(){b.classList.remove('sb-open');if(mb)mb.setAttribute('aria-expanded','false')}
   if(mb)mb.addEventListener('click',function(){var o=b.classList.toggle('sb-open');mb.setAttribute('aria-expanded',o?'true':'false')});

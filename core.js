@@ -327,13 +327,25 @@ customApps.forEach(a => { if (a && a.d) a.d = unEnt(a.d); });
 // ─── Shaxsiy ro'yxat papkalari ───────────────────────────────────────────
 // Papka: {id, name, ts, src?}. Papkadagi resursda: item.f = papka id, item.fn = papka nomi
 // (fn — boshqa qurilmadan sinxronlanganda papka nomini tiklash uchun; bazaga custom_apps bilan birga ketadi).
+// Papka / ro'yxat nomi: HTML teglarini (<b>, <i> ...) va ortiqcha bo'shliqni olib tashlaydi.
+// Nomlar sahifaga doim xavfsiz (matn sifatida) chiqadi, shuning uchun teg yozilsa "<b>foydali</b>" bo'lib ko'rinardi.
+function cleanName(s, max = 40){
+  return unEnt(s).replace(/<[^>]*>/g, '').replace(/[<>]/g, '').replace(/\s+/g, ' ').trim().slice(0, max);
+}
 let myFolders = safeParse('lh_folders', []);
 if (!Array.isArray(myFolders)) myFolders = [];
+// avval saqlangan nomlarni ham bir marta tozalaymiz (papka va undagi resurslarning "fn" maydoni)
+{
+  let ch = false;
+  myFolders.forEach(f => { if (f && typeof f.name === 'string') { const c = cleanName(f.name) || 'Papka'; if (c !== f.name) { f.name = c; ch = true; } } });
+  customApps.forEach(a => { if (a && typeof a.fn === 'string') { const c = cleanName(a.fn) || 'Papka'; if (c !== a.fn) { a.fn = c; ch = true; } } });
+  if (ch) { try { localStorage.setItem('lh_folders', JSON.stringify(myFolders)); localStorage.setItem('lh_custom_apps', JSON.stringify(customApps)); } catch (e) {} }
+}
 function _saveFolders(){ try { localStorage.setItem('lh_folders', JSON.stringify(myFolders)); } catch(e) {} }
 function _syncFoldersFromItems(){
   let ch = false;
   customApps.forEach(a => {
-    if (a && a.f && !myFolders.some(f => f.id === a.f)) { myFolders.push({ id: a.f, name: a.fn || 'Papka', ts: Date.now() }); ch = true; }
+    if (a && a.f && !myFolders.some(f => f.id === a.f)) { myFolders.push({ id: a.f, name: cleanName(a.fn || '') || 'Papka', ts: Date.now() }); ch = true; }
   });
   if (ch) _saveFolders();
 }

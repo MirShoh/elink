@@ -632,63 +632,85 @@ let _imgObserver = null;
    KOLLEKSIYALAR TIZIMI — v2
    ═══════════════════════════════════════════════════════════ */
 const DEFAULT_COLLECTIONS = [
+  // Nomlar katalogdagi resurs nomi bilan aynan mos bo'lishi kerak (katta-kichik harf farqi muhim emas).
   // ── TA'LIM ──────────────────────────────────────────────────────
   {
     id:'c_school_student', faIcon:'fa-school', title:"Maktab o'quvchisi", emoji:'🏫',
     group:'ta\'lim', groupIcon:'fa-graduation-cap',
     color:'from-emerald-500 to-green-600',
-    desc:"5–11 sinf o'quvchilari uchun eng foydali o'quv resurslari",
-    items:['Khan Academy','Photomath','Duolingo','Brainly','Quizlet','YouTube','Canva','Google Classroom','Slovosite.uz','EduPage','Engli.uz','Zoom']
+    desc:"5–11 sinf o'quvchilari uchun: kundalik, darsliklar, matematika va til",
+    items:['eMaktab','Kundalik.com','Maktab.uz','ZiyoNET','Khan Academy','Photomath','Brainly AI','Duolingo','Quizlet','Google Classroom','Canva','Zoom']
   },
   {
     id:'c_teacher', faIcon:'fa-chalkboard-teacher', title:"O'qituvchi vositalari", emoji:'👩‍🏫',
     group:'ta\'lim', groupIcon:'fa-graduation-cap',
     color:'from-teal-500 to-cyan-600',
-    desc:"Dars tayyorlash, baholash va sinf boshqaruvi uchun",
-    items:['Google Classroom','Google Forms','Canva','Quizlet','Zoom','Microsoft Teams','Kahoot!','Miro','Notion','YouTube','EduPage','ChatGPT']
+    desc:"Dars tayyorlash, test o'tkazish, baholash va sinf boshqaruvi uchun",
+    items:['eMaktab','Google Classroom','Google Forms','Kahoot','Mentimeter','Quizlet','Canva','Gamma App','Miro','Zoom','Microsoft Teams','ChatGPT']
   },
   {
     id:'c_professor', faIcon:'fa-user-tie', title:"Professor-o'qituvchi", emoji:'🎓',
     group:'ta\'lim', groupIcon:'fa-graduation-cap',
     color:'from-indigo-600 to-violet-700',
-    desc:"Ilmiy tadqiqot, nashr va ma'ruza tayyorlash uchun",
-    items:['Google Scholar','Mendeley','Overleaf','Grammarly','Zoom','Microsoft Teams','Notion','ResearchGate','Turnitin','Miro','ChatGPT','Wolfram Alpha']
+    desc:"Ilmiy tadqiqot, maqola nashri, dissertatsiya va ma'ruza tayyorlash uchun",
+    items:['Google Scholar','Scopus','ScienceDirect','ResearchGate','diss.natlib.uz','Mendeley','Overleaf','Grammarly','Wolfram Alpha','Notion','Zoom','ChatGPT']
   },
   {
     id:'c_student', faIcon:'fa-book-open', title:"Talaba (oliy ta'lim)", emoji:'📚',
     group:'ta\'lim', groupIcon:'fa-graduation-cap',
     color:'from-blue-500 to-indigo-600',
-    desc:"OTM talabasi uchun o'qish, yozish va loyiha ishlash",
-    items:['HEMIS','Notion','Google Docs','Google Drive','Grammarly','DeepL','Coursera','Khan Academy','Quizlet','YouTube','Wolfram Alpha','Overleaf']
+    desc:"OTM talabasi uchun: Hemis, o'qish, referat yozish va loyiha ishlash",
+    items:['Hemis','My.edu.uz','Notion','Google Docs','Google Drive','Grammarly','DeepL','Coursera','Khan Academy','Quizlet','Wolfram Alpha','Overleaf']
   },
   {
     id:'c_abitur', faIcon:'fa-graduation-cap', title:"Abituriyent to'plami", emoji:'🎯',
     group:'ta\'lim', groupIcon:'fa-graduation-cap',
     color:'from-lime-500 to-emerald-600',
-    desc:"DTM va universitetga kirish uchun tayyorlov resurslari",
-    items:['My.gov.uz','HEMIS','Khan Academy','Duolingo','Photomath','Brainly','Google Classroom','Quizlet','Engli.uz','YouTube']
+    desc:"DTM imtihoni va universitetga kirishga tayyorlanish uchun",
+    items:['UZBMB (DTM)','My.edu.uz','Khan Academy','Photomath','Brainly AI','Quizlet','Duolingo','IELTS Zone','ZiyoNET','Google Classroom']
+  },
+  {
+    id:'c_languages', faIcon:'fa-language', title:"Til o'rganish va IELTS", emoji:'🗣️',
+    group:'ta\'lim', groupIcon:'fa-graduation-cap',
+    color:'from-cyan-500 to-sky-600',
+    desc:"Ingliz va boshqa tillarni o'rganish, IELTS/CEFR imtihoniga tayyorlanish",
+    items:['Duolingo','IELTS Zone','IELTS.org','IELTS Writing Mastery','British Council','Cambridge English','Cambridge Dictionary','Quizlet','DeepL','Google Translate','Tilmoch','Grammarly']
   },
   // ── IT & DASTURLASH ─────────────────────────────────────────────
+  {
+    id:'c_it_start', faIcon:'fa-seedling', title:"Dasturlashni o'zbekcha boshlash", emoji:'🌱',
+    group:'it', groupIcon:'fa-laptop-code',
+    color:'from-green-500 to-teal-600',
+    desc:"Noldan dasturlashni o'rganish: o'zbek kurslari va bepul mashq saytlari",
+    items:['Mohirdev',"Najot Ta'lim",'PDP University','IT Park Uzbekistan','Stepik','FreeCodeCamp','W3Schools','Solo Learn','Codeforces','LeetCode','Udemy','Coursera']
+  },
   {
     id:'c_frontend', faIcon:'fa-code', title:"Frontend dasturchi", emoji:'💻',
     group:'it', groupIcon:'fa-laptop-code',
     color:'from-violet-500 to-purple-600',
     desc:"Zamonaviy frontend dasturlash uchun eng kerakli vositalar",
-    items:['Visual Studio Code','GitHub','Figma','Vercel','Netlify','Stack Overflow','CodePen','MDN Web Docs','Tailwind CSS','Chrome DevTools','Postman','npm']
+    items:['VS Code','GitHub','Figma','MDN Web Docs','Tailwind CSS','CodePen','StackOverflow','Vercel','Netlify','Postman','npm','W3Schools']
   },
   {
     id:'c_backend', faIcon:'fa-server', title:"Backend dasturchi", emoji:'⚙️',
     group:'it', groupIcon:'fa-laptop-code',
     color:'from-slate-600 to-zinc-700',
-    desc:"Server, API va infratuzilma uchun kerakli vositalar",
-    items:['GitHub','Supabase','Vercel','Railway','Postman','Docker','Linux','MongoDB','PostgreSQL','Redis','Nginx','AWS']
+    desc:"Server, API, ma'lumotlar bazasi va infratuzilma uchun",
+    items:['GitHub','Docker','Linux','PostgreSQL','Redis','MongoDB Atlas','Nginx','Postman','Supabase','Railway','Vercel','StackOverflow']
   },
   {
     id:'c_ai_start', faIcon:'fa-robot', title:"AI boshlang'ich", emoji:'🤖',
     group:'it', groupIcon:'fa-laptop-code',
     color:'from-sky-500 to-blue-600',
-    desc:"AI vositalarini birinchi marta ishlatuvchilar uchun",
-    items:['ChatGPT','Gemini','Microsoft Copilot','Claude','Perplexity AI','Midjourney','Canva','Grammarly','DeepL','Notion']
+    desc:"Sun'iy intellekt vositalarini birinchi marta ishlatuvchilar uchun",
+    items:['ChatGPT','Google Gemini','Claude','Microsoft Copilot','DeepSeek','Perplexity','Gamma App','Midjourney','Canva','Grammarly','DeepL','Notion']
+  },
+  {
+    id:'c_ai_code', faIcon:'fa-wand-magic-sparkles', title:"AI bilan dastur yaratish", emoji:'✨',
+    group:'it', groupIcon:'fa-laptop-code',
+    color:'from-pink-500 to-purple-600',
+    desc:"Kod yozmasdan yoki AI yordamida sayt va ilova yaratish",
+    items:['Cursor','GitHub Copilot','Claude','ChatGPT','Lovable','Bolt.new','v0 by Vercel','Replit','VS Code','GitHub','Vercel','Supabase']
   },
   // ── IJOD & DIZAYN ───────────────────────────────────────────────
   {
@@ -703,8 +725,8 @@ const DEFAULT_COLLECTIONS = [
     id:'c_freelance', faIcon:'fa-briefcase', title:"O'zbek frilanser", emoji:'🚀',
     group:'biznes', groupIcon:'fa-chart-line',
     color:'from-orange-500 to-amber-500',
-    desc:"Masofadan ishlash va daromad topish uchun kerakli platformalar",
-    items:['Upwork','Freelancer.com','Fiverr','Toptal','Payoneer','Wise','Trello','Slack','Zoom','Notion','HH.uz','LinkedIn']
+    desc:"Masofadan ishlash, mijoz topish va xorijdan to'lov olish uchun",
+    items:['Upwork','Fiverr','Freelancer','Toptal','LinkedIn','HH.uz','Payoneer','Wise','Trello','Slack','Notion','Zoom']
   },
   // ── KUNDALIK ────────────────────────────────────────────────────
   {
@@ -712,7 +734,21 @@ const DEFAULT_COLLECTIONS = [
     group:'kundalik', groupIcon:'fa-sun',
     color:'from-blue-500 to-cyan-500',
     desc:"O'zbekistonda kundalik hayotda eng ko'p ishlatiladigan xizmatlar",
-    items:['Payme','Click','MyGov.uz','Telegram','YouTube','Instagram','Uzum Market','OLX.uz','HH.uz','2GIS','Express24','Yandex Maps']
+    items:['Payme','Click','Telegram','Uzum Market','OLX.uz','Yandex Go','Express24','Yandex Eats','2GIS','Yandex Maps','Korzinka','Kun.uz']
+  },
+  {
+    id:'c_gov', faIcon:'fa-landmark', title:"Davlat xizmatlari onlayn", emoji:'🏛️',
+    group:'kundalik', groupIcon:'fa-sun',
+    color:'from-sky-500 to-indigo-600',
+    desc:"Navbatsiz: hujjatlar, soliq, ERI, qonunlar va chiptalar — uydan turib",
+    items:['My.gov.uz','OneID','E-imzo.uz','Soliq.uz','Soliq kabineti','Adliya.uz','Lex.uz','Railway.uz','Uzbekistan Airways','UZBMB (DTM)']
+  },
+  {
+    id:'c_money', faIcon:'fa-wallet', title:"To'lovlar va bank", emoji:'💳',
+    group:'kundalik', groupIcon:'fa-sun',
+    color:'from-emerald-500 to-teal-600',
+    desc:"Kommunal to'lov, pul o'tkazish, karta va onlayn banklar",
+    items:['Payme','Click','PAYNET','Uzum Bank','Uzcard','Humo','Anorbank','TBC Bank Uzbekistan','Ipoteka Bank','Uzum Nasiya']
   },
 ];
 
@@ -731,11 +767,51 @@ function _colAccentColor(color){
   return {text:'text-slate-600 dark:text-slate-400', bg:'bg-slate-50 dark:bg-slate-800', border:'border-slate-200 dark:border-slate-600'};
 }
 
+// To'plamdagi resurslar — to'plamda yozilgan tartibda, katta-kichik harfga qaramay, takrorlarsiz
+// (bir resurs bir nechta kategoriyada bo'lsa ham bir marta chiqadi).
+let _colIndex = null, _colIndexData = null;
 function _getColItems(col){
-  const found=[];
-  DATA.forEach(cat=>{ if(cat.id==='my_apps') return; cat.items.forEach(i=>{ if(col.items.includes(i.n)) found.push({...i,_cat:cat}); }); });
+  if(!_colIndex || _colIndexData !== DATA){
+    _colIndex = new Map(); _colIndexData = DATA;
+    DATA.forEach(cat=>{ if(cat.id==='my_apps') return; cat.items.forEach(i=>{ const k=String(i.n||'').toLowerCase(); if(k && !_colIndex.has(k)) _colIndex.set(k, {...i,_cat:cat}); }); });
+  }
+  const seen=new Set(), found=[];
+  (col.items||[]).forEach(name=>{
+    const k=String(name||'').toLowerCase();
+    if(seen.has(k)) return; seen.add(k);
+    const it=_colIndex.get(k);
+    if(it) found.push(it);
+  });
   return found;
 }
+
+// To'plamni "Shaxsiy ro'yxat"ga alohida papka qilib saqlash (bir bosishda hammasi)
+window.saveCollectionAsFolder=function(colId){
+  const col=getCollections().find(c=>c.id===colId);
+  if(!col) return;
+  const items=_getColItems(col);
+  const fresh=items.filter(it=>!customApps.some(a=>String(a.n||'').toLowerCase()===String(it.n).toLowerCase()));
+  if(!fresh.length){ showToast("Bu to'plamdagi barcha resurslar ro'yxatingizda allaqachon bor", 'fa-circle-info text-blue-500'); return; }
+  const base=cleanName(col.title)||"Tavsiya"; let name=base, k=2;
+  while(myFolders.some(f=>f.name.toLowerCase()===name.toLowerCase())) name=base.slice(0,36)+' ('+(k++)+')';
+  const folder={ id:_newFolderId(), name, ts:Date.now() };
+  myFolders.push(folder); _saveFolders();
+  fresh.forEach(it=>{
+    const a={ n:it.n, u:it.u||'', d:it.d||'', t:Array.isArray(it.t)?it.t.slice(0,8):[], isCustom:true, f:folder.id, fn:folder.name };
+    if(it.logoUrl) a.logoUrl=it.logoUrl;
+    if(it.androidUrl) a.androidUrl=it.androidUrl;
+    if(it.iosUrl) a.iosUrl=it.iosUrl;
+    customApps.push(a);
+  });
+  _saveCustomApps();
+  closeCollectionView();
+  setTimeout(()=>{
+    const skipped=items.length-fresh.length;
+    showToast(`🎉 ${fresh.length} ta resurs "${folder.name}" papkasiga saqlandi`+(skipped?` (${skipped} tasi oldindan bor edi)`:''), 'fa-circle-check text-emerald-400');
+    openMyFolder(folder.id);
+    renderNav();
+  }, 280);
+};
 
 /* ── RENDER COLLECTIONS PAGE ── */
 function _renderCollections(container, token){
@@ -761,17 +837,41 @@ function _renderCollections(container, token){
         <i class="fa-solid fa-plus text-[10px]"></i> Yangi tavsiya
       </button>
     </div>
+    <div id="colGroups" class="flex items-center gap-2 overflow-x-auto pb-1 mb-5" role="group" aria-label="Guruh bo'yicha saralash"></div>
     <div id="collectionsGrid"></div>`;
 
   container.appendChild(wrap);
+  _colGroup='all'; _colQuery='';
+  _renderColGroups();
   _fillCollectionGrid(collections);
 }
 
-window.filterCollections = function(q){
-  const all=getCollections();
-  const filtered=q.trim()?all.filter(c=>c.title.toLowerCase().includes(q.toLowerCase())||c.desc.toLowerCase().includes(q.toLowerCase())):all;
-  _fillCollectionGrid(filtered);
-};
+// Guruh tugmalari (Barchasi / Ta'lim / IT ...) va qidiruv birga ishlaydi
+let _colGroup='all', _colQuery='';
+const _colGroupOf = c => c.id.startsWith('uc_') ? 'my' : (c.group||'other');
+function _renderColGroups(){
+  const box=document.getElementById('colGroups'); if(!box) return;
+  const all=getCollections(), cnt={};
+  all.forEach(c=>{ const g=_colGroupOf(c); cnt[g]=(cnt[g]||0)+1; });
+  const keys=["ta'lim",'it','ijod','biznes','kundalik','my'].filter(k=>cnt[k]);
+  const chip=(key,label,icon,n)=>{
+    const on=_colGroup===key;
+    return `<button type="button" data-g="${escHtml(key)}" aria-pressed="${on}" class="shrink-0 flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-[12px] font-bold border transition-all whitespace-nowrap ${on?'bg-violet-500 border-violet-500 text-white':'bg-white dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-400 hover:border-violet-400'}">
+      <i class="fa-solid ${icon} text-[10px]" aria-hidden="true"></i>${label}<span class="text-[10px] ${on?'text-white/80':'text-slate-400'}">${n}</span></button>`;
+  };
+  box.innerHTML=chip('all','Barchasi','fa-border-all',all.length)+keys.map(k=>{ const m=GROUP_META[k]; return chip(k,m.label,m.icon,cnt[k]); }).join('');
+  box.querySelectorAll('button').forEach(b=>b.onclick=()=>{ _colGroup=b.dataset.g; _renderColGroups(); _applyColFilter(); });
+}
+function _applyColFilter(){
+  const q=_colQuery.trim().toLowerCase();
+  let list=getCollections();
+  if(_colGroup!=='all') list=list.filter(c=>_colGroupOf(c)===_colGroup);
+  if(q) list=list.filter(c=>String(c.title||'').toLowerCase().includes(q)||String(c.desc||'').toLowerCase().includes(q)||
+    (c.items||[]).some(n=>String(n).toLowerCase().includes(q)));
+  _fillCollectionGrid(list);
+}
+
+window.filterCollections = function(q){ _colQuery=q||''; _applyColFilter(); };
 
 const GROUP_META = {
   "ta'lim":  { label:"Ta'lim",         icon:'fa-graduation-cap', color:'text-emerald-600 dark:text-emerald-400', bg:'bg-emerald-50 dark:bg-emerald-500/10', border:'border-emerald-200 dark:border-emerald-500/20' },
@@ -830,9 +930,9 @@ function _fillCollectionGrid(collections){
     cols.forEach(col=>{
       const isUser=col.id.startsWith('uc_');
       const acc=_colAccentColor(col.color);
-      const found=_getColItems(col).length;
-      const previewItems=[];
-      DATA.forEach(cat=>{ col.items.slice(0,6).forEach(name=>{ const it=cat.items.find(i=>i.n===name); if(it&&!previewItems.find(p=>p.n===name)) previewItems.push(it); }); });
+      const previewItems=_getColItems(col);
+      const found=previewItems.length;
+      const cTitle=escHtml(col.title||''), cDesc=escHtml(col.desc||'');
       const previewHtml=previewItems.slice(0,5).map(it=>{
         const dm=getDomain(it.u||'');
         const hasRealDomain=dm&&dm.includes('.');
@@ -856,11 +956,11 @@ function _fillCollectionGrid(collections){
             </div>
             <div class="flex gap-1 shrink-0">
               ${isUser?`
-                <button onclick="event.stopPropagation();openEditCollection('${col.id}')" aria-label="${col.title} to'plamini tahrirlash"
+                <button onclick="event.stopPropagation();openEditCollection('${col.id}')" aria-label="${cTitle} to'plamini tahrirlash"
                   class="w-7 h-7 rounded-full bg-white/20 hover:bg-white/40 text-white flex items-center justify-center transition-all opacity-0 group-hover:opacity-100">
                   <i class="fa-solid fa-pen text-[9px]" aria-hidden="true"></i>
                 </button>
-                <button onclick="event.stopPropagation();deleteUserCollection('${col.id}')" aria-label="${col.title} to'plamini o'chirish"
+                <button onclick="event.stopPropagation();deleteUserCollection('${col.id}')" aria-label="${cTitle} to'plamini o'chirish"
                   class="w-7 h-7 rounded-full bg-white/20 hover:bg-red-400/80 text-white flex items-center justify-center transition-all opacity-0 group-hover:opacity-100">
                   <i class="fa-solid fa-trash text-[9px]" aria-hidden="true"></i>
                 </button>`
@@ -868,8 +968,8 @@ function _fillCollectionGrid(collections){
             </div>
           </div>
           <div class="relative z-10 mt-2.5">
-            <h4 class="text-[13px] font-black text-white leading-snug">${col.title}</h4>
-            <p class="text-[10px] text-white/70 leading-snug mt-0.5 line-clamp-1">${col.desc}</p>
+            <h4 class="text-[13px] font-black text-white leading-snug">${cTitle}</h4>
+            <p class="text-[10px] text-white/80 leading-snug mt-0.5 line-clamp-2" title="${cDesc}">${cDesc}</p>
           </div>
         </div>
         <div class="px-4 py-3">
@@ -917,18 +1017,21 @@ window.openCollectionView=function(colId){
         </div>
         <div>
           <div class="flex items-center gap-2 mb-1">
-            <h3 class="text-[20px] font-black text-white leading-tight">${col.title}</h3>
+            <h3 class="text-[20px] font-black text-white leading-tight">${escHtml(col.title||'')}</h3>
             ${!isUser?'<span class="text-[9px] font-bold bg-white/25 text-white px-2 py-0.5 rounded-full">✦ Tavsiya</span>':''}
           </div>
-          <p class="text-[12px] text-white/75 leading-snug max-w-md">${col.desc}</p>
-          <div class="flex items-center gap-3 mt-2.5">
+          <p class="text-[12px] text-white/75 leading-snug max-w-md">${escHtml(col.desc||'')}</p>
+          <div class="flex flex-wrap items-center gap-2 mt-2.5">
             <span class="flex items-center gap-1.5 text-[11px] font-bold text-white/90 bg-white/20 px-2.5 py-1 rounded-full">
               <i class="fa-solid fa-layer-group text-[9px]"></i> ${items.length} ta resurs
             </span>
-            ${isUser?`<button onclick="openAddToCollection('${col.id}')" aria-label="${col.title} to'plamiga resurs qo'shish" class="flex items-center gap-1.5 text-[11px] font-bold text-white bg-white/20 hover:bg-white/35 px-2.5 py-1 rounded-full transition-all">
+            ${items.length?`<button onclick="saveCollectionAsFolder('${col.id}')" aria-label="To'plamni Shaxsiy ro'yxatga papka qilib saqlash" class="flex items-center gap-1.5 text-[11px] font-bold text-slate-800 bg-white hover:opacity-90 px-2.5 py-1 rounded-full transition-all shadow-sm">
+              <i class="fa-solid fa-folder-plus text-[9px]" aria-hidden="true"></i> Papka qilib saqlash
+            </button>`:''}
+            ${isUser?`<button onclick="openAddToCollection('${col.id}')" aria-label="To'plamga resurs qo'shish" class="flex items-center gap-1.5 text-[11px] font-bold text-white bg-white/20 hover:bg-white/35 px-2.5 py-1 rounded-full transition-all">
               <i class="fa-solid fa-plus text-[9px]" aria-hidden="true"></i> Resurs qo'shish
             </button>`:''}
-            <button onclick="shareCollection('${col.id}')" aria-label="${col.title} to'plamini ulashish" class="flex items-center gap-1.5 text-[11px] font-bold text-white/80 hover:text-white hover:bg-white/20 px-2.5 py-1 rounded-full transition-all">
+            <button onclick="shareCollection('${col.id}')" aria-label="To'plamni ulashish" class="flex items-center gap-1.5 text-[11px] font-bold text-white/80 hover:text-white hover:bg-white/20 px-2.5 py-1 rounded-full transition-all">
               <i class="fa-solid fa-share-nodes text-[9px]" aria-hidden="true"></i> Ulashish
             </button>
           </div>
@@ -1953,7 +2056,7 @@ function _folderNameOk(name, exceptId){
 // Yangi papka yaratadi; cb(id) — yaratilgandan keyin (masalan, resursni shu papkaga ko'chirish uchun)
 window.openNewFolder = function(cb){
   _fdDialog({ title: '<i class="fa-solid fa-folder-plus text-violet-500" aria-hidden="true"></i> Yangi papka', text: "Papka nomini yozing. Uni keyin istalgan vaqtda o'zgartirishingiz mumkin.", input: true, ok: 'Yaratish' }, name => {
-    name = (name||'').slice(0, 40);
+    name = cleanName(name);
     if(!_folderNameOk(name)) return false;
     const f = { id: _newFolderId(), name, ts: Date.now() };
     myFolders.push(f); _saveFolders();
@@ -1965,7 +2068,7 @@ window.openNewFolder = function(cb){
 window.renameMyFolder = function(id){
   const f = _folderById(id); if(!f) return;
   _fdDialog({ title: '<i class="fa-solid fa-pen text-blue-500" aria-hidden="true"></i> Papka nomini o\u2019zgartirish', input: true, value: f.name, ok: 'Saqlash' }, name => {
-    name = (name||'').slice(0, 40);
+    name = cleanName(name);
     if(!_folderNameOk(name, id)) return false;
     f.name = name; _saveFolders();
     customApps.forEach(a => { if(a.f === id) a.fn = name; });

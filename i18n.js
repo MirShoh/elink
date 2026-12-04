@@ -86,7 +86,7 @@ const TAGS = {
 const UI = {
   uz: {
     menu: 'Asosiy menyu', resources: 'ta resurs', search: 'Qidirish... (Ctrl+K)', searchLabel: 'Resurslarni qidirish',
-    free: 'Bepul', app: 'Ilova', web: 'Veb', myList: "Shaxsiy ro'yxat", saved: 'Saqlanganlar', picks: 'Tavsiyalar',
+    free: 'Bepul', app: 'Ilova', web: 'Veb', home: 'Bosh sahifa', myList: "Shaxsiy ro'yxat", saved: 'Saqlanganlar', picks: 'Tavsiyalar',
     guides: 'Qanday qilinadi?', allGuides: "Barcha qo'llanmalar", isNew: 'Yangi', cats: 'Kategoriyalar', all: 'Barchasi', suggest: 'Resurs taklif qilish',
     openMenu: 'Menyuni ochish', dark: 'Tungi rejim', light: 'Kunduzgi rejim', toDark: "Tungi rejimga o'tish", toLight: "Kunduzgi rejimga o'tish",
     footer: "O'zbekiston uchun onlayn resurslar katalogi", allCats: 'Barcha kategoriyalar',
@@ -117,7 +117,7 @@ const UI = {
   },
   ru: {
     menu: 'Главное меню', resources: 'ресурсов', search: 'Поиск... (Ctrl+K)', searchLabel: 'Поиск ресурсов',
-    free: 'Бесплатно', app: 'Приложение', web: 'Веб', myList: 'Мой список', saved: 'Избранное', picks: 'Подборки',
+    free: 'Бесплатно', app: 'Приложение', web: 'Веб', home: 'Главная', myList: 'Мой список', saved: 'Избранное', picks: 'Подборки',
     guides: 'Как сделать?', allGuides: 'Все инструкции', isNew: 'Новое', cats: 'Категории', all: 'Все', suggest: 'Предложить ресурс',
     openMenu: 'Открыть меню', dark: 'Тёмная тема', light: 'Светлая тема', toDark: 'Включить тёмную тему', toLight: 'Включить светлую тему',
     footer: 'Каталог онлайн-ресурсов для Узбекистана', allCats: 'Все категории',
@@ -146,7 +146,7 @@ const UI = {
   },
   en: {
     menu: 'Main menu', resources: 'resources', search: 'Search... (Ctrl+K)', searchLabel: 'Search resources',
-    free: 'Free', app: 'App', web: 'Web', myList: 'My list', saved: 'Saved', picks: 'Picks',
+    free: 'Free', app: 'App', web: 'Web', home: 'Home', myList: 'My list', saved: 'Saved', picks: 'Picks',
     guides: 'How-to guides', allGuides: 'All guides', isNew: 'New', cats: 'Categories', all: 'All', suggest: 'Suggest a resource',
     openMenu: 'Open menu', dark: 'Dark mode', light: 'Light mode', toDark: 'Switch to dark mode', toLight: 'Switch to light mode',
     footer: 'Catalog of online resources for Uzbekistan', allCats: 'All categories',
