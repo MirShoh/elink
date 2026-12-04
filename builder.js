@@ -834,7 +834,7 @@ function showListPage(data, shortCode, viewCount){
   const safeUrl  = u => /^https?:\/\//i.test(String(u||'').trim()) ? String(u).trim() : '';
   const mine = new Set((Array.isArray(customApps) ? customApps : []).map(i=>(i.n||'').toLowerCase()));
   const savedFolder = shortCode && typeof myFolders !== 'undefined' ? myFolders.find(f => f.src === 'share-' + shortCode) : null;
-  const newCount = items.filter(i => !mine.has((i.n||'').toLowerCase())).length;
+  const newCount = items.length;   // hammasi tanlanadi: sizda bor resurslar ham shu papkaga o'tkaziladi
 
   const modal = document.createElement('div');
   modal.id = 'importListModal';
@@ -874,8 +874,8 @@ function showListPage(data, shortCode, viewCount){
           const openUrl = safeUrl(item.u) || safeUrl(item.androidUrl) || safeUrl(item.iosUrl);
           const domain = openUrl ? getDomain(openUrl) : '';
           return `<div class="sl-item ${has?'is-has':'is-on'}" data-idx="${idx}">
-            <label class="sl-chk" title="${has ? "Bu resurs shaxsiy ro'yxatingizda bor" : 'Saqlash uchun belgilash'}">
-              <input type="checkbox" class="import-chk" data-idx="${idx}" ${has?'disabled':'checked'} aria-label="${E(item.n)} — saqlash uchun belgilash">
+            <label class="sl-chk" title="${has ? "Sizda bor — saqlansa shu papkaga o'tadi" : 'Saqlash uchun belgilash'}">
+              <input type="checkbox" class="import-chk" data-idx="${idx}" checked aria-label="${E(item.n)} — saqlash uchun belgilash">
               <span class="sl-tick" aria-hidden="true"><i class="fa-solid fa-check"></i></span>
             </label>
             <div class="sl-logo card-logo-wrap">${iconHTML(item, 'w-full h-full object-contain')}</div>
@@ -1005,7 +1005,7 @@ window.doImport = function(){
   if(!data) return;
   const items = data.items||[];
   const chks  = document.querySelectorAll('.import-chk');
-  const selected = [...chks].filter(c=>c.checked && !c.disabled).map(c=>items[+c.dataset.idx]).filter(Boolean);
+  const selected = [...chks].filter(c=>c.checked).map(c=>items[+c.dataset.idx]).filter(Boolean);
   if(!selected.length){ showToast("Hech narsa tanlanmadi!", "fa-circle-xmark text-amber-500"); return; }
 
   // Papka: shu ro'yxatdan avval saqlangan bo'lsa — o'sha papka, aks holda yangi (nomi foydalanuvchi yozgani)
@@ -1020,11 +1020,13 @@ window.doImport = function(){
   }
 
   const safeUrl = u => /^https?:\/\//i.test(String(u||'').trim()) ? String(u).trim() : '';
-  let added=0, skipped=0;
+  let added=0, skipped=0, moved=0;
   selected.forEach(item=>{
     const n = unEnt(item.n || '').trim().slice(0, 60);
     if(!n) return;
-    if(customApps.some(a=>a.n.toLowerCase()===n.toLowerCase())){ skipped++; return; }
+    // Sizda bor resurs — nusxa emas (nomi takrorlanmasin), shu papkaga o'tkaziladi: papkada ro'yxatdagi hammasi bo'ladi
+    const own = customApps.find(a=>a.n.toLowerCase()===n.toLowerCase());
+    if(own){ if(own.f === folder.id){ skipped++; } else { own.f = folder.id; own.fn = folder.name; moved++; } return; }
     const t = (Array.isArray(item.t) ? item.t : []).filter(x => typeof x === 'string').slice(0, 8);
     const newApp = { n, u: safeUrl(item.u), d: unEnt(item.d||'').slice(0, 200), t, isCustom: true, f: folder.id, fn: folder.name };
     const logo = safeUrl(item.logoUrl), aUrl = safeUrl(item.androidUrl || item.android), iUrl = safeUrl(item.iosUrl || item.ios);
@@ -1035,15 +1037,18 @@ window.doImport = function(){
     customApps.push(newApp);
     added++;
   });
-  if(!added){
-    showToast(skipped ? "Tanlangan resurslar allaqachon ro'yxatingizda bor" : "Hech narsa qo'shilmadi", "fa-circle-info text-blue-500");
+  if(!added && !moved){
+    // Yangi papka bo'sh qolmasin
+    if(!customApps.some(a => a.f === folder.id)){ myFolders = myFolders.filter(f => f.id !== folder.id); _saveFolders(); }
+    showToast(skipped ? "Tanlangan resurslar allaqachon shu papkada bor" : "Hech narsa qo'shilmadi", "fa-circle-info text-blue-500");
     return;
   }
   _saveCustomApps();
 
   window.closeImportModal();
   setTimeout(()=>{
-    showToast(`🎉 ${added} ta resurs "${folder.name}" papkasiga saqlandi` + (skipped ? ` (${skipped} tasi oldindan bor edi)` : ''), 'fa-circle-check text-emerald-400');
+    const parts = [added ? `${added} ta qo'shildi` : '', moved ? `${moved} tasi sizda bor edi — papkaga o'tkazildi` : ''].filter(Boolean).join(', ');
+    showToast(`🎉 "${folder.name}" papkasi: ${added + moved + skipped} ta resurs (${parts})`, 'fa-circle-check text-emerald-400');
     openMyFolder(folder.id);
     renderNav();
   }, 280);

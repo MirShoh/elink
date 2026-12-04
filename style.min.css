@@ -215,9 +215,14 @@
 body.sl-open-body .ey-launch{display:none!important}
 @media (max-width:640px){.sl-steps{grid-template-columns:1fr}.sl-save-row{flex-direction:column}.sl-save-row .sl-save{width:100%}.sl-hero-ic{width:42px;height:42px;font-size:18px}.sl-hero .sl-title{font-size:19px}.sl-list{grid-template-columns:1fr}}
 .sl-hero .sl-kicker{display:block;margin:0}
-.sl-dots>span+span::before{content:"  B7  ";white-space:pre}
+.sl-dots>span+span::before{content:"  \b7  ";white-space:pre}
 @media (max-width:640px){.sl-steps{gap:6px;margin-top:10px}.sl-steps li{padding:7px 10px;font-size:12px}.sl-n{width:20px;height:20px;font-size:10px}.sl-item .sl-logo{margin-left:12px;width:40px;height:40px}}
 
 /* Bosh sahifa qidiruvi ochiladigan ro'yxati keyingi bloklar ("Qanday qilinadi?") ostida qolmasin */
 .hm{position:relative;z-index:6}
 .hm-li-ic.hm-li-gd{background:linear-gradient(135deg,#8b5cf6,#d946ef);border-color:transparent;color:#fff;font-size:14px}
+/* Ulashilgan ro'yxat oynasi: keng ekranda yonga cho'zilgan, 3 ustun */
+.sl-box{max-width:min(1180px,96vw)}
+@media (min-width:1100px){.sl-list{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:700px) and (max-width:1099px){.sl-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.sl-item .sl-desc{-webkit-line-clamp:2}

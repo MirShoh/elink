@@ -697,7 +697,9 @@ const server = http.createServer(async (req, res) => {
 } else if (reqPath === '/api/check-admin' || reqPath === '/.netlify/functions/check-admin') {
     await handleCheckAdmin(req, res);
 } else if (/^\/share-[a-zA-Z0-9_-]+$/.test(reqPath)) {
-    // Share URL-lar → index.html (SPA routing)
+    // Share URL-lar → index.html (SPA routing). Tayyor INDEX_HTML: JS/CSS havolalarida ?v=hash bor — aks holda
+    // brauzer eski builder.js ni keshdan ko'rsatib qolardi (ulashilgan ro'yxat oynasi eski dizaynda chiqardi)
+    if (INDEX_HTML) return sendHtml(req, res, 200, INDEX_HTML, 'no-cache');
     fs.readFile(path.join(CONFIG.STATIC_DIR, 'index.html'), (err, data) => {
       if (err) { res.writeHead(404); res.end('Not found'); return; }
       res.writeHead(200, {
