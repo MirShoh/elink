@@ -2004,8 +2004,10 @@ window.shareMyFolder = function(id){
   const items = _folderItems(id);
   if(!items.length || typeof openBuilderShareStep !== 'function') return;
   _builderSelected = new Map(items.map(i => [i.n, {...i}]));
+  window._bsFolder = f.id;   // qabul qiluvchida "Sizga papka ulashildi" bo'lib chiqadi va papka qilib saqlanadi
   openBuilderShareStep();
   const t = document.getElementById('bsTitle'); if(t) t.value = f.name.slice(0, 40);
+  const h = document.querySelector('#builderShareBox h3'); if(h) h.textContent = 'Papkani ulashish';
 };
 
 // Resursni papkaga ko'chirish menyusi

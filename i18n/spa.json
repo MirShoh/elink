@@ -1680,6 +1680,66 @@
   "Qanday foydalaniladi": [
    "Как пользоваться",
    "How to use"
+  ],
+  "Sizga papka ulashildi": [
+   "С вами поделились папкой",
+   "A folder was shared with you"
+  ],
+  "Sizga ro'yxat ulashildi": [
+   "С вами поделились списком",
+   "A list was shared with you"
+  ],
+  "Ulashilgan papka": [
+   "Общая папка",
+   "Shared folder"
+  ],
+  "— resursga o'tish uchun \"Ochish\" ni bosing": [
+   "— нажмите «Открыть», чтобы перейти к ресурсу",
+   "— press “Open” to go to the resource"
+  ],
+  "— keraklilarini belgilang va o'zingizga papka qilib oling": [
+   "— отметьте нужные и сохраните себе папкой",
+   "— tick the ones you need and save them as a folder"
+  ],
+  "Resurslar": [
+   "Ресурсы",
+   "Resources"
+  ],
+  "Hammasini tanlash": [
+   "Выбрать все",
+   "Select all"
+  ],
+  "Sizda bor": [
+   "Уже у вас",
+   "You have it"
+  ],
+  "Avval resurs belgilang": [
+   "Сначала отметьте ресурсы",
+   "Select resources first"
+  ],
+  "Papka qilib saqlash": [
+   "Сохранить папкой",
+   "Save as a folder"
+  ],
+  "Boshqalarga yuborish:": [
+   "Отправить другим:",
+   "Send to others:"
+  ],
+  "Papka nomi": [
+   "Название папки",
+   "Folder name"
+  ],
+  "Papkani ulashish": [
+   "Поделиться папкой",
+   "Share folder"
+  ],
+  "Ro'yxat yuklanmoqda...": [
+   "Загрузка списка...",
+   "Loading list..."
+  ],
+  "Saqlash uchun belgilash": [
+   "Отметить для сохранения",
+   "Select to save"
   ]
  },
  "cats": {
@@ -1910,6 +1970,11 @@
    "\"(.+)\" bo'yicha hech narsa topilmadi — boshqacha yozib ko'ring",
    "По запросу «$1» ничего не найдено — попробуйте написать иначе",
    "Nothing found for “$1” — try a different spelling"
+  ],
+  [
+   "(\\d+) ta resursni papka qilib saqlash",
+   "Сохранить папкой: $1",
+   "Save $1 as a folder"
   ]
  ]
 }

@@ -70,6 +70,7 @@ function _addShareToHistory(entry){
 let _builderSelected = new Map(); 
 
 window.openListBuilderModal = function(){
+  window._bsFolder = null;   // oddiy ro'yxat (papka emas)
   const existing = document.getElementById('listBuilderModal');
   if(existing) existing.remove();
   _builderSelected = new Map();
@@ -654,7 +655,7 @@ window.generateBuilderLink = async function(){
       ...(enriched.iosUrl?{iosUrl:enriched.iosUrl}:{})
     };
   });
-  const data = {v:3, title, ...(author?{a:author}:{}), items, ts:Date.now()};
+  const data = {v:3, title, ...(author?{a:author}:{}), ...(window._bsFolder?{k:'folder'}:{}), items, ts:Date.now()};
 
   let shortCode=null;
   try{
@@ -824,10 +825,12 @@ function showListPage(data, shortCode, viewCount){
   const E = s => escHtml(unEnt(s == null ? '' : String(s)));
   const items    = (data.items||[]).map(_enrichFromCatalog);
   const loading  = !items.length && data.title === 'Yuklanmoqda...';
-  const title    = String(data.title||"Ulashilgan ro'yxat").slice(0, 80);
+  const isFolder = data.k === 'folder';
+  const title    = String(data.title||(isFolder ? 'Ulashilgan papka' : "Ulashilgan ro'yxat")).slice(0, 80);
   const author   = String(data.a||data.author||'').slice(0, 40);
   const ts       = data.ts ? new Date(data.ts).toLocaleDateString('uz-UZ',{day:'2-digit',month:'2-digit',year:'numeric'}) : '';
   const shareUrl = shortCode ? `https://elink.uz/share-${shortCode}` : location.href;
+  const urlA     = shareUrl.replace(/\\/g,'\\\\').replace(/'/g,"\\'");
   const safeUrl  = u => /^https?:\/\//i.test(String(u||'').trim()) ? String(u).trim() : '';
   const mine = new Set((Array.isArray(customApps) ? customApps : []).map(i=>(i.n||'').toLowerCase()));
   const savedFolder = shortCode && typeof myFolders !== 'undefined' ? myFolders.find(f => f.src === 'share-' + shortCode) : null;
@@ -843,29 +846,25 @@ function showListPage(data, shortCode, viewCount){
 
       <div class="sl-hero">
         <button onclick="closeImportModal()" class="sl-x" aria-label="Yopish"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
-        <span class="sl-kicker"><i class="fa-solid fa-share-nodes" aria-hidden="true"></i> Ulashilgan ro'yxat · eLink</span>
-        <h2 id="slTitle" class="sl-title">${E(title)}</h2>
-        <div class="sl-meta">
-          ${author ? `<span><i class="fa-solid fa-user" aria-hidden="true"></i>${E(author)}</span>` : ''}
-          ${loading ? '' : `<span><i class="fa-solid fa-layer-group" aria-hidden="true"></i>${items.length} ta resurs</span>`}
-          ${viewCount ? `<span><i class="fa-solid fa-eye" aria-hidden="true"></i>${Number(viewCount).toLocaleString()} marta ko'rilgan</span>` : ''}
-          ${ts ? `<span><i class="fa-regular fa-calendar" aria-hidden="true"></i>${ts}</span>` : ''}
+        <div class="sl-hero-row">
+          <div class="sl-hero-ic" aria-hidden="true"><i class="fa-solid ${isFolder ? 'fa-folder-open' : 'fa-list-check'}"></i></div>
+          <div class="min-w-0">
+            <p class="sl-kicker sl-dots"><span>${isFolder ? 'Sizga papka ulashildi' : "Sizga ro'yxat ulashildi"}</span>${author ? `<span>${E(author)}</span>` : ''}</p>
+            <h2 id="slTitle" class="sl-title">${E(title)}</h2>
+            <p class="sl-meta sl-dots">${loading ? '' : `<span>${items.length} ta resurs</span>`}${ts ? `<span>${ts}</span>` : ''}${viewCount ? `<span>${Number(viewCount)} marta ko'rilgan</span>` : ''}</p>
+          </div>
         </div>
       </div>
 
       ${loading ? `<div class="sl-loading"><i class="fa-solid fa-spinner fa-spin" aria-hidden="true"></i> Ro'yxat yuklanmoqda...</div>` : `
-      <div class="sl-explain">
-        <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
-        <p>Bu ro'yxatni eLink foydalanuvchisi tuzib ulashgan. <b>Resursni ochish</b> uchun "Ochish" tugmasini bosing.
-        Yoqqanlarini belgilab, pastdagi tugma bilan <b>o'zingizning shaxsiy ro'yxatingizga alohida papka</b> qilib saqlashingiz mumkin —
-        boshqa resurslaringiz bilan aralashmaydi.</p>
-      </div>
+      <ol class="sl-steps">
+        <li><span class="sl-n">1</span><span><b>Ochish</b> — resursga o'tish uchun "Ochish" ni bosing</span></li>
+        <li><span class="sl-n">2</span><span><b>Saqlash</b> — keraklilarini belgilang va o'zingizga papka qilib oling</span></li>
+      </ol>
 
-      <div class="sl-share">
-        <span class="sl-link" title="${E(shareUrl)}">${E(shareUrl)}</span>
-        <button onclick="copyImportUrl('${shareUrl.replace(/'/g,"\\'")}',this)" class="sl-sbtn sl-copy" aria-label="Havolani nusxalash"><i class="fa-solid fa-copy" aria-hidden="true"></i><span>Nusxalash</span></button>
-        <button onclick="window.open('https://t.me/share/url?url='+encodeURIComponent('${shareUrl.replace(/'/g,"\\'")}'),'_blank','noopener')" class="sl-sbtn sl-tg" aria-label="Telegramda ulashish"><i class="fa-brands fa-telegram" aria-hidden="true"></i></button>
-        <button onclick="window.open('https://wa.me/?text='+encodeURIComponent('${shareUrl.replace(/'/g,"\\'")}'),'_blank','noopener')" class="sl-sbtn sl-wa" aria-label="WhatsAppda ulashish"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i></button>
+      <div class="sl-lhead">
+        <span>Resurslar <span class="sl-cnt">${items.length}</span></span>
+        ${newCount ? `<label class="sl-all"><input type="checkbox" id="slAll" checked onchange="importToggleAll(this.checked)"> Hammasini tanlash</label>` : ''}
       </div>
 
       <div class="sl-list" id="importItemsList">
@@ -874,18 +873,18 @@ function showListPage(data, shortCode, viewCount){
           const t = Array.isArray(item.t) ? item.t : [];
           const openUrl = safeUrl(item.u) || safeUrl(item.androidUrl) || safeUrl(item.iosUrl);
           const domain = openUrl ? getDomain(openUrl) : '';
-          return `<div class="sl-item ${has?'is-has':''}">
+          return `<div class="sl-item ${has?'is-has':'is-on'}" data-idx="${idx}">
             <label class="sl-chk" title="${has ? "Bu resurs shaxsiy ro'yxatingizda bor" : 'Saqlash uchun belgilash'}">
               <input type="checkbox" class="import-chk" data-idx="${idx}" ${has?'disabled':'checked'} aria-label="${E(item.n)} — saqlash uchun belgilash">
+              <span class="sl-tick" aria-hidden="true"><i class="fa-solid fa-check"></i></span>
             </label>
             <div class="sl-logo card-logo-wrap">${iconHTML(item, 'w-full h-full object-contain')}</div>
             <div class="sl-body">
-              <div class="sl-name">${E(item.n)}${has ? `<span class="sl-has"><i class="fa-solid fa-check" aria-hidden="true"></i> Ro'yxatingizda bor</span>` : ''}</div>
+              <div class="sl-name">${E(item.n)}${has ? `<span class="sl-has"><i class="fa-solid fa-check" aria-hidden="true"></i> Sizda bor</span>` : ''}</div>
               ${item.d ? `<p class="sl-desc">${E(item.d)}</p>` : ''}
               <div class="sl-tags">
                 ${domain ? `<span class="sl-dom">${E(domain)}</span>` : ''}
                 ${t.includes('bepul') ? `<span class="badge-bepul">✓ Bepul</span>` : ''}
-                ${t.includes('web') ? `<span class="badge-web" title="Veb-sayt"><i class="fa-solid fa-globe text-[9px]" aria-hidden="true"></i></span>` : ''}
                 ${t.includes('mobil') ? `<span class="badge-mob" title="Mobil ilova"><i class="fa-solid fa-mobile-screen-button text-[9px]" aria-hidden="true"></i></span>` : ''}
               </div>
             </div>
@@ -895,24 +894,30 @@ function showListPage(data, shortCode, viewCount){
       </div>
 
       <div class="sl-foot">
-        ${savedFolder ? `<p class="sl-saved"><i class="fa-solid fa-folder-open" aria-hidden="true"></i> Bu ro'yxat <b>"${escHtml(savedFolder.name)}"</b> papkangizda saqlangan.
+        ${savedFolder ? `<p class="sl-saved"><i class="fa-solid fa-folder-open" aria-hidden="true"></i> <span>Bu ro'yxat <b>"${escHtml(savedFolder.name)}"</b> papkangizda saqlangan.</span>
           <button onclick="closeImportModal();setTimeout(()=>openMyFolder('${savedFolder.id}'),260)">Papkani ochish</button></p>` : ''}
         ${newCount ? `
-        <div class="sl-foot-row">
-          <label for="slFolder" class="sl-flabel"><i class="fa-solid fa-folder" aria-hidden="true"></i> Papka nomi</label>
-          <input id="slFolder" class="fd-in" maxlength="40" value="${escHtml(savedFolder ? savedFolder.name : unEnt(title).slice(0,40))}" ${savedFolder?'disabled':''}>
+        <div class="sl-save-row">
+          <label class="sl-fname" title="Papka nomi">
+            <i class="fa-solid fa-folder" aria-hidden="true"></i>
+            <span class="sr-only">Papka nomi</span>
+            <input id="slFolder" maxlength="40" value="${escHtml(savedFolder ? savedFolder.name : unEnt(title).slice(0,40))}" ${savedFolder?'disabled':''} placeholder="Papka nomi">
+          </label>
+          <button onclick="doImport()" id="doImportBtn" class="fd-btn fd-btn-main sl-save">
+            <i class="fa-solid fa-folder-plus" aria-hidden="true"></i> <span id="doImportBtnTxt">Papka qilib saqlash</span>
+          </button>
+        </div>` : `<p class="sl-allhave"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Bu ro'yxatdagi hamma resurslar allaqachon shaxsiy ro'yxatingizda bor.</p>`}
+        <div class="sl-share">
+          <span class="sl-share-t">Boshqalarga yuborish:</span>
+          <button onclick="copyImportUrl('${urlA}',this)" class="sl-sbtn sl-copy" aria-label="Havolani nusxalash"><i class="fa-solid fa-link" aria-hidden="true"></i><span>Havolani nusxalash</span></button>
+          <button onclick="window.open('https://t.me/share/url?url='+encodeURIComponent('${urlA}'),'_blank','noopener')" class="sl-sbtn sl-tg" aria-label="Telegramda ulashish"><i class="fa-brands fa-telegram" aria-hidden="true"></i></button>
+          <button onclick="window.open('https://wa.me/?text='+encodeURIComponent('${urlA}'),'_blank','noopener')" class="sl-sbtn sl-wa" aria-label="WhatsAppda ulashish"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i></button>
         </div>
-        <div class="sl-foot-row sl-foot-sel">
-          <span><button onclick="importToggleAll(true)">Hammasini belgilash</button> · <button onclick="importToggleAll(false)">Belgini olib tashlash</button></span>
-          <span id="importSelCount" class="fd-pill"></span>
-        </div>
-        <button onclick="doImport()" id="doImportBtn" class="fd-btn fd-btn-main sl-save">
-          <i class="fa-solid fa-folder-plus" aria-hidden="true"></i> <span id="doImportBtnTxt">Papka qilib saqlash</span>
-        </button>` : `<p class="sl-allhave"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Bu ro'yxatdagi hamma resurslar allaqachon shaxsiy ro'yxatingizda bor.</p>`}
       </div>`}
     </div>`;
 
   document.body.appendChild(modal);
+  document.body.classList.add('sl-open-body');
   window._importData = {...data, items, _code: shortCode || null};
   requestAnimationFrame(()=> requestAnimationFrame(()=>{
     const box = document.getElementById('importListBox');
@@ -925,6 +930,14 @@ function showListPage(data, shortCode, viewCount){
   }));
   updateImportSelCount();
   modal.querySelectorAll('.import-chk').forEach(c=>c.addEventListener('change',updateImportSelCount));
+  // Kartaning istalgan joyini bosish belgilaydi (havola va belgi katagidan tashqari)
+  const list = modal.querySelector('#importItemsList');
+  if(list) list.addEventListener('click', e => {
+    if(e.target.closest('a, label, input')) return;
+    const card = e.target.closest('.sl-item'); if(!card) return;
+    const c = card.querySelector('.import-chk'); if(!c || c.disabled) return;
+    c.checked = !c.checked; updateImportSelCount();
+  });
   modal.addEventListener('keydown', e => { if(e.key === 'Escape') closeImportModal(); });
 }
 
@@ -959,12 +972,15 @@ window.reshareHistoryLink = function(url, title){
 
 
 function updateImportSelCount(){
-  const chks = document.querySelectorAll('.import-chk');
-  const n = [...chks].filter(c=>c.checked).length;
-  const el = document.getElementById('importSelCount');
-  if(el) el.textContent = `${n} tanlandi`;
+  const chks = [...document.querySelectorAll('.import-chk')];
+  const free = chks.filter(c=>!c.disabled);
+  const n = free.filter(c=>c.checked).length;
+  chks.forEach(c => { const it = c.closest('.sl-item'); if(it && !c.disabled) it.classList.toggle('is-on', c.checked); });
+  const all = document.getElementById('slAll');
+  if(all){ all.checked = n === free.length && n > 0; all.indeterminate = n > 0 && n < free.length; }
   const btn = document.getElementById('doImportBtnTxt');
-  if(btn) btn.textContent = n ? `${n} ta resursni papka qilib saqlash` : "Papka qilib saqlash";
+  if(btn) btn.textContent = n ? `${n} ta resursni papka qilib saqlash` : "Avval resurs belgilang";
+  const b = document.getElementById('doImportBtn'); if(b) b.disabled = !n;
 }
 
 window.importToggleAll = function(val){
@@ -980,6 +996,7 @@ window.closeImportModal = function(){
     box.classList.remove('translate-y-0','opacity-100');
     box.classList.add('translate-y-4','opacity-0');
   }
+  document.body.classList.remove('sl-open-body');
   setTimeout(()=>{ if(m.parentNode) m.remove(); }, 250);
 };
 
