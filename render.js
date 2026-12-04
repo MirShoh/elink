@@ -1497,6 +1497,17 @@ setTimeout(()=>{
 const HOME_CATS = ['gov_uz', 'banks_uz', 'startups_uz', 'education', 'ai_chat', 'marketplace_uz', 'tools', 'telecom_uz'];
 const HOME_QUICK = ['my.gov.uz', 'Soliq', 'Pasport', 'Payme', 'ChatGPT', 'Ish topish'];
 function _isHomeView(){ return activeCat === 'home' && !(query && query.trim()) && !filters.length; }
+// Bosh sahifa bo'limlari: rang va ikonka shu yerda (Tailwind gradient klasslari oldindan yig'ilgan CSS da bo'lmasligi mumkin)
+const HOME_CAT_STYLE = {
+  gov_uz:        ['#2563eb', '#06b6d4', 'fa-landmark'],
+  banks_uz:      ['#059669', '#10b981', 'fa-building-columns'],
+  startups_uz:   ['#f97316', '#fb923c', 'fa-rocket'],
+  education:     ['#7c3aed', '#a855f7', 'fa-graduation-cap'],
+  ai_chat:       ['#8b5cf6', '#d946ef', 'fa-robot'],
+  marketplace_uz:['#f59e0b', '#f97316', 'fa-cart-shopping'],
+  tools:         ['#0ea5e9', '#6366f1', 'fa-screwdriver-wrench'],
+  telecom_uz:    ['#e11d48', '#f43f5e', 'fa-tower-cell'],
+};
 function _renderHome(container){
   const skelEl = document.getElementById('_skelGrid');
   if(skelEl) skelEl.remove();
@@ -1507,29 +1518,31 @@ function _renderHome(container){
   el.setAttribute('aria-label', 'Bosh sahifa');
   el.innerHTML = `
     <div class="hm-hero">
-      <p class="hm-hello">Assalomu alaykum! 👋</p>
-      <h3 class="hm-t">Kerakli sayt va ilovani tez toping</h3>
-      <p class="hm-s">eLink — O'zbekistondagi <b>${total.toLocaleString('ru-RU')}</b> ta foydali sayt va ilova bitta joyda. Qidiring yoki menyudagi bo'limlardan tanlang.</p>
-      <form class="hm-search" role="search" onsubmit="event.preventDefault();homeSearch(this.q.value)">
-        <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
-        <label for="hmSrc" class="sr-only">Resurs qidirish</label>
-        <input id="hmSrc" name="q" type="search" autocomplete="off" maxlength="100" placeholder="Masalan: soliq, pasport, Payme, ChatGPT...">
-        <button type="submit">Qidirish</button>
-      </form>
-      <div class="hm-quick"><span>Ko'p qidiriladi:</span>${HOME_QUICK.map(q => `<button type="button" onclick="homeSearch('${q.replace(/'/g,"\\'")}')">${escHtml(q)}</button>`).join('')}</div>
-    </div>
-
-    <div class="hm-steps">
-      <div class="hm-step"><span class="hm-n">1</span><div><b>Bo'limni tanlang</b><small>Chapdagi menyuda (telefonda — yuqoridagi tugmalarda) davlat xizmatlari, banklar, ta'lim va boshqa bo'limlar bor</small></div></div>
-      <div class="hm-step"><span class="hm-n">2</span><div><b>Qidiring</b><small>Xizmat yoki sayt nomini yozing — natija darhol chiqadi</small></div></div>
-      <div class="hm-step"><span class="hm-n">3</span><div><b>Saqlang va ulashing</b><small><i class="fa-regular fa-heart" aria-hidden="true"></i> yurakcha bilan saqlang, "Shaxsiy ro'yxat"da papkalar tuzib do'stlaringizga ulashing</small></div></div>
+      <div class="hm-main">
+        <p class="hm-hello">Assalomu alaykum! 👋</p>
+        <h3 class="hm-t">Kerakli sayt va ilovani tez toping</h3>
+        <p class="hm-s"><b>${total.toLocaleString('ru-RU')}</b> ta foydali sayt va ilova — bitta joyda.</p>
+        <form class="hm-search" role="search" onsubmit="event.preventDefault();homeSearch(this.q.value)">
+          <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+          <label for="hmSrc" class="sr-only">Resurs qidirish</label>
+          <input id="hmSrc" name="q" type="search" autocomplete="off" maxlength="100" placeholder="Masalan: soliq, pasport, Payme, ChatGPT...">
+          <button type="submit">Qidirish</button>
+        </form>
+        <div class="hm-quick"><span>Ko'p qidiriladi:</span>${HOME_QUICK.map(q => `<button type="button" onclick="homeSearch('${q.replace(/'/g,"\\'")}')">${escHtml(q)}</button>`).join('')}</div>
+      </div>
+      <ol class="hm-how" aria-label="Qanday foydalaniladi">
+        <li><span class="hm-n">1</span><span><b>Qidiring</b> yoki menyudan bo'lim tanlang</span></li>
+        <li><span class="hm-n">2</span><span><b>Oching</b> — sayt yoki ilovaga bir bosishda o'tasiz</span></li>
+        <li><span class="hm-n">3</span><span><i class="fa-regular fa-heart" aria-hidden="true"></i> <b>Saqlang</b> — "Shaxsiy ro'yxat"da papkalarga ajrating</span></li>
+      </ol>
     </div>
 
     <div class="hm-sub"><span>Mashhur bo'limlar</span><button type="button" onclick="setCat('all')">Barcha ${total.toLocaleString('ru-RU')} ta resurs <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button></div>
     <div class="hm-cats">
-      ${cats.map(c => `<button type="button" class="hm-cat" onclick="setCat('${c.id}')" aria-label="${escHtml(c.title)} (${c.items.length} ta)">
-        <span class="hm-cat-ic bg-gradient-to-br ${c.gr || 'from-violet-500 to-fuchsia-500'}" aria-hidden="true"><i class="fa-solid ${c.icon || 'fa-layer-group'}"></i></span>
-        <span class="hm-cat-t">${escHtml(c.title)}</span><span class="hm-cat-n">${c.items.length} ta</span></button>`).join('')}
+      ${cats.map(c => { const st = HOME_CAT_STYLE[c.id] || ['#8b5cf6', '#d946ef', c.icon || 'fa-layer-group'];
+        return `<button type="button" class="hm-cat" onclick="setCat('${c.id}')" aria-label="${escHtml(c.title)} (${c.items.length} ta)">
+        <span class="hm-cat-ic" style="background:linear-gradient(135deg,${st[0]},${st[1]})" aria-hidden="true"><i class="fa-solid ${st[2]}"></i></span>
+        <span class="hm-cat-t">${escHtml(c.title)}</span><span class="hm-cat-n">${c.items.length} ta</span></button>`; }).join('')}
     </div>`;
   container.appendChild(el);
   const gs = _buildGuideStrip();

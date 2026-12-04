@@ -461,13 +461,17 @@ if(navigator.share){navigator.share({title:document.title,url:u}).catch(function
 .seo-cats ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
 .seo-cats a{display:inline-block;border:1px solid #e2e8f0;border-radius:999px;padding:4px 12px;color:inherit;text-decoration:none}
 .seo-cats a:hover{color:#7c3aed;border-color:#a78bfa}
+.seo-more>summary{cursor:pointer;display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:800;color:#7c3aed;padding:6px 12px;border:1px solid #ddd6fe;border-radius:999px;list-style:none;margin-bottom:12px}.seo-more>summary::-webkit-details-marker{display:none}.seo-more>summary::after{content:"▾"}.seo-more[open]>summary::after{content:"▴"}.dark .seo-more>summary{color:#c4b5fd;border-color:#4c1d95}
+.seo-cats{padding:16px 16px 96px}
 .dark .seo-cats{color:#94a3b8}.dark .seo-cats h2{color:#e2e8f0}.dark .seo-cats a{border-color:#334155}
 </style>
 <section class="seo-cats" aria-labelledby="seoCatsTitle">
+<details class="seo-more"><summary>${esc(I.UI[lang].allGuides)} · ${esc(I.UI[lang].allCats)}</summary>
 ${TASKS[lang].published.length ? `<h2>${esc(I.UI[lang].guides)}</h2>
 <ul style="margin-bottom:24px">${TASKS[lang].published.map(t => `<li><a href="${P(lang, `/qanday/${t.slug}/`)}">${esc(t.meta.title)}</a></li>`).join('')}<li><a href="${P(lang, '/qanday/')}">${esc(I.UI[lang].allGuides)} →</a></li></ul>` : ''}
 <h2 id="seoCatsTitle">${esc(I.UI[lang].allCats)}</h2>
 <ul>${cats.map(c => `<li><a href="${P(lang, `/kategoriya/${c.slug}/`)}">${esc(I.catName(c.id, c.name, lang))} (${c.items.length})</a></li>`).join('')}</ul>
+</details>
 </section>`;
 
   const today = new Date().toISOString().slice(0, 10);
