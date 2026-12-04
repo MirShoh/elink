@@ -226,3 +226,9 @@ body.sl-open-body .ey-launch{display:none!important}
 @media (min-width:1100px){.sl-list{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (min-width:700px) and (max-width:1099px){.sl-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .sl-item .sl-desc{-webkit-line-clamp:2}
+
+/* Telefon sarlavhasi: Bepul / Ilova / Veb filtrlari kerak emas (joy egallaydi) */
+#mobChips{display:none!important}
+/* "Tepaga qaytish" tugmasi telefonda AI-yordamchi tugmasi ostida qolmasin: chap yonida turadi */
+@media (max-width:640px){#scrollTop{bottom:14px;right:66px}}
+@media (min-width:641px) and (max-width:768px){#scrollTop{bottom:124px;right:12px}}

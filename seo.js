@@ -237,6 +237,7 @@ function build(staticDir, { exclude, siteRes } = {}) {
   const data = decodeData(staticDir);
   if (siteRes) require('./catalog-merge').applySiteResources(data, siteRes);   // admin qo'shganlar ham sahifalarda
   I.loadDesc(staticDir);
+  if (siteRes) I.addSiteDesc(siteRes);   // admin kiritgan tarjimalar lug'atdan ustun
   const gone = exclude instanceof Set ? exclude : new Set();
   const cats = data
     .filter(c => c && c.id !== 'my_apps' && Array.isArray(c.items) && c.items.length)

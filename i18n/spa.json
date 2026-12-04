@@ -1752,6 +1752,134 @@
   "— tanlangan resurslarni havola orqali boshqalarga yuborish.": [
    "— отправка выбранных ресурсов другим по ссылке.",
    "— send selected resources to others via a link."
+  ],
+  "5–11 sinf o'quvchilari uchun: kundalik, darsliklar, matematika va til": [
+   "Для учеников 5–11 классов: дневник, учебники, математика и языки",
+   "For grades 5–11: e-diary, textbooks, maths and languages"
+  ],
+  "Dars tayyorlash, test o'tkazish, baholash va sinf boshqaruvi uchun": [
+   "Подготовка уроков, тесты, оценивание и управление классом",
+   "Lesson planning, quizzes, grading and classroom management"
+  ],
+  "Ilmiy tadqiqot, maqola nashri, dissertatsiya va ma'ruza tayyorlash uchun": [
+   "Научные исследования, публикация статей, диссертация и лекции",
+   "Research, publishing papers, dissertations and lecture preparation"
+  ],
+  "OTM talabasi uchun: Hemis, o'qish, referat yozish va loyiha ishlash": [
+   "Для студентов вузов: Hemis, учёба, рефераты и проекты",
+   "For university students: Hemis, studying, essays and projects"
+  ],
+  "DTM imtihoni va universitetga kirishga tayyorlanish uchun": [
+   "Подготовка к экзамену DTM и поступлению в вуз",
+   "Preparing for the DTM exam and university admission"
+  ],
+  "Til o'rganish va IELTS": [
+   "Изучение языков и IELTS",
+   "Languages and IELTS"
+  ],
+  "Ingliz va boshqa tillarni o'rganish, IELTS/CEFR imtihoniga tayyorlanish": [
+   "Английский и другие языки, подготовка к IELTS/CEFR",
+   "Learning English and other languages, IELTS/CEFR preparation"
+  ],
+  "Dasturlashni o'zbekcha boshlash": [
+   "Программирование на узбекском с нуля",
+   "Start coding in Uzbek"
+  ],
+  "Noldan dasturlashni o'rganish: o'zbek kurslari va bepul mashq saytlari": [
+   "Программирование с нуля: узбекские курсы и бесплатные тренажёры",
+   "Learn to code from scratch: Uzbek courses and free practice sites"
+  ],
+  "Server, API, ma'lumotlar bazasi va infratuzilma uchun": [
+   "Серверы, API, базы данных и инфраструктура",
+   "Servers, APIs, databases and infrastructure"
+  ],
+  "Sun'iy intellekt vositalarini birinchi marta ishlatuvchilar uchun": [
+   "Для тех, кто впервые пробует инструменты ИИ",
+   "For first-time users of AI tools"
+  ],
+  "AI bilan dastur yaratish": [
+   "Создание приложений с ИИ",
+   "Building apps with AI"
+  ],
+  "Kod yozmasdan yoki AI yordamida sayt va ilova yaratish": [
+   "Сайты и приложения без кода или с помощью ИИ",
+   "Build sites and apps without code or with AI"
+  ],
+  "Masofadan ishlash, mijoz topish va xorijdan to'lov olish uchun": [
+   "Удалённая работа, поиск клиентов и оплата из-за рубежа",
+   "Remote work, finding clients and getting paid from abroad"
+  ],
+  "Davlat xizmatlari onlayn": [
+   "Госуслуги онлайн",
+   "Government services online"
+  ],
+  "Navbatsiz: hujjatlar, soliq, ERI, qonunlar va chiptalar — uydan turib": [
+   "Без очередей: документы, налоги, ЭЦП, законы и билеты — из дома",
+   "No queues: documents, taxes, e-signature, laws and tickets — from home"
+  ],
+  "To'lovlar va bank": [
+   "Платежи и банки",
+   "Payments and banking"
+  ],
+  "Kommunal to'lov, pul o'tkazish, karta va onlayn banklar": [
+   "Коммунальные платежи, переводы, карты и онлайн-банки",
+   "Utility bills, money transfers, cards and online banks"
+  ],
+  "Guruh bo'yicha saralash": [
+   "Фильтр по группам",
+   "Filter by group"
+  ],
+  "Istalgan sayt, ilova yoki havola — bitta joyda saqlang, papkalarga ajrating va 1 klik bilan kiring": [
+   "Любой сайт, приложение или ссылка — храните в одном месте, раскладывайте по папкам и открывайте в 1 клик",
+   "Any site, app or link — keep it in one place, sort into folders and open in 1 click"
+  ],
+  "Papka yaratish": [
+   "Создать папку",
+   "Create folder"
+  ],
+  "Qidiruv natijalari": [
+   "Результаты поиска",
+   "Search results"
+  ],
+  "Mos qo'llanmalar": [
+   "Подходящие инструкции",
+   "Matching guides"
+  ],
+  "Barcha natijalar": [
+   "Все результаты",
+   "All results"
+  ],
+  "To'plamni ulashish": [
+   "Поделиться подборкой",
+   "Share collection"
+  ],
+  "To'plamni Shaxsiy ro'yxatga papka qilib saqlash": [
+   "Сохранить подборку папкой в «Мой список»",
+   "Save collection as a folder in My list"
+  ],
+  "To'plamga resurs qo'shish": [
+   "Добавить ресурс в подборку",
+   "Add a resource to the collection"
+  ],
+  "Qanday qilinadi? · qadamma-qadam qo'llanma": [
+   "Как сделать? · пошаговая инструкция",
+   "How-to · step-by-step guide"
+  ],
+  "Sizda bor — saqlansa shu papkaga o'tadi": [
+   "Уже есть у вас — при сохранении перейдёт в эту папку",
+   "Already yours — will move to this folder when saved"
+  ],
+  "Saqlansa shu papkaga o'tadi": [
+   "При сохранении перейдёт в эту папку",
+   "Will move to this folder when saved"
+  ],
+  "Bu to'plamdagi barcha resurslar ro'yxatingizda allaqachon bor": [
+   "Все ресурсы этой подборки уже есть в вашем списке",
+   "All resources in this collection are already in your list"
+  ],
+  "Tanlangan resurslar allaqachon shu papkada bor": [
+   "Выбранные ресурсы уже в этой папке",
+   "The selected resources are already in this folder"
   ]
  },
  "cats": {
@@ -1987,6 +2115,21 @@
    "(\\d+) ta resursni papka qilib saqlash",
    "Сохранить папкой: $1",
    "Save $1 as a folder"
+  ],
+  [
+   "\"(.+)\" bo'yicha qadamma-qadam yo'riqnoma",
+   "Пошаговые инструкции по запросу «$1»",
+   "Step-by-step guides for “$1”"
+  ],
+  [
+   "Qanday qilinadi\\? · qadamma-qadam qo'llanma · (.+)",
+   "Как сделать? · пошаговая инструкция · $1",
+   "How-to · step-by-step guide · $1"
+  ],
+  [
+   "🎉 \"(.+)\" papkasi: (\\d+) ta resurs \\((.+)\\)",
+   "🎉 Папка «$1»: $2 ресурс(ов)",
+   "🎉 “$1” folder: $2 resources"
   ]
  ]
 }

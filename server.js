@@ -397,6 +397,36 @@ async function handleCheckAdmin(req, res) {
   }));
 }
 
+// ─── POST /api/translate { text } — faqat admin: o'zbekcha tavsifni ruscha va inglizchaga o'giradi ───
+// Avval bizning tayyor lug'at (i18n/ru.json, en.json) qaraladi; yo'q bo'lsa — Google Translate (bepul manzil).
+// Natija admin panelda ko'rinadi, admin uni tuzatib saqlashi mumkin (site_resources.description_ru/_en).
+async function googleTr(text, to) {
+  const u = 'https://translate.googleapis.com/translate_a/single?client=gtx&sl=uz&tl=' + to + '&dt=t&q=' + encodeURIComponent(text);
+  const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 8000);
+  try {
+    const r = await fetch(u, { signal: ctl.signal });
+    if (!r.ok) return null;
+    const j = await r.json();
+    const out = (j && j[0] || []).map(p => p && p[0] || '').join('').trim();
+    return out || null;
+  } catch { return null; } finally { clearTimeout(t); }
+}
+async function handleTranslate(req, res) {
+  const send = (code, obj) => { res.writeHead(code, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store', ...corsHeaders(req) }); res.end(JSON.stringify(obj)); };
+  if (req.method !== 'POST') return send(405, { error: 'POST kerak' });
+  if (!isAdmin(req)) return send(403, { error: "Ruxsat yo'q" });
+  const body = await readBody(req);
+  const text = typeof body.text === 'string' ? body.text.replace(/\s+/g, ' ').trim() : '';
+  if (!text || text.length > 1000) return send(400, { error: 'Matn 1–1000 belgi bo\'lishi kerak' });
+  const out = {}, src = {};
+  for (const l of ['ru', 'en']) {
+    const d = I18N.DESC[l] && I18N.DESC[l][text];
+    if (d) { out[l] = d; src[l] = 'dict'; continue; }
+    out[l] = await googleTr(text, l); src[l] = out[l] ? 'auto' : null;
+  }
+  send(200, { ...out, src });
+}
+
 // ─── CORS helper ──────────────────────────────────────────────
 const ALLOWED_ORIGINS = new Set([
   'https://elink.uz',
@@ -696,6 +726,8 @@ const server = http.createServer(async (req, res) => {
     await handleTelegram(req, res);
 } else if (reqPath === '/api/check-admin' || reqPath === '/.netlify/functions/check-admin') {
     await handleCheckAdmin(req, res);
+} else if (reqPath === '/api/translate') {
+    await handleTranslate(req, res);
 } else if (/^\/share-[a-zA-Z0-9_-]+$/.test(reqPath)) {
     // Share URL-lar → index.html (SPA routing). Tayyor INDEX_HTML: JS/CSS havolalarida ?v=hash bor — aks holda
     // brauzer eski builder.js ni keshdan ko'rsatib qolardi (ulashilgan ro'yxat oynasi eski dizaynda chiqardi)

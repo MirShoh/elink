@@ -184,6 +184,15 @@ function loadDesc(dir) {
   }
 }
 const norm = s => String(s || '').replace(/\s+/g, ' ').trim();
+// Admin paneldan kiritilgan (yoki avtomatik o'girilgan) tarjimalar: site_resources.description_ru / description_en
+function addSiteDesc(rows) {
+  if (!Array.isArray(rows)) return;
+  for (const r of rows) {
+    const d = r && norm(r.description);
+    if (!d) continue;
+    for (const l of ['ru', 'en']) { const t = norm(r['description_' + l]); if (t) DESC[l][d] = t; }
+  }
+}
 const desc = (d, lang) => lang === 'uz' ? d : (DESC[lang][norm(d)] || d);
 const hasDesc = (d, lang) => lang === 'uz' || !d || !!DESC[lang][norm(d)];
 const catName = (id, uzName, lang) => lang === 'uz' || !CATS[id] ? uzName : CATS[id][lang === 'ru' ? 0 : 2];
@@ -243,10 +252,11 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 var t0=document.title;Object.defineProperty(document,'title',{configurable:true,get:function(){return Object.getOwnPropertyDescriptor(Document.prototype,'title').get.call(document)},
   set:function(v){var t=tr(v);Object.getOwnPropertyDescriptor(Document.prototype,'title').set.call(document,t||v)}});
 window.ELINK_LANG=X.L;window.elinkT=function(s){return tr(s)||s};
+window.elinkD=function(s){return X.D[N(s)]||null};   // resurs tavsifi tarjimasi (admin paneldan kelgan yangilanishlar uchun)
 })();`;
 }
 
-module.exports = { LANGS, PREFIX, LOCALE, LABEL, CATS, TAGS, UI, DESC, loadDesc, loadSpa, clientScript, desc, hasDesc, catName, catIntro, norm };
+module.exports = { LANGS, PREFIX, LOCALE, LABEL, CATS, TAGS, UI, DESC, loadDesc, addSiteDesc, loadSpa, clientScript, desc, hasDesc, catName, catIntro, norm };
 
 // ── Qo'llanma sahifalari (qanday.js): o'zbekcha shablondan qurilgan HTML dagi interfeys matnlari va manzillarni almashtiradi
 let GUIDE = null;

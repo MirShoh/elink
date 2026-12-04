@@ -560,6 +560,14 @@ renderNav(); renderContent();
 
 window.setCat=function(id){
 activeCat=id; query=''; myFolderOpen=null;
+// Manzil satrida joriy bo'lim (?cat=...): til almashtirilsa yoki sahifa yangilansa — o'sha bo'lim ochiladi, bosh sahifa emas
+try {
+  const sp = new URLSearchParams(location.search);
+  sp.delete('q');
+  if (id === 'home') sp.delete('cat'); else sp.set('cat', id);
+  const s = sp.toString();
+  history.replaceState(history.state, '', location.pathname + (s ? '?' + s : '') + location.hash);
+} catch (e) {}
 $('deskSrc').value=$('mobSrc').value='';
 if($('catSrc')) $('catSrc').value='';
 $('deskClr').classList.add('opacity-0', 'pointer-events-none');
@@ -3210,11 +3218,16 @@ function init() {
 
         // Yangilangan item obyekti
         const base = foundCat ? foundCat.items[foundIdx] : {};
+        // /ru/, /en/: tavsif tarjimasi saqlansin — aks holda o'zbekcha matn qaytib, sahifa ikkinchi marta chizilardi
+        const d0 = sr.description || base._d0 || base.d || '';
+        const L = window.ELINK_LANG;   // admin kiritgan tarjima (description_ru / _en) — lug'atdan ustun
+        const dT = (L && L !== 'uz' && sr.description && sr['description_' + L]) || (window.elinkD && window.elinkD(d0)) || null;
         const updatedItem = {
           ...base,
           n: sr.name,
           u: sr.url || base.u || '',
-          d: sr.description || base.d || '',
+          d: dT || d0,
+          ...(dT ? { _d0: d0 } : {}),
           t: sr.tags?.length ? sr.tags : (base.t || ['web']),
           v: sr.verified ?? base.v ?? true,
           _fromAdmin: true,

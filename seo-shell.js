@@ -89,6 +89,7 @@ footer{width:100%;max-width:1040px;margin:0 auto;padding:36px 24px 44px;color:va
 @media (max-width:900px){
   .sb{position:fixed;left:0;top:0;bottom:0;transform:translateX(-105%);transition:transform .22s ease;box-shadow:0 10px 40px rgba(0,0,0,.25)}
   body.sb-open .sb{transform:none}
+  .sb-chips{display:none}
   body.sb-open .sb-overlay{display:block;position:fixed;inset:0;z-index:35;background:rgba(15,23,42,.45)}
   .menu-btn{display:inline-flex}.tb-logo{display:inline-flex}.topbar .crumbs{display:none}.topbar{padding:0 16px}
   main{padding:18px 16px 0}footer{padding:32px 16px 40px}.tb-btn .lbl{display:none}
