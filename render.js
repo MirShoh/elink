@@ -38,6 +38,9 @@ const SEARCH = (function(){
     'telefon phone mobil', 'internet', 'vpn', 'chat', 'prezentatsiya prezentatsii presentation slides slayd', 'jadval tablitsa spreadsheet excel',
     'rezyume rezume resume cv', 'frilans freelance', 'savdo torgovlya shop magazin dokon store', 'kiyim odezhda clothes'
   ].map(g => g.split(' ').map(stem));
+  // Sinonim so'z boshi sifatida faqat 4+ harfli bo'lsa ("nalog" → "nalogovaya"); qisqasi faqat aynan yoki ko'plikda
+  // ("tax" → "taxi" EMAS: aks holda "soliq" qidirsa taksi ilovalari chiqib qolardi; "car" → "career" ham)
+  const synHit = (w, x) => w === x || (x.length >= 4 ? w.startsWith(x) : w === x + 's');
   const SYN_OF = new Map();
   SYN.forEach(g => g.forEach(w => { const s = SYN_OF.get(w) || new Set(); g.forEach(x => s.add(x)); SYN_OF.set(w, s); }));
 
@@ -76,7 +79,7 @@ const SEARCH = (function(){
     if (t.length >= 4 && w.length >= 4 && t.startsWith(w)) return 0.7;
     // Imlo xatosi: 6+ harfli so'zda 1 ta, 9+ harflida 2 ta xato; birinchi harf bir xil bo'lishi kerak
     if (t.length >= 6 && w[0] === t[0]) { const max = t.length >= 9 ? 2 : 1; const d = lev1(t, w.slice(0, t.length + max), max); if (d <= max) return d === 1 ? 0.6 : 0.45; }
-    if (t.length >= 3 && w.length > t.length && w.endsWith(t)) return 0.5;   // qo'shma nom: "vpn" → "protonvpn"
+    if (t.length >= 3 && w.length > t.length && w.endsWith(t)) return 0.3;   // kuchsiz: "nalog" → "Analog", "karta" → "Flipkart" oldinga chiqmasin   // qo'shma nom: "vpn" → "protonvpn"
     if (t.length >= 6 && w.length >= 5 && w.startsWith(t.slice(0, t.length - 2))) return 0.45;   // umumiy o'zak: "udalit" → "udalenie"
     return 0;
   }
@@ -96,7 +99,7 @@ const SEARCH = (function(){
       let best = 0;
       for (const fl of d.fields) for (const w of fl.words) {
         let s = tokScore(t, w);
-        if (s < 0.85) for (const x of syn) { if (w === x || (x.length >= 3 && w.startsWith(x))) { s = Math.max(s, 0.8); break; } }
+        if (s < 0.85) for (const x of syn) { if (synHit(w, x)) { s = Math.max(s, 0.35); break; } }   // sinonim — aniq so'zdan pastroq ("to'lov": avval Click/Payme, keyin Apple Pay)
         if (s * fl.w > best) best = s * fl.w;
       }
       if (best > 0) hit++;
@@ -119,7 +122,7 @@ const SEARCH = (function(){
     if (!qTokens.length) return !!qNorm && docOf(item, cat).name.includes(qNorm);
     const d = docOf(item, cat);
     return qTokens.every(({ t, syn }) => d.fields.some(fl => fl.words.some(w =>
-      w === t || (t.length >= 2 && w.startsWith(t)) || syn.some(x => w === x || (x.length >= 3 && w.startsWith(x))))));
+      w === t || (t.length >= 2 && w.startsWith(t)) || syn.some(x => synHit(w, x)))));
   }
   return { score, norm, strict };
 })();
@@ -1679,15 +1682,24 @@ function _hmLive(q){
     const k = (i.n||'').toLowerCase(); if(seen.has(k)) return; seen.add(k); res.push({ i, c, sc });
   }); });
   res.sort((a, b) => b.sc - a.sc || getClicks(b.i.n) - getClicks(a.i.n));
-  const top = res.slice(0, 6);
+  // Mos "Qanday qilinadi?" qo'llanmalari ham (masalan: jarima, pasport, haydovchilik guvohnomasi) — ro'yxat boshida
+  const gd = GUIDES.map(g => ({ g, sc: SEARCH.score(_guideDoc(g), null, q) })).filter(x => x.sc > 0)
+    .sort((a, b) => b.sc - a.sc).slice(0, 2);
+  const top = res.slice(0, gd.length ? 5 : 6);
   const esc = s => escHtml(String(s||''));
-  box.innerHTML = top.length ? `${top.map(({i, c}, k) => {
+  const gdHtml = gd.map(({g}) => `<a class="hm-li" role="option" href="${esc(guidesHref(g.slug))}">
+        <span class="hm-li-ic hm-li-gd" aria-hidden="true"><i class="fa-solid ${GUIDE_ICONS[g.cluster] || 'fa-book-open'}"></i></span>
+        <span class="hm-li-b"><b>${hl(g.title, q)}</b><small>Qanday qilinadi? · qadamma-qadam qo'llanma${g.duration ? ' · ' + esc(g.duration) : ''}</small></span>
+        <i class="fa-solid fa-arrow-right hm-li-go" aria-hidden="true"></i></a>`).join('');
+  // Resurs nomi bo'yicha aniq topilgan bo'lsa (masalan "Payme") — u birinchi, qo'llanmalar undan keyin
+  const nameHit = res.length && res[0].sc >= 14;
+  box.innerHTML = (top.length || gd.length) ? (nameHit ? '' : gdHtml) + `${top.map(({i, c}, k) => {
       const u = /^https?:\/\//i.test(i.u||'') ? i.u : '';
       return `<a class="hm-li" role="option" href="${esc(u) || '#'}" target="_blank" rel="noopener" data-k="${k}">
         <span class="hm-li-ic">${iconHTML(i, 'w-full h-full object-contain')}</span>
         <span class="hm-li-b"><b>${hl(i.n, q)}</b><small>${esc(c.title)}${i.d ? ' · ' + esc(String(i.d).slice(0, 70)) : ''}</small></span>
-        <i class="fa-solid fa-arrow-up-right-from-square hm-li-go" aria-hidden="true"></i></a>`; }).join('')}
-      <button type="button" class="hm-li-all" onclick="homeSearch(document.getElementById('hmSrc').value)">Barcha natijalar (${res.length}) <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>`
+        <i class="fa-solid fa-arrow-up-right-from-square hm-li-go" aria-hidden="true"></i></a>`; }).join('')}${nameHit ? gdHtml : ''}
+      ${res.length ? `<button type="button" class="hm-li-all" onclick="homeSearch(document.getElementById('hmSrc').value)">Barcha natijalar (${res.length}) <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>` : ''}`
     : `<div class="hm-li-none">"${esc(q)}" bo'yicha hech narsa topilmadi — boshqacha yozib ko'ring</div>`;
   box.hidden = false;
   box.querySelectorAll('a.hm-li').forEach(a => a.addEventListener('click', e => {
@@ -1696,7 +1708,13 @@ function _hmLive(q){
     commitHist(q);
     try { addClick(it.i.n); } catch(_) {}
   }));
-  if(!top.length) _logMiss(q);
+  if(!top.length && !gd.length) _logMiss(q);
+}
+const _gDocs = new WeakMap();   // qo'llanma → qidiruv uchun "resurs" ko'rinishi (bir marta tuziladi)
+function _guideDoc(g){
+  let d = _gDocs.get(g);
+  if(!d){ d = { n: g.title, u: '', d: '', t: [] }; _gDocs.set(g, d); }   // faqat sarlavha bo'yicha (guruh nomi bo'yicha emas)
+  return d;
 }
 function _hmBind(){
   const inp = document.getElementById('hmSrc'); if(!inp || inp._hmBound) return;
