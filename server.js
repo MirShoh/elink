@@ -567,6 +567,15 @@ function handleStatic(req, res) {
     return sendNotFound(req, res);
   }
 
+  // Admin panel: data.js / pentester.js havolalari ?v=hash bilan, sahifaning o'zi keshlanmaydi — aks holda brauzer
+  // (va Cloudflare) eski katalogni soatlab ko'rsatib, yangi kategoriyalar (masalan OTMlar) ro'yxatda chiqmasdi
+  if (filePath === '/pentester.html') {
+    return fs.readFile(absPath, 'utf8', (err, html) => {
+      if (err) return sendNotFound(req, res);
+      sendHtml(req, res, 200, ASSETS.rewriteHtml(html), 'no-store');
+    });
+  }
+
   // Tayyorlangan (kichraytirilgan, siqilgan) fayllar — data.js, JS, CSS
   if (ASSETS.serve(req, res, filePath, url.parse(req.url).query)) return;
 
