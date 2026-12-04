@@ -821,128 +821,102 @@ async function detectShareHash(){
 function showListPage(data, shortCode, viewCount){
   const existing = document.getElementById('importListModal');
   if(existing) existing.remove();
+  const E = s => escHtml(unEnt(s == null ? '' : String(s)));
   const items    = (data.items||[]).map(_enrichFromCatalog);
-  const title    = data.title||"Ulashilgan ro'yxat";
-  const author   = data.a||data.author||'';
+  const loading  = !items.length && data.title === 'Yuklanmoqda...';
+  const title    = String(data.title||"Ulashilgan ro'yxat").slice(0, 80);
+  const author   = String(data.a||data.author||'').slice(0, 40);
   const ts       = data.ts ? new Date(data.ts).toLocaleDateString('uz-UZ',{day:'2-digit',month:'2-digit',year:'numeric'}) : '';
   const shareUrl = shortCode ? `https://elink.uz/share-${shortCode}` : location.href;
-  const existNames = new Set([
-    ...(Array.isArray(customApps) ? customApps.map(i=>(i.n||'').toLowerCase()) : []),
-    ...(Array.isArray(window.DATA) ? window.DATA.flatMap(c=>(c.items||[]).map(i=>(i.n||'').toLowerCase())) : [])
-  ]);
+  const safeUrl  = u => /^https?:\/\//i.test(String(u||'').trim()) ? String(u).trim() : '';
+  const mine = new Set((Array.isArray(customApps) ? customApps : []).map(i=>(i.n||'').toLowerCase()));
+  const savedFolder = shortCode && typeof myFolders !== 'undefined' ? myFolders.find(f => f.src === 'share-' + shortCode) : null;
+  const newCount = items.filter(i => !mine.has((i.n||'').toLowerCase())).length;
 
   const modal = document.createElement('div');
   modal.id = 'importListModal';
-  modal.className = 'fixed inset-0 z-[600] flex items-end sm:items-center justify-center';
+  modal.className = 'fixed inset-0 z-[600] flex items-end sm:items-center justify-center sm:px-4';
+  modal.setAttribute('role','dialog'); modal.setAttribute('aria-modal','true'); modal.setAttribute('aria-labelledby','slTitle');
   modal.innerHTML = `
-    <div class="absolute inset-0 bg-slate-900/75 backdrop-blur-md"></div>
-    <div id="importListBox" class="relative glass w-full max-w-lg sm:rounded-3xl rounded-t-3xl shadow-2xl border border-slate-200 dark:border-slate-700 flex flex-col transform translate-y-4 opacity-0 transition-all duration-200 overflow-hidden" style="max-height:92dvh">
+    <div class="absolute inset-0 bg-slate-900/75 backdrop-blur-md" onclick="closeImportModal()"></div>
+    <div id="importListBox" class="sl-box relative glass w-full sm:rounded-3xl rounded-t-3xl shadow-2xl border border-slate-200 dark:border-slate-700 flex flex-col transform translate-y-4 opacity-0 transition-all duration-200 overflow-hidden">
 
-      <!-- Gradient banner -->
-      <div class="relative bg-gradient-to-br from-violet-600 via-fuchsia-500 to-pink-500 px-5 pt-5 pb-5 shrink-0 overflow-hidden">
-        <div class="absolute inset-0 opacity-10" style="background-image:radial-gradient(circle,white 1px,transparent 1px);background-size:20px 20px"></div>
-        <div class="relative flex items-start justify-between gap-2">
-          <div class="min-w-0 flex-1">
-            <div class="flex items-center gap-1.5 mb-2">
-              <span class="bg-white/25 text-white text-[9px] font-black uppercase tracking-widest px-2 py-0.5 rounded-full">E-Link UZ · Ulashilgan ro'yxat</span>
-            </div>
-            <h2 class="text-xl font-black text-white leading-tight mb-2 pr-8">${title}</h2>
-            <div class="flex items-center gap-2 flex-wrap">
-              ${author ? `<span class="flex items-center gap-1 bg-white/25 text-white text-[11px] font-bold px-2.5 py-1 rounded-full"><i class="fa-solid fa-user text-[9px]"></i>${author}</span>` : ''}
-              <span class="flex items-center gap-1 bg-white/25 text-white text-[11px] font-bold px-2.5 py-1 rounded-full"><i class="fa-solid fa-boxes-stacked text-[9px]"></i>${items.length} ta resurs</span>
-              ${viewCount ? `<span class="flex items-center gap-1 bg-white/25 text-white text-[11px] font-bold px-2.5 py-1 rounded-full"><i class="fa-solid fa-eye text-[9px]"></i>${viewCount.toLocaleString()}</span>` : ''}
-              ${ts ? `<span class="text-white/60 text-[10px] ml-1">${ts}</span>` : ''}
-            </div>
-          </div>
-          <button onclick="closeImportModal()" class="w-9 h-9 rounded-full bg-white/25 hover:bg-white/40 text-white flex items-center justify-center transition-all shrink-0 absolute top-0 right-0">
-            <i class="fa-solid fa-xmark text-sm"></i>
-          </button>
-        </div>
-        <!-- Favicon strip -->
-        <div class="flex items-center gap-1.5 mt-3 flex-wrap">
-          ${items.slice(0,12).map(item=>{
-            return `<div class="w-8 h-8 rounded-lg bg-white/25 overflow-hidden flex items-center justify-center shrink-0 border border-white/20">
-              ${iconHTML(item, 'w-full h-full object-contain')}
-            </div>`;
-          }).join('')}
-          ${items.length>12?`<span class="text-white/70 text-[11px] font-bold">+${items.length-12}</span>`:''}
+      <div class="sl-hero">
+        <button onclick="closeImportModal()" class="sl-x" aria-label="Yopish"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+        <span class="sl-kicker"><i class="fa-solid fa-share-nodes" aria-hidden="true"></i> Ulashilgan ro'yxat · eLink</span>
+        <h2 id="slTitle" class="sl-title">${E(title)}</h2>
+        <div class="sl-meta">
+          ${author ? `<span><i class="fa-solid fa-user" aria-hidden="true"></i>${E(author)}</span>` : ''}
+          ${loading ? '' : `<span><i class="fa-solid fa-layer-group" aria-hidden="true"></i>${items.length} ta resurs</span>`}
+          ${viewCount ? `<span><i class="fa-solid fa-eye" aria-hidden="true"></i>${Number(viewCount).toLocaleString()} marta ko'rilgan</span>` : ''}
+          ${ts ? `<span><i class="fa-regular fa-calendar" aria-hidden="true"></i>${ts}</span>` : ''}
         </div>
       </div>
 
-      <!-- Share bar -->
-      <div class="shrink-0 px-3 py-2 border-b border-slate-200/60 dark:border-slate-700/60 flex items-center gap-2">
-        <div class="flex-1 bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-1.5 text-[11px] font-mono text-slate-500 dark:text-slate-400 truncate select-text">${shareUrl}</div>
-        <button onclick="copyImportUrl('${shareUrl.replace(/'/g,"\\'")}',this)" class="w-8 h-8 flex items-center justify-center bg-violet-600 hover:bg-violet-700 text-white rounded-lg transition-all active:scale-95 shrink-0" title="Nusxalash">
-          <i class="fa-solid fa-copy text-xs"></i>
-        </button>
-        <button onclick="window.open('https://t.me/share/url?url='+encodeURIComponent('${shareUrl}')+'&text='+encodeURIComponent('${title.replace(/'/g,"\\'")} — E-Link UZ'),'_blank')"
-          class="w-8 h-8 flex items-center justify-center bg-[#2AABEE]/15 hover:bg-[#2AABEE]/30 text-[#2AABEE] rounded-lg transition-all active:scale-95 shrink-0" title="Telegram">
-          <i class="fa-brands fa-telegram text-sm"></i>
-        </button>
-        <button onclick="window.open('https://wa.me/?text='+encodeURIComponent('${title.replace(/'/g,"\\'")} — E-Link UZ\n${shareUrl}'),'_blank')"
-          class="w-8 h-8 flex items-center justify-center bg-[#25D366]/15 hover:bg-[#25D366]/30 text-[#25D366] rounded-lg transition-all active:scale-95 shrink-0" title="WhatsApp">
-          <i class="fa-brands fa-whatsapp text-sm"></i>
-        </button>
+      ${loading ? `<div class="sl-loading"><i class="fa-solid fa-spinner fa-spin" aria-hidden="true"></i> Ro'yxat yuklanmoqda...</div>` : `
+      <div class="sl-explain">
+        <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+        <p>Bu ro'yxatni eLink foydalanuvchisi tuzib ulashgan. <b>Resursni ochish</b> uchun "Ochish" tugmasini bosing.
+        Yoqqanlarini belgilab, pastdagi tugma bilan <b>o'zingizning shaxsiy ro'yxatingizga alohida papka</b> qilib saqlashingiz mumkin —
+        boshqa resurslaringiz bilan aralashmaydi.</p>
       </div>
 
-      <!-- Items -->
-      <div class="flex-1 overflow-y-auto px-3 py-2 space-y-0.5" id="importItemsList">
+      <div class="sl-share">
+        <span class="sl-link" title="${E(shareUrl)}">${E(shareUrl)}</span>
+        <button onclick="copyImportUrl('${shareUrl.replace(/'/g,"\\'")}',this)" class="sl-sbtn sl-copy" aria-label="Havolani nusxalash"><i class="fa-solid fa-copy" aria-hidden="true"></i><span>Nusxalash</span></button>
+        <button onclick="window.open('https://t.me/share/url?url='+encodeURIComponent('${shareUrl.replace(/'/g,"\\'")}'),'_blank','noopener')" class="sl-sbtn sl-tg" aria-label="Telegramda ulashish"><i class="fa-brands fa-telegram" aria-hidden="true"></i></button>
+        <button onclick="window.open('https://wa.me/?text='+encodeURIComponent('${shareUrl.replace(/'/g,"\\'")}'),'_blank','noopener')" class="sl-sbtn sl-wa" aria-label="WhatsAppda ulashish"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i></button>
+      </div>
+
+      <div class="sl-list" id="importItemsList">
         ${items.map((item,idx)=>{
-          const exists = existNames.has((item.n||'').toLowerCase());
-          const isBepul= (item.t||[]).includes('bepul');
-          const hasWeb = (item.t||[]).includes('web');
-          const isMob  = (item.t||[]).includes('mobil');
-          const isCustom = item.isCustom || item.c;
-          const openUrl  = item.u || item.androidUrl || item.iosUrl || '';
-          const domain   = getDomain(openUrl);
-          return `<label class="flex items-center gap-3 px-2.5 py-2.5 rounded-2xl hover:bg-violet-50/60 dark:hover:bg-violet-500/10 cursor-pointer transition-all group ${exists?'bg-emerald-50/40 dark:bg-emerald-500/5':''}">
-            <input type="checkbox" class="import-chk w-4 h-4 rounded shrink-0" style="accent-color:#8b5cf6" data-idx="${idx}" ${exists?'':'checked'}>
-            <div class="card-logo-wrap w-9 h-9 rounded-xl shrink-0 relative shadow-sm ${exists?'ring-2 ring-emerald-400/60':''}">
-              ${iconHTML(item, 'w-full h-full object-contain')}
-              ${exists?`<div class="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-emerald-500 flex items-center justify-center shadow-sm z-10"><i class="fa-solid fa-check text-white text-[7px]"></i></div>`:''}
-            </div>
-            <div class="flex-1 min-w-0">
-              <div class="flex items-center gap-1.5 flex-wrap">
-                <span class="text-sm font-bold text-slate-800 dark:text-white truncate group-hover:text-violet-600 dark:group-hover:text-violet-400 transition-colors">${item.n||''}</span>
-                ${exists?`<span class="text-[9px] font-bold bg-emerald-100 dark:bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 px-1.5 py-0.5 rounded-full"><i class="fa-solid fa-check text-[7px] mr-0.5"></i>Saqlangan</span>`:''}
-                ${isCustom?`<span class="text-[9px] font-bold bg-violet-100 dark:bg-violet-500/15 text-violet-600 px-1.5 py-0.5 rounded-full"><i class="fa-solid fa-star text-[8px] mr-0.5"></i>Shaxsiy</span>`:''}
+          const has = mine.has((item.n||'').toLowerCase());
+          const t = Array.isArray(item.t) ? item.t : [];
+          const openUrl = safeUrl(item.u) || safeUrl(item.androidUrl) || safeUrl(item.iosUrl);
+          const domain = openUrl ? getDomain(openUrl) : '';
+          return `<div class="sl-item ${has?'is-has':''}">
+            <label class="sl-chk" title="${has ? "Bu resurs shaxsiy ro'yxatingizda bor" : 'Saqlash uchun belgilash'}">
+              <input type="checkbox" class="import-chk" data-idx="${idx}" ${has?'disabled':'checked'} aria-label="${E(item.n)} — saqlash uchun belgilash">
+            </label>
+            <div class="sl-logo card-logo-wrap">${iconHTML(item, 'w-full h-full object-contain')}</div>
+            <div class="sl-body">
+              <div class="sl-name">${E(item.n)}${has ? `<span class="sl-has"><i class="fa-solid fa-check" aria-hidden="true"></i> Ro'yxatingizda bor</span>` : ''}</div>
+              ${item.d ? `<p class="sl-desc">${E(item.d)}</p>` : ''}
+              <div class="sl-tags">
+                ${domain ? `<span class="sl-dom">${E(domain)}</span>` : ''}
+                ${t.includes('bepul') ? `<span class="badge-bepul">✓ Bepul</span>` : ''}
+                ${t.includes('web') ? `<span class="badge-web" title="Veb-sayt"><i class="fa-solid fa-globe text-[9px]" aria-hidden="true"></i></span>` : ''}
+                ${t.includes('mobil') ? `<span class="badge-mob" title="Mobil ilova"><i class="fa-solid fa-mobile-screen-button text-[9px]" aria-hidden="true"></i></span>` : ''}
               </div>
-              ${item.d?`<p class="text-[10px] text-slate-400 truncate mt-0.5">${item.d}</p>`:''}
-              ${domain?`<p class="text-[10px] text-slate-300 dark:text-slate-600 truncate font-mono">${domain}</p>`:''}
-              <div class="flex gap-1 mt-0.5">${isBepul?`<span class="badge-bepul">✓ Bepul</span>`:''} ${hasWeb?`<span class="badge-web"><i class="fa-solid fa-globe text-[9px]"></i></span>`:''} ${isMob?`<span class="badge-mob"><i class="fa-solid fa-mobile-screen-button text-[9px]"></i></span>`:''}</div>
             </div>
-            <div class="flex flex-col gap-1 shrink-0">
-              ${openUrl?`<a href="${openUrl}" target="_blank" rel="noopener" onclick="event.stopPropagation()" class="w-7 h-7 rounded-lg flex items-center justify-center bg-slate-100 dark:bg-slate-700 text-slate-400 hover:bg-blue-100 dark:hover:bg-blue-500/20 hover:text-blue-500 transition-all" title="Ochib ko'rish"><i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i></a>`:''}
-            </div>
-          </label>`;
+            ${openUrl ? `<a href="${escHtml(openUrl)}" target="_blank" rel="noopener noreferrer" class="sl-open" aria-label="${E(item.n)} — ochish">Ochish <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>` : ''}
+          </div>`;
         }).join('')}
       </div>
 
-      <!-- Footer -->
-      <div class="shrink-0 px-4 py-3 border-t border-slate-200/60 dark:border-slate-700/60 bg-white/70 dark:bg-slate-900/70 backdrop-blur-sm sm:rounded-b-3xl">
-        <div class="flex items-center justify-between mb-2.5">
-          <div class="flex gap-3">
-            <button onclick="importToggleAll(true)" class="text-[11px] font-bold text-violet-500 hover:text-violet-700">Barchasi</button>
-            <span class="text-slate-300 dark:text-slate-600">|</span>
-            <button onclick="importToggleAll(false)" class="text-[11px] font-bold text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">Hech biri</button>
-          </div>
-          <span id="importSelCount" class="text-[11px] font-bold text-slate-500 bg-slate-100 dark:bg-slate-800 px-2.5 py-1 rounded-lg"></span>
+      <div class="sl-foot">
+        ${savedFolder ? `<p class="sl-saved"><i class="fa-solid fa-folder-open" aria-hidden="true"></i> Bu ro'yxat <b>"${escHtml(savedFolder.name)}"</b> papkangizda saqlangan.
+          <button onclick="closeImportModal();setTimeout(()=>openMyFolder('${savedFolder.id}'),260)">Papkani ochish</button></p>` : ''}
+        ${newCount ? `
+        <div class="sl-foot-row">
+          <label for="slFolder" class="sl-flabel"><i class="fa-solid fa-folder" aria-hidden="true"></i> Papka nomi</label>
+          <input id="slFolder" class="fd-in" maxlength="40" value="${escHtml(savedFolder ? savedFolder.name : unEnt(title).slice(0,40))}" ${savedFolder?'disabled':''}>
         </div>
-        <button onclick="doImport()" id="doImportBtn"
-          class="w-full flex items-center justify-center gap-2 bg-gradient-to-r from-violet-500 to-fuchsia-500 hover:opacity-90 text-white font-bold rounded-xl py-3 text-sm transition-all shadow-lg shadow-violet-500/25 active:scale-[0.98]">
-          <i class="fa-solid fa-download"></i>
-          <span id="doImportBtnTxt">Shaxsiy ro'yxatga qo'shish</span>
-        </button>
-        <p class="text-[10px] text-slate-400 text-center mt-1.5">Tanlangan resurslar "Shaxsiy ro'yxat"ga qo'shiladi</p>
-      </div>
+        <div class="sl-foot-row sl-foot-sel">
+          <span><button onclick="importToggleAll(true)">Hammasini belgilash</button> · <button onclick="importToggleAll(false)">Belgini olib tashlash</button></span>
+          <span id="importSelCount" class="fd-pill"></span>
+        </div>
+        <button onclick="doImport()" id="doImportBtn" class="fd-btn fd-btn-main sl-save">
+          <i class="fa-solid fa-folder-plus" aria-hidden="true"></i> <span id="doImportBtnTxt">Papka qilib saqlash</span>
+        </button>` : `<p class="sl-allhave"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Bu ro'yxatdagi hamma resurslar allaqachon shaxsiy ro'yxatingizda bor.</p>`}
+      </div>`}
     </div>`;
 
   document.body.appendChild(modal);
-  window._importData = {...data, items}; // enrich qilingan items
+  window._importData = {...data, items, _code: shortCode || null};
   requestAnimationFrame(()=> requestAnimationFrame(()=>{
     const box = document.getElementById('importListBox');
     if(box){box.classList.remove('translate-y-4','opacity-0');box.classList.add('translate-y-0','opacity-100');}
-    // Lazy img observer — banner + list ichidagi barcha lz-img lar
     if(typeof _imgObserver !== 'undefined' && _imgObserver){
       modal.querySelectorAll('.lz-img').forEach(img => _imgObserver.observe(img));
     } else {
@@ -951,6 +925,7 @@ function showListPage(data, shortCode, viewCount){
   }));
   updateImportSelCount();
   modal.querySelectorAll('.import-chk').forEach(c=>c.addEventListener('change',updateImportSelCount));
+  modal.addEventListener('keydown', e => { if(e.key === 'Escape') closeImportModal(); });
 }
 
 
@@ -989,11 +964,11 @@ function updateImportSelCount(){
   const el = document.getElementById('importSelCount');
   if(el) el.textContent = `${n} tanlandi`;
   const btn = document.getElementById('doImportBtnTxt');
-  if(btn) btn.textContent = n ? `${n} ta resursni qo'shish` : "Shaxsiy ro'yxatga qo'shish";
+  if(btn) btn.textContent = n ? `${n} ta resursni papka qilib saqlash` : "Papka qilib saqlash";
 }
 
 window.importToggleAll = function(val){
-  document.querySelectorAll('.import-chk').forEach(c=>{ c.checked=val; });
+  document.querySelectorAll('.import-chk').forEach(c=>{ if(!c.disabled) c.checked=val; });
   updateImportSelCount();
 };
 
@@ -1013,37 +988,47 @@ window.doImport = function(){
   if(!data) return;
   const items = data.items||[];
   const chks  = document.querySelectorAll('.import-chk');
-  const selected = [...chks].filter(c=>c.checked).map(c=>items[+c.dataset.idx]).filter(Boolean);
+  const selected = [...chks].filter(c=>c.checked && !c.disabled).map(c=>items[+c.dataset.idx]).filter(Boolean);
   if(!selected.length){ showToast("Hech narsa tanlanmadi!", "fa-circle-xmark text-amber-500"); return; }
 
+  // Papka: shu ro'yxatdan avval saqlangan bo'lsa — o'sha papka, aks holda yangi (nomi foydalanuvchi yozgani)
+  const src = data._code ? 'share-' + data._code : null;
+  let folder = src ? myFolders.find(f => f.src === src) : null;
+  if(!folder){
+    let name = (document.getElementById('slFolder')?.value || '').trim().slice(0, 40) || unEnt(data.title || "Ulashilgan ro'yxat").slice(0, 40);
+    const base = name; let k = 2;
+    while(myFolders.some(f => f.name.toLowerCase() === name.toLowerCase())) name = (base.slice(0, 36) + ' (' + (k++) + ')');
+    folder = { id: _newFolderId(), name, ts: Date.now(), ...(src ? {src} : {}) };
+    myFolders.push(folder); _saveFolders();
+  }
+
+  const safeUrl = u => /^https?:\/\//i.test(String(u||'').trim()) ? String(u).trim() : '';
   let added=0, skipped=0;
   selected.forEach(item=>{
-    const already = customApps.some(a=>a.n.toLowerCase()===(item.n||'').toLowerCase());
-    if(already){ skipped++; return; }
-    const newApp = {
-      n: item.n, u: item.u||'', d: item.d||'', t: item.t||[], isCustom: true,
-      ...(item.logoUrl    ? {logoUrl:    item.logoUrl}    : {}),
-      ...(item.androidUrl ? {androidUrl: item.androidUrl} : {}),
-      ...(item.iosUrl     ? {iosUrl:     item.iosUrl}     : {})
-    };
-
-    const aUrl = item.androidUrl || item.android || '';
-    const iUrl = item.iosUrl     || item.ios     || '';
-    if(aUrl && !newApp.androidUrl) newApp.androidUrl = aUrl;
-    if(iUrl && !newApp.iosUrl)     newApp.iosUrl     = iUrl;
+    const n = unEnt(item.n || '').trim().slice(0, 60);
+    if(!n) return;
+    if(customApps.some(a=>a.n.toLowerCase()===n.toLowerCase())){ skipped++; return; }
+    const t = (Array.isArray(item.t) ? item.t : []).filter(x => typeof x === 'string').slice(0, 8);
+    const newApp = { n, u: safeUrl(item.u), d: unEnt(item.d||'').slice(0, 200), t, isCustom: true, f: folder.id, fn: folder.name };
+    const logo = safeUrl(item.logoUrl), aUrl = safeUrl(item.androidUrl || item.android), iUrl = safeUrl(item.iosUrl || item.ios);
+    if(logo) newApp.logoUrl = logo;
+    if(aUrl) newApp.androidUrl = aUrl;
+    if(iUrl) newApp.iosUrl = iUrl;
+    if(!newApp.u && !aUrl && !iUrl) return;
     customApps.push(newApp);
     added++;
   });
-  if(!added && skipped){ showToast("Tanlangan resurslar allaqachon mavjud!", "fa-circle-info text-blue-500"); return; }
-  if(!added){ showToast("Hech narsa tanlanmadi!", "fa-circle-xmark text-amber-500"); return; }
-  localStorage.setItem('lh_custom_apps', JSON.stringify(customApps));
-  saveUserDataToSupabase();
+  if(!added){
+    showToast(skipped ? "Tanlangan resurslar allaqachon ro'yxatingizda bor" : "Hech narsa qo'shilmadi", "fa-circle-info text-blue-500");
+    return;
+  }
+  _saveCustomApps();
 
   window.closeImportModal();
   setTimeout(()=>{
-    showToast(`🎉 ${added} ta resurs shaxsiy ro'yxatga qo'shildi!`, 'fa-circle-check text-emerald-400');
-    if(activeCat!=='my_apps') setCat('my_apps');
-    else{ renderNav(); renderContent(); }
+    showToast(`🎉 ${added} ta resurs "${folder.name}" papkasiga saqlandi` + (skipped ? ` (${skipped} tasi oldindan bor edi)` : ''), 'fa-circle-check text-emerald-400');
+    openMyFolder(folder.id);
+    renderNav();
   }, 280);
 };
 

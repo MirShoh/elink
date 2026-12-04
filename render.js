@@ -264,8 +264,11 @@ const rawUrl = (item.u||'').trim();
 // Faqat http(s) va market URL-lariga ruxsat
 const safeRawUrl = /^(https?:\/\/|market:\/\/)/i.test(rawUrl) ? rawUrl : '';
 const escUrl = _escAttr(safeRawUrl);
-const safeName   = isCustom ? escHtml(item.n) : item.n;
-const safeDesc   = isCustom ? escHtml(item.d||'') : (item.d||'');
+const safeName   = isCustom ? escHtml(unEnt(item.n)) : item.n;
+const safeDesc   = isCustom ? escHtml(unEnt(item.d||'')) : (item.d||'');
+// hl() o'zi escape qiladi — unga xom (dekodlangan) matn beriladi, aks holda ikki marta escape bo'ladi
+const hlName = isCustom ? unEnt(item.n) : item.n;
+const hlDesc = isCustom ? unEnt(item.d||'') : (item.d||'');
 
 const mainClick = isCustom
   ? `window.open('${escUrl}','_blank','noopener,noreferrer')`
@@ -313,7 +316,7 @@ return `
     </div>
     <div class="flex-1 min-w-0 pt-0.5">
       <div class="font-black text-[14px] text-slate-900 dark:text-white leading-snug flex items-center gap-1.5">
-        <span class="truncate">${hl(safeName,q2)}</span>
+        <span class="truncate">${hl(hlName,q2)}</span>
         ${isVerified ? `<span class="verified-icon" title="Rasmiy va ishonchli platforma"><svg width="16" height="16" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M20.396 11c-.018-.646-.215-1.275-.57-1.816-.354-.54-.852-.972-1.438-1.246.223-.607.27-1.264.14-1.897-.131-.634-.437-1.218-.882-1.687-.47-.445-1.053-.75-1.687-.882-.633-.13-1.29-.083-1.897.14-.273-.587-.704-1.086-1.245-1.44S11.647 1.62 11 1.604c-.646.017-1.273.213-1.813.568s-.969.854-1.24 1.44c-.608-.223-1.267-.272-1.902-.14-.635.13-1.22.436-1.69.882-.445.47-.749 1.055-.878 1.688-.13.633-.08 1.29.144 1.896-.587.274-1.087.705-1.443 1.245-.356.54-.555 1.17-.574 1.817.02.647.218 1.276.574 1.817.356.54.856.972 1.443 1.245-.224.606-.274 1.263-.144 1.896.13.634.433 1.218.877 1.688.47.443 1.054.747 1.687.878.633.132 1.29.084 1.897-.136.274.586.705 1.084 1.246 1.439.54.354 1.17.551 1.816.569.647-.016 1.276-.213 1.817-.567s.972-.854 1.245-1.44c.604.239 1.266.296 1.903.164.636-.132 1.22-.447 1.68-.907.46-.46.477-1.044.507-1.68.135-.636.08-1.3-.144-1.9.587-.274 1.087-.705 1.443-1.245.356-.54.555-1.17.574-1.817z" fill="#1D9BF0"/><path d="M9.662 14.854l-3.429-3.428 1.293-1.302 2.072 2.072 4.4-4.794 1.347 1.246-5.683 6.206z" fill="white"/></svg></span>` : ''}
       </div>
       <div class="flex flex-wrap gap-1 mt-1.5 items-center">${badges}</div>
@@ -321,14 +324,18 @@ return `
   </div>
 
   <!-- DESCRIPTION -->
-  <p class="text-[11.5px] text-slate-500 dark:text-slate-400 group-hover:text-slate-700 dark:group-hover:text-slate-200 transition-colors line-clamp-2 leading-relaxed ${isCustom?'':'flex-1'} relative z-10">${hl(safeDesc,q2)}</p>
+  <p class="text-[11.5px] text-slate-500 dark:text-slate-400 group-hover:text-slate-700 dark:group-hover:text-slate-200 transition-colors line-clamp-2 leading-relaxed ${isCustom?'':'flex-1'} relative z-10">${hl(hlDesc,q2)}</p>
 
   <!-- CARD FOOTER -->
   <div class="flex items-center justify-between ${isCustom?'mt-1.5 pt-1.5':'mt-2.5 pt-2'} border-t border-slate-100/80 dark:border-slate-800/50 relative z-10">
     ${isCustom ? `
     <!-- Shaxsiy: o'ng pastda hover ikonkalar -->
     <div class="flex-1"></div>
-    <div class="flex items-center gap-0.5 opacity-0 group-hover:opacity-100 transition-opacity">
+    <div class="flex items-center gap-0.5 opacity-0 group-hover:opacity-100 focus-within:opacity-100 fd-acts transition-opacity">
+      <button onclick="event.stopPropagation();openMoveFolder('${esc}',this)" aria-label="${safeName}ni papkaga ko'chirish" title="Papkaga ko'chirish"
+          class="card-action-btn text-slate-400 hover:text-violet-500 hover:bg-violet-50 dark:hover:bg-violet-500/10">
+          <i class="fa-solid fa-folder-open text-[11px]" aria-hidden="true"></i>
+      </button>
       <button onclick="event.stopPropagation();openEditModal('${esc}')" aria-label="${safeName}ni tahrirlash"
           class="card-action-btn text-slate-400 hover:text-blue-500 hover:bg-blue-50 dark:hover:bg-blue-500/10">
           <i class="fa-solid fa-pen text-[11px]" aria-hidden="true"></i>
@@ -442,7 +449,10 @@ const guideLink = `<a href="${guidesHref()}" aria-label="Qanday qilinadi? — qa
     </div>
     <span class="guide-new" aria-hidden="true">Yangi</span>
   </a>`;
-$('sidebarPinned').innerHTML = pinned + favPinned + collBtn + guideLink +
+const homeActive = activeCat==='home';
+const homeBtn = navBtn(`setCat('home')`, 'Bosh sahifa', 'fa-house', 'Bosh sahifa', '',
+  homeActive ? 'bg-violet-100 dark:bg-violet-500/20 text-violet-600 dark:text-violet-400 font-bold' : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/50', '');
+$('sidebarPinned').innerHTML = homeBtn + pinned + favPinned + collBtn + guideLink +
   `<div class="h-px w-full bg-slate-100 dark:bg-slate-800/80 mt-1.5 mb-0.5"></div>`;
 
 
@@ -465,6 +475,7 @@ $('sidebarNav').innerHTML = s;
 
 
 let m=`
+  <button onclick="setCat('home')" aria-label="Bosh sahifa" ${activeCat==='home'?'aria-current="page"':''} class="flex-shrink-0 flex items-center justify-center w-8 h-8 rounded-full border transition-all ${activeCat==='home'?'pill-active':'bg-white dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300'}"><i class="fa-solid fa-house text-[11px]" aria-hidden="true"></i></button>
   <button onclick="openCustomModal()" aria-label="Yangi resurs qo'shish" class="flex-shrink-0 flex items-center justify-center w-8 h-8 rounded-full bg-gradient-to-r from-violet-500 to-fuchsia-500 text-white shadow-md shadow-violet-500/20 transition-all active:scale-95"><i class="fa-solid fa-plus" aria-hidden="true"></i></button>
   <button onclick="setCat('my_apps')" aria-label="Shaxsiy ro'yxat${customApps.length ? ` (${customApps.length} ta)` : ''}" ${activeCat==='my_apps'?'aria-current="page"':''} class="flex-shrink-0 flex items-center gap-1.5 text-[11px] font-bold px-3 py-1.5 rounded-full border transition-all ${activeCat==='my_apps'?'pill-active':'bg-white dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300'}">🛠️ Shaxsiy${customApps.length?` <span class="text-[9px] bg-violet-100 dark:bg-violet-500/20 text-violet-600 dark:text-violet-400 px-1 rounded-full font-black" aria-hidden="true">${customApps.length}</span>`:''}</button>
   <button onclick="setCat('favorites')" aria-label="Saqlanganlar${favorites.length ? ` (${favorites.length} ta)` : ''}" ${favActive?'aria-current="page"':''} class="flex-shrink-0 flex items-center gap-1.5 text-[11px] font-bold px-3 py-1.5 rounded-full border transition-all ${favActive?'bg-rose-500 text-white border-transparent shadow-lg shadow-rose-500/30':'bg-white dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300'}">
@@ -536,7 +547,7 @@ renderNav(); renderContent();
 };
 
 window.setCat=function(id){
-activeCat=id; query='';
+activeCat=id; query=''; myFolderOpen=null;
 $('deskSrc').value=$('mobSrc').value='';
 if($('catSrc')) $('catSrc').value='';
 $('deskClr').classList.add('opacity-0', 'pointer-events-none');
@@ -547,7 +558,7 @@ hideDrop();
 
 
 const catWrap=$('catSWrap');
-const isSpecificCat = id!=='all' && id!=='favorites' && id!=='my_apps' && id!=='collections';
+const isSpecificCat = id!=='all' && id!=='home' && id!=='favorites' && id!=='my_apps' && id!=='collections';
 
 if(catWrap){
   if(isSpecificCat){
@@ -559,6 +570,7 @@ if(catWrap){
 }
 
 const _titles = {
+  home: 'Bosh sahifa',
   all: 'Barcha resurslar',
   favorites: 'Saqlanganlar',
   my_apps: "Shaxsiy ro'yxat",
@@ -1354,6 +1366,9 @@ if(!window.DATA || !Array.isArray(window.DATA) || window.DATA.length === 0){
 // Qidiruv holatiga qarab trending ko'rsat/yashir (renderTrending faqat click/load da chaqiriladi)
 const _tSec=$('trendingSection');
 if(_tSec){ if(query&&query.trim()) _tSec.classList.add('hidden'); else _tSec.classList.remove('hidden'); }
+// Server qo'shgan SEO bloki (barcha qo'llanmalar + kategoriyalar ro'yxati) faqat bosh sahifada ko'rinsin —
+// boshqa bo'limlarda (masalan, Milliy startaplar) ortiqcha "Qanday qilinadi?" ro'yxati chiqmasin
+document.querySelectorAll('.seo-cats').forEach(el=>{ el.style.display = _isHomeView() ? '' : 'none'; });
 const myToken = ++_renderToken;
 const container = $('appsContainer');
 container.innerHTML = '';
@@ -1432,14 +1447,18 @@ setTimeout(()=>{
   } else if(activeCat==='my_apps'){
     _renderMyApps(container, myToken);
     return;
+  } else if(_isHomeView()){
+    _renderHome(container);
+    return;
   } else {
+    const _all = activeCat==='all' || activeCat==='home';
     DATA.forEach(c=>{
-      if(activeCat!=='all'&&activeCat!==c.id) return;
+      if(!_all&&activeCat!==c.id) return;
       const items=sortItems(c.items.filter(i=>matchItem(i,c)));
       if(!items.length) return;
       totalFound += items.length;
       sections.push({
-        heading: (activeCat==='all'||query.trim())?c.title:null,
+        heading: (_all||query.trim())?c.title:null,
         gr: c.gr, catId: c.id, items
       });
     });
@@ -1472,21 +1491,86 @@ setTimeout(()=>{
 }
 
 
+// ═════════════ Bosh sahifa: qisqa va tushunarli ═════════════
+// Birinchi kirganda 3000+ resurs birdan chiqmaydi: salomlashish, qidiruv, 3 qadamli yo'riqnoma,
+// mashhur bo'limlar va qo'llanmalar. Qidiruv yoki filtr yoqilsa — odatdagi natijalar ("Barchasi" kabi).
+const HOME_CATS = ['gov_uz', 'banks_uz', 'startups_uz', 'education', 'ai_chat', 'marketplace_uz', 'tools', 'telecom_uz'];
+const HOME_QUICK = ['my.gov.uz', 'Soliq', 'Pasport', 'Payme', 'ChatGPT', 'Ish topish'];
+function _isHomeView(){ return activeCat === 'home' && !(query && query.trim()) && !filters.length; }
+function _renderHome(container){
+  const skelEl = document.getElementById('_skelGrid');
+  if(skelEl) skelEl.remove();
+  const total = DATA.reduce((a,c)=> c.id !== 'my_apps' ? a + c.items.length : a, 0);
+  const cats = HOME_CATS.map(id => DATA.find(c => c.id === id)).filter(Boolean);
+  const el = document.createElement('section');
+  el.className = 'hm animate-fade-up';
+  el.setAttribute('aria-label', 'Bosh sahifa');
+  el.innerHTML = `
+    <div class="hm-hero">
+      <p class="hm-hello">Assalomu alaykum! 👋</p>
+      <h3 class="hm-t">Kerakli sayt va ilovani tez toping</h3>
+      <p class="hm-s">eLink — O'zbekistondagi <b>${total.toLocaleString('ru-RU')}</b> ta foydali sayt va ilova bitta joyda. Qidiring yoki menyudagi bo'limlardan tanlang.</p>
+      <form class="hm-search" role="search" onsubmit="event.preventDefault();homeSearch(this.q.value)">
+        <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+        <label for="hmSrc" class="sr-only">Resurs qidirish</label>
+        <input id="hmSrc" name="q" type="search" autocomplete="off" maxlength="100" placeholder="Masalan: soliq, pasport, Payme, ChatGPT...">
+        <button type="submit">Qidirish</button>
+      </form>
+      <div class="hm-quick"><span>Ko'p qidiriladi:</span>${HOME_QUICK.map(q => `<button type="button" onclick="homeSearch('${q.replace(/'/g,"\\'")}')">${escHtml(q)}</button>`).join('')}</div>
+    </div>
+
+    <div class="hm-steps">
+      <div class="hm-step"><span class="hm-n">1</span><div><b>Bo'limni tanlang</b><small>Chapdagi menyuda (telefonda — yuqoridagi tugmalarda) davlat xizmatlari, banklar, ta'lim va boshqa bo'limlar bor</small></div></div>
+      <div class="hm-step"><span class="hm-n">2</span><div><b>Qidiring</b><small>Xizmat yoki sayt nomini yozing — natija darhol chiqadi</small></div></div>
+      <div class="hm-step"><span class="hm-n">3</span><div><b>Saqlang va ulashing</b><small><i class="fa-regular fa-heart" aria-hidden="true"></i> yurakcha bilan saqlang, "Shaxsiy ro'yxat"da papkalar tuzib do'stlaringizga ulashing</small></div></div>
+    </div>
+
+    <div class="hm-sub"><span>Mashhur bo'limlar</span><button type="button" onclick="setCat('all')">Barcha ${total.toLocaleString('ru-RU')} ta resurs <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button></div>
+    <div class="hm-cats">
+      ${cats.map(c => `<button type="button" class="hm-cat" onclick="setCat('${c.id}')" aria-label="${escHtml(c.title)} (${c.items.length} ta)">
+        <span class="hm-cat-ic bg-gradient-to-br ${c.gr || 'from-violet-500 to-fuchsia-500'}" aria-hidden="true"><i class="fa-solid ${c.icon || 'fa-layer-group'}"></i></span>
+        <span class="hm-cat-t">${escHtml(c.title)}</span><span class="hm-cat-n">${c.items.length} ta</span></button>`).join('')}
+    </div>`;
+  container.appendChild(el);
+  const gs = _buildGuideStrip();
+  if(gs) container.appendChild(gs);
+  $('resultCount').textContent = '';
+  $('appsContainer').classList.remove('hidden');
+  $('noResults').classList.add('hidden');
+  $('noResults').classList.remove('flex');
+}
+window.homeSearch = function(q){
+  q = String(q||'').trim().slice(0, 100);
+  if(!q){ const i = $('hmSrc'); if(i) i.focus(); return; }
+  if(typeof window.applySearch === 'function') window.applySearch(q);
+};
+
 // "Qanday qilinadi?" qatori: bosh sahifada — eng kerakli qo'llanmalar; kategoriyada — shu kategoriya saytlari bilan bog'liqlari
 const GUIDE_TOP = ['yhxbb-jarimalarini-tekshirish', 'bogchaga-navbatga-qoyish', 'eri-olish', 'biometrik-pasport-olish', 'kredit-tarixini-tekshirish', 'mol-mulk-solig-ini-tolash'];
 const GUIDE_ICONS = { 'Shaxsiy hujjatlar': 'fa-id-card', 'Raqamli kirish': 'fa-fingerprint', 'Soliq va biznes': 'fa-receipt', "Ta'lim": 'fa-graduation-cap',
   "Moliya va to'lovlar": 'fa-credit-card', 'Transport': 'fa-car', 'Ish va pensiya': 'fa-briefcase', "Sog'liq": 'fa-heart-pulse', 'Ijtimoiy yordam': 'fa-hand-holding-heart' };
+// Qaysi bo'limda qaysi qo'llanmalar chiqadi: null = shu bo'lim saytlari bilan bog'liq hammasi; ro'yxat = faqat shu mavzular.
+// Bu yerda yo'q bo'limlarda "Qanday qilinadi?" qatori chiqmaydi.
+const GUIDE_CAT_CLUSTERS = {
+  gov_uz: null,
+  banks_uz: ["Moliya va to'lovlar"],
+  education: ["Ta'lim"],
+};
 function _buildGuideStrip(){
   if (!GUIDES.length || (query && query.trim())) return null;
   let list;
-  if (activeCat === 'all') {
+  if (activeCat === 'all' || activeCat === 'home') {
     list = GUIDE_TOP.map(s => GUIDES.find(g => g.slug === s)).filter(Boolean);
     GUIDES.forEach(g => { if (list.length < 6 && !list.includes(g)) list.push(g); });
   } else {
+    // Faqat qo'llanmalar tegishli bo'limlarda: boshqa bo'limlarda (masalan, Milliy startaplar) ko'rsatilmaydi,
+    // hatto o'sha bo'limda qo'llanmada tilga olingan sayt (click.uz, play.google.com...) bo'lsa ham
+    const clusters = GUIDE_CAT_CLUSTERS[activeCat];
+    if (clusters === undefined) return null;
     const cat = DATA.find(c => c.id === activeCat);
     if (!cat) return null;
     const hosts = new Set(cat.items.map(i => _hostOf(i.u)));
-    list = GUIDES.filter(g => (g.hosts || []).some(h => hosts.has(h))).slice(0, 6);
+    list = GUIDES.filter(g => clusters ? clusters.includes(g.cluster) : (g.hosts || []).some(h => hosts.has(h))).slice(0, 6);
   }
   if (!list.length) return null;
   const el = document.createElement('section');
@@ -1574,64 +1658,77 @@ function _buildSectionEl(s){
 }
 
 
+// ═════════════ Shaxsiy ro'yxat: papkalar bilan ═════════════
+// Asosiy ko'rinish: papkalar (plitkalar) + papkaga kirmagan resurslar. Papka ichida faqat o'sha papka resurslari.
+// Papka ma'lumoti core.js da (myFolders, item.f / item.fn).
+let myFolderOpen = null;               // ochiq papka id; null = asosiy ro'yxat
+function _folderById(id){ return myFolders.find(f => f.id === id) || null; }
+function _folderOf(a){ return (a && a.f && _folderById(a.f)) ? a.f : null; }
+function _folderItems(id){ return customApps.filter(a => _folderOf(a) === id); }
+
+function _myBanner(){
+  const _histCount = (()=>{ try{ return JSON.parse(localStorage.getItem('lh_my_shares_v2')||'[]').length; }catch(e){ return 0; } })();
+  const _histBtn = _histCount > 0
+    ? `<button onclick="openShareHistoryDrawer()" class="fd-btn fd-btn-ghost"><i class="fa-solid fa-share-nodes" aria-hidden="true"></i> Ulashganlar <span class="fd-pill">${_histCount}</span></button>`
+    : '';
+  const el = document.createElement('div');
+  el.innerHTML = `
+    <div class="fd-banner">
+      <div class="fd-banner-ic" aria-hidden="true"><i class="fa-solid fa-list-check"></i></div>
+      <div class="fd-banner-tx">
+        <p class="fd-banner-t">Ro\u2019yxat tuzish va ulashish</p>
+        <p class="fd-banner-s">Resurslarni papkalarga ajrating, ro\u2019yxat tuzing va qisqa havola orqali ulashing</p>
+      </div>
+      <div class="fd-banner-btns">
+        ${_histBtn}
+        <button onclick="openNewFolder()" class="fd-btn fd-btn-ghost"><i class="fa-solid fa-folder-plus" aria-hidden="true"></i> Yangi papka</button>
+        <button onclick="openListBuilderModal()" class="fd-btn fd-btn-main"><i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i> Ro\u2019yxat tuzish</button>
+      </div>
+    </div>`;
+  return el;
+}
+
+function _folderTile(f){
+  const items = _folderItems(f.id);
+  const logos = items.slice(0, 4).map(i => `<span class="fd-logo">${iconHTML(i, 'w-full h-full object-contain')}</span>`).join('');
+  const idA = _escAttrG(f.id);
+  return `<div class="fd-tile" role="button" tabindex="0" onclick="openMyFolder('${idA}')" onkeydown="if(event.key==='Enter')openMyFolder('${idA}')"
+      aria-label="${escHtml(f.name)} papkasi, ${items.length} ta resurs" data-folder="${escHtml(f.id)}">
+    <div class="fd-tile-ic" aria-hidden="true"><i class="fa-solid fa-folder"></i></div>
+    <div class="fd-tile-body">
+      <b>${escHtml(f.name)}</b>
+      <small>${items.length} ta resurs${f.src ? ' · ulashilgan ro\u2019yxatdan' : ''}</small>
+    </div>
+    <div class="fd-tile-logos" aria-hidden="true">${logos}${items.length > 4 ? `<span class="fd-more">+${items.length - 4}</span>` : ''}</div>
+  </div>`;
+}
+function _escAttrG(s){ return String(s||'').replace(/\\/g,'\\\\').replace(/'/g,"\\'").replace(/"/g,'&quot;'); }
+
 function _renderMyApps(container, token){
   const skelEl = document.getElementById('_skelGrid');
   if(skelEl) skelEl.remove();
+  if(myFolderOpen && !_folderById(myFolderOpen)) myFolderOpen = null;
 
-  const items = sortItems(customApps.filter(i=>matchItem(i,null)));
-  const found = items.length;
-
+  const q = (query||'').trim();
   const sec = document.createElement('div');
-  sec.className = 'animate-fade-up space-y-1.5';
+  sec.className = 'animate-fade-up space-y-3';
+  const folder = myFolderOpen ? _folderById(myFolderOpen) : null;
 
+  if(!folder) sec.appendChild(_myBanner());
 
-  const banner = document.createElement('div');
-  const _histCount = (()=>{ try{ return JSON.parse(localStorage.getItem('lh_my_shares_v2')||'[]').length; }catch(e){ return 0; } })();
-  const _histBtn = _histCount > 0
-    ? `<button onclick="openShareHistoryDrawer()" style="display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,0.7);border:1px solid rgba(139,92,246,0.35);border-radius:12px;padding:7px 12px;font-size:12px;font-weight:800;color:#7c3aed;cursor:pointer;white-space:nowrap;flex-shrink:0;transition:all .15s" onmouseover="this.style.background='rgba(237,233,254,0.9)'" onmouseout="this.style.background='rgba(255,255,255,0.7)'"><i class="fa-solid fa-share-nodes" style="font-size:10px;"></i> Ulashganlar <span style="background:rgba(139,92,246,0.15);color:#7c3aed;font-size:10px;font-weight:700;padding:1px 6px;border-radius:99px;">${_histCount}</span></button>`
-    : '';
-  banner.innerHTML = `
-    <div style="display:flex;align-items:center;gap:16px;padding:16px 20px;border-radius:16px;background:linear-gradient(to right,rgba(139,92,246,0.12),rgba(217,70,239,0.12));border:2px solid rgba(139,92,246,0.25);box-shadow:0 1px 4px rgba(139,92,246,0.08);">
-      <!-- Icon -->
-      <div style="width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,#8b5cf6,#d946ef);display:flex;align-items:center;justify-content:center;color:#fff;box-shadow:0 4px 14px rgba(139,92,246,0.35);flex-shrink:0;">
-        <i class="fa-solid fa-list-check" style="font-size:16px;"></i>
-      </div>
-      <!-- Text -->
-      <div style="flex:1;min-width:0;">
-        <p style="font-size:14px;font-weight:900;color:#1e1b4b;line-height:1.3;margin:0;">Ro\u2019yxat tuzish va ulashish</p>
-        <p style="font-size:11px;color:#64748b;margin:3px 0 0;line-height:1.4;">Resurslarni qo\u2019shing va qisqa havola orqali ulashing</p>
-      </div>
-      <!-- Buttons -->
-      <div style="display:flex;align-items:center;gap:8px;flex-shrink:0;">
-        ${_histBtn}
-        <button onclick="openListBuilderModal()" style="display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,#8b5cf6,#d946ef);color:#fff;font-size:12px;font-weight:800;border:none;border-radius:12px;padding:9px 18px;cursor:pointer;box-shadow:0 4px 14px rgba(139,92,246,0.35);white-space:nowrap;transition:opacity .15s;" onmouseover="this.style.opacity='0.88'" onmouseout="this.style.opacity='1'">
-          <i class="fa-solid fa-wand-magic-sparkles" style="font-size:11px;"></i> Ro\u2019yxat tuzish
-        </button>
-      </div>
-    </div>`;
-  sec.appendChild(banner);
-
-  /* ── ULASHILGAN RO'YXATLAR — BANNER ICHIDA ─────────────────── */
-  const hist = (()=>{ try{ return JSON.parse(localStorage.getItem('lh_my_shares_v2')||'[]'); }catch(e){ return []; } })();
-  if(customApps.length === 0){
+  if(!folder && customApps.length === 0 && myFolders.length === 0){
     const emptyGuide = document.createElement('div');
     emptyGuide.innerHTML = `
       <div class="rounded-2xl border-2 border-dashed border-violet-200 dark:border-violet-800/50 p-8 flex flex-col items-center text-center">
         <div class="w-16 h-16 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex items-center justify-center mb-4 shadow-sm">
-          <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" class="text-slate-400 dark:text-slate-500">
-            <path d="M19 21l-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>
-          </svg>
+          <i class="fa-solid fa-folder-open text-2xl text-slate-400" aria-hidden="true"></i>
         </div>
         <h3 class="text-base font-black text-slate-800 dark:text-white mb-1.5">Shaxsiy resurslaringizni qo'shing</h3>
-        <p class=\"text-[12px] text-slate-500 dark:text-slate-400 max-w-xs leading-relaxed mb-5\">Istalgan sayt, ilova yoki havola — bitta joyda saqlang<br>va 1 klik bilan kiring</p>
-        <div class="flex flex-wrap justify-center gap-2 mb-6 text-[11px] font-bold">
-          <span class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-blue-50 dark:bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-100 dark:border-blue-500/20"><i class="fa-solid fa-globe text-[10px]"></i> Veb-sayt</span>
-          <span class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-50 dark:bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-100 dark:border-emerald-500/20"><i class="fa-brands fa-android text-[10px]"></i> Android</span>
-          <span class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 border border-slate-200 dark:border-slate-700"><i class="fa-brands fa-apple text-[10px]"></i> iOS</span>
+        <p class="text-[12px] text-slate-500 dark:text-slate-400 max-w-xs leading-relaxed mb-5">Istalgan sayt, ilova yoki havola — bitta joyda saqlang, papkalarga ajrating va 1 klik bilan kiring</p>
+        <div class="flex flex-wrap justify-center gap-2">
+          <button onclick="openCustomModal()" class="fd-btn fd-btn-main"><i class="fa-solid fa-plus" aria-hidden="true"></i> Birinchi resursni qo'shish</button>
+          <button onclick="openNewFolder()" class="fd-btn fd-btn-ghost"><i class="fa-solid fa-folder-plus" aria-hidden="true"></i> Papka yaratish</button>
         </div>
-        <button onclick="openCustomModal()" class="flex items-center gap-2 bg-gradient-to-r from-violet-500 to-fuchsia-500 hover:opacity-90 text-white font-bold rounded-xl px-5 py-3 text-sm transition-all shadow-lg shadow-violet-500/25 active:scale-[0.98]">
-          <i class="fa-solid fa-plus"></i> Birinchi resursni qo'shish
-        </button>
       </div>`;
     sec.appendChild(emptyGuide);
     container.appendChild(sec);
@@ -1640,39 +1737,238 @@ function _renderMyApps(container, token){
     return;
   }
 
+  let items;
+  if(folder){
+    const all = _folderItems(folder.id);
+    items = sortItems(all.filter(i=>matchItem(i,null)));
+    const idA = _escAttrG(folder.id);
+    const head = document.createElement('div');
+    head.innerHTML = `
+      <div class="fd-head">
+        <button onclick="closeMyFolder()" class="fd-back" aria-label="Shaxsiy ro'yxatga qaytish"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Shaxsiy ro'yxat</button>
+        <div class="fd-head-main">
+          <div class="fd-tile-ic" aria-hidden="true"><i class="fa-solid fa-folder-open"></i></div>
+          <div class="min-w-0">
+            <h3 class="fd-head-t">${escHtml(folder.name)}</h3>
+            <p class="fd-head-s">${all.length} ta resurs · faqat shu papkada, boshqa resurslaringiz bilan aralashmaydi</p>
+          </div>
+        </div>
+        <div class="fd-head-btns">
+          ${all.length ? `<button onclick="shareMyFolder('${idA}')" class="fd-btn fd-btn-ghost"><i class="fa-solid fa-share-nodes" aria-hidden="true"></i> Ulashish</button>` : ''}
+          <button onclick="renameMyFolder('${idA}')" class="fd-btn fd-btn-ghost"><i class="fa-solid fa-pen" aria-hidden="true"></i> Nomini o'zgartirish</button>
+          <button onclick="deleteMyFolder('${idA}')" class="fd-btn fd-btn-danger"><i class="fa-solid fa-trash" aria-hidden="true"></i> Papkani o'chirish</button>
+        </div>
+      </div>`;
+    sec.appendChild(head);
+  } else if(q){
+    // Qidiruvda — barcha papkalardagi mos resurslar
+    items = sortItems(customApps.filter(i=>matchItem(i,null)));
+  } else {
+    if(myFolders.length){
+      const fwrap = document.createElement('div');
+      fwrap.innerHTML = `<div class="fd-sub"><i class="fa-solid fa-folder" aria-hidden="true"></i> Papkalar <span class="fd-pill">${myFolders.length}</span></div>
+        <div class="fd-tiles">${myFolders.map(_folderTile).join('')}
+          <div class="fd-tile fd-tile-new" role="button" tabindex="0" onclick="openNewFolder()" onkeydown="if(event.key==='Enter')openNewFolder()">
+            <div class="fd-tile-ic" aria-hidden="true"><i class="fa-solid fa-folder-plus"></i></div>
+            <div class="fd-tile-body"><b>Yangi papka</b><small>Mavzu bo'yicha ajrating</small></div>
+          </div></div>`;
+      sec.appendChild(fwrap);
+      const sub = document.createElement('div');
+      sub.innerHTML = `<div class="fd-sub"><i class="fa-solid fa-bars-staggered" aria-hidden="true"></i> Asosiy ro'yxat <span class="fd-pill">${customApps.filter(a=>!_folderOf(a)).length}</span></div>`;
+      sec.appendChild(sub);
+    }
+    items = sortItems(customApps.filter(a=>!_folderOf(a)).filter(i=>matchItem(i,null)));
+  }
+
   const grid = document.createElement('div');
   grid.id = 'myAppsGrid';
   grid.className = 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 gap-2.5 md:gap-3';
 
-  const addCard = document.createElement('div');
-  addCard.onclick = openCustomModal;
-  addCard.className = 'add-card glass rounded-2xl p-4 flex flex-col items-center justify-center h-full cursor-pointer group border-2 border-dashed border-violet-200 dark:border-violet-800/50 hover:border-violet-400 dark:hover:border-violet-600 transition-all min-h-[130px]';
-  addCard.dataset.addcard = '1';
-  addCard.innerHTML = `
-    <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-violet-500 to-fuchsia-500 flex items-center justify-center text-white shadow-lg shadow-violet-500/25 mb-2.5 group-hover:scale-110 transition-transform">
-      <i class="fa-solid fa-plus text-base"></i>
-    </div>
-    <p class="text-sm font-black text-slate-700 dark:text-slate-300 group-hover:text-violet-600 dark:group-hover:text-violet-400 transition-colors">Yangi qo'shish</p>
-    <p class="text-[10px] text-slate-400 mt-0.5">Shaxsiy link qo'shing va istalgan vaqtda 1 klikda oching</p>`;
-  grid.appendChild(addCard);
+  if(!q){
+    const addCard = document.createElement('div');
+    addCard.onclick = openCustomModal;
+    addCard.className = 'add-card glass rounded-2xl p-4 flex flex-col items-center justify-center h-full cursor-pointer group border-2 border-dashed border-violet-200 dark:border-violet-800/50 hover:border-violet-400 dark:hover:border-violet-600 transition-all min-h-[130px]';
+    addCard.dataset.addcard = '1';
+    addCard.innerHTML = `
+      <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-violet-500 to-fuchsia-500 flex items-center justify-center text-white shadow-lg shadow-violet-500/25 mb-2.5 group-hover:scale-110 transition-transform">
+        <i class="fa-solid fa-plus text-base" aria-hidden="true"></i>
+      </div>
+      <p class="text-sm font-black text-slate-700 dark:text-slate-300 group-hover:text-violet-600 dark:group-hover:text-violet-400 transition-colors">${folder ? 'Shu papkaga qo\u2019shish' : 'Yangi qo\u2019shish'}</p>
+      <p class="text-[10px] text-slate-400 mt-0.5 text-center">Shaxsiy link qo'shing va istalgan vaqtda 1 klikda oching</p>`;
+    grid.appendChild(addCard);
+  }
   items.forEach(i => {
     const wrapper = document.createElement('div');
     wrapper.dataset.appname = i.n;
-    wrapper.draggable = true;
+    wrapper.draggable = !q;
     wrapper.innerHTML = card(i);
     grid.appendChild(wrapper);
   });
-
   sec.appendChild(grid);
+
+  if(folder && !items.length && !q){
+    const hint = document.createElement('p');
+    hint.className = 'fd-hint';
+    hint.innerHTML = `<i class="fa-solid fa-lightbulb" aria-hidden="true"></i> Papka bo'sh. Yangi resurs qo'shing yoki boshqa resursning <i class="fa-solid fa-folder-open" aria-hidden="true"></i> tugmasi orqali shu papkaga ko'chiring.`;
+    sec.appendChild(hint);
+  }
+
   container.appendChild(sec);
-  $('resultCount').textContent = `${found} ta resurs`;
+  const found = items.length;
+  $('resultCount').textContent = folder ? `${folder.name} · ${found} ta resurs` : `${customApps.length} ta resurs${myFolders.length ? ` · ${myFolders.length} ta papka` : ''}`;
   $('appsContainer').classList.remove('hidden');
   $('noResults').classList.add('hidden');
-
-  // Drag-and-drop
-  _initMyAppsDnD(grid);
   $('noResults').classList.remove('flex');
+  if(!q) _initMyAppsDnD(grid);
 }
+
+window.openMyFolder = function(id){
+  if(!_folderById(id)) return;
+  if(activeCat !== 'my_apps') setCat('my_apps');   // setCat papkani yopadi — keyin ochamiz
+  myFolderOpen = id;
+  renderContent();
+  const pt = $('pageTitle'); if(pt) pt.textContent = _folderById(id).name;
+  $('mainContent').scrollTo({top:0,behavior:'smooth'});
+};
+window.closeMyFolder = function(){
+  myFolderOpen = null;
+  const pt = $('pageTitle'); if(pt) pt.textContent = "Shaxsiy ro'yxat";
+  renderContent();
+};
+
+// Kichik oyna: nom so'rash (yangi papka / nomini o'zgartirish)
+function _fdDialog({title, text, value, ok, danger, input, extra}, cb){
+  const old = document.getElementById('fdDialog'); if(old) old.remove();
+  const m = document.createElement('div');
+  m.id = 'fdDialog';
+  m.className = 'fixed inset-0 z-[650] flex items-center justify-center px-4';
+  m.setAttribute('role','dialog'); m.setAttribute('aria-modal','true');
+  m.innerHTML = `<div class="absolute inset-0 bg-slate-900/60 backdrop-blur-sm" data-x="1"></div>
+    <div class="fd-dlg">
+      <h3 class="fd-dlg-t">${title}</h3>
+      ${text ? `<p class="fd-dlg-s">${text}</p>` : ''}
+      ${input ? `<input id="fdDlgIn" type="text" maxlength="40" class="fd-in" value="${escHtml(value||'')}" placeholder="Masalan: O'qish uchun">` : ''}
+      ${extra || ''}
+      <div class="fd-dlg-btns">
+        <button class="fd-btn fd-btn-ghost" data-x="1">Bekor qilish</button>
+        <button class="fd-btn ${danger ? 'fd-btn-dangerfill' : 'fd-btn-main'}" id="fdDlgOk">${ok}</button>
+      </div>
+    </div>`;
+  document.body.appendChild(m);
+  const close = () => m.remove();
+  m.querySelectorAll('[data-x]').forEach(b => b.onclick = close);
+  const inp = m.querySelector('#fdDlgIn');
+  const go = (v) => { const r = cb(v); if(r !== false) close(); };
+  m.querySelector('#fdDlgOk').onclick = () => go(inp ? inp.value.trim() : 'ok');
+  if(inp){ inp.focus(); inp.select(); inp.onkeydown = e => { if(e.key==='Enter') go(inp.value.trim()); if(e.key==='Escape') close(); }; }
+  m.querySelectorAll('[data-act]').forEach(b => b.onclick = () => { const r = cb(b.dataset.act); if(r !== false) close(); });
+  return m;
+}
+function _folderNameOk(name, exceptId){
+  if(!name){ showToast('Papka nomini yozing', 'fa-circle-xmark text-amber-500'); return false; }
+  if(myFolders.some(f => f.id !== exceptId && f.name.toLowerCase() === name.toLowerCase())){
+    showToast('Bu nomdagi papka allaqachon bor', 'fa-triangle-exclamation text-amber-500'); return false;
+  }
+  return true;
+}
+// Yangi papka yaratadi; cb(id) — yaratilgandan keyin (masalan, resursni shu papkaga ko'chirish uchun)
+window.openNewFolder = function(cb){
+  _fdDialog({ title: '<i class="fa-solid fa-folder-plus text-violet-500" aria-hidden="true"></i> Yangi papka', text: "Papka nomini yozing. Uni keyin istalgan vaqtda o'zgartirishingiz mumkin.", input: true, ok: 'Yaratish' }, name => {
+    name = (name||'').slice(0, 40);
+    if(!_folderNameOk(name)) return false;
+    const f = { id: _newFolderId(), name, ts: Date.now() };
+    myFolders.push(f); _saveFolders();
+    showToast(`"${name}" papkasi yaratildi`, 'fa-folder-plus text-violet-400');
+    if(typeof cb === 'function') cb(f.id);
+    else openMyFolder(f.id);
+  });
+};
+window.renameMyFolder = function(id){
+  const f = _folderById(id); if(!f) return;
+  _fdDialog({ title: '<i class="fa-solid fa-pen text-blue-500" aria-hidden="true"></i> Papka nomini o\u2019zgartirish', input: true, value: f.name, ok: 'Saqlash' }, name => {
+    name = (name||'').slice(0, 40);
+    if(!_folderNameOk(name, id)) return false;
+    f.name = name; _saveFolders();
+    customApps.forEach(a => { if(a.f === id) a.fn = name; });
+    _saveCustomApps();
+    const pt = $('pageTitle'); if(pt && myFolderOpen === id) pt.textContent = name;
+    showToast('Papka nomi yangilandi');
+    renderContent();
+  });
+};
+window.deleteMyFolder = function(id){
+  const f = _folderById(id); if(!f) return;
+  const n = _folderItems(id).length;
+  const extra = n ? `<div class="fd-choice">
+      <button class="fd-choice-b" data-act="keep"><i class="fa-solid fa-arrow-right-from-bracket" aria-hidden="true"></i><span><b>Faqat papkani o'chirish</b><small>${n} ta resurs "Asosiy ro'yxat"ga o'tadi</small></span></button>
+      <button class="fd-choice-b fd-choice-danger" data-act="all"><i class="fa-solid fa-trash-can" aria-hidden="true"></i><span><b>Papka va ichidagilarni o'chirish</b><small>${n} ta resurs ham o'chadi</small></span></button>
+    </div>` : '';
+  const m = _fdDialog({ title: `<i class="fa-solid fa-trash text-red-500" aria-hidden="true"></i> "${escHtml(f.name)}" papkasini o'chirasizmi?`,
+    text: n ? 'Ichidagi resurslar bilan nima qilamiz?' : "Papka bo'sh.", ok: "O'chirish", danger: true, extra }, act => {
+    if(n && act === 'ok') act = 'keep';
+    if(act === 'all'){
+      const names = new Set(_folderItems(id).map(a => a.n));
+      customApps = customApps.filter(a => !names.has(a.n));
+      favorites = favorites.filter(x => !names.has(x));
+      localStorage.setItem('lh_favs', JSON.stringify(favorites));
+    } else {
+      customApps.forEach(a => { if(a.f === id){ delete a.f; delete a.fn; } });
+    }
+    myFolders = myFolders.filter(x => x.id !== id); _saveFolders();
+    _saveCustomApps();
+    if(myFolderOpen === id) myFolderOpen = null;
+    const pt = $('pageTitle'); if(pt && activeCat==='my_apps') pt.textContent = "Shaxsiy ro'yxat";
+    showToast("Papka o'chirildi", 'fa-trash text-red-500');
+    renderNav(); renderContent();
+  });
+  if(n){ const ok = m.querySelector('#fdDlgOk'); if(ok) ok.style.display = 'none'; }
+};
+window.shareMyFolder = function(id){
+  const f = _folderById(id); if(!f) return;
+  const items = _folderItems(id);
+  if(!items.length || typeof openBuilderShareStep !== 'function') return;
+  _builderSelected = new Map(items.map(i => [i.n, {...i}]));
+  openBuilderShareStep();
+  const t = document.getElementById('bsTitle'); if(t) t.value = f.name.slice(0, 40);
+};
+
+// Resursni papkaga ko'chirish menyusi
+function _moveApp(name, fid){
+  const a = customApps.find(x => x.n === name); if(!a) return;
+  const f = fid ? _folderById(fid) : null;
+  if(f){ a.f = f.id; a.fn = f.name; } else { delete a.f; delete a.fn; }
+  _saveCustomApps();
+  showToast(f ? `"${name}" → "${f.name}" papkasiga ko'chirildi` : `"${name}" asosiy ro'yxatga o'tkazildi`, 'fa-folder-open text-violet-400');
+  renderContent();
+}
+window.openMoveFolder = function(name, btn){
+  const old = document.getElementById('fdMoveMenu'); if(old){ old.remove(); if(old.dataset.for === name) return; }
+  const a = customApps.find(x => x.n === name); if(!a) return;
+  const cur = _folderOf(a);
+  const menu = document.createElement('div');
+  menu.id = 'fdMoveMenu'; menu.dataset.for = name;
+  menu.className = 'fd-menu'; menu.setAttribute('role','menu');
+  const opt = (fid, label, ic) => `<button role="menuitem" class="fd-menu-i ${fid===cur?'on':''}" data-fid="${escHtml(fid||'')}"><i class="fa-solid ${ic}" aria-hidden="true"></i><span>${label}</span>${fid===cur?'<i class="fa-solid fa-check fd-menu-ok" aria-hidden="true"></i>':''}</button>`;
+  menu.innerHTML = `<p class="fd-menu-h">Qaysi papkaga?</p>
+    ${opt(null, "Asosiy ro'yxat", 'fa-bars-staggered')}
+    ${myFolders.map(f => opt(f.id, escHtml(f.name), 'fa-folder')).join('')}
+    <button role="menuitem" class="fd-menu-i fd-menu-new" data-new="1"><i class="fa-solid fa-folder-plus" aria-hidden="true"></i><span>Yangi papka...</span></button>`;
+  document.body.appendChild(menu);
+  const r = btn.getBoundingClientRect();
+  const mw = menu.offsetWidth, mh = menu.offsetHeight;
+  menu.style.left = Math.max(8, Math.min(window.innerWidth - mw - 8, r.right - mw)) + 'px';
+  menu.style.top = (r.bottom + mh + 8 < window.innerHeight ? r.bottom + 6 : Math.max(8, r.top - mh - 6)) + 'px';
+  menu.onclick = e => {
+    const b = e.target.closest('button'); if(!b) return;
+    e.stopPropagation(); menu.remove();
+    if(b.dataset.new) return openNewFolder(fid => _moveApp(name, fid));
+    _moveApp(name, b.dataset.fid || null);
+  };
+  setTimeout(() => {
+    const off = e => { if(!menu.contains(e.target)){ menu.remove(); document.removeEventListener('click', off, true); } };
+    document.addEventListener('click', off, true);
+  }, 0);
+};
 
 function saveHist(q){
 q=q.trim(); if(q.length<2) return;
@@ -1712,7 +2008,7 @@ function buildDropHTML(q){
     ? srchHist.filter(h => h.toLowerCase().includes(q.toLowerCase()))
     : srchHist;
 
-  const isGlobal = activeCat === 'all' || activeCat === 'favorites';
+  const isGlobal = activeCat === 'all' || activeCat === 'home' || activeCat === 'favorites';
   let catSugg = [], otherSugg = [];
 
   if(q.length >= 1){
@@ -2117,8 +2413,17 @@ function _resetCaModal(){
   $('caSaveTxt').textContent = 'Saqlash';
 }
 
+// Qo'shish/tahrirlash oynasidagi "Papka" tanlovi (papka bo'lmasa yashirin)
+function _fillCaFolder(sel){
+  const wrap = $('caFolderField'), s = $('caFolder');
+  if(!wrap || !s) return;
+  wrap.classList.toggle('hidden', !myFolders.length);
+  s.innerHTML = `<option value="">Asosiy ro'yxat</option>` + myFolders.map(f => `<option value="${escHtml(f.id)}">${escHtml(f.name)}</option>`).join('');
+  s.value = sel && _folderById(sel) ? sel : '';
+}
 window.openCustomModal = function() {
   _resetCaModal();
+  _fillCaFolder(activeCat === 'my_apps' ? myFolderOpen : null);
   const m=$('caModal'), mc=$('caModalContent');
   m.classList.remove('hidden'); m.classList.add('flex');
   setTimeout(()=>{ mc.classList.remove('scale-95','opacity-0'); mc.classList.add('scale-100','opacity-100'); },10);
@@ -2132,7 +2437,8 @@ window.openEditModal = function(name){
   $('caModalTitle').innerHTML = '<i class="fa-solid fa-pen text-blue-500"></i> Tahrirlash';
   $('caSaveTxt').textContent = 'Yangilash';
   $('caName').value = app.n;
-  $('caDesc').value = app.d||'';
+  $('caDesc').value = unEnt(app.d||'');
+  _fillCaFolder(_folderOf(app));
   $('caEditName').value = app.n;
 
 
@@ -2163,6 +2469,11 @@ window.closeCustomModal = function() {
   setTimeout(()=>{ m.classList.add('hidden'); m.classList.remove('flex'); },200);
 };
 
+function _applyCaFolder(item){
+  const fid = $('caFolder') && !$('caFolderField').classList.contains('hidden') ? $('caFolder').value : '';
+  const f = fid ? _folderById(fid) : null;
+  if(f){ item.f = f.id; item.fn = f.name; } else { delete item.f; delete item.fn; }
+}
 window.saveCustomApp = function() {
   const n    = $('caName').value.trim();
   let   u    = $('caUrl').value.trim();
@@ -2202,6 +2513,7 @@ window.saveCustomApp = function() {
     if(u) tags.push('web');
     if(aUrl||iUrl) tags.push('mobil');
     const updated = {...customApps[idx], n, u, d, t:tags, isCustom:true};
+    _applyCaFolder(updated);
     if(aUrl) updated.androidUrl=aUrl; else delete updated.androidUrl;
     if(iUrl) updated.iosUrl=iUrl;     else delete updated.iosUrl;
     customApps[idx]=updated;
@@ -2217,6 +2529,7 @@ window.saveCustomApp = function() {
     if(u) tags.push('web');
     if(aUrl||iUrl) tags.push('mobil');
     const newItem={n, u, d, t:tags, isCustom:true};
+    _applyCaFolder(newItem);
     if(aUrl) newItem.androidUrl=aUrl;
     if(iUrl) newItem.iosUrl=iUrl;
     customApps.unshift(newItem);
@@ -2726,7 +3039,7 @@ function init() {
     try {
       const sp = new URLSearchParams(location.search);
       const c = sp.get('cat');
-      if (c && (['my_apps', 'favorites', 'collections'].includes(c) || DATA.some(x => x.id === c))) setCat(c);
+      if (c && (['all', 'home', 'my_apps', 'favorites', 'collections'].includes(c) || DATA.some(x => x.id === c))) setCat(c);
       const q = (sp.get('q') || '').trim().slice(0, 100);
       if (q) { query = q; $('deskSrc').value = $('mobSrc').value = q; }
       // Statik sahifalar menyusidagi "Bepul / Ilova / Veb" tugmalari: elink.uz/?f=bepul

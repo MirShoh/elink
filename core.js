@@ -39,6 +39,14 @@ function escHtml(str){
     .replace(/"/g,'&quot;')
     .replace(/'/g,'&#39;');
 }
+// HTML belgilarini (&#39; &amp; ...) oddiy matnga qaytaradi. Katalog tavsiflari shunday saqlangan,
+// shaxsiy ro'yxatga ko'chganda ikki marta qochirilib "Ta&#39;lim" bo'lib ko'rinardi.
+function unEnt(s){
+  let v = String(s == null ? '' : s);
+  for (let i = 0; i < 2 && /&(#39|#x27|quot|amp|lt|gt|nbsp);/.test(v); i++)
+    v = v.replace(/&(#39|#x27|quot|amp|lt|gt|nbsp);/g, (m, k) => ({'#39':"'", '#x27':"'", quot:'"', amp:'&', lt:'<', gt:'>', nbsp:' '})[k]);
+  return v;
+}
 
 const SUPA_PROXY = '/api/supabase';
 
@@ -170,8 +178,12 @@ function _initMyAppsDnD(grid){
       delete el.dataset.insertBefore;
       if(insertBefore) el.before(dragSrc);
       else el.after(dragSrc);
+      // Faqat ekrandagi (shu papkadagi) resurslar o'rni almashadi — boshqa papkadagilar joyida qoladi
       const newOrder = [...grid.querySelectorAll('[data-appname]')].map(c => c.dataset.appname);
-      customApps.sort((a,b) => newOrder.indexOf(a.n) - newOrder.indexOf(b.n));
+      const vis = new Set(newOrder);
+      const seq = newOrder.map(n => customApps.find(a => a.n === n)).filter(Boolean);
+      let k = 0;
+      customApps = customApps.map(a => (vis.has(a.n) && k < seq.length) ? seq[k++] : a);
       localStorage.setItem('lh_custom_apps', JSON.stringify(customApps));
       const cat = DATA.find(c=>c.id==='my_apps');
       if(cat) cat.items = customApps;
@@ -309,6 +321,30 @@ if(count > 0){
 }
 
 let customApps = safeParse('lh_custom_apps', []);
+if (!Array.isArray(customApps)) customApps = [];
+customApps.forEach(a => { if (a && a.d) a.d = unEnt(a.d); });
+
+// ─── Shaxsiy ro'yxat papkalari ───────────────────────────────────────────
+// Papka: {id, name, ts, src?}. Papkadagi resursda: item.f = papka id, item.fn = papka nomi
+// (fn — boshqa qurilmadan sinxronlanganda papka nomini tiklash uchun; bazaga custom_apps bilan birga ketadi).
+let myFolders = safeParse('lh_folders', []);
+if (!Array.isArray(myFolders)) myFolders = [];
+function _saveFolders(){ try { localStorage.setItem('lh_folders', JSON.stringify(myFolders)); } catch(e) {} }
+function _syncFoldersFromItems(){
+  let ch = false;
+  customApps.forEach(a => {
+    if (a && a.f && !myFolders.some(f => f.id === a.f)) { myFolders.push({ id: a.f, name: a.fn || 'Papka', ts: Date.now() }); ch = true; }
+  });
+  if (ch) _saveFolders();
+}
+function _saveCustomApps(){
+  try { localStorage.setItem('lh_custom_apps', JSON.stringify(customApps)); } catch(e) {}
+  const cat = Array.isArray(window.DATA) ? window.DATA.find(c => c.id === 'my_apps') : null;
+  if (cat) cat.items = customApps;
+  saveUserDataToSupabase();
+}
+function _newFolderId(){ return 'f' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5); }
+
 async function _syncUserData(){
   const remote = await loadUserDataFromSupabase();
   if(!remote) return false;
@@ -324,6 +360,8 @@ async function _syncUserData(){
   // customApps: remote yangroq yoki remote ko'proq ma'lumot tutsa qabul qilamiz
   if(remoteIsNewer || remote.customApps.length > customApps.length){
     customApps = remote.customApps;
+    customApps.forEach(a => { if (a && a.d) a.d = unEnt(a.d); });
+    _syncFoldersFromItems();
     localStorage.setItem('lh_custom_apps', JSON.stringify(customApps));
     if(typeof DATA !== 'undefined'){
       const cat = DATA?.find(c=>c.id==='my_apps');
@@ -351,9 +389,10 @@ function initCustomApps() {
   }
   const myAppsCategory = DATA.find(c => c.id === 'my_apps');
   if (myAppsCategory) myAppsCategory.items = customApps;
+  _syncFoldersFromItems();
 }
 
-let activeCat  = 'all';
+let activeCat  = 'home';   // bosh sahifa: qisqa kirish ko'rinishi ("Barchasi" — menyuda)
 let query      = '';
 let filters    = [];
 let sortMode   = 'def';
@@ -477,10 +516,13 @@ const palettes = [
   ['#7c3aed','#c026d3'],['#0891b2','#0e7490'],['#ca8a04','#b45309']
 ];
 let hash = 0;
-for(let i=0;i<item.n.length;i++) hash = item.n.charCodeAt(i)+((hash<<5)-hash);
+const _nm = String(item.n || '');
+for(let i=0;i<_nm.length;i++) hash = _nm.charCodeAt(i)+((hash<<5)-hash);
 const [c1,c2] = palettes[Math.abs(hash) % palettes.length];
 
-const customLogo = item.logoUrl || item.logo_url || '';
+// Logo manzili ulashilgan ro'yxatdan ham kelishi mumkin — faqat http(s)/data:image va qochirilgan holda
+const _lg = String(item.logoUrl || item.logo_url || '').trim();
+const customLogo = /^(https?:\/\/|\/|data:image\/)/i.test(_lg) ? _lg : '';
 
 const hasRealDomain = domain && domain.includes('.');
 if (!hasRealDomain && !customLogo) {
@@ -490,7 +532,7 @@ if (!hasRealDomain && !customLogo) {
 const svgData = _globeSVG(c1, c2);
 const faviconSrc = customLogo || `https://www.google.com/s2/favicons?domain=${domain}&sz=64`;
 
-return `<img src="${svgData}" data-src="${faviconSrc}" alt="${item.n}" loading="lazy"
+return `<img src="${svgData}" data-src="${escHtml(faviconSrc)}" alt="${escHtml(unEnt(_nm))}" loading="lazy"
   class="${cls} transition-transform group-hover:scale-110 lz-img"
   data-domain="${domain}"
   data-svg="${svgData}"

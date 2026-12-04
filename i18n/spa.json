@@ -1424,6 +1424,230 @@
   "Dizayner vositalari": [
    "Инструменты дизайнера",
    "Designer tools"
+  ],
+  "Assalomu alaykum! 👋": [
+   "Здравствуйте! 👋",
+   "Hello! 👋"
+  ],
+  "Kerakli sayt va ilovani tez toping": [
+   "Быстро найдите нужный сайт или приложение",
+   "Find the right site or app fast"
+  ],
+  "eLink — O'zbekistondagi": [
+   "eLink —",
+   "eLink —"
+  ],
+  "ta foydali sayt va ilova bitta joyda. Qidiring yoki menyudagi bo'limlardan tanlang.": [
+   "полезных сайтов и приложений Узбекистана в одном месте. Ищите или выберите раздел в меню.",
+   "useful sites and apps of Uzbekistan in one place. Search or pick a section from the menu."
+  ],
+  "Resurs qidirish": [
+   "Поиск ресурса",
+   "Search resources"
+  ],
+  "Ko'p qidiriladi:": [
+   "Часто ищут:",
+   "Popular searches:"
+  ],
+  "Soliq": [
+   "Налоги",
+   "Taxes"
+  ],
+  "Pasport": [
+   "Паспорт",
+   "Passport"
+  ],
+  "Ish topish": [
+   "Поиск работы",
+   "Find a job"
+  ],
+  "Bo'limni tanlang": [
+   "Выберите раздел",
+   "Pick a section"
+  ],
+  "Chapdagi menyuda (telefonda — yuqoridagi tugmalarda) davlat xizmatlari, banklar, ta'lim va boshqa bo'limlar bor": [
+   "В меню слева (на телефоне — кнопки сверху): госуслуги, банки, образование и другие разделы",
+   "The left menu (on a phone — the buttons at the top) has government services, banks, education and more"
+  ],
+  "Qidiring": [
+   "Ищите",
+   "Search"
+  ],
+  "Xizmat yoki sayt nomini yozing — natija darhol chiqadi": [
+   "Введите название услуги или сайта — результат появится сразу",
+   "Type a service or site name — results appear instantly"
+  ],
+  "Saqlang va ulashing": [
+   "Сохраняйте и делитесь",
+   "Save and share"
+  ],
+  "yurakcha bilan saqlang, \"Shaxsiy ro'yxat\"da papkalar tuzib do'stlaringizga ulashing": [
+   "— сохраняйте сердечком, создавайте папки в «Личном списке» и делитесь с друзьями",
+   "— save with the heart, make folders in “My list” and share them with friends"
+  ],
+  "Mashhur bo'limlar": [
+   "Популярные разделы",
+   "Popular sections"
+  ],
+  "Masalan: soliq, pasport, Payme, ChatGPT...": [
+   "Например: налоги, паспорт, Payme, ChatGPT...",
+   "For example: taxes, passport, Payme, ChatGPT..."
+  ],
+  "Resurslarni papkalarga ajrating, ro’yxat tuzing va qisqa havola orqali ulashing": [
+   "Раскладывайте ресурсы по папкам, составляйте списки и делитесь короткой ссылкой",
+   "Sort resources into folders, build lists and share them with a short link"
+  ],
+  "Yangi papka": [
+   "Новая папка",
+   "New folder"
+  ],
+  "Papkalar": [
+   "Папки",
+   "Folders"
+  ],
+  "Papka": [
+   "Папка",
+   "Folder"
+  ],
+  "Mavzu bo'yicha ajrating": [
+   "Разделите по темам",
+   "Group by topic"
+  ],
+  "Asosiy ro'yxat": [
+   "Основной список",
+   "Main list"
+  ],
+  "Yangi qo’shish": [
+   "Добавить",
+   "Add new"
+  ],
+  "Shu papkaga qo’shish": [
+   "Добавить в эту папку",
+   "Add to this folder"
+  ],
+  "ta resurs · faqat shu papkada, boshqa resurslaringiz bilan aralashmaydi": [
+   "ресурс · только в этой папке, не смешиваются с остальными|ресурса · только в этой папке, не смешиваются с остальными|ресурсов · только в этой папке, не смешиваются с остальными",
+   "resource · only in this folder, kept apart from the rest|resources · only in this folder, kept apart from the rest"
+  ],
+  "ta resurs · ulashilgan ro’yxatdan": [
+   "ресурс · из общего списка|ресурса · из общего списка|ресурсов · из общего списка",
+   "resource · from a shared list|resources · from a shared list"
+  ],
+  "Nomini o'zgartirish": [
+   "Переименовать",
+   "Rename"
+  ],
+  "Papkani o'chirish": [
+   "Удалить папку",
+   "Delete folder"
+  ],
+  "Shaxsiy ro'yxatga qaytish": [
+   "Вернуться в личный список",
+   "Back to my list"
+  ],
+  "Papka nomini yozing. Uni keyin istalgan vaqtda o'zgartirishingiz mumkin.": [
+   "Введите название папки. Его можно изменить в любой момент.",
+   "Enter a folder name. You can change it any time."
+  ],
+  "Yaratish": [
+   "Создать",
+   "Create"
+  ],
+  "Masalan: O'qish uchun": [
+   "Например: Для учёбы",
+   "For example: For study"
+  ],
+  "Ichidagi resurslar bilan nima qilamiz?": [
+   "Что сделать с ресурсами внутри?",
+   "What should happen to the resources inside?"
+  ],
+  "Papka nomini o’zgartirish": [
+   "Переименовать папку",
+   "Rename folder"
+  ],
+  "Ulashilgan ro'yxat · eLink": [
+   "Общий список · eLink",
+   "Shared list · eLink"
+  ],
+  "Bu ro'yxatni eLink foydalanuvchisi tuzib ulashgan.": [
+   "Этот список составил и поделился пользователь eLink.",
+   "An eLink user made and shared this list."
+  ],
+  "Resursni ochish": [
+   "Чтобы открыть ресурс,",
+   "To open a resource,"
+  ],
+  "uchun \"Ochish\" tugmasini bosing. Yoqqanlarini belgilab, pastdagi tugma bilan": [
+   "нажмите «Открыть». Отметьте понравившиеся и кнопкой внизу",
+   "press “Open”. Tick the ones you like and use the button below to"
+  ],
+  "o'zingizning shaxsiy ro'yxatingizga alohida papka": [
+   "сохраните их в свой личный список отдельной папкой",
+   "save them to your own list as a separate folder"
+  ],
+  "qilib saqlashingiz mumkin — boshqa resurslaringiz bilan aralashmaydi.": [
+   "— они не смешаются с остальными ресурсами.",
+   "— they won’t mix with your other resources."
+  ],
+  "Ro'yxatingizda bor": [
+   "Уже в вашем списке",
+   "Already in your list"
+  ],
+  "Bu resurs shaxsiy ro'yxatingizda bor": [
+   "Этот ресурс уже в вашем личном списке",
+   "This resource is already in your list"
+  ],
+  "Bu ro'yxat": [
+   "Этот список сохранён в папке",
+   "This list is saved in the folder"
+  ],
+  "papkangizda saqlangan.": [
+   ".",
+   "."
+  ],
+  "Papkani ochish": [
+   "Открыть папку",
+   "Open folder"
+  ],
+  "Bu ro'yxatdagi hamma resurslar allaqachon shaxsiy ro'yxatingizda bor.": [
+   "Все ресурсы этого списка уже есть в вашем личном списке.",
+   "All resources of this list are already in your list."
+  ],
+  "Telegramda ulashish": [
+   "Поделиться в Telegram",
+   "Share on Telegram"
+  ],
+  "WhatsAppda ulashish": [
+   "Поделиться в WhatsApp",
+   "Share on WhatsApp"
+  ],
+  "Papka nomini yozing": [
+   "Введите название папки",
+   "Enter a folder name"
+  ],
+  "Bu nomdagi papka allaqachon bor": [
+   "Папка с таким названием уже есть",
+   "A folder with this name already exists"
+  ],
+  "Papka nomi yangilandi": [
+   "Название папки обновлено",
+   "Folder renamed"
+  ],
+  "Papka o'chirildi": [
+   "Папка удалена",
+   "Folder deleted"
+  ],
+  "Tanlangan resurslar allaqachon ro'yxatingizda bor": [
+   "Выбранные ресурсы уже есть в вашем списке",
+   "The selected resources are already in your list"
+  ],
+  "Hech narsa qo'shilmadi": [
+   "Ничего не добавлено",
+   "Nothing was added"
+  ],
+  "Qidirish": [
+   "Найти",
+   "Search"
   ]
  },
  "cats": {
@@ -1574,6 +1798,76 @@
    "🎉 (\\d+) ta resurs shaxsiy ro'yxatga qo'shildi!",
    "🎉 Добавлено в ваш список: $1",
    "🎉 $1 added to your list!"
+  ],
+  [
+   "Barcha ([\\d ]+) ta resurs",
+   "Все $1 ресурсов",
+   "All $1 resources"
+  ],
+  [
+   "(.+) papkasi, (\\d+) ta resurs",
+   "Папка «$1», ресурсов: $2",
+   "Folder “$1”, $2 resources"
+  ],
+  [
+   "\"(.+)\" papkasini o'chirasizmi\\?",
+   "Удалить папку «$1»?",
+   "Delete folder “$1”?"
+  ],
+  [
+   "(\\d+) ta resurs \"Asosiy ro'yxat\"ga o'tadi",
+   "Ресурсов: $1 — перейдут в «Основной список»",
+   "$1 resource(s) will move to “Main list”"
+  ],
+  [
+   "(\\d+) ta resurs ham o'chadi",
+   "Ресурсов: $1 — тоже будут удалены",
+   "$1 resource(s) will be deleted too"
+  ],
+  [
+   "(\\d+) marta ko'rilgan",
+   "Просмотров: $1",
+   "Viewed $1 times"
+  ],
+  [
+   "(.+) — saqlash uchun belgilash",
+   "$1 — отметить для сохранения",
+   "$1 — select to save"
+  ],
+  [
+   "(.+) — ochish",
+   "$1 — открыть",
+   "$1 — open"
+  ],
+  [
+   "\"(.+)\" papkasi yaratildi",
+   "Папка «$1» создана",
+   "Folder “$1” created"
+  ],
+  [
+   "\"(.+)\" → \"(.+)\" papkasiga ko'chirildi",
+   "«$1» перемещён в папку «$2»",
+   "“$1” moved to folder “$2”"
+  ],
+  [
+   "\"(.+)\" asosiy ro'yxatga o'tkazildi",
+   "«$1» перемещён в основной список",
+   "“$1” moved to the main list"
+  ],
+  [
+   "🎉 (\\d+) ta resurs \"(.+)\" papkasiga saqlandi(.*)",
+   "🎉 Сохранено в папку «$2»: $1$3",
+   "🎉 $1 resource(s) saved to folder “$2”$3"
+  ],
+  [
+   "(.+) · (\\d+) ta resurs",
+   "$1 · ресурсов: $2",
+   "$1 · $2 resources"
+  ],
+  [
+   "(\\d+) ta resurs · (\\d+) ta papka",
+   "Ресурсов: $1 · папок: $2",
+   "$1 resources · $2 folders"
   ]
  ]
 }
