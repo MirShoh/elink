@@ -557,6 +557,8 @@ function _markClicked(name){
 }
 
 function addClick(name){
+// Qidiruv natijasidan resurs ochildi — demak qidiruv yakunlangan, tarixga yoziladi
+if (typeof commitHist === 'function' && typeof query === 'string' && query.trim()) commitHist(query);
 const doCount = _canClick(name);
 if(doCount){
   _markClicked(name);

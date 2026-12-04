@@ -112,7 +112,16 @@ const SEARCH = (function(){
     cache.set(item, s);
     return s;
   }
-  return { score, norm };
+  // "To'g'ri yozilgan" qidiruv: har bir so'z biror resursda aynan, so'z boshi sifatida yoki sinonim orqali bor
+  // (imlo xatosiga chidamli moslik bu yerda hisobga olinmaydi) — tarixga faqat shunday qidiruv yoziladi
+  function strict(item, cat, q) {
+    prepare(q);
+    if (!qTokens.length) return !!qNorm && docOf(item, cat).name.includes(qNorm);
+    const d = docOf(item, cat);
+    return qTokens.every(({ t, syn }) => d.fields.some(fl => fl.words.some(w =>
+      w === t || (t.length >= 2 && w.startsWith(t)) || syn.some(x => w === x || (x.length >= 3 && w.startsWith(x))))));
+  }
+  return { score, norm, strict };
 })();
 
 function renderTrending() {
@@ -1522,12 +1531,15 @@ function _renderHome(container){
         <p class="hm-hello">Assalomu alaykum! 👋</p>
         <h3 class="hm-t">Kerakli sayt va ilovani tez toping</h3>
         <p class="hm-s"><b>${total.toLocaleString('ru-RU')}</b> ta foydali sayt va ilova — bitta joyda.</p>
+        <div class="hm-sw">
         <form class="hm-search" role="search" onsubmit="event.preventDefault();homeSearch(this.q.value)">
           <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
           <label for="hmSrc" class="sr-only">Resurs qidirish</label>
-          <input id="hmSrc" name="q" type="search" autocomplete="off" maxlength="100" placeholder="Masalan: soliq, pasport, Payme, ChatGPT...">
+          <input id="hmSrc" name="q" type="search" autocomplete="off" maxlength="100" placeholder="Masalan: soliq, pasport, Payme, ChatGPT..." aria-controls="hmLive" aria-autocomplete="list">
           <button type="submit">Qidirish</button>
         </form>
+        <div id="hmLive" class="hm-live" role="listbox" aria-label="Mos resurslar" hidden></div>
+        </div>
         <div class="hm-quick"><span>Ko'p qidiriladi:</span>${HOME_QUICK.map(q => `<button type="button" onclick="homeSearch('${q.replace(/'/g,"\\'")}')">${escHtml(q)}</button>`).join('')}</div>
       </div>
       <ol class="hm-how" aria-label="Qanday foydalaniladi">
@@ -1545,6 +1557,7 @@ function _renderHome(container){
         <span class="hm-cat-t">${escHtml(c.title)}</span><span class="hm-cat-n">${c.items.length} ta</span></button>`; }).join('')}
     </div>`;
   container.appendChild(el);
+  _hmBind();
   const gs = _buildGuideStrip();
   if(gs) container.appendChild(gs);
   $('resultCount').textContent = '';
@@ -1552,8 +1565,58 @@ function _renderHome(container){
   $('noResults').classList.add('hidden');
   $('noResults').classList.remove('flex');
 }
+// Bosh sahifadagi qidiruv: yozish bilan birga ostida mos resurslar chiqadi (jonli)
+function _hmLive(q){
+  const box = document.getElementById('hmLive'); if(!box) return;
+  q = String(q||'').replace(/\s+/g,' ').trim();
+  if(!q){ box.hidden = true; box.innerHTML = ''; return; }
+  const seen = new Set(), res = [];
+  DATA.forEach(c => { if(c.id === 'my_apps') return; (c.items||[]).forEach(i => {
+    const sc = SEARCH.score(i, c, q); if(!sc) return;
+    const k = (i.n||'').toLowerCase(); if(seen.has(k)) return; seen.add(k); res.push({ i, c, sc });
+  }); });
+  res.sort((a, b) => b.sc - a.sc || getClicks(b.i.n) - getClicks(a.i.n));
+  const top = res.slice(0, 6);
+  const esc = s => escHtml(String(s||''));
+  box.innerHTML = top.length ? `${top.map(({i, c}, k) => {
+      const u = /^https?:\/\//i.test(i.u||'') ? i.u : '';
+      return `<a class="hm-li" role="option" href="${esc(u) || '#'}" target="_blank" rel="noopener" data-k="${k}">
+        <span class="hm-li-ic">${iconHTML(i, 'w-full h-full object-contain')}</span>
+        <span class="hm-li-b"><b>${hl(i.n, q)}</b><small>${esc(c.title)}${i.d ? ' · ' + esc(String(i.d).slice(0, 70)) : ''}</small></span>
+        <i class="fa-solid fa-arrow-up-right-from-square hm-li-go" aria-hidden="true"></i></a>`; }).join('')}
+      <button type="button" class="hm-li-all" onclick="homeSearch(document.getElementById('hmSrc').value)">Barcha natijalar (${res.length}) <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>`
+    : `<div class="hm-li-none">"${esc(q)}" bo'yicha hech narsa topilmadi — boshqacha yozib ko'ring</div>`;
+  box.hidden = false;
+  box.querySelectorAll('a.hm-li').forEach(a => a.addEventListener('click', e => {
+    const it = top[+a.dataset.k]; if(!it) return;
+    if(!/^https?:\/\//i.test(it.i.u||'')) e.preventDefault();
+    commitHist(q);
+    try { addClick(it.i.n); } catch(_) {}
+  }));
+  if(!top.length) _logMiss(q);
+}
+function _hmBind(){
+  const inp = document.getElementById('hmSrc'); if(!inp || inp._hmBound) return;
+  inp._hmBound = true;
+  let t;
+  inp.addEventListener('input', () => { clearTimeout(t); t = setTimeout(() => _hmLive(inp.value), 120); });
+  inp.addEventListener('keydown', e => {
+    if(e.key === 'Escape'){ inp.value = ''; _hmLive(''); }
+    if(e.key === 'ArrowDown'){ const f = document.querySelector('#hmLive a.hm-li'); if(f){ e.preventDefault(); f.focus(); } }
+  });
+  const box = document.getElementById('hmLive');
+  box.addEventListener('keydown', e => {
+    const items = [...box.querySelectorAll('a.hm-li, .hm-li-all')], i = items.indexOf(document.activeElement);
+    if(e.key === 'ArrowDown' && i < items.length - 1){ e.preventDefault(); items[i + 1].focus(); }
+    if(e.key === 'ArrowUp'){ e.preventDefault(); (i > 0 ? items[i - 1] : inp).focus(); }
+    if(e.key === 'Escape'){ inp.focus(); }
+  });
+  document.addEventListener('click', e => { const f = inp.closest('form'); if(f && !f.parentNode.contains(e.target)) box.hidden = true; }, true);
+  inp.addEventListener('focus', () => { if(inp.value.trim()) _hmLive(inp.value); });
+}
 window.homeSearch = function(q){
   q = String(q||'').trim().slice(0, 100);
+  commitHist(q);
   if(!q){ const i = $('hmSrc'); if(i) i.focus(); return; }
   if(typeof window.applySearch === 'function') window.applySearch(q);
 };
@@ -1984,10 +2047,32 @@ window.openMoveFolder = function(name, btn){
 };
 
 function saveHist(q){
-q=q.trim(); if(q.length<2) return;
-srchHist=[q,...srchHist.filter(x=>x!==q)].slice(0,MAX_HIST);
+q=q.replace(/\s+/g,' ').trim(); if(q.length<2) return;
+const lq=q.toLowerCase();
+// "sol" -> "soliq": yozish jarayonidagi bo'laklar (yangisining boshi bo'lganlar) tarixdan olib tashlanadi
+srchHist=[q,...srchHist.filter(x=>{ const lx=x.toLowerCase(); return lx!==lq && !lq.startsWith(lx); })].slice(0,MAX_HIST);
 localStorage.setItem('lh_hist',JSON.stringify(srchHist));
 }
+// Tarixga faqat "yakunlangan" qidiruv yoziladi: Enter, natijani ochish, qidiruv maydonidan chiqish yoki
+// bosh sahifadagi qidiruv — va faqat katalogda kamida bitta natija topilsa (xato yozilgani saqlanmaydi)
+function _qHasResults(q){
+  return DATA.some(c => c.id !== 'my_apps' && (c.items || []).some(i => SEARCH.strict(i, c, q)))
+      || (Array.isArray(customApps) && customApps.some(i => SEARCH.strict(i, null, q)));
+}
+function commitHist(q){
+  q = String(q || '').replace(/\s+/g, ' ').trim();
+  if (q.length < 2 || q.length > 80) return;
+  try { if (!_qHasResults(q)) return; } catch(e) { return; }
+  saveHist(q);
+}
+// Avvalgi versiya yozib qo'ygan bo'laklarni bir marta tozalash ("sol", "soli" ... "soliq" bor bo'lsa)
+(function(){
+  try {
+    const low = srchHist.map(x => String(x).toLowerCase());
+    const clean = srchHist.filter((x, i) => !low.some((y, j) => j !== i && y !== low[i] && y.startsWith(low[i])));
+    if (clean.length !== srchHist.length) { srchHist = clean; localStorage.setItem('lh_hist', JSON.stringify(srchHist)); }
+  } catch(e) {}
+})();
 window.removeHist=function(q){
 srchHist=srchHist.filter(x=>x!==q);
 localStorage.setItem('lh_hist',JSON.stringify(srchHist));
@@ -2193,7 +2278,7 @@ const handleCat=e=>{
   $('deskClr').classList.toggle('opacity-0',!query);$('deskClr').classList.toggle('pointer-events-none',!query);
   $('mobClr').classList.toggle('opacity-0',!query);$('mobClr').classList.toggle('pointer-events-none',!query);
   clearTimeout(sTimer);
-  sTimer=setTimeout(()=>{ if(query.trim()) saveHist(query); renderContent(); },160);
+  sTimer=setTimeout(()=>{ renderContent(); },160);
 };
 const clearCat=()=>{
   query='';
@@ -2205,7 +2290,7 @@ const clearCat=()=>{
   hideDrop(); renderContent();
   if(catSrcEl) catSrcEl.focus();
 };
-if(catSrcEl){catSrcEl.addEventListener('input',handleCat);catSrcEl.addEventListener('keydown',e=>{if(e.key==='Escape')clearCat();if(e.key==='Enter')renderContent();});}
+if(catSrcEl){catSrcEl.addEventListener('input',handleCat);catSrcEl.addEventListener('keydown',e=>{if(e.key==='Escape')clearCat();if(e.key==='Enter'){commitHist(query);renderContent();}});catSrcEl.addEventListener('blur',()=>commitHist(query));}
 if(catClrEl) catClrEl.addEventListener('click',clearCat);
 
 const handle=e=>{
@@ -2227,7 +2312,7 @@ const handle=e=>{
   }
   updateDrops(query);
   clearTimeout(sTimer);
-  sTimer=setTimeout(()=>{ if(query.trim()) saveHist(query); renderContent(); },160);
+  sTimer=setTimeout(()=>{ renderContent(); },160);
 };
 const clearS=()=>{
   query=''; $('deskSrc').value=$('mobSrc').value='';
@@ -2246,8 +2331,10 @@ $('deskSrc').addEventListener('focus',()=>updateDrops($('deskSrc').value));
 $('mobSrc').addEventListener('focus', ()=>updateDrops($('mobSrc').value));
 [$('deskSrc'),$('mobSrc')].forEach(el=>el.addEventListener('keydown',e=>{
   if(e.key==='Escape') clearS();
-  if(e.key==='Enter'){ hideDrop(); renderContent(); }
+  if(e.key==='Enter'){ commitHist(query); hideDrop(); renderContent(); }
 }));
+// maydondan chiqib ketish (natijalarni ko'rishga o'tish) ham yakunlangan qidiruv hisoblanadi
+[$('deskSrc'),$('mobSrc')].forEach(el=>el.addEventListener('blur',()=>{ setTimeout(()=>commitHist(query), 250); }));
 document.addEventListener('keydown',e=>{
   if((e.ctrlKey||e.metaKey)&&e.key==='k'){ 
       e.preventDefault(); 

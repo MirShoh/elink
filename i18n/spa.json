@@ -185,6 +185,10 @@
    "Мобильная шапка",
    "Mobile header"
   ],
+  "Mos resurslar": [
+   "Подходящие ресурсы",
+   "Matching resources"
+  ],
   "Hech narsa topilmadi": [
    "Ничего не найдено",
    "Nothing found"
@@ -1896,6 +1900,16 @@
    "(\\d+) ta resurs · (\\d+) ta papka",
    "Ресурсов: $1 · папок: $2",
    "$1 resources · $2 folders"
+  ],
+  [
+   "Barcha natijalar \\((\\d+)\\)",
+   "Все результаты ($1)",
+   "All results ($1)"
+  ],
+  [
+   "\"(.+)\" bo'yicha hech narsa topilmadi — boshqacha yozib ko'ring",
+   "По запросу «$1» ничего не найдено — попробуйте написать иначе",
+   "Nothing found for “$1” — try a different spelling"
   ]
  ]
 }
