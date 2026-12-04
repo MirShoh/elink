@@ -119,7 +119,6 @@ function sidebar(active, lang) {
 <div class="sb-top">
 <a class="sb-brand" href="${home}"><img src="/images/eLink_Logo-128.png" alt="" width="36" height="36"><span><b>e<span>Link</span></b><small>${NAV.total} ${esc(u.resources)}</small></span></a>
 <form class="sb-search" action="${home}" method="get" role="search"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><input name="q" type="search" placeholder="${esc(u.search)}" aria-label="${esc(u.searchLabel)}" autocomplete="off"></form>
-<div class="sb-chips"><a class="sb-chip c-free" href="${home}?f=bepul"><i class="fa-solid fa-check-circle" aria-hidden="true"></i>${esc(u.free)}</a><a class="sb-chip c-app" href="${home}?f=mobil"><i class="fa-solid fa-mobile-screen-button" aria-hidden="true"></i>${esc(u.app)}</a><a class="sb-chip c-web" href="${home}?f=web"><i class="fa-solid fa-globe" aria-hidden="true"></i>${esc(u.web)}</a></div>
 </div>
 <div class="sb-pin">
 ${item(home, 'fa-house', u.home)}

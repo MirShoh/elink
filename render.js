@@ -531,7 +531,7 @@ const h=FILTERS.map(f=>{
     ${on ? '<i class="fa-solid fa-xmark text-[9px] opacity-80 ml-0.5" aria-hidden="true"></i>' : ''}
   </button>`;
 }).join('');
-$('deskChips').innerHTML=h; $('mobChips').innerHTML=h;
+['deskChips','mobChips'].forEach(id => { const el = $(id); if (el) el.innerHTML = h; });   // Bepul/Ilova/Veb tugmalari olib tashlangan (2026-12-04)
 const hasFilter=filters.length>0||sortMode!=='def';
 $('clrFilters').style.opacity=hasFilter?'1':'0';
 $('clrFilters').style.pointerEvents=hasFilter?'auto':'none';
