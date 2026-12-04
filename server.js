@@ -163,6 +163,7 @@ const PUBLIC_RPC = new Set([
   'upsert_user_data', 'get_top_clicks', 'increment_click', 'increment_list_views',
   'upsert_visit', 'get_online_count', 'get_site_stats',
 ]);
+const VISIT_BOT_RE = /bot|crawl|spider|slurp|headless|lighthouse|pagespeed|prerender|phantom|selenium|puppeteer|playwright|facebookexternalhit|^$/i;
 const PUBLIC_READ_RPC = new Set(['get_top_clicks', 'get_online_count', 'get_site_stats']);
 const str = (v, max) => (v == null ? '' : String(v)).slice(0, max);
 const PUBLIC_INSERT = {
@@ -268,6 +269,10 @@ async function handleSupabase(req, res) {
     }
     ({ path: supaPath, body } = allowed);
     prefer = allowed.prefer;
+    // Botlar tashrif sifatida sanalmaydi (brauzer tomoni ham tekshiradi — bu ikkinchi himoya)
+    if (supaPath === '/rest/v1/rpc/upsert_visit' && VISIT_BOT_RE.test(String(req.headers['user-agent'] || ''))) {
+      res.writeHead(204, corsHeaders(req)); res.end(); return;
+    }
   }
 
   const targetUrl = CONFIG.SUPABASE_URL + supaPath;

@@ -1747,17 +1747,20 @@ function _myBanner(){
   const _histBtn = _histCount > 0
     ? `<button onclick="openShareHistoryDrawer()" class="fd-btn fd-btn-ghost"><i class="fa-solid fa-share-nodes" aria-hidden="true"></i> Ulashganlar <span class="fd-pill">${_histCount}</span></button>`
     : '';
+  // "Yangi papka" faqat boshqa joyda papka yaratish tugmasi bo'lmaganda: ro'yxat bo'sh bo'lsa pastda "Papka yaratish",
+  // papkalar bo'lsa ular orasida "+ Yangi papka" kartasi bor \u2014 takrorlanmasin
+  const _newFolderBtn = customApps.length > 0 && myFolders.length === 0;
   const el = document.createElement('div');
   el.innerHTML = `
     <div class="fd-banner">
       <div class="fd-banner-ic" aria-hidden="true"><i class="fa-solid fa-list-check"></i></div>
       <div class="fd-banner-tx">
         <p class="fd-banner-t">Ro\u2019yxat tuzish va ulashish</p>
-        <p class="fd-banner-s">Resurslarni papkalarga ajrating, ro\u2019yxat tuzing va qisqa havola orqali ulashing</p>
+        <p class="fd-banner-s"><b>Papka</b> \u2014 resurslaringizni o\u2019zingiz uchun saralash. <b>Ro\u2019yxat</b> \u2014 tanlangan resurslarni havola orqali boshqalarga yuborish.</p>
       </div>
       <div class="fd-banner-btns">
         ${_histBtn}
-        <button onclick="openNewFolder()" class="fd-btn fd-btn-ghost"><i class="fa-solid fa-folder-plus" aria-hidden="true"></i> Yangi papka</button>
+        ${_newFolderBtn ? `<button onclick="openNewFolder()" class="fd-btn fd-btn-ghost"><i class="fa-solid fa-folder-plus" aria-hidden="true"></i> Yangi papka</button>` : ''}
         <button onclick="openListBuilderModal()" class="fd-btn fd-btn-main"><i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i> Ro\u2019yxat tuzish</button>
       </div>
     </div>`;

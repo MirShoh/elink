@@ -101,6 +101,24 @@ function _wt(k) { var t = { ru: { onlayn: 'онлайн', bugun: 'сегодня
     return null;
   }
 
+  // Tashrif faqat haqiqiy odam harakatidan keyin sanaladi (bosish, klaviatura, sichqoncha g'ildiragi, sensor).
+  // Sahifani faqat ochib, kodini bajaradigan qidiruv botlari va avtomatik brauzerlar "bugun" soniga qo'shilmaydi.
+  var _isBot = !!navigator.webdriver ||
+    /bot|crawl|spider|slurp|headless|lighthouse|pagespeed|prerender|phantom|selenium|puppeteer|playwright|preview|monitor|facebookexternalhit|bingpreview/i.test(navigator.userAgent || '');
+  var _human = false;
+  (function () {
+    if (_isBot) return;
+    var evs = ['pointerdown', 'keydown', 'wheel', 'touchstart'];   // 'scroll' emas: sahifa o'zi ham dastur orqali aylantiradi
+    var on = function () {
+      if (_human) return;
+      _human = true;
+      evs.forEach(function (e) { document.removeEventListener(e, on, true); });
+      if (document.visibilityState !== 'hidden' && typeof SUPA_PROXY !== 'undefined')
+        _req({ path: '/rest/v1/rpc/upsert_visit', method: 'POST', body: { p_user_id: _uid() } }).catch(function () {});
+    };
+    evs.forEach(function (e) { document.addEventListener(e, on, { capture: true, passive: true }); });
+  })();
+
   function _pollOnline() {
     clearTimeout(_onlineTimer);
     if (document.visibilityState === 'hidden') return;
@@ -110,11 +128,10 @@ function _wt(k) { var t = { ru: { onlayn: 'онлайн', bugun: 'сегодня
     _abortOnline = new AbortController();
     var sig = _abortOnline.signal;
 
-    Promise.allSettled([
-      _req({ path: '/rest/v1/rpc/upsert_visit',     method: 'POST', body: { p_user_id: _uid() } }, sig),
-      _req({ path: '/rest/v1/rpc/get_online_count', method: 'POST', body: {} }, sig),
-    ]).then(function(results) {
-      var onlineRes = results[1];
+    var _calls = [_req({ path: '/rest/v1/rpc/get_online_count', method: 'POST', body: {} }, sig)];
+    if (_human) _calls.push(_req({ path: '/rest/v1/rpc/upsert_visit', method: 'POST', body: { p_user_id: _uid() } }, sig));
+    Promise.allSettled(_calls).then(function(results) {
+      var onlineRes = results[0];
       if (onlineRes.status === 'fulfilled' && onlineRes.value.ok) {
         return onlineRes.value.json().then(function(od) {
           var n = _parseOnline(od);

@@ -1740,6 +1740,18 @@
   "Saqlash uchun belgilash": [
    "Отметить для сохранения",
    "Select to save"
+  ],
+  "— resurslaringizni o’zingiz uchun saralash.": [
+   "— сортировка ресурсов для себя.",
+   "— sort your resources for yourself."
+  ],
+  "Ro’yxat": [
+   "Список",
+   "List"
+  ],
+  "— tanlangan resurslarni havola orqali boshqalarga yuborish.": [
+   "— отправка выбранных ресурсов другим по ссылке.",
+   "— send selected resources to others via a link."
   ]
  },
  "cats": {
