@@ -2,7 +2,10 @@
 <html lang="uz" xml:lang="uz" prefix="og: https://ogp.me/ns#">
 <head>
 <meta charset="UTF-8">
-<script>(function(){try{var p=location.pathname,l=localStorage.getItem('elink_lang');
+<script>(function(){try{var p=location.pathname,pl=/^\/(ru|en)\//.exec(p);
+// /ru/, /en/ yoki ?lang=uz ochilgan bo'lsa — shu til eslab qolinadi (keyingi o'tishlarda qayta yo'naltirish bo'lmasin)
+if(pl)localStorage.setItem('elink_lang',pl[1]);else if(/[?&]lang=uz/.test(location.search))localStorage.setItem('elink_lang','uz');
+var l=localStorage.getItem('elink_lang');
 // Til: avval tanlangani; tanlanmagan bo'lsa — O'zbekistonda o'zbekcha, MDH hududi yoki rus brauzeri — ruscha, boshqa joyda — inglizcha
 if(!l){var tz='',ls=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).toLowerCase()});
   try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(x){}

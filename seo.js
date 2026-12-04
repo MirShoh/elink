@@ -17,6 +17,9 @@ const KEY = 'elink_uz_2026_secure';
 
 // Har kategoriya uchun manzil (slug) va qisqa noyob tavsif. Yangi kategoriya qo'shilsa, slug sarlavhadan
 // avtomatik yasaladi; tavsifni bu yerga (ruscha/inglizchasini i18n.js ga) qo'shish tavsiya etiladi.
+// Katalog bo'limi manzili: elink.uz/?url=<slug> (slug — /kategoriya/<slug>/ bilan bir xil so'z)
+const SPECIAL_SLUG = { all: 'barchasi', my_apps: 'shaxsiy', favorites: 'saqlanganlar', collections: 'tavsiyalar' };
+const catSlug = id => SPECIAL_SLUG[id] || (META[id] || [])[0] || id;
 const META = {
   gov_uz:              ['davlat-xizmatlari', "O'zbekiston davlat xizmatlari portallari va ilovalari: my.gov.uz, soliq, pensiya, hujjatlar, kommunal to'lovlar va boshqa elektron xizmatlar bir joyda."],
   startups_uz:         ['milliy-startaplar', "O'zbekistonda yaratilgan startaplar va mahalliy onlayn servislar — yetkazib berish, taksi, ta'lim, moliya va kundalik hayot uchun ilovalar."],
@@ -123,16 +126,16 @@ function sidebar(active, lang) {
 </div>
 <div class="sb-pin">
 ${item(home, 'fa-house', u.home)}
-${item(home + '?cat=my_apps', 'fa-folder-open', u.myList, '<em data-cnt="my" hidden></em>')}
-${item(home + '?cat=favorites', 'fa-heart', u.saved, '<em class="fav" data-cnt="fav" hidden></em>')}
-${item(home + '?cat=collections', 'fa-star', u.picks, '<em data-cnt="picks" hidden></em>')}
+${item(home + '?url=shaxsiy', 'fa-folder-open', u.myList, '<em data-cnt="my" hidden></em>')}
+${item(home + '?url=saqlanganlar', 'fa-heart', u.saved, '<em class="fav" data-cnt="fav" hidden></em>')}
+${item(home + '?url=tavsiyalar', 'fa-star', u.picks, '<em data-cnt="picks" hidden></em>')}
 ${item(P(lang, '/qanday/'), 'fa-book-open', u.guides, `<b class="new">${esc(u.isNew)}</b>`, active === 'qanday', 'gd')}
 <div class="sb-hr"></div>
 </div>
 <div class="sb-label">${esc(u.cats)}</div>
 <nav class="sb-nav" aria-label="${esc(u.cats)}">
-${item(home + '?cat=all', 'fa-border-all', u.all, `<em class="all">${NAV.total}</em>`)}
-${NAV.cats.map(c => item(`${home}?cat=${encodeURIComponent(c.id)}`, c.icon || 'fa-folder', I.catName(c.id, c.name, lang), `<em>${c.items.length}</em>`, active === 'cat:' + c.id)).join('\n')}
+${item(home + '?url=barchasi', 'fa-border-all', u.all, `<em class="all">${NAV.total}</em>`)}
+${NAV.cats.map(c => item(`${home}?url=${encodeURIComponent(catSlug(c.id))}`, c.icon || 'fa-folder', I.catName(c.id, c.name, lang), `<em>${c.items.length}</em>`, active === 'cat:' + c.id)).join('\n')}
 </nav>
 <div class="sb-bottom"><button class="sb-cta" type="button" data-suggest><i class="fa-solid fa-lightbulb" aria-hidden="true"></i>${esc(u.suggest)}</button></div>
 </aside>`;
@@ -335,7 +338,7 @@ function build(staticDir, { exclude, siteRes } = {}) {
       const crumbs = `${homeCrumb(lang)} › <a href="${P(lang, '/kategoriya/')}">${esc(ui.crumbCats)}</a> › ${esc(name)}`;
       const body = `<span class="chip"><i class="fa-solid ${c.icon}" aria-hidden="true"></i>${esc(ui.catChip(c.items.length))}</span>
 <h1>${esc(ui.catH1(name, c.items.length))}</h1>
-<p class="lead">${esc(intro || ui.catLead(name))}${ui.catOpen(c.id)}</p>
+<p class="lead">${esc(intro || ui.catLead(name))}${ui.catOpen(catSlug(c.id))}</p>
 <ul class="res">
 ${c.items.map(i => card(i, lang)).join('\n')}
 </ul>
@@ -399,7 +402,7 @@ ${cats.map(c => `<h2><i class="fa-solid ${c.icon}" style="color:var(--brand);fon
 <p class="lead">${esc(d)}</p>
 ${tags.length ? `<div class="rp-tags">${tags.map(t => `<span class="rp-tag${t.k === 'bepul' ? ' ok' : ''}">${esc(t.label)}</span>`).join('')}</div>` : ''}
 <div class="rp-btns"><a class="rp-go" href="${esc(u)}" target="_blank" rel="noopener">${esc(ui.visit)}<i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
-<a class="g-act" href="${P(lang, '/')}?cat=${encodeURIComponent(c.id)}&amp;q=${encodeURIComponent(i.n)}"><i class="fa-solid fa-border-all" aria-hidden="true"></i>${esc(ui.openCatalog)}</a>
+<a class="g-act" href="${P(lang, '/')}?url=${encodeURIComponent(catSlug(c.id))}&amp;q=${encodeURIComponent(i.n)}"><i class="fa-solid fa-border-all" aria-hidden="true"></i>${esc(ui.openCatalog)}</a>
 <button class="g-act" type="button" data-share><i class="fa-solid fa-share-nodes" aria-hidden="true"></i>${esc(ui.share)}</button></div>
 </div>
 </div>
@@ -502,4 +505,4 @@ ${TASKS[lang].published.length ? `<h2>${esc(I.UI[lang].guides)}</h2>
     stats: { categories: cats.length, resources: total, resourcePages: RES.size, tasks: tasks.published.length, drafts: tasks.drafts.length } });
 }
 
-module.exports = { build, pageCss: () => ({ body: PAGE_CSS_FULL(), hash: PAGE_CSS_HASH }) };
+module.exports = { META, SPECIAL_SLUG, catSlug, build, pageCss: () => ({ body: PAGE_CSS_FULL(), hash: PAGE_CSS_HASH }) };

@@ -288,6 +288,9 @@ const q = v => JSON.stringify(String(v)).replace(/</g, '\u003c');
 const SHELL_JS = u => `
 (function(){
   var d=document.documentElement,b=document.body;
+  // Til: shu sahifa tili eslab qolinadi — aks holda katalogga o'tganda (masalan "Qanday qilinadi?" → bo'lim) sahifa avval
+  // bir tilda ochilib, keyin eslab qolingan boshqa tilga qayta yo'naltirilardi (2 marta yuklanish)
+  try{if(/^(uz|ru|en)$/.test(d.lang)&&localStorage.getItem('elink_lang')!==d.lang)localStorage.setItem('elink_lang',d.lang)}catch(e){}
   // Tekshiruv rejimi (?qoralama=1) boshqa sahifalarga o'tganda ham saqlansin: "Qanday qilinadi?" havolalari qoralamalarni ko'rsatadi
   try{if(/[?&]qoralama=1/.test(location.search))sessionStorage.setItem('elink_qoralama','1');
     if(/[?&]qoralama=0/.test(location.search))sessionStorage.removeItem('elink_qoralama');

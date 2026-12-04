@@ -558,13 +558,25 @@ if($('topSort')) $('topSort').value='def';
 renderNav(); renderContent();
 };
 
+// Bo'lim manzili: ?url=<slug> (masalan ?url=otmlar). Eski ?bolim= va ?cat=<id> havolalar ham ochiladi.
+const CAT_SPECIAL_SLUG = { all: 'barchasi', my_apps: 'shaxsiy', favorites: 'saqlanganlar', collections: 'tavsiyalar' };
+window.catSlug = id => CAT_SPECIAL_SLUG[id] || ((DATA.find(c => c.id === id) || {}).sl) || id;
+window.catFromSlug = s => {
+  if (!s) return null;
+  const sp = Object.keys(CAT_SPECIAL_SLUG).find(k => CAT_SPECIAL_SLUG[k] === s);
+  if (sp) return sp;
+  const c = DATA.find(x => x.sl === s || x.id === s);
+  return c ? c.id : (['all', 'home', 'my_apps', 'favorites', 'collections'].includes(s) ? s : null);
+};
 window.setCat=function(id){
 activeCat=id; query=''; myFolderOpen=null;
-// Manzil satrida joriy bo'lim (?cat=...): til almashtirilsa yoki sahifa yangilansa — o'sha bo'lim ochiladi, bosh sahifa emas
+// Manzil satrida joriy bo'lim (?url=...): til almashtirilsa yoki sahifa yangilansa — o'sha bo'lim ochiladi, bosh sahifa emas
 try {
   const sp = new URLSearchParams(location.search);
   sp.delete('q');
-  if (id === 'home') sp.delete('cat'); else sp.set('cat', id);
+  sp.delete('cat');
+  sp.delete('bolim');
+  if (id === 'home') sp.delete('url'); else sp.set('url', catSlug(id));
   const s = sp.toString();
   history.replaceState(history.state, '', location.pathname + (s ? '?' + s : '') + location.hash);
 } catch (e) {}
@@ -1855,7 +1867,7 @@ function _buildSectionEl(s){
   const sec = document.createElement('div');
   sec.className = 'animate-fade-up';
 
-  const shareUrl = s.catId ? ('https://elink.uz/?cat=' + s.catId) : 'https://elink.uz';
+  const shareUrl = s.catId ? ('https://elink.uz/?url=' + encodeURIComponent(catSlug(s.catId))) : 'https://elink.uz';
   const shareTitle = s.heading ? s.heading + ' — E-Link UZ' : 'E-Link UZ';
   const shareBtn = s.heading ? `
     <button onclick="shareCat('${shareTitle.replace(/'/g,"\\'")}','${shareUrl.replace(/'/g,"\\'")}',this)"
@@ -3299,11 +3311,11 @@ function init() {
     });
 
   {
-    // Havoladan kelgan kategoriya / qidiruv: elink.uz/?cat=ai_chat , elink.uz/?q=payme
+    // Havoladan kelgan bo'lim / qidiruv: elink.uz/?url=otmlar (eski: ?cat=ai_chat), elink.uz/?q=payme
     try {
       const sp = new URLSearchParams(location.search);
-      const c = sp.get('cat');
-      if (c && (['all', 'home', 'my_apps', 'favorites', 'collections'].includes(c) || DATA.some(x => x.id === c))) setCat(c);
+      const c = catFromSlug(sp.get('url') || sp.get('bolim') || sp.get('cat'));
+      if (c) setCat(c);
       const q = (sp.get('q') || '').trim().slice(0, 100);
       if (q) { query = q; $('deskSrc').value = $('mobSrc').value = q; }
       // Statik sahifalar menyusidagi "Bepul / Ilova / Veb" tugmalari: elink.uz/?f=bepul

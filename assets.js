@@ -27,6 +27,8 @@ function decodeData(src, exclude, siteRes) {
   // Admin paneldan qo'shilgan resurslar avval, keyin o'chirilganlar — brauzerdagi tartib bilan bir xil
   if (siteRes) require('./catalog-merge').applySiteResources(data, siteRes);
   if (exclude && exclude.size) data.forEach(c => { if (Array.isArray(c.items)) c.items = c.items.filter(i => !exclude.has(String(i && i.n || '').toLowerCase())); });
+  // Bo'lim manzili uchun slug (?bolim=otmlar) — brauzer shu bilan URL yozadi va o'qiydi
+  try { const S = require('./seo'); data.forEach(c => { if (c && S.META[c.id]) c.sl = S.META[c.id][0]; }); } catch (e) {}
   // "</script" ichkarida bo'lsa ham xavfsiz bo'lishi uchun "<" ni qochiramiz
   return 'window.DATA=' + JSON.stringify(data).replace(/</g, '\\u003c') + ';';
 }
