@@ -884,7 +884,7 @@ async function detectShareHash(){
 
 // Ulashilgan ro'yxat ichidagi har bir resurs shu ro'yxat orqali necha marta ochilgani
 function _slUsesHTML(n){
-  return `<span class="sl-uses${n > 0 ? '' : ' is-zero'}" title="Shu ro'yxat orqali ${n} marta ochilgan"><i class="fa-solid fa-arrow-pointer" aria-hidden="true"></i> ${n} marta ochildi</span>`;
+  return n > 0 ? `<span class="sl-uses" title="Shu ro'yxat orqali ${n} marta ochilgan"><i class="fa-solid fa-arrow-pointer" aria-hidden="true"></i> ${n} marta ochildi</span>` : '';
 }
 function _slTrackOpen(code, idx, a){
   try{
