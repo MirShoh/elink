@@ -1880,6 +1880,42 @@
   "Tanlangan resurslar allaqachon shu papkada bor": [
    "Выбранные ресурсы уже в этой папке",
    "The selected resources are already in this folder"
+  ],
+  "Resursni sichqoncha bilan papkaga sudrab tashlash mumkin": [
+   "Ресурс можно перетащить мышкой в папку",
+   "Drag a resource onto a folder with the mouse"
+  ],
+  "Yangi resurs qo’shish": [
+   "Добавить ресурс",
+   "Add a resource"
+  ],
+  "Sayt yoki ilova havolasi": [
+   "Ссылка на сайт или приложение",
+   "Link to a site or app"
+  ],
+  "Sevimlilarga qo’shish": [
+   "Добавить в избранное",
+   "Add to favorites"
+  ],
+  "Sevimlilardan olib tashlash": [
+   "Убрать из избранного",
+   "Remove from favorites"
+  ],
+  "Papkaga ko’chirish": [
+   "Переместить в папку",
+   "Move to folder"
+  ],
+  "Tahrirlash": [
+   "Редактировать",
+   "Edit"
+  ],
+  "O’chirish": [
+   "Удалить",
+   "Delete"
+  ],
+  "Resursni shu yerga sudrab tashlasangiz, asosiy ro'yxatga o'tadi": [
+   "Перетащите ресурс сюда, чтобы вернуть его в основной список",
+   "Drop a resource here to move it back to the main list"
   ]
  },
  "cats": {
@@ -2130,6 +2166,41 @@
    "🎉 \"(.+)\" papkasi: (\\d+) ta resurs \\((.+)\\)",
    "🎉 Папка «$1»: $2 ресурс(ов)",
    "🎉 “$1” folder: $2 resources"
+  ],
+  [
+   "(\\d+) ta mos resurs · eng mos (\\d+) tasi",
+   "Найдено: $1 · показаны $2 самых подходящих",
+   "$1 matches · top $2 shown"
+  ],
+  [
+   "(\\d+) ta mos resurs",
+   "Найдено: $1",
+   "$1 matches"
+  ],
+  [
+   "\"(.+)\" bo'yicha hech narsa topilmadi",
+   "По запросу «$1» ничего не найдено",
+   "Nothing found for “$1”"
+  ],
+  [
+   "(.+) — sevimli",
+   "$1 — избранное",
+   "$1 — favorite"
+  ],
+  [
+   "(.+)ni papkaga ko’chirish",
+   "Переместить «$1» в папку",
+   "Move “$1” to a folder"
+  ],
+  [
+   "(.+)ni tahrirlash",
+   "Редактировать «$1»",
+   "Edit “$1”"
+  ],
+  [
+   "(.+)ni o’chirish",
+   "Удалить «$1»",
+   "Delete “$1”"
   ]
  ]
 }

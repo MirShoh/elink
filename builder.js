@@ -69,6 +69,35 @@ function _addShareToHistory(entry){
 
 let _builderSelected = new Map(); 
 
+// Ro'yxat tuzish oynasidagi bitta resurs kartasi (bo'limlarda ham, qidiruv natijalarida ham shu)
+function _bItemHTML(item){
+      const key = item.n;
+      const hasMob  = item.t?.includes('mobil');
+      const hasWeb  = item.t?.includes('web');
+      const isBepul = item.t?.includes('bepul');
+      const isChecked = _builderSelected.has(key);
+      return `<div class="builder-item flex items-start gap-3 p-3 rounded-2xl border ${isChecked?'border-violet-400 bg-violet-50 dark:bg-violet-500/15 dark:border-violet-500/60':'border-transparent'} hover:border-violet-200 dark:hover:border-violet-600/40 hover:bg-violet-50/60 dark:hover:bg-violet-500/10 cursor-pointer transition-all group" data-name="${(item.n||'').toLowerCase()}" data-desc="${(item.d||'').toLowerCase()}" onclick="builderCardClick(this,'${key.replace(/'/g,"\\'")}')">
+        <input type="checkbox" class="builder-chk sr-only" data-key="${key}" ${isChecked?'checked':''}>
+        <div class="chk-box w-4 h-4 rounded border-2 ${isChecked?'bg-emerald-500 border-emerald-500':'border-slate-300 dark:border-slate-500 bg-white dark:bg-slate-800'} flex items-center justify-center shrink-0 mt-0.5 transition-all pointer-events-none">
+          <i class="fa-solid fa-check text-white text-[9px] ${isChecked?'':'hidden'}"></i>
+        </div>
+        <div class="flex-1 min-w-0">
+          <div class="flex items-center gap-1.5 mb-0.5">
+            <div class="card-logo-wrap w-8 h-8 rounded-xl shrink-0 overflow-hidden">
+              ${iconHTML(item, 'w-8 h-8 rounded-xl object-contain')}
+            </div>
+            <p class="text-[13px] font-bold text-slate-800 dark:text-slate-200 truncate leading-tight group-hover:text-violet-600 dark:group-hover:text-violet-400 transition-colors">${item.n}</p>
+          </div>
+          ${item.d ? `<p class="text-[11px] text-slate-400 truncate leading-snug mt-0.5">${item.d}</p>` : ''}
+          <div class="flex gap-1 mt-1 flex-wrap">
+            ${isBepul ? `<span class="text-[9px] font-bold bg-emerald-100 dark:bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 px-2 py-0.5 rounded-full">Bepul</span>` : ''}
+            ${hasWeb  ? `<span class="text-[9px] font-bold bg-blue-100 dark:bg-blue-500/15 text-blue-500 dark:text-blue-400 px-2 py-0.5 rounded-full"><i class="fa-solid fa-globe text-[8px] mr-0.5"></i>Web</span>` : ''}
+            ${hasMob  ? `<span class="text-[9px] font-bold bg-sky-100 dark:bg-sky-500/15 text-sky-600 dark:text-sky-400 px-2 py-0.5 rounded-full"><i class="fa-solid fa-mobile-screen-button text-[8px] mr-0.5"></i>Ilova</span>` : ''}
+          </div>
+        </div>
+      </div>`;
+}
+
 window.openListBuilderModal = function(){
   window._bsFolder = null;   // oddiy ro'yxat (papka emas)
   const existing = document.getElementById('listBuilderModal');
@@ -194,6 +223,11 @@ window.openListBuilderModal = function(){
 
       <!-- Items list — 2 col grid -->
       <div id="builderList" class="flex-1 overflow-y-auto px-3 pb-2 space-y-3">
+        <!-- Qidiruv natijalari: mosligi bo'yicha tartiblangan, bitta ro'yxat -->
+        <div id="builderResults" class="hidden">
+          <p id="builderResHead" class="b-res-h"></p>
+          <div id="builderResItems" class="grid grid-cols-2 sm:grid-cols-3 gap-2"></div>
+        </div>
         <!-- Shaxsiy qo'shilgan resurslar -->
         <div id="builderCustomGroup" class="hidden">
           <p class="text-[10px] font-black text-violet-400 uppercase tracking-wider px-1 py-1.5 sticky top-0 bg-white/80 dark:bg-slate-900/80 backdrop-blur-sm z-10"><i class="fa-solid fa-star mr-1"></i>O'zim qo'shganlarim</p>
@@ -224,33 +258,7 @@ window.openListBuilderModal = function(){
     const grid = modal.querySelector(`.builder-cat-items[data-cat-id="${catId}"]`);
     if(!grid || grid.dataset.rendered) return;
     grid.dataset.rendered = '1';
-    grid.innerHTML = catItems.map(item=>{
-      const key = item.n;
-      const hasMob  = item.t?.includes('mobil');
-      const hasWeb  = item.t?.includes('web');
-      const isBepul = item.t?.includes('bepul');
-      const isChecked = _builderSelected.has(key);
-      return `<div class="builder-item flex items-start gap-3 p-3 rounded-2xl border ${isChecked?'border-violet-400 bg-violet-50 dark:bg-violet-500/15 dark:border-violet-500/60':'border-transparent'} hover:border-violet-200 dark:hover:border-violet-600/40 hover:bg-violet-50/60 dark:hover:bg-violet-500/10 cursor-pointer transition-all group" data-name="${(item.n||'').toLowerCase()}" data-desc="${(item.d||'').toLowerCase()}" onclick="builderCardClick(this,'${key.replace(/'/g,"\\'")}')">
-        <input type="checkbox" class="builder-chk sr-only" data-key="${key}" ${isChecked?'checked':''}>
-        <div class="chk-box w-4 h-4 rounded border-2 ${isChecked?'bg-emerald-500 border-emerald-500':'border-slate-300 dark:border-slate-500 bg-white dark:bg-slate-800'} flex items-center justify-center shrink-0 mt-0.5 transition-all pointer-events-none">
-          <i class="fa-solid fa-check text-white text-[9px] ${isChecked?'':'hidden'}"></i>
-        </div>
-        <div class="flex-1 min-w-0">
-          <div class="flex items-center gap-1.5 mb-0.5">
-            <div class="card-logo-wrap w-8 h-8 rounded-xl shrink-0 overflow-hidden">
-              ${iconHTML(item, 'w-8 h-8 rounded-xl object-contain')}
-            </div>
-            <p class="text-[13px] font-bold text-slate-800 dark:text-slate-200 truncate leading-tight group-hover:text-violet-600 dark:group-hover:text-violet-400 transition-colors">${item.n}</p>
-          </div>
-          ${item.d ? `<p class="text-[11px] text-slate-400 truncate leading-snug mt-0.5">${item.d}</p>` : ''}
-          <div class="flex gap-1 mt-1 flex-wrap">
-            ${isBepul ? `<span class="text-[9px] font-bold bg-emerald-100 dark:bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 px-2 py-0.5 rounded-full">Bepul</span>` : ''}
-            ${hasWeb  ? `<span class="text-[9px] font-bold bg-blue-100 dark:bg-blue-500/15 text-blue-500 dark:text-blue-400 px-2 py-0.5 rounded-full"><i class="fa-solid fa-globe text-[8px] mr-0.5"></i>Web</span>` : ''}
-            ${hasMob  ? `<span class="text-[9px] font-bold bg-sky-100 dark:bg-sky-500/15 text-sky-600 dark:text-sky-400 px-2 py-0.5 rounded-full"><i class="fa-solid fa-mobile-screen-button text-[8px] mr-0.5"></i>Ilova</span>` : ''}
-          </div>
-        </div>
-      </div>`;
-    }).join('');
+    grid.innerHTML = catItems.map(item => _bItemHTML(item)).join('');
     // Lazy img
     if(typeof _imgObserver !== 'undefined' && _imgObserver){
       grid.querySelectorAll('.lz-img').forEach(img => _imgObserver.observe(img));
@@ -292,6 +300,7 @@ window.builderCardClick = function(card, key){
   if(!chk) return;
   chk.checked = !chk.checked;
   builderToggle(chk, key);
+  _bRepaintAll();
   // Kartochka rangini yangilash
   if(chk.checked){
     card.classList.remove('border-transparent');
@@ -324,20 +333,71 @@ window.builderToggle = function(chk, key){
   updateBuilderCount();
 };
 
+// Qidiruv: saytning asosiy qidiruvi (SEARCH) — imlo xatolari, sinonimlar, ruscha/inglizcha so'zlar ham topiladi;
+// natijalar bo'limlarga bo'linmay, eng mosi birinchi bo'lib chiqadi
+let _bSearchT = null;
 window.filterBuilderItems = function(q){
-  // Qidiruv boshlanishi bilan barcha kategoriyalarni render qil
-  const m = document.getElementById('listBuilderModal');
-  if(m && m._renderAllCats) { m._renderAllCats(); m._renderAllCats = null; }
-  const term = q.trim().toLowerCase();
-  document.querySelectorAll('.builder-item').forEach(el=>{
-    const match = !term || el.dataset.name?.includes(term) || el.dataset.desc?.includes(term);
-    el.style.display = match ? '' : 'none';
-  });
-  document.querySelectorAll('.builder-cat-group').forEach(g=>{
-    const visible = [...g.querySelectorAll('.builder-item')].some(el=>el.style.display!=='none');
-    g.style.display = visible ? '' : 'none';
-  });
+  clearTimeout(_bSearchT);
+  _bSearchT = setTimeout(() => _bFilterNow(q), 120);
 };
+function _bFilterNow(q){
+  const term = String(q || '').replace(/\s+/g, ' ').trim();
+  const lt = term.toLowerCase();
+  const res = document.getElementById('builderResults');
+  const groups = document.querySelectorAll('.builder-cat-group');
+  document.querySelectorAll('#builderCustomItems .builder-item').forEach(el => {
+    el.style.display = !lt || (el.dataset.name || '').includes(lt) || (el.dataset.desc || '').includes(lt) ? '' : 'none';
+  });
+  if(!term){
+    if(res) res.classList.add('hidden');
+    groups.forEach(g => g.style.display = '');
+    _bRepaintAll();
+    return;
+  }
+  groups.forEach(g => g.style.display = 'none');
+  const seen = new Set(), out = [];
+  DATA.forEach(c => {
+    if(c.id === 'my_apps') return;
+    (c.items || []).forEach(i => {
+      if(seen.has(i.n)) return;
+      const sc = typeof SEARCH !== 'undefined' ? SEARCH.score(i, c, term) : ((i.n + ' ' + (i.d || '')).toLowerCase().includes(lt) ? 1 : 0);
+      if(sc > 0){ seen.add(i.n); out.push([sc, i]); }
+    });
+  });
+  out.sort((a, b) => b[0] - a[0] || getClicks(b[1].n) - getClicks(a[1].n));
+  const MAX = 60;
+  const head = document.getElementById('builderResHead'), box = document.getElementById('builderResItems');
+  if(head) head.textContent = out.length
+    ? (out.length > MAX ? `${out.length} ta mos resurs · eng mos ${MAX} tasi` : `${out.length} ta mos resurs`)
+    : `"${term}" bo'yicha hech narsa topilmadi`;
+  if(box){
+    box.innerHTML = out.slice(0, MAX).map(([, i]) => _bItemHTML(i)).join('');
+    box.querySelectorAll('.lz-img').forEach(img => {
+      if(typeof _imgObserver !== 'undefined' && _imgObserver) _imgObserver.observe(img); else if(img.dataset.src) img.src = img.dataset.src;
+    });
+  }
+  if(res) res.classList.remove('hidden');
+  if(!out.length && typeof _logMiss === 'function') _logMiss(term);
+}
+// Bitta resurs bir necha joyda (bo'lim + qidiruv) ko'rinishi mumkin — hammasining belgisi bir xil bo'lsin
+function _bPaint(card, on){
+  const chk = card.querySelector('.builder-chk'); if(chk) chk.checked = on;
+  ['border-violet-400','bg-violet-50','dark:bg-violet-500/15','dark:border-violet-500/60'].forEach(c => card.classList.toggle(c, on));
+  card.classList.toggle('border-transparent', !on);
+  const box = card.querySelector('.chk-box');
+  if(box){
+    ['border-slate-300','dark:border-slate-500','bg-white','dark:bg-slate-800'].forEach(c => box.classList.toggle(c, !on));
+    ['bg-emerald-500','border-emerald-500'].forEach(c => box.classList.toggle(c, on));
+    const ico = box.querySelector('i'); if(ico) ico.classList.toggle('hidden', !on);
+  }
+}
+function _bRepaintAll(){
+  document.querySelectorAll('#listBuilderModal .builder-item').forEach(card => {
+    const chk = card.querySelector('.builder-chk'); if(!chk) return;
+    const on = _builderSelected.has(chk.dataset.key);
+    if(chk.checked !== on) _bPaint(card, on);
+  });
+}
 
 
 window.toggleBcMobile = function(){
@@ -356,6 +416,8 @@ window.builderSelectAll = function(val){
   if(m && m._renderAllCats) { m._renderAllCats(); m._renderAllCats = null; }
   document.querySelectorAll('.builder-chk').forEach(chk=>{
     if(chk.closest('.builder-item')?.style.display === 'none') return;
+    if(chk.closest('.builder-cat-group')?.style.display === 'none') return;
+    if(chk.closest('#builderResults')?.classList.contains('hidden')) return;
     chk.checked = val;
     const key = chk.dataset.key;
     if(val){

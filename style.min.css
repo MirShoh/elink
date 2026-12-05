@@ -230,3 +230,56 @@ body.sl-open-body .ey-launch{display:none!important}
 /* "Tepaga qaytish" tugmasi telefonda AI-yordamchi tugmasi ostida qolmasin: chap yonida turadi */
 @media (max-width:640px){#scrollTop{bottom:14px;right:66px}}
 @media (min-width:641px) and (max-width:768px){#scrollTop{bottom:124px;right:12px}}
+/* 2026-12-05: ulashilgan ro'yxat — ixcham kartalar */
+.sl-hero .sl-meta span{background:none;padding:0;border-radius:0;font-size:inherit;font-weight:inherit;display:inline}
+.sl-list{gap:8px}
+.sl-item{padding:10px 12px;gap:10px;border-radius:14px;border-width:1.5px;align-items:center}
+.sl-chk{position:static;flex-shrink:0;display:flex}
+.sl-tick{width:20px;height:20px;font-size:10px}
+.sl-item .sl-logo{margin-left:0;width:36px;height:36px;border-radius:10px}
+.sl-name{font-size:13.5px;line-height:1.3}
+.sl-item .sl-desc,.sl-desc{-webkit-line-clamp:1;font-size:12px;margin-top:1px;line-height:1.4}
+.sl-tags{margin-top:4px;gap:4px}
+.sl-dom{font-size:10px;padding:1px 6px}
+.sl-open{width:34px;height:34px;padding:0;justify-content:center;border-radius:10px;font-size:0;gap:0}
+.sl-open i{font-size:12px}
+/* papka ichida: kam ishlatiladigan amallar o'ng yuqori burchakda */
+.fd-head{position:relative}
+.fd-head-corner{position:absolute;top:12px;right:12px;display:flex;gap:6px;margin:0}
+.fd-cbtn{height:32px;min-width:32px;padding:0 9px;border-radius:10px;border:1px solid #e2e8f0;background:rgba(255,255,255,.75);color:#64748b;font-size:12px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;transition:all .15s}
+.fd-cbtn:hover{color:#6d28d9;border-color:#c4b5fd;background:#fff}
+.fd-cbtn-share{color:#6d28d9}
+.fd-cbtn-del:hover{color:#dc2626;border-color:#fecaca;background:#fef2f2}
+.dark .fd-cbtn{background:rgba(15,23,42,.6);border-color:#334155;color:#94a3b8}.dark .fd-cbtn:hover{color:#c4b5fd;border-color:#6d28d9}
+@media (max-width:640px){.fd-cbtn-share{font-size:0;gap:0}.fd-cbtn-share i{font-size:12px}}
+/* shaxsiy ro'yxat — ixcham bir qatorli kartalar */
+.mc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px}
+.mc{position:relative;display:flex;align-items:center;gap:11px;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.85);border:1px solid #e9e5f5;cursor:pointer;min-height:60px;transition:border-color .15s,box-shadow .15s,transform .15s}
+.mc:hover{border-color:#c4b5fd;box-shadow:0 6px 18px rgba(139,92,246,.12)}
+.dark .mc{background:rgba(30,41,59,.65);border-color:#334155}
+.mc-logo{width:38px;height:38px;border-radius:11px;flex-shrink:0;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.mc-b{flex:1;min-width:0;display:flex;flex-direction:column}
+.mc-b b{font-size:13.5px;font-weight:800;color:#0f172a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mc-b small{font-size:11.5px;color:#94a3b8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dark .mc-b b{color:#f1f5f9}
+.mc-acts{display:flex;gap:2px}
+.mc-ab{opacity:0;transition:opacity .15s}
+.mc-ab{width:28px;height:28px;border-radius:8px;border:0;background:none;color:#94a3b8;font-size:11.5px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.mc-ab:hover{background:#f5f3ff;color:#7c3aed}
+.mc-ab-del:hover{background:#fef2f2;color:#dc2626}
+.mc-fav.is-fav{color:#f43f5e}
+.mc:hover .mc-ab,.mc:focus-within .mc-ab,.mc-ab.is-fav{opacity:1}
+.dark .mc-ab:hover{background:rgba(139,92,246,.15)}
+.mc-add{border:1.5px dashed #c4b5fd;background:rgba(245,243,255,.6)}
+.mc-add-ic{background:linear-gradient(135deg,#8b5cf6,#d946ef);color:#fff;font-size:15px}
+.mc-add .mc-b b{color:#6d28d9}
+.dark .mc-add{background:rgba(139,92,246,.08);border-color:#5b21b6}.dark .mc-add .mc-b b{color:#c4b5fd}
+@media (hover:none){.mc-ab{opacity:1}.fd-dnd-hint{display:none}}
+@media (max-width:640px){.mc-grid{grid-template-columns:1fr}}
+/* sudrab papkaga tashlash */
+.fd-dnd-hint{margin-left:auto;font-size:11px;font-weight:600;color:#94a3b8;text-transform:none;letter-spacing:0;display:inline-flex;gap:5px;align-items:center}
+body.fd-dragging .fd-tile[data-folder],body.fd-dragging [data-drop-main]{outline:2px dashed #a78bfa;outline-offset:2px}
+.fd-drop-on{background:#ede9fe!important;outline:2px solid #7c3aed!important;transform:scale(1.02)}
+.dark .fd-drop-on{background:rgba(139,92,246,.25)!important}
+/* ro'yxat tuzish: qidiruv natijalari sarlavhasi */
+.b-res-h{font-size:11px;font-weight:900;color:#7c3aed;text-transform:uppercase;letter-spacing:.06em;padding:8px 4px 6px}

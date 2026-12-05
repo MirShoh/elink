@@ -1949,6 +1949,51 @@ function _folderTile(f){
 }
 function _escAttrG(s){ return String(s||'').replace(/\\/g,'\\\\').replace(/'/g,"\\'").replace(/"/g,'&quot;'); }
 
+// Shaxsiy ro'yxat kartasi — ixcham bir qator: logo, nom, sayt manzili; amallar sichqoncha ustiga kelganda
+function _myCard(item){
+  const esc  = _escAttrG(item.n);
+  const url  = [item.u, item.androidUrl, item.iosUrl].map(u => String(u||'').trim()).find(u => /^https?:\/\//i.test(u)) || '';
+  const escUrl = _escAttrG(url);
+  const name = unEnt(item.n || '');
+  const safeName = escHtml(name);
+  const sub  = url ? getDomain(url) : unEnt(item.d || '');
+  const isFav = favorites.includes(item.n);
+  const q2 = (query || '').trim();
+  return `<article class="mc" onclick="${url ? `window.open('${escUrl}','_blank','noopener,noreferrer')` : `openEditModal('${esc}')`}"
+      aria-label="${safeName}" title="${escHtml(unEnt(item.d || name))}">
+    <span class="mc-logo card-logo-wrap">${iconHTML(item, 'w-full h-full object-contain')}</span>
+    <span class="mc-b"><b>${hl(name, q2)}</b><small>${escHtml(sub)}</small></span>
+    <span class="mc-acts">
+      <button onclick="event.stopPropagation();openMoveFolder('${esc}',this)" class="mc-ab" title="Papkaga ko\u2019chirish" aria-label="${safeName}ni papkaga ko\u2019chirish"><i class="fa-solid fa-folder-open" aria-hidden="true"></i></button>
+      <button onclick="event.stopPropagation();openEditModal('${esc}')" class="mc-ab" title="Tahrirlash" aria-label="${safeName}ni tahrirlash"><i class="fa-solid fa-pen" aria-hidden="true"></i></button>
+      <button onclick="event.stopPropagation();deleteCustomApp('${esc}')" class="mc-ab mc-ab-del" title="O\u2019chirish" aria-label="${safeName}ni o\u2019chirish"><i class="fa-solid fa-trash" aria-hidden="true"></i></button>
+      <button onclick="event.stopPropagation();var on=!this.classList.contains('is-fav');toggleFav('${esc}',null);this.classList.toggle('is-fav',on);this.setAttribute('aria-pressed',on);this.firstElementChild.className='fa-'+(on?'solid':'regular')+' fa-heart'" class="mc-ab mc-fav ${isFav ? 'is-fav' : ''}" aria-pressed="${isFav}"
+        title="${isFav ? 'Sevimlilardan olib tashlash' : 'Sevimlilarga qo\u2019shish'}" aria-label="${safeName} — sevimli"><i class="fa-${isFav ? 'solid' : 'regular'} fa-heart" aria-hidden="true"></i></button>
+    </span>
+  </article>`;
+}
+
+// Resursni papkaga sudrab tashlash: papka kartasiga — o'sha papkaga; papka ichida "← Shaxsiy ro'yxat" ga — asosiy ro'yxatga
+function _bindFolderDrops(sec, grid){
+  grid.addEventListener('dragstart', () => document.body.classList.add('fd-dragging'));
+  grid.addEventListener('dragend', () => {
+    document.body.classList.remove('fd-dragging');
+    sec.querySelectorAll('.fd-drop-on').forEach(t => t.classList.remove('fd-drop-on'));
+  });
+  sec.querySelectorAll('.fd-tile[data-folder], [data-drop-main]').forEach(t => {
+    t.addEventListener('dragover', e => {
+      if(!document.body.classList.contains('fd-dragging')) return;
+      e.preventDefault(); e.dataTransfer.dropEffect = 'move'; t.classList.add('fd-drop-on');
+    });
+    t.addEventListener('dragleave', e => { if(!t.contains(e.relatedTarget)) t.classList.remove('fd-drop-on'); });
+    t.addEventListener('drop', e => {
+      e.preventDefault(); t.classList.remove('fd-drop-on'); document.body.classList.remove('fd-dragging');
+      const name = e.dataTransfer.getData('text/plain');
+      if(name && customApps.some(a => a.n === name)) _moveApp(name, t.dataset.folder || null);
+    });
+  });
+}
+
 function _renderMyApps(container, token){
   const skelEl = document.getElementById('_skelGrid');
   if(skelEl) skelEl.remove();
@@ -1990,18 +2035,19 @@ function _renderMyApps(container, token){
     const head = document.createElement('div');
     head.innerHTML = `
       <div class="fd-head">
-        <button onclick="closeMyFolder()" class="fd-back" aria-label="Shaxsiy ro'yxatga qaytish"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Shaxsiy ro'yxat</button>
+        <button onclick="closeMyFolder()" class="fd-back" data-drop-main="1" aria-label="Shaxsiy ro'yxatga qaytish" title="Resursni shu yerga sudrab tashlasangiz, asosiy ro'yxatga o'tadi"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Shaxsiy ro'yxat</button>
         <div class="fd-head-main">
           <div class="fd-tile-ic" aria-hidden="true"><i class="fa-solid fa-folder-open"></i></div>
           <div class="min-w-0">
             <h3 class="fd-head-t">${escHtml(folder.name)}</h3>
-            <p class="fd-head-s">${all.length} ta resurs · faqat shu papkada, boshqa resurslaringiz bilan aralashmaydi</p>
+            <p class="fd-head-s">${all.length} ta resurs</p>
           </div>
         </div>
-        <div class="fd-head-btns">
-          ${all.length ? `<button onclick="shareMyFolder('${idA}')" class="fd-btn fd-btn-ghost"><i class="fa-solid fa-share-nodes" aria-hidden="true"></i> Ulashish</button>` : ''}
-          <button onclick="renameMyFolder('${idA}')" class="fd-btn fd-btn-ghost"><i class="fa-solid fa-pen" aria-hidden="true"></i> Nomini o'zgartirish</button>
-          <button onclick="deleteMyFolder('${idA}')" class="fd-btn fd-btn-danger"><i class="fa-solid fa-trash" aria-hidden="true"></i> Papkani o'chirish</button>
+        <!-- Kam ishlatiladigan amallar — o'ng yuqori burchakda, ixcham -->
+        <div class="fd-head-btns fd-head-corner">
+          ${all.length ? `<button onclick="shareMyFolder('${idA}')" class="fd-cbtn fd-cbtn-share" title="Papkani ulashish"><i class="fa-solid fa-share-nodes" aria-hidden="true"></i> Ulashish</button>` : ''}
+          <button onclick="renameMyFolder('${idA}')" class="fd-cbtn" title="Nomini o'zgartirish" aria-label="Nomini o'zgartirish"><i class="fa-solid fa-pen" aria-hidden="true"></i></button>
+          <button onclick="deleteMyFolder('${idA}')" class="fd-cbtn fd-cbtn-del" title="Papkani o'chirish" aria-label="Papkani o'chirish"><i class="fa-solid fa-trash" aria-hidden="true"></i></button>
         </div>
       </div>`;
     sec.appendChild(head);
@@ -2011,7 +2057,7 @@ function _renderMyApps(container, token){
   } else {
     if(myFolders.length){
       const fwrap = document.createElement('div');
-      fwrap.innerHTML = `<div class="fd-sub"><i class="fa-solid fa-folder" aria-hidden="true"></i> Papkalar <span class="fd-pill">${myFolders.length}</span></div>
+      fwrap.innerHTML = `<div class="fd-sub"><i class="fa-solid fa-folder" aria-hidden="true"></i> Papkalar <span class="fd-pill">${myFolders.length}</span><span class="fd-dnd-hint"><i class="fa-solid fa-hand-pointer" aria-hidden="true"></i> Resursni sichqoncha bilan papkaga sudrab tashlash mumkin</span></div>
         <div class="fd-tiles">${myFolders.map(_folderTile).join('')}
           <div class="fd-tile fd-tile-new" role="button" tabindex="0" onclick="openNewFolder()" onkeydown="if(event.key==='Enter')openNewFolder()">
             <div class="fd-tile-ic" aria-hidden="true"><i class="fa-solid fa-folder-plus"></i></div>
@@ -2027,26 +2073,25 @@ function _renderMyApps(container, token){
 
   const grid = document.createElement('div');
   grid.id = 'myAppsGrid';
-  grid.className = 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 gap-2.5 md:gap-3';
+  grid.className = 'mc-grid';
 
   if(!q){
     const addCard = document.createElement('div');
     addCard.onclick = openCustomModal;
-    addCard.className = 'add-card glass rounded-2xl p-4 flex flex-col items-center justify-center h-full cursor-pointer group border-2 border-dashed border-violet-200 dark:border-violet-800/50 hover:border-violet-400 dark:hover:border-violet-600 transition-all min-h-[130px]';
+    addCard.className = 'mc mc-add';
     addCard.dataset.addcard = '1';
+    addCard.setAttribute('role','button'); addCard.tabIndex = 0;
+    addCard.onkeydown = e => { if(e.key === 'Enter') openCustomModal(); };
     addCard.innerHTML = `
-      <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-violet-500 to-fuchsia-500 flex items-center justify-center text-white shadow-lg shadow-violet-500/25 mb-2.5 group-hover:scale-110 transition-transform">
-        <i class="fa-solid fa-plus text-base" aria-hidden="true"></i>
-      </div>
-      <p class="text-sm font-black text-slate-700 dark:text-slate-300 group-hover:text-violet-600 dark:group-hover:text-violet-400 transition-colors">${folder ? 'Shu papkaga qo\u2019shish' : 'Yangi qo\u2019shish'}</p>
-      <p class="text-[10px] text-slate-400 mt-0.5 text-center">Shaxsiy link qo'shing va istalgan vaqtda 1 klikda oching</p>`;
+      <span class="mc-logo mc-add-ic" aria-hidden="true"><i class="fa-solid fa-plus"></i></span>
+      <span class="mc-b"><b>${folder ? 'Shu papkaga qo\u2019shish' : 'Yangi resurs qo\u2019shish'}</b><small>Sayt yoki ilova havolasi</small></span>`;
     grid.appendChild(addCard);
   }
   items.forEach(i => {
     const wrapper = document.createElement('div');
     wrapper.dataset.appname = i.n;
     wrapper.draggable = !q;
-    wrapper.innerHTML = card(i);
+    wrapper.innerHTML = _myCard(i);
     grid.appendChild(wrapper);
   });
   sec.appendChild(grid);
@@ -2064,7 +2109,7 @@ function _renderMyApps(container, token){
   $('appsContainer').classList.remove('hidden');
   $('noResults').classList.add('hidden');
   $('noResults').classList.remove('flex');
-  if(!q) _initMyAppsDnD(grid);
+  if(!q){ _initMyAppsDnD(grid); _bindFolderDrops(sec, grid); }
 }
 
 window.openMyFolder = function(id){
