@@ -283,3 +283,27 @@ body.fd-dragging .fd-tile[data-folder],body.fd-dragging [data-drop-main]{outline
 .dark .fd-drop-on{background:rgba(139,92,246,.25)!important}
 /* ro'yxat tuzish: qidiruv natijalari sarlavhasi */
 .b-res-h{font-size:11px;font-weight:900;color:#7c3aed;text-transform:uppercase;letter-spacing:.06em;padding:8px 4px 6px}
+
+/* 2026-12-05b: kartochka — faqat tezkor ochish; amallar "⋯" menyuda; biroz kattaroq */
+.mc-grid{grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:10px}
+.mc{min-height:72px;padding:12px 10px 12px 14px;gap:13px;border-radius:16px}
+.mc-logo{width:46px;height:46px;border-radius:13px}
+.mc-b b{font-size:15px}
+.mc-b small{font-size:12.5px;margin-top:1px}
+.mc-favdot{color:#f43f5e;font-size:12px;flex-shrink:0}
+.mc-more{width:28px;height:32px;border-radius:9px;border:0;background:none;color:#94a3b8;font-size:14px;cursor:pointer;flex-shrink:0;display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .15s,background .15s}
+.mc:hover .mc-more,.mc-more:focus-visible{opacity:1}
+.mc-more:hover{background:#f5f3ff;color:#7c3aed}
+.dark .mc-more:hover{background:rgba(139,92,246,.15);color:#c4b5fd}
+@media (hover:none){.mc-more{opacity:.6}}
+.mc-menu{position:fixed;z-index:9999;min-width:200px;padding:6px;border-radius:14px;background:#fff;border:1px solid #ece8f7;box-shadow:0 12px 32px rgba(30,20,60,.16);display:flex;flex-direction:column;gap:2px;animation:mcIn .12s ease-out}
+@keyframes mcIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.mc-mi{display:flex;align-items:center;gap:10px;padding:9px 11px;border:0;background:none;border-radius:9px;font-size:13.5px;font-weight:600;color:#334155;cursor:pointer;text-align:left}
+.mc-mi i{width:16px;text-align:center;color:#8b5cf6}
+.mc-mi:hover,.mc-mi:focus-visible{background:#f5f3ff;outline:none}
+.mc-mi-del,.mc-mi-del i{color:#dc2626}
+.mc-mi-del:hover{background:#fef2f2}
+.dark .mc-menu{background:#1e293b;border-color:#334155}
+.dark .mc-mi{color:#e2e8f0}
+.dark .mc-mi:hover{background:rgba(139,92,246,.15)}
+.mc-add .mc-logo{width:46px;height:46px}

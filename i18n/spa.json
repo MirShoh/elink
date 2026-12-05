@@ -1893,6 +1893,10 @@
    "Ссылка на сайт или приложение",
    "Link to a site or app"
   ],
+  "Amallar": [
+   "Действия",
+   "Actions"
+  ],
   "Sevimlilarga qo’shish": [
    "Добавить в избранное",
    "Add to favorites"
@@ -2181,6 +2185,11 @@
    "\"(.+)\" bo'yicha hech narsa topilmadi",
    "По запросу «$1» ничего не найдено",
    "Nothing found for “$1”"
+  ],
+  [
+   "(.+) — amallar",
+   "$1 — действия",
+   "$1 — actions"
   ],
   [
    "(.+) — sevimli",

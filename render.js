@@ -1963,14 +1963,46 @@ function _myCard(item){
       aria-label="${safeName}" title="${escHtml(unEnt(item.d || name))}">
     <span class="mc-logo card-logo-wrap">${iconHTML(item, 'w-full h-full object-contain')}</span>
     <span class="mc-b"><b>${hl(name, q2)}</b><small>${escHtml(sub)}</small></span>
-    <span class="mc-acts">
-      <button onclick="event.stopPropagation();openMoveFolder('${esc}',this)" class="mc-ab" title="Papkaga ko\u2019chirish" aria-label="${safeName}ni papkaga ko\u2019chirish"><i class="fa-solid fa-folder-open" aria-hidden="true"></i></button>
-      <button onclick="event.stopPropagation();openEditModal('${esc}')" class="mc-ab" title="Tahrirlash" aria-label="${safeName}ni tahrirlash"><i class="fa-solid fa-pen" aria-hidden="true"></i></button>
-      <button onclick="event.stopPropagation();deleteCustomApp('${esc}')" class="mc-ab mc-ab-del" title="O\u2019chirish" aria-label="${safeName}ni o\u2019chirish"><i class="fa-solid fa-trash" aria-hidden="true"></i></button>
-      <button onclick="event.stopPropagation();var on=!this.classList.contains('is-fav');toggleFav('${esc}',null);this.classList.toggle('is-fav',on);this.setAttribute('aria-pressed',on);this.firstElementChild.className='fa-'+(on?'solid':'regular')+' fa-heart'" class="mc-ab mc-fav ${isFav ? 'is-fav' : ''}" aria-pressed="${isFav}"
-        title="${isFav ? 'Sevimlilardan olib tashlash' : 'Sevimlilarga qo\u2019shish'}" aria-label="${safeName} — sevimli"><i class="fa-${isFav ? 'solid' : 'regular'} fa-heart" aria-hidden="true"></i></button>
-    </span>
+    ${isFav ? '<i class="fa-solid fa-heart mc-favdot" title="Sevimli" aria-hidden="true"></i>' : ''}
+    <button class="mc-more" data-n="${safeName}" onclick="event.stopPropagation();_mcMenu(this)" title="Amallar" aria-label="${safeName} — amallar" aria-haspopup="menu"><i class="fa-solid fa-ellipsis-vertical" aria-hidden="true"></i></button>
   </article>`;
+}
+
+// Kartochka amallari: bitta "⋯" tugma ichida (kartochkaning o'zi — tezkor ochish uchun)
+function _mcMenu(btn){
+  const old = document.querySelector('.mc-menu');
+  if(old){ old.remove(); if(old._btn === btn) return; }
+  const n = btn.dataset.n;
+  const isFav = favorites.includes(n);
+  const items = [
+    ['fa-'+(isFav?'solid':'regular')+' fa-heart', isFav ? 'Sevimlilardan olib tashlash' : 'Sevimlilarga qo\u2019shish', () => { toggleFav(n, null); renderContent(); }],
+    ['fa-solid fa-folder-open', 'Papkaga ko\u2019chirish', () => openMoveFolder(n, btn)],
+    ['fa-solid fa-pen', 'Tahrirlash', () => openEditModal(n)],
+    ['fa-solid fa-trash', 'O\u2019chirish', () => deleteCustomApp(n), 'mc-mi-del']
+  ];
+  const m = document.createElement('div');
+  m.className = 'mc-menu'; m.setAttribute('role','menu'); m._btn = btn;
+  items.forEach(([ic, label, fn, cls]) => {
+    const it = document.createElement('button');
+    it.type = 'button'; it.setAttribute('role','menuitem');
+    it.className = 'mc-mi' + (cls ? ' '+cls : '');
+    it.innerHTML = '<i class="'+ic+'" aria-hidden="true"></i><span></span>';
+    it.lastChild.textContent = label;
+    it.onclick = e => { e.stopPropagation(); m.remove(); fn(); };
+    m.appendChild(it);
+  });
+  document.body.appendChild(m);
+  const r = btn.getBoundingClientRect(), mw = m.offsetWidth, mh = m.offsetHeight;
+  let top = r.bottom + 4; if(top + mh > innerHeight - 8) top = r.top - mh - 4;
+  m.style.top = Math.max(8, top) + 'px';
+  m.style.left = Math.max(8, Math.min(r.right - mw, innerWidth - mw - 8)) + 'px';
+  setTimeout(() => {
+    const close = e => { if(!m.contains(e.target)){ m.remove(); off(); } };
+    const esc = e => { if(e.key === 'Escape'){ m.remove(); off(); btn.focus(); } };
+    const off = () => { document.removeEventListener('click', close, true); document.removeEventListener('keydown', esc); removeEventListener('scroll', close, true); };
+    document.addEventListener('click', close, true); document.addEventListener('keydown', esc); addEventListener('scroll', close, true);
+  }, 0);
+  const f = m.querySelector('.mc-mi'); if(f) f.focus();
 }
 
 // Resursni papkaga sudrab tashlash: papka kartasiga — o'sha papkaga; papka ichida "← Shaxsiy ro'yxat" ga — asosiy ro'yxatga
