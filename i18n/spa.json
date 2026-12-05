@@ -2191,6 +2191,16 @@
    "Nothing found for “$1”"
   ],
   [
+   "(\\d+) marta ochildi",
+   "открыто $1 раз",
+   "opened $1 times"
+  ],
+  [
+   "Shu ro'yxat orqali (\\d+) marta ochilgan",
+   "Открыто $1 раз через этот список",
+   "Opened $1 times from this list"
+  ],
+  [
    "(.+) — amallar",
    "$1 — действия",
    "$1 — actions"

@@ -842,7 +842,7 @@ async function detectShareHash(){
     try{
       const res = await fetch(SUPA_PROXY,{
         method:'POST', headers:{'Content-Type':'application/json'},
-        body:JSON.stringify({path:'/rest/v1/shared_lists?id=eq.'+code+'&select=data,views',method:'GET'})
+        body:JSON.stringify({path:'/rest/v1/shared_lists?id=eq.'+code+'&select=data,views,item_clicks',method:'GET'})
       });
       if(res.ok){
         const rows = await res.json();
@@ -856,6 +856,7 @@ async function detectShareHash(){
 
             const existing = document.getElementById('importListModal');
             if(existing) existing.remove();
+            data._clicks = (rows[0].item_clicks && typeof rows[0].item_clicks === 'object') ? rows[0].item_clicks : {};
             showListPage(data, code, (rows[0].views||0)+1);
             return;
           }
@@ -881,6 +882,29 @@ async function detectShareHash(){
 }
 
 
+// Ulashilgan ro'yxat ichidagi har bir resurs shu ro'yxat orqali necha marta ochilgani
+function _slUsesHTML(n){
+  return n > 0 ? `<span class="sl-uses" title="Shu ro'yxat orqali ${n} marta ochilgan"><i class="fa-solid fa-arrow-pointer" aria-hidden="true"></i> ${n} marta ochildi</span>` : '';
+}
+function _slTrackOpen(code, idx, a){
+  try{
+    if(navigator.webdriver || /bot|crawl|spider|headless|lighthouse/i.test(navigator.userAgent)) return;
+    const key = 'slc:' + code + ':' + idx;
+    if(sessionStorage.getItem(key)) return;          // bir sessiyada bir resurs bir marta sanaladi
+    sessionStorage.setItem(key, '1');
+    fetch(SUPA_PROXY, { method:'POST', headers:{'Content-Type':'application/json'}, keepalive:true,
+      body: JSON.stringify({ path:'/rest/v1/rpc/increment_list_item_click', method:'POST', body:{ p_id: code, p_idx: idx } }) }).catch(()=>{});
+    const tags = a && a.closest('.sl-item') && a.closest('.sl-item').querySelector('.sl-tags');
+    if(tags){
+      const cur = tags.querySelector('.sl-uses');
+      const n = (cur ? parseInt(cur.textContent, 10) || 0 : 0) + 1;
+      const html = _slUsesHTML(n);
+      if(cur) cur.outerHTML = html;
+      else { const dom = tags.querySelector('.sl-dom'); dom ? dom.insertAdjacentHTML('afterend', html) : tags.insertAdjacentHTML('afterbegin', html); }
+    }
+  }catch(e){}
+}
+
 function showListPage(data, shortCode, viewCount){
   const existing = document.getElementById('importListModal');
   if(existing) existing.remove();
@@ -896,6 +920,8 @@ function showListPage(data, shortCode, viewCount){
   const safeUrl  = u => /^https?:\/\//i.test(String(u||'').trim()) ? String(u).trim() : '';
   const mine = new Set((Array.isArray(customApps) ? customApps : []).map(i=>(i.n||'').toLowerCase()));
   const savedFolder = shortCode && typeof myFolders !== 'undefined' ? myFolders.find(f => f.src === 'share-' + shortCode) : null;
+  const clicks = (data._clicks && typeof data._clicks === 'object') ? data._clicks : {};
+  const codeA = shortCode && /^[a-z0-9_-]{4,32}$/i.test(shortCode) ? shortCode : '';
   const newCount = items.length;   // hammasi tanlanadi: sizda bor resurslar ham shu papkaga o'tkaziladi
 
   const modal = document.createElement('div');
@@ -946,11 +972,12 @@ function showListPage(data, shortCode, viewCount){
               ${item.d ? `<p class="sl-desc">${E(item.d)}</p>` : ''}
               <div class="sl-tags">
                 ${domain ? `<span class="sl-dom">${E(domain)}</span>` : ''}
+                ${_slUsesHTML(clicks[idx] | 0)}
                 ${t.includes('bepul') ? `<span class="badge-bepul">✓ Bepul</span>` : ''}
                 ${t.includes('mobil') ? `<span class="badge-mob" title="Mobil ilova"><i class="fa-solid fa-mobile-screen-button text-[9px]" aria-hidden="true"></i></span>` : ''}
               </div>
             </div>
-            ${openUrl ? `<a href="${escHtml(openUrl)}" target="_blank" rel="noopener noreferrer" class="sl-open" aria-label="${E(item.n)} — ochish">Ochish <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>` : ''}
+            ${openUrl ? `<a href="${escHtml(openUrl)}" target="_blank" rel="noopener noreferrer" class="sl-open"${codeA ? ` onclick="_slTrackOpen('${codeA}',${idx},this)"` : ''} aria-label="${E(item.n)} — ochish">Ochish <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>` : ''}
           </div>`;
         }).join('')}
       </div>

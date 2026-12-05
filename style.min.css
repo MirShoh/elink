@@ -318,3 +318,8 @@ body.fd-dragging .fd-tile[data-folder],body.fd-dragging [data-drop-main]{outline
 .fd-tile-src{font-size:11px;color:#a78bfa}
 .fd-tile-new{align-items:center}
 .fd-tile-meta .fd-tile-logos{padding-left:6px}
+
+/* 2026-12-05d: ulashilgan ro'yxatda resurs necha marta ochilgani */
+.sl-uses{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;color:#7c3aed;background:#f5f3ff;border-radius:6px;padding:1px 7px;white-space:nowrap}
+.sl-uses i{font-size:9px}
+.dark .sl-uses{background:rgba(139,92,246,.15);color:#c4b5fd}
