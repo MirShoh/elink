@@ -886,24 +886,25 @@ async function detectShareHash(){
 function _slUsesHTML(n){
   return n > 0 ? `<span class="sl-uses" title="Shu ro'yxat orqali ${n} marta ochilgan"><i class="fa-solid fa-arrow-pointer" aria-hidden="true"></i> ${n} marta ochildi</span>` : '';
 }
-function _slTrackOpen(code, idx, a){
+// Ro'yxatni shu brauzerda yaratgan odam (ulashgan ro'yxatlari tarixida bor) — sonlarni faqat u ko'radi
+function _isMyShare(code){
+  return !!code && _getShareHistory().some(h => h.code === code);
+}
+// Resurs ulashilgan ro'yxatdan (yoki undan saqlangan shaxsiy ro'yxatdan) ochildi: bir sessiyada bir marta,
+// botlar va ro'yxat egasining o'zi sanalmaydi
+function _slCount(code, idx){
   try{
+    if(!/^[a-z0-9_-]{4,32}$/i.test(code || '') || !(idx >= 0 && idx < 500)) return;
     if(navigator.webdriver || /bot|crawl|spider|headless|lighthouse/i.test(navigator.userAgent)) return;
+    if(_isMyShare(code)) return;
     const key = 'slc:' + code + ':' + idx;
-    if(sessionStorage.getItem(key)) return;          // bir sessiyada bir resurs bir marta sanaladi
+    if(sessionStorage.getItem(key)) return;
     sessionStorage.setItem(key, '1');
     fetch(SUPA_PROXY, { method:'POST', headers:{'Content-Type':'application/json'}, keepalive:true,
-      body: JSON.stringify({ path:'/rest/v1/rpc/increment_list_item_click', method:'POST', body:{ p_id: code, p_idx: idx } }) }).catch(()=>{});
-    const tags = a && a.closest('.sl-item') && a.closest('.sl-item').querySelector('.sl-tags');
-    if(tags){
-      const cur = tags.querySelector('.sl-uses');
-      const n = (cur ? parseInt(cur.textContent, 10) || 0 : 0) + 1;
-      const html = _slUsesHTML(n);
-      if(cur) cur.outerHTML = html;
-      else { const dom = tags.querySelector('.sl-dom'); dom ? dom.insertAdjacentHTML('afterend', html) : tags.insertAdjacentHTML('afterbegin', html); }
-    }
+      body: JSON.stringify({ path:'/rest/v1/rpc/increment_list_item_click', method:'POST', body:{ p_id: code, p_idx: idx | 0 } }) }).catch(()=>{});
   }catch(e){}
 }
+window._slCount = _slCount;
 
 function showListPage(data, shortCode, viewCount){
   const existing = document.getElementById('importListModal');
@@ -922,6 +923,7 @@ function showListPage(data, shortCode, viewCount){
   const savedFolder = shortCode && typeof myFolders !== 'undefined' ? myFolders.find(f => f.src === 'share-' + shortCode) : null;
   const clicks = (data._clicks && typeof data._clicks === 'object') ? data._clicks : {};
   const codeA = shortCode && /^[a-z0-9_-]{4,32}$/i.test(shortCode) ? shortCode : '';
+  const isOwner = _isMyShare(codeA);   // "N marta ochildi" faqat ro'yxat egasiga
   const newCount = items.length;   // hammasi tanlanadi: sizda bor resurslar ham shu papkaga o'tkaziladi
 
   const modal = document.createElement('div');
@@ -946,7 +948,7 @@ function showListPage(data, shortCode, viewCount){
 
       ${loading ? `<div class="sl-loading"><i class="fa-solid fa-spinner fa-spin" aria-hidden="true"></i> Ro'yxat yuklanmoqda...</div>` : `
       <ol class="sl-steps">
-        <li><span class="sl-n">1</span><span><b>Ochish</b> — resursga o'tish uchun "Ochish" ni bosing</span></li>
+        <li><span class="sl-n">1</span><span><b>Ochish</b> — resursga o'tish uchun kartochkani bosing</span></li>
         <li><span class="sl-n">2</span><span><b>Saqlash</b> — keraklilarini belgilang va o'zingizga papka qilib oling</span></li>
       </ol>
 
@@ -972,12 +974,12 @@ function showListPage(data, shortCode, viewCount){
               ${item.d ? `<p class="sl-desc">${E(item.d)}</p>` : ''}
               <div class="sl-tags">
                 ${domain ? `<span class="sl-dom">${E(domain)}</span>` : ''}
-                ${codeA ? _slUsesHTML(clicks[idx] | 0) : ''}
+                ${isOwner ? _slUsesHTML(clicks[idx] | 0) : ''}
                 ${t.includes('bepul') ? `<span class="badge-bepul">✓ Bepul</span>` : ''}
                 ${t.includes('mobil') ? `<span class="badge-mob" title="Mobil ilova"><i class="fa-solid fa-mobile-screen-button text-[9px]" aria-hidden="true"></i></span>` : ''}
               </div>
             </div>
-            ${openUrl ? `<a href="${escHtml(openUrl)}" target="_blank" rel="noopener noreferrer" class="sl-open"${codeA ? ` onclick="_slTrackOpen('${codeA}',${idx},this)"` : ''} aria-label="${E(item.n)} — ochish">Ochish <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>` : ''}
+            ${openUrl ? `<a href="${escHtml(openUrl)}" target="_blank" rel="noopener noreferrer" class="sl-open"${codeA ? ` onclick="_slCount('${codeA}',${idx})"` : ''} aria-label="${E(item.n)} — ochish">Ochish <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>` : ''}
           </div>`;
         }).join('')}
       </div>
@@ -1019,13 +1021,12 @@ function showListPage(data, shortCode, viewCount){
   }));
   updateImportSelCount();
   modal.querySelectorAll('.import-chk').forEach(c=>c.addEventListener('change',updateImportSelCount));
-  // Kartaning istalgan joyini bosish belgilaydi (havola va belgi katagidan tashqari)
+  // Kartochkani bosish resursni ochadi (↗ tugmasi bilan bir xil); saqlash uchun tanlash — chapdagi belgi katagi
   const list = modal.querySelector('#importItemsList');
   if(list) list.addEventListener('click', e => {
-    if(e.target.closest('a, label, input')) return;
+    if(e.target.closest('a, label, input, button')) return;
     const card = e.target.closest('.sl-item'); if(!card) return;
-    const c = card.querySelector('.import-chk'); if(!c || c.disabled) return;
-    c.checked = !c.checked; updateImportSelCount();
+    const a = card.querySelector('.sl-open'); if(a) a.click();
   });
   modal.addEventListener('keydown', e => { if(e.key === 'Escape') closeImportModal(); });
 }
@@ -1094,7 +1095,8 @@ window.doImport = function(){
   if(!data) return;
   const items = data.items||[];
   const chks  = document.querySelectorAll('.import-chk');
-  const selected = [...chks].filter(c=>c.checked).map(c=>items[+c.dataset.idx]).filter(Boolean);
+  const selected = [...chks].filter(c=>c.checked).map(c=>{ const it = items[+c.dataset.idx]; return it ? Object.assign({}, it, { _si: +c.dataset.idx }) : null; }).filter(Boolean);
+  const slCode = data._code && /^[a-z0-9_-]{4,32}$/i.test(data._code) ? data._code : '';
   if(!selected.length){ showToast("Hech narsa tanlanmadi!", "fa-circle-xmark text-amber-500"); return; }
 
   // Papka: shu ro'yxatdan avval saqlangan bo'lsa — o'sha papka, aks holda yangi (nomi foydalanuvchi yozgani)
@@ -1115,9 +1117,14 @@ window.doImport = function(){
     if(!n) return;
     // Sizda bor resurs — nusxa emas (nomi takrorlanmasin), shu papkaga o'tkaziladi: papkada ro'yxatdagi hammasi bo'ladi
     const own = customApps.find(a=>a.n.toLowerCase()===n.toLowerCase());
-    if(own){ if(own.f === folder.id){ skipped++; } else { own.f = folder.id; own.fn = folder.name; moved++; } return; }
+    if(own){
+      if(slCode){ own.sl = slCode; own.si = item._si; }   // shaxsiy ro'yxatdan ochilsa ham shu ro'yxatga sanaladi
+      if(own.f === folder.id){ skipped++; } else { own.f = folder.id; own.fn = folder.name; moved++; }
+      return;
+    }
     const t = (Array.isArray(item.t) ? item.t : []).filter(x => typeof x === 'string').slice(0, 8);
     const newApp = { n, u: safeUrl(item.u), d: unEnt(item.d||'').slice(0, 200), t, isCustom: true, f: folder.id, fn: folder.name };
+    if(slCode){ newApp.sl = slCode; newApp.si = item._si; }
     const logo = safeUrl(item.logoUrl), aUrl = safeUrl(item.androidUrl || item.android), iUrl = safeUrl(item.iosUrl || item.ios);
     if(logo) newApp.logoUrl = logo;
     if(aUrl) newApp.androidUrl = aUrl;

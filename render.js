@@ -1962,7 +1962,8 @@ function _myCard(item){
   const sub  = url ? getDomain(url) : unEnt(item.d || '');
   const isFav = favorites.includes(item.n);
   const q2 = (query || '').trim();
-  return `<article class="mc" onclick="${url ? `window.open('${escUrl}','_blank','noopener,noreferrer')` : `openEditModal('${esc}')`}"
+  const slTrack = /^[a-z0-9_-]{4,32}$/i.test(item.sl || '') && Number.isInteger(item.si) ? `;window._slCount&&_slCount('${item.sl}',${item.si})` : '';
+  return `<article class="mc" onclick="${url ? `window.open('${escUrl}','_blank','noopener,noreferrer')${slTrack}` : `openEditModal('${esc}')`}"
       aria-label="${safeName}" title="${escHtml(unEnt(item.d || name))}">
     <span class="mc-logo card-logo-wrap">${iconHTML(item, 'w-full h-full object-contain')}</span>
     <span class="mc-b"><b>${hl(name, q2)}</b><small>${escHtml(sub)}</small></span>
@@ -3579,7 +3580,7 @@ async function _loadShareViews(histSlice){
     const ids = codes.map(x=>x.code).join(',');
     const res = await fetch(typeof SUPA_PROXY!=='undefined'?SUPA_PROXY:'/.netlify/functions/supabase',{
       method:'POST', headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({path:'/rest/v1/shared_lists?id=in.('+ids+')&select=id,views',method:'GET'})
+      body:JSON.stringify({path:'/rest/v1/shared_lists?id=in.('+ids+')&select=id,views,item_clicks',method:'GET'})
     });
     if(!res.ok) return;
     const rows = await res.json();
@@ -3590,7 +3591,9 @@ async function _loadShareViews(histSlice){
       const el = document.getElementById('shViews_'+entry.idx);
       if(!el) return;
       const v = row.views||0;
-      el.innerHTML = `<i class="fa-solid fa-eye text-violet-400 text-[9px]"></i><span class="text-violet-500 dark:text-violet-400 font-black">${v.toLocaleString()}</span><span class="text-slate-400 font-normal"> ko'rildi</span>`;
+      const opens = Object.values(row.item_clicks || {}).reduce((s, n) => s + (+n || 0), 0);
+      el.innerHTML = `<i class="fa-solid fa-eye text-violet-400 text-[9px]"></i><span class="text-violet-500 dark:text-violet-400 font-black">${v.toLocaleString()}</span><span class="text-slate-400 font-normal"> ko'rildi</span>`
+        + (opens ? ` <span class="text-slate-300">·</span> <i class="fa-solid fa-arrow-pointer text-violet-400 text-[9px]"></i><span class="text-violet-500 dark:text-violet-400 font-black">${opens.toLocaleString()}</span><span class="text-slate-400 font-normal"> marta ochildi</span>` : '');
     });
   }catch(e){ console.warn('[shareViews]',e.message); }
 }
@@ -3804,14 +3807,14 @@ window.openSharedListPreview = async function(url){
     try{
       const res = await fetch(typeof SUPA_PROXY!=='undefined'?SUPA_PROXY:'/.netlify/functions/supabase',{
         method:'POST',headers:{'Content-Type':'application/json'},
-        body:JSON.stringify({path:'/rest/v1/shared_lists?id=eq.'+code+'&select=data,views',method:'GET'})
+        body:JSON.stringify({path:'/rest/v1/shared_lists?id=eq.'+code+'&select=data,views,item_clicks',method:'GET'})
       });
       if(res.ok){
         const rows=await res.json();
         if(Array.isArray(rows)&&rows[0]){
           const raw=rows[0].data;
           const data=typeof raw==='string'?JSON.parse(raw):raw;
-          if(data&&data.items) { showListPage(data,code,(rows[0].views||0)); return; }
+          if(data&&data.items) { data._clicks = rows[0].item_clicks || {}; showListPage(data,code,(rows[0].views||0)); return; }
         }
       }
     }catch(e){}
