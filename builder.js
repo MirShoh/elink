@@ -884,7 +884,7 @@ async function detectShareHash(){
 
 // Ulashilgan ro'yxat ichidagi har bir resurs shu ro'yxat orqali necha marta ochilgani
 function _slUsesHTML(n){
-  return n > 0 ? `<span class="sl-uses" title="Shu ro'yxat orqali ${n} marta ochilgan"><i class="fa-solid fa-arrow-pointer" aria-hidden="true"></i> ${n} marta ochildi</span>` : '';
+  return `<span class="sl-uses${n > 0 ? '' : ' is-zero'}" title="Shu ro'yxat orqali ${n} marta ochilgan"><i class="fa-solid fa-arrow-pointer" aria-hidden="true"></i> ${n} marta ochildi</span>`;
 }
 function _slTrackOpen(code, idx, a){
   try{
@@ -972,7 +972,7 @@ function showListPage(data, shortCode, viewCount){
               ${item.d ? `<p class="sl-desc">${E(item.d)}</p>` : ''}
               <div class="sl-tags">
                 ${domain ? `<span class="sl-dom">${E(domain)}</span>` : ''}
-                ${_slUsesHTML(clicks[idx] | 0)}
+                ${codeA ? _slUsesHTML(clicks[idx] | 0) : ''}
                 ${t.includes('bepul') ? `<span class="badge-bepul">✓ Bepul</span>` : ''}
                 ${t.includes('mobil') ? `<span class="badge-mob" title="Mobil ilova"><i class="fa-solid fa-mobile-screen-button text-[9px]" aria-hidden="true"></i></span>` : ''}
               </div>

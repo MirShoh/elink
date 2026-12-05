@@ -323,3 +323,5 @@ body.fd-dragging .fd-tile[data-folder],body.fd-dragging [data-drop-main]{outline
 .sl-uses{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;color:#7c3aed;background:#f5f3ff;border-radius:6px;padding:1px 7px;white-space:nowrap}
 .sl-uses i{font-size:9px}
 .dark .sl-uses{background:rgba(139,92,246,.15);color:#c4b5fd}
+.sl-uses.is-zero{color:#94a3b8;background:#f1f5f9}
+.dark .sl-uses.is-zero{color:#64748b;background:rgba(100,116,139,.15)}
