@@ -1941,10 +1941,13 @@ function _folderTile(f){
       aria-label="${escHtml(f.name)} papkasi, ${items.length} ta resurs" data-folder="${escHtml(f.id)}">
     <div class="fd-tile-ic" aria-hidden="true"><i class="fa-solid fa-folder"></i></div>
     <div class="fd-tile-body">
-      <b>${escHtml(f.name)}</b>
-      <small>${items.length} ta resurs${f.src ? ' · ulashilgan ro\u2019yxatdan' : ''}</small>
+      <b title="${escHtml(f.name)}">${escHtml(f.name)}</b>
+      <span class="fd-tile-meta">
+        ${items.length ? `<span class="fd-tile-logos" aria-hidden="true">${logos}</span>` : ''}
+        <small>${items.length} ta resurs</small>
+        ${f.src ? `<i class="fa-solid fa-link fd-tile-src" title="Ulashilgan ro’yxatdan olingan" aria-label="Ulashilgan ro’yxatdan olingan"></i>` : ''}
+      </span>
     </div>
-    <div class="fd-tile-logos" aria-hidden="true">${logos}${items.length > 4 ? `<span class="fd-more">+${items.length - 4}</span>` : ''}</div>
   </div>`;
 }
 function _escAttrG(s){ return String(s||'').replace(/\\/g,'\\\\').replace(/'/g,"\\'").replace(/"/g,'&quot;'); }
