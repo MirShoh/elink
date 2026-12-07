@@ -1953,6 +1953,38 @@ function _folderTile(f){
 function _escAttrG(s){ return String(s||'').replace(/\\/g,'\\\\').replace(/'/g,"\\'").replace(/"/g,'&quot;'); }
 
 // Shaxsiy ro'yxat kartasi — ixcham bir qator: logo, nom, sayt manzili; amallar sichqoncha ustiga kelganda
+// Ulashilgan ro'yxatdan saqlangan resurs shaxsiy ro'yxatdan ochildi -> ro'yxat egasining statistikasiga qo'shiladi.
+// Kuzatuvdan oldin saqlanganlar (sl/si yo'q) papkaning manbasi (src: share-<kod>) orqali nomi bo'yicha bir marta bog'lanadi.
+const _slIdxCache = {};
+function _slIndex(code){
+  if(!_slIdxCache[code]) _slIdxCache[code] = fetch(SUPA_PROXY, { method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({ path:'/rest/v1/shared_lists?id=eq.' + code + '&select=data', method:'GET' }) })
+    .then(r => r.ok ? r.json() : [])
+    .then(rows => {
+      const raw = Array.isArray(rows) && rows[0] ? rows[0].data : null;
+      const data = typeof raw === 'string' ? JSON.parse(raw) : raw;
+      const map = {};
+      ((data && data.items) || []).forEach((it, i) => { const k = unEnt(it.n || '').trim().toLowerCase(); if(k && !(k in map)) map[k] = i; });
+      return map;
+    }).catch(() => ({}));
+  return _slIdxCache[code];
+}
+function _slOpen(name){
+  try{
+    const it = customApps.find(a => a.n === name); if(!it) return;
+    const count = (c, i) => { if(typeof _slCount === 'function') _slCount(c, i); };
+    if(/^[a-z0-9_-]{4,32}$/i.test(it.sl || '') && Number.isInteger(it.si)) return count(it.sl, it.si);
+    const f = Array.isArray(myFolders) ? myFolders.find(x => x.id === it.f) : null;
+    const m = /^share-([a-z0-9_-]{4,32})$/i.exec((f && f.src) || ''); if(!m) return;
+    _slIndex(m[1]).then(map => {
+      const i = map[unEnt(name).trim().toLowerCase()];
+      if(!Number.isInteger(i)) return;
+      it.sl = m[1]; it.si = i; _saveCustomApps();
+      count(m[1], i);
+    });
+  }catch(e){}
+}
+
 function _myCard(item){
   const esc  = _escAttrG(item.n);
   const url  = [item.u, item.androidUrl, item.iosUrl].map(u => String(u||'').trim()).find(u => /^https?:\/\//i.test(u)) || '';
@@ -1962,8 +1994,7 @@ function _myCard(item){
   const sub  = url ? getDomain(url) : unEnt(item.d || '');
   const isFav = favorites.includes(item.n);
   const q2 = (query || '').trim();
-  const slTrack = /^[a-z0-9_-]{4,32}$/i.test(item.sl || '') && Number.isInteger(item.si) ? `;window._slCount&&_slCount('${item.sl}',${item.si})` : '';
-  return `<article class="mc" onclick="${url ? `window.open('${escUrl}','_blank','noopener,noreferrer')${slTrack}` : `openEditModal('${esc}')`}"
+  return `<article class="mc" onclick="${url ? `window.open('${escUrl}','_blank','noopener,noreferrer');_slOpen('${esc}')` : `openEditModal('${esc}')`}"
       aria-label="${safeName}" title="${escHtml(unEnt(item.d || name))}">
     <span class="mc-logo card-logo-wrap">${iconHTML(item, 'w-full h-full object-contain')}</span>
     <span class="mc-b"><b>${hl(name, q2)}</b><small>${escHtml(sub)}</small></span>
