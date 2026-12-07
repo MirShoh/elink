@@ -283,7 +283,7 @@ const hlName = isCustom ? unEnt(item.n) : item.n;
 const hlDesc = isCustom ? unEnt(item.d||'') : (item.d||'');
 
 const mainClick = isCustom
-  ? `window.open('${escUrl}','_blank','noopener,noreferrer')`
+  ? `if(!openItemUrls('${esc}'))window.open('${escUrl}','_blank','noopener,noreferrer')`
   : (isMob || item.androidUrl)
     ? `openPlatformModal('${esc}','${escUrl}',${hasWeb},${!!(isMob||item.androidUrl)})`
     : `addClick('${esc}');setTimeout(()=>rerenderClickFor('${esc}'),50);window.open('${escUrl}','_blank','noopener,noreferrer')`;
@@ -1162,6 +1162,7 @@ window.openCollectionView=function(colId){
             cbEl.classList.add('text-violet-500','dark:text-violet-400');
           }
         }, 50);
+        if(item.isCustom && openItemUrls(item.n)) return;
         if(item.u) window.open(item.u,'_blank','noopener,noreferrer');
       });
 
@@ -1991,13 +1992,14 @@ function _myCard(item){
   const escUrl = _escAttrG(url);
   const name = unEnt(item.n || '');
   const safeName = escHtml(name);
+  const nUrls = _itemUrls(item).length;
   const sub  = url ? getDomain(url) : unEnt(item.d || '');
   const isFav = favorites.includes(item.n);
   const q2 = (query || '').trim();
-  return `<article class="mc" onclick="${url ? `window.open('${escUrl}','_blank','noopener,noreferrer');_slOpen('${esc}')` : `openEditModal('${esc}')`}"
+  return `<article class="mc" onclick="${url ? `if(!openItemUrls('${esc}'))window.open('${escUrl}','_blank','noopener,noreferrer');_slOpen('${esc}')` : `openEditModal('${esc}')`}"
       aria-label="${safeName}" title="${escHtml(unEnt(item.d || name))}">
     <span class="mc-logo card-logo-wrap">${iconHTML(item, 'w-full h-full object-contain')}</span>
-    <span class="mc-b"><b>${hl(name, q2)}</b><small>${escHtml(sub)}</small></span>
+    <span class="mc-b"><b>${hl(name, q2)}</b><small>${nUrls > 1 ? `<i class="fa-solid fa-layer-group mc-multi" aria-hidden="true"></i> ${nUrls} ta havola · ` : ''}${escHtml(sub)}</small></span>
     ${isFav ? '<i class="fa-solid fa-heart mc-favdot" title="Sevimli" aria-hidden="true"></i>' : ''}
     <button class="mc-more" data-n="${safeName}" onclick="event.stopPropagation();_mcMenu(this)" title="Amallar" aria-label="${safeName} — amallar" aria-haspopup="menu"><i class="fa-solid fa-ellipsis-vertical" aria-hidden="true"></i></button>
   </article>`;
@@ -2794,6 +2796,103 @@ function _resetCaModal(){
   $('caIosField').classList.add('hidden');
   $('caModalTitle').innerHTML = '<i class="fa-solid fa-circle-plus text-violet-500"></i> Yangi resurs';
   $('caSaveTxt').textContent = 'Saqlash';
+  if($('caExtraUrls')){ $('caExtraUrls').innerHTML = ''; _caMultiHint(); }
+}
+
+// ── Bir nechta havola: "Yana havola qo'shish" ──
+const CA_MAX_URLS = 10;
+function _caMultiHint(){
+  const box = $('caExtraUrls'), hint = $('caMultiHint'), btn = $('caAddUrlBtn');
+  if(!box) return;
+  const n = box.children.length;
+  if(hint) hint.classList.toggle('hidden', !n);
+  if(btn) btn.classList.toggle('hidden', n >= CA_MAX_URLS - 1);
+}
+window.caAddUrl = function(val){
+  const box = $('caExtraUrls'); if(!box) return;
+  if(box.children.length >= CA_MAX_URLS - 1) return showToast(`Ko'pi bilan ${CA_MAX_URLS} ta havola`, "fa-triangle-exclamation text-amber-500");
+  const row = document.createElement('div');
+  row.className = 'flex gap-2 items-center';
+  row.innerHTML = `<input type="url" class="ca-extra-url w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700/60 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-violet-500/30 text-slate-800 dark:text-slate-200 transition-all" placeholder="https://..." aria-label="Qo'shimcha havola">
+    <button type="button" class="shrink-0 w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-700 text-slate-400 hover:bg-red-100 hover:text-red-500 transition-colors flex items-center justify-center" aria-label="Havolani olib tashlash"><i class="fa-solid fa-xmark text-sm" aria-hidden="true"></i></button>`;
+  const inp = row.querySelector('input');
+  if(typeof val === 'string') inp.value = val;
+  row.querySelector('button').onclick = () => { row.remove(); _caMultiHint(); };
+  box.appendChild(row);
+  _caMultiHint();
+  if(typeof val !== 'string') inp.focus();
+};
+
+// Shaxsiy resursning barcha veb-havolalari (asosiy + qo'shimcha), takrorlarsiz
+function _itemUrls(item){
+  if(!item) return [];
+  const list = [item.u].concat(Array.isArray(item.ul) ? item.ul : [])
+    .map(s => String(s || '').trim()).filter(s => /^https?:\/\//i.test(s));
+  return [...new Set(list)];
+}
+// Bir nechta havolali resursni ochadi. Bitta havola bo'lsa false (odatdagi ochish ishlaydi).
+window.openItemUrls = function(name){
+  const it = customApps.find(a => a.n === name);
+  const urls = _itemUrls(it);
+  if(urls.length < 2) return false;
+  const blocked = _openUrls(urls);
+  if(blocked.length) _multiBlocked(it, blocked);
+  return true;
+};
+// Havolalarni yangi oynalarda ochadi, brauzer bloklaganlarini qaytaradi
+function _openUrls(urls){
+  const blocked = [];
+  urls.forEach(u => {
+    let w = null;
+    try { w = window.open(u, '_blank'); if(w) w.opener = null; } catch(e) {}
+    if(!w) blocked.push(u);
+  });
+  return blocked;
+}
+// Brauzer qolgan oynalarni bloklasa: ruxsat berish yo'li + har birini qo'lda ochish
+function _multiBlocked(it, blocked){
+  const old = document.getElementById('multiOpenModal'); if(old) old.remove();
+  const isMob = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+  const how = isMob
+    ? "Brauzer sozlamalarida elink.uz uchun <b>qalqib chiquvchi oynalar (pop-up)</b>ga ruxsat bering."
+    : "Manzil satrining o'ng tomonidagi <b>bloklangan oyna</b> belgisini bosing va <b>elink.uz uchun doim ruxsat berish</b>ni tanlang. Bu bir marta qilinadi.";
+  const m = document.createElement('div');
+  m.id = 'multiOpenModal';
+  m.className = 'fixed inset-0 z-[600] flex items-center justify-center px-4';
+  m.innerHTML = `
+    <div class="absolute inset-0 bg-slate-900/60 backdrop-blur-sm" data-close></div>
+    <div class="relative bg-white dark:bg-slate-800 rounded-3xl shadow-2xl w-full max-w-sm p-6 border border-slate-200 dark:border-slate-700 max-h-[92vh] overflow-y-auto">
+      <div class="flex items-start gap-3 mb-3">
+        <div class="w-11 h-11 rounded-2xl bg-amber-100 dark:bg-amber-500/15 flex items-center justify-center shrink-0" aria-hidden="true"><i class="fa-solid fa-window-restore text-amber-500 text-lg"></i></div>
+        <div class="min-w-0">
+          <h3 class="text-sm font-black text-slate-900 dark:text-white">${blocked.length} ta havola ochilmadi</h3>
+          <p class="text-[12px] text-slate-500 dark:text-slate-400 leading-relaxed mt-1">Brauzer bir bosishda faqat bitta oyna ochishga ruxsat berdi. Hammasi birdan ochilishi uchun: ${how}</p>
+        </div>
+      </div>
+      <div class="space-y-2 my-4" data-list></div>
+      <div class="flex gap-2.5">
+        <button data-close class="flex-1 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-sm font-bold text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-700/50 transition-colors">Yopish</button>
+        <button data-retry class="flex-1 py-2.5 rounded-xl bg-gradient-to-r from-violet-500 to-fuchsia-500 text-white text-sm font-bold shadow-lg shadow-violet-500/25 active:scale-[0.97]"><i class="fa-solid fa-layer-group mr-1.5 text-xs" aria-hidden="true"></i>Qayta ochish</button>
+      </div>
+    </div>`;
+  const list = m.querySelector('[data-list]');
+  blocked.forEach(u => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700/60 text-left hover:border-violet-400 transition-colors';
+    b.innerHTML = `<i class="fa-solid fa-arrow-up-right-from-square text-violet-500 text-[11px]" aria-hidden="true"></i><span class="text-[12px] font-bold text-slate-700 dark:text-slate-200 truncate"></span>`;
+    b.querySelector('span').textContent = getDomain(u) || u;
+    b.title = u;
+    b.onclick = () => {
+      const w = window.open(u, '_blank'); if(w) w.opener = null;
+      b.classList.add('opacity-50'); b.querySelector('i').className = 'fa-solid fa-check text-emerald-500 text-[11px]';
+    };
+    list.appendChild(b);
+  });
+  const close = () => m.remove();
+  m.querySelectorAll('[data-close]').forEach(x => x.onclick = close);
+  m.querySelector('[data-retry]').onclick = () => { close(); const left = _openUrls(blocked); if(left.length) _multiBlocked(it, left); };
+  document.body.appendChild(m);
 }
 
 // Qo'shish/tahrirlash oynasidagi "Papka" tanlovi (papka bo'lmasa yashirin)
@@ -2828,7 +2927,7 @@ window.openEditModal = function(name){
   const hasWeb = app.t?.includes('web') || app.u;
   const hasMob = app.t?.includes('mobil') || app.androidUrl || app.iosUrl;
 
-  if(hasWeb){ $('caUrl').value = app.u||''; }
+  if(hasWeb){ $('caUrl').value = app.u||''; (Array.isArray(app.ul) ? app.ul : []).forEach(x => caAddUrl(String(x||''))); }
   else { _caEnabled.web=true; caToggle('web'); _caEnabled.web=false; caToggle('web'); }
 
   if(app.androidUrl){
@@ -2864,8 +2963,10 @@ window.saveCustomApp = function() {
   let   aUrl = $('caAndroidUrl').value.trim();
   let   iUrl = $('caIosUrl').value.trim();
   const editName = $('caEditName').value.trim();
+  const extraRaw = [...document.querySelectorAll('#caExtraUrls .ca-extra-url')].map(x => x.value.trim()).filter(Boolean);
 
   if(!n) return showToast("Nomi kiritilishi shart!", "fa-circle-xmark text-red-500");
+  if(!u && extraRaw.length){ u = extraRaw.shift(); }
   if(!u && !aUrl && !iUrl) return showToast("Kamida bitta URL kiritilishi shart!", "fa-circle-xmark text-red-500");
 
   // URL tozalash va xavfli protokollarni bloklash
@@ -2880,6 +2981,10 @@ window.saveCustomApp = function() {
     return s;
   };
   u = fixUrl(u); aUrl = fixUrl(aUrl); iUrl = fixUrl(iUrl);
+  const extra = extraRaw.map(fixUrl);
+  if(extra.some(x => !x)) return showToast("Qo'shimcha havolalardan biri noto'g'ri formatda!", "fa-circle-xmark text-red-500");
+  const ul = [...new Set(extra)].filter(x => x !== u).slice(0, CA_MAX_URLS - 1);
+  const _setUl = o => { if(u && ul.length) o.ul = ul; else delete o.ul; };
 
   // fixUrl dan keyin qayta tekshirish
   if (!u && !aUrl && !iUrl) return showToast("URL noto'g'ri formatda!", "fa-circle-xmark text-red-500");
@@ -2899,6 +3004,7 @@ window.saveCustomApp = function() {
     _applyCaFolder(updated);
     if(aUrl) updated.androidUrl=aUrl; else delete updated.androidUrl;
     if(iUrl) updated.iosUrl=iUrl;     else delete updated.iosUrl;
+    _setUl(updated);
     customApps[idx]=updated;
 
     if(n!==editName){
@@ -2915,6 +3021,7 @@ window.saveCustomApp = function() {
     _applyCaFolder(newItem);
     if(aUrl) newItem.androidUrl=aUrl;
     if(iUrl) newItem.iosUrl=iUrl;
+    _setUl(newItem);
     customApps.unshift(newItem);
   }
 

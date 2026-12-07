@@ -325,3 +325,5 @@ body.fd-dragging .fd-tile[data-folder],body.fd-dragging [data-drop-main]{outline
 .dark .sl-uses{background:rgba(139,92,246,.15);color:#c4b5fd}
 .sl-uses.is-zero{color:#94a3b8;background:#f1f5f9}
 .dark .sl-uses.is-zero{color:#64748b;background:rgba(100,116,139,.15)}
+
+.mc-b small .mc-multi{color:#8b5cf6;font-size:10px;margin-right:1px}
