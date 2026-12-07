@@ -75,7 +75,10 @@ function put(name, text, type) {
 function buildData(staticDir, { exclude, siteRes } = {}) {
   let data = null;
   try { data = fs.readFileSync(path.join(staticDir, 'data.js'), 'utf8'); } catch { return; }
-  try { put('data.js', scrambleData(decodeData(data, exclude, siteRes)), 'application/javascript; charset=utf-8'); }
+  // DATA_MERGED: admin o'zgarishlari (site_resources, deleted_resources) server tomonida allaqachon qo'shilgan —
+  // brauzer ularni qayta qo'llamaydi, shuning uchun sahifa ochilgandan keyin katalog va resurslar soni o'zgarmaydi
+  const mark = Array.isArray(siteRes) ? 'window.DATA_MERGED=1;' : '';
+  try { put('data.js', scrambleData(decodeData(data, exclude, siteRes)) + mark, 'application/javascript; charset=utf-8'); }
   catch (e) { console.error('[assets] data.js ochilmadi, asl holicha beriladi:', e.message); }
 }
 

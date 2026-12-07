@@ -1493,7 +1493,8 @@ window.deleteUserCollection=function(id){
 };
 
 
-function renderContent(){
+function renderContent(opts){
+const _quiet = !!(opts && opts.quiet);
 
 if(!window.DATA || !Array.isArray(window.DATA) || window.DATA.length === 0){
   setTimeout(()=>{ if(window.DATA?.length) renderContent(); }, 100);
@@ -1507,6 +1508,7 @@ if(_tSec){ if(query&&query.trim()) _tSec.classList.add('hidden'); else _tSec.cla
 document.querySelectorAll('.seo-cats').forEach(el=>{ el.style.display = _isHomeView() ? '' : 'none'; });
 const myToken = ++_renderToken;
 const container = $('appsContainer');
+if(!_quiet){
 container.innerHTML = '';
 $('noResults').classList.add('hidden');
 $('noResults').classList.remove('flex');
@@ -1520,10 +1522,13 @@ skelGrid.className = 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-col
 skelGrid.innerHTML = Array(SKEL_COUNT).fill(skeletonCard()).join('');
 skelFrag.appendChild(skelGrid);
 container.appendChild(skelFrag);
+}
 
 
 setTimeout(()=>{
   if(myToken !== _renderToken) return; 
+  // Jim yangilash: eski kartalar shu yergacha turadi va shu kadrning o'zida yangisiga almashadi (miltillamaydi)
+  if(_quiet){ container.innerHTML = ''; $('noResults').classList.add('hidden'); $('noResults').classList.remove('flex'); }
 
 
   let sections = []; 
@@ -3538,13 +3543,17 @@ function init() {
   const _rerender = () => {
     const main = $('mainContent'), top = main ? main.scrollTop : 0;
     renderNav();
-    renderContent();
+    renderContent({ quiet: true });   // fonda yangilash: skelet ko'rsatilmaydi, eski kartalar yangisi tayyor bo'lguncha turadi
     if (main) main.scrollTop = top;
     if (typeof updateSidebarStats === 'function') updateSidebarStats();
   };
 
-  Promise.allSettled([_syncUserData(), _syncSiteResources()])
-    .then(() => applyDeletedResources())
+  // Server data.js ga admin o'zgarishlarini o'zi qo'shgan bo'lsa (DATA_MERGED) — katalog brauzerda qayta
+  // o'zgartirilmaydi: aks holda sahifa ochilgach resurslar soni o'zgarib, ro'yxat ikkinchi marta chizilardi.
+  // Server ularni ololmagan bo'lsa (belgi yo'q) — avvalgidek brauzerning o'zi qo'llaydi.
+  const _catSync = window.DATA_MERGED ? [] : [_syncSiteResources()];
+  Promise.allSettled([_syncUserData(), ..._catSync])
+    .then(() => window.DATA_MERGED ? null : applyDeletedResources())
     .catch(() => {})
     .then(() => _guidesLoaded)
     .finally(() => {
