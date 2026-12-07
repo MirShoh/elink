@@ -1928,6 +1928,54 @@
   "Resursni shu yerga sudrab tashlasangiz, asosiy ro'yxatga o'tadi": [
    "Перетащите ресурс сюда, чтобы вернуть его в основной список",
    "Drop a resource here to move it back to the main list"
+  ],
+  "Bir nechta havola": [
+   "Несколько ссылок",
+   "Multiple links"
+  ],
+  "· birdan ochiladi": [
+   "· открываются разом",
+   "· open all at once"
+  ],
+  "Yana havola qo'shish": [
+   "Добавить ещё ссылку",
+   "Add another link"
+  ],
+  "Avval birinchi havolani kiriting": [
+   "Сначала введите первую ссылку",
+   "Enter the first link first"
+  ],
+  "Ko'pi bilan 10 ta havola": [
+   "Не более 10 ссылок",
+   "Up to 10 links"
+  ],
+  "Qo'shimcha havolalardan biri noto'g'ri formatda!": [
+   "Одна из дополнительных ссылок в неверном формате!",
+   "One of the extra links has an invalid format!"
+  ],
+  "Qo'shimcha havola": [
+   "Дополнительная ссылка",
+   "Extra link"
+  ],
+  "Havolani olib tashlash": [
+   "Удалить ссылку",
+   "Remove link"
+  ],
+  "Brauzer bir bosishda faqat bitta oyna ochishga ruxsat berdi.": [
+   "Браузер разрешил открыть только одно окно за одно нажатие.",
+   "Your browser allowed only one window per click."
+  ],
+  "Hammasi birdan ochilishi uchun manzil satridagi bloklangan oyna belgisini bosing va elink.uz uchun doim ruxsat bering. Bu bir marta qilinadi.": [
+   "Чтобы всё открывалось разом, нажмите значок заблокированного окна в адресной строке и всегда разрешайте для elink.uz. Это нужно сделать один раз.",
+   "To open them all at once, click the blocked pop-up icon in the address bar and always allow elink.uz. You only need to do this once."
+  ],
+  "Hammasi birdan ochilishi uchun brauzer sozlamalarida elink.uz uchun qalqib chiquvchi oynalarga (pop-up) ruxsat bering.": [
+   "Чтобы всё открывалось разом, разрешите всплывающие окна (pop-up) для elink.uz в настройках браузера.",
+   "To open them all at once, allow pop-ups for elink.uz in your browser settings."
+  ],
+  "Qayta ochish": [
+   "Открыть снова",
+   "Open again"
   ]
  },
  "cats": {
@@ -2228,6 +2276,16 @@
    "(.+)ni o’chirish",
    "Удалить «$1»",
    "Delete “$1”"
+  ],
+  [
+   "(\\d+) ta havola · (.+)",
+   "Ссылок: $1 · $2",
+   "$1 links · $2"
+  ],
+  [
+   "(\\d+) ta havola ochilmadi",
+   "Не открыто ссылок: $1",
+   "$1 links were not opened"
   ]
  ]
 }

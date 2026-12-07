@@ -2868,9 +2868,10 @@ function _openUrls(urls){
 function _multiBlocked(it, blocked){
   const old = document.getElementById('multiOpenModal'); if(old) old.remove();
   const isMob = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+  // Har bir gap bitta matn bo'lagi — /ru/ va /en/ da lug'at (i18n/spa.json) butunligicha tarjima qiladi
   const how = isMob
-    ? "Brauzer sozlamalarida elink.uz uchun <b>qalqib chiquvchi oynalar (pop-up)</b>ga ruxsat bering."
-    : "Manzil satrining o'ng tomonidagi <b>bloklangan oyna</b> belgisini bosing va <b>elink.uz uchun doim ruxsat berish</b>ni tanlang. Bu bir marta qilinadi.";
+    ? "Hammasi birdan ochilishi uchun brauzer sozlamalarida elink.uz uchun qalqib chiquvchi oynalarga (pop-up) ruxsat bering."
+    : "Hammasi birdan ochilishi uchun manzil satridagi bloklangan oyna belgisini bosing va elink.uz uchun doim ruxsat bering. Bu bir marta qilinadi.";
   const m = document.createElement('div');
   m.id = 'multiOpenModal';
   m.className = 'fixed inset-0 z-[600] flex items-center justify-center px-4';
@@ -2881,7 +2882,8 @@ function _multiBlocked(it, blocked){
         <div class="w-11 h-11 rounded-2xl bg-amber-100 dark:bg-amber-500/15 flex items-center justify-center shrink-0" aria-hidden="true"><i class="fa-solid fa-window-restore text-amber-500 text-lg"></i></div>
         <div class="min-w-0">
           <h3 class="text-sm font-black text-slate-900 dark:text-white">${blocked.length} ta havola ochilmadi</h3>
-          <p class="text-[12px] text-slate-500 dark:text-slate-400 leading-relaxed mt-1">Brauzer bir bosishda faqat bitta oyna ochishga ruxsat berdi. Hammasi birdan ochilishi uchun: ${how}</p>
+          <p class="text-[12px] text-slate-500 dark:text-slate-400 leading-relaxed mt-1">Brauzer bir bosishda faqat bitta oyna ochishga ruxsat berdi.</p>
+          <p class="text-[12px] text-slate-500 dark:text-slate-400 leading-relaxed mt-1">${how}</p>
         </div>
       </div>
       <div class="space-y-2 my-4" data-list></div>
