@@ -32,7 +32,7 @@ Every citizen who owns a house, apartment, country house, garage or land plot. T
 2. Open the "Property and land tax" section — the list shows all properties in your name and the tax calculated for each.
 3. Check the property details (address, area). If there is an error, submit a request through your account.
 4. In the "Debt" section, see whether there is a balance from previous years or a late fee.
-5. Press the pay button and pay by card. Alternative route — the "Property and land taxes" service on my.gov.uz: [[My.gov.uz|https://my.gov.uz/]]
+5. Press the pay button and pay by card. Alternative route — the "Property and land taxes" service on my.gov.uz: [[My.gov.uz|https://my.gov.uz/en/service/64]]
 6. A day or two after paying, check in your account that the debt has dropped to zero.
 
 ## Common mistakes

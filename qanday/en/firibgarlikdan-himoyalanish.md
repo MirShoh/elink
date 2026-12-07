@@ -31,7 +31,7 @@ Anyone with a bank card, a mobile banking app or a phone number. Make sure to ex
 
 1. Never share an SMS code, PIN, CVV, login or password. Not even with someone who says they are from a bank, the Central Bank or law enforcement.
 2. Install apps only from Google Play and the App Store. Don't open APK files sent in messengers — they steal SMS codes from your phone.
-3. Ban loans in your name: on my.gov.uz open the "Setting or lifting a ban on credit agreements" service and switch the ban on. [[My.gov.uz|https://my.gov.uz/]]
+3. Ban loans in your name: on my.gov.uz open the "Setting or lifting a ban on credit agreements" service and switch the ban on. [[My.gov.uz|https://my.gov.uz/en/service/1242]]
 4. In the "My Numbers" service on my.gov.uz, check how many SIM cards are registered in your name. If you see a number that isn't yours, contact the operator.
 5. If your card was used without you or you see a suspicious transfer, block the card right away in the bank app or through the hotline.
 6. Press the "Report fraud" button in your bank app and file a report with the police (102).

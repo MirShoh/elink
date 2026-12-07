@@ -32,7 +32,7 @@ Anyone buying or selling a used car to another citizen. When you buy a new car f
 
 ## Step by step
 
-1. Before buying, check that the car has no fines, liens or bans: [[My.gov.uz|https://my.gov.uz/]]
+1. Before buying, check that the car has no fines, liens or bans: [[My.gov.uz|https://my.gov.uz/en/service/654]]
 2. If the car was made no more than 10 years ago, first open an escrow account at a bank: the buyer (or a representative) applies in writing or electronically and deposits the agreed amount into the escrow account. A bank card, a demand account or an e-wallet may be used for this.
 3. Go to a notary together with the seller. The notary electronically checks with the bank that the money is in the escrow account, draws up the sales contract and enters it into the database.
 4. Once the contract is certified, the bank transfers the money to the seller: the same day if the notary's confirmation arrives during business hours, otherwise the next business day.

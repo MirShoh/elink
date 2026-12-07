@@ -28,7 +28,7 @@ Ishdan bo'shagan va yangi ish qidirayotgan, rasmiy ishi, YaTT yoki o'zini o'zi b
 
 ## Qadamma-qadam
 
-1. My.gov.uz da ish qidiruvchi sifatida ro'yxatdan o'tish xizmatini oching yoki yashash joyingizdagi bandlikka ko'maklashish markaziga boring: [[My.gov.uz|https://my.gov.uz/]]
+1. My.gov.uz da ish qidiruvchi sifatida ro'yxatdan o'tish xizmatini oching yoki yashash joyingizdagi bandlikka ko'maklashish markaziga boring: [[My.gov.uz|https://my.gov.uz/uz/service/903]]
 2. Ma'lumotlaringiz, ma'lumotingiz va kasbingizni kiriting.
 3. Bandlik organi sizni ishsiz deb e'tirof etish masalasini ko'rib chiqadi va mos vakansiyalarni taklif qiladi.
 4. Ishsiz deb e'tirof etilsangiz, nafaqa uchun bank kartangizni ko'rsating.

@@ -27,7 +27,7 @@ Anyone planning to take a loan or installment plan, to see in advance how a bank
 
 ## Step by step
 
-1. Log in to my.gov.uz through OneID: [[My.gov.uz|https://my.gov.uz/]]
+1. Log in to my.gov.uz through OneID: [[My.gov.uz|https://my.gov.uz/en/service/411]]
 2. In the "Finance and banking" section, or via search, open the "Obtain credit history" service.
 3. Check the details and submit the request — the report arrives in your personal account.
 4. Review the report: the list of all active and closed loans, delays and inquiries. If you see a loan you do not recognize, contact that bank and law enforcement right away.

@@ -33,7 +33,7 @@ Spouses who want to end their marriage officially. First work out which route ap
 ## Step by step
 
 1. Choose the route using the conditions above: registry or court.
-2. Registry route: open the divorce service on my.gov.uz or go to the registry office together: [[My.gov.uz|https://my.gov.uz/]]
+2. Registry route: open the divorce service on my.gov.uz or go to the registry office together: [[Divorce application|https://my.gov.uz/en/service/1509]]
 3. If you want your pre-marriage surname back, say so in the application.
 4. Both spouses confirm their identity with Face-ID or MyID. In an online application this confirmation counts as consent to the divorce.
 5. Within 3 days the registry notifies the family values commission where you live, which tries to reconcile you.

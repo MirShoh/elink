@@ -27,7 +27,7 @@ Kredit yoki nasiya olmoqchi bo'lganlarga — bank sizni qanday ko'rishini oldind
 
 ## Qadamma-qadam
 
-1. My.gov.uz ga OneID orqali kiring: [[My.gov.uz|https://my.gov.uz/]]
+1. My.gov.uz ga OneID orqali kiring: [[My.gov.uz|https://my.gov.uz/uz/service/411]]
 2. "Moliya va bank" bo'limida yoki qidiruvda "Kredit tarixini olish" xizmatini oching.
 3. Ma'lumotlarni tekshirib, so'rovni yuboring — hisobot shaxsiy kabinetga keladi.
 4. Hisobotni ko'rib chiqing: barcha amaldagi va yopilgan kreditlar, kechikishlar va so'rovlar ro'yxati. Tanimagan kreditingiz bo'lsa — darhol o'sha bankka va huquq-tartibot organlariga murojaat qiling.

@@ -28,7 +28,7 @@ Citizens who have left their job and are looking for a new one, and who have no 
 
 ## Step by step
 
-1. Open the job seeker registration service on my.gov.uz or go to the employment assistance center where you live: [[My.gov.uz|https://my.gov.uz/]]
+1. Open the job seeker registration service on my.gov.uz or go to the employment assistance center where you live: [[My.gov.uz|https://my.gov.uz/en/service/903]]
 2. Enter your personal details, education and profession.
 3. The employment authority will consider recognizing you as unemployed and will offer suitable vacancies.
 4. If you are recognized as unemployed, provide your bank card for the benefit.

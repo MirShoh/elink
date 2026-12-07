@@ -32,7 +32,7 @@ Ishlatilgan avtomobilni boshqa fuqarodan sotib olgan yoki sotayotganlarga. Diler
 
 ## Qadamma-qadam
 
-1. Sotib olishdan oldin avtomobilda jarima, garov yoki taqiq yo'qligini tekshiring: [[My.gov.uz|https://my.gov.uz/]]
+1. Sotib olishdan oldin avtomobilda jarima, garov yoki taqiq yo'qligini tekshiring: [[My.gov.uz|https://my.gov.uz/uz/service/654]]
 2. Avtomobil ishlab chiqarilganiga 10 yildan oshmagan bo'lsa, avval bankda eskrou hisobvarag'i oching: xaridor (yoki vakili) bankka yozma yoki elektron ariza beradi va kelishilgan summani eskrou hisobiga kiritadi. Bunga bank kartasi, talab qilib olinguncha hisobvaraq yoki elektron hamyon ham ishlatilishi mumkin.
 3. Sotuvchi bilan birga notariusga boring. Notarius eskrou hisobida pul borligini bank tizimidan elektron tekshiradi, oldi-sotdi shartnomasini tuzadi va bazaga kiritadi.
 4. Shartnoma tasdiqlangach, bank pulni sotuvchi hisobiga o'tkazadi: notarius tasdig'i ish vaqtida kelsa shu kuni, aks holda keyingi ish kuni.

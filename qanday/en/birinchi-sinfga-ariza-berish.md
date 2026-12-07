@@ -29,7 +29,7 @@ Parents whose child turns 7 this year (for the 2026–2027 school year — born 
 
 1. Watch for the start of admission — the Ministry of Preschool and School Education announces the date every year.
 2. Go to My.maktab.uz, enter your address and find out which school your catchment area belongs to: [[My.maktab.uz|https://my.maktab.uz/]]
-3. Sign in with OneID and open the "Placing a child in first grade" application. The same service is also available on my.gov.uz: [[My.gov.uz|https://my.gov.uz/]]
+3. Sign in with OneID and open the "Placing a child in first grade" application. The same service is also available on my.gov.uz: [[My.gov.uz|https://my.gov.uz/en/service/797]]
 4. Select your child, and choose the school and language of instruction.
 5. Submit the application — it will show as "Under review" in your personal account.
 6. Wait for the result: you will receive a notification when accepted. Then go to the school on the day it specifies with your original documents.

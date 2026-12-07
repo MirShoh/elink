@@ -26,7 +26,7 @@ People collecting documents for a job application (especially in education, heal
 
 ## Step by step
 
-1. Log in to my.gov.uz with OneID: [[My.gov.uz|https://my.gov.uz/]]
+1. Log in to my.gov.uz with OneID: [[My.gov.uz|https://my.gov.uz/en/service/135]]
 2. Type "criminal record" in the search and open the "Issuing a certificate of no criminal record" service.
 3. Check your personal details, and select the purpose of the certificate (workplace, visa, etc.) and its language.
 4. Pay the state fee by card and submit the application.

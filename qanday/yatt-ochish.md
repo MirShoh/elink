@@ -29,7 +29,7 @@ O'zini o'zi band qilganlar ro'yxatiga kirmaydigan faoliyat bilan shug'ullanadiga
 
 ## Qadamma-qadam
 
-1. Kompyuterda E-IMZO modulini ishga tushiring va my.gov.uz ga ERI orqali kiring: [[My.gov.uz|https://my.gov.uz/]]
+1. Kompyuterda E-IMZO modulini ishga tushiring va my.gov.uz ga ERI orqali kiring: [[My.gov.uz|https://my.gov.uz/uz/service/1493]]
 2. Qidiruvga "yakka tartibdagi" deb yozing va YaTT ni davlat ro'yxatidan o'tkazish xizmatini oching.
 3. JShShIR va telefon raqamini kiriting, shaxsiy ma'lumotlarni tekshiring.
 4. Faoliyat turini ro'yxatdan tanlang va faoliyat manzilini ko'rsating.

@@ -31,7 +31,7 @@ Citizens whose passport or ID card has been lost, stolen or damaged. An old-styl
 ## Step by step
 
 1. Report the loss immediately to the passport desk (migration and citizenship department) or a Public Service Center. If it was stolen, also file a report with the internal affairs bodies.
-2. On my.gov.uz open the service "Application for obtaining or replacing an ID card": [[My.gov.uz|https://my.gov.uz/]]
+2. On my.gov.uz open the service "Application for obtaining or replacing an ID card": [[My.gov.uz|https://my.gov.uz/en/service/378]]
 3. As the reason, choose replacement of a lost or damaged passport.
 4. Choose your region, district, passport desk and visit date, and enter the document type and phone number.
 5. Submit the application and pay the fee.

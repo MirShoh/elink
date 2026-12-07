@@ -31,7 +31,7 @@ Yaqin kishisi vafot etgan qarindoshlarga. O'limni FHDYo da qayd etmasdan dafn qi
 1. Shifoxona yoki oilaviy poliklinikadan o'lim haqidagi tibbiy guvohnomani oling.
 2. Tibbiy guvohnoma berilganidan keyin 3 kun ichida marhumning yashash joyi yoki vafot etgan joydagi FHDYo bo'limiga hujjatlar bilan boring.
 3. FHDYo o'limni qayd etadi va o'lim haqida guvohnoma beradi. Bu xizmat bepul.
-4. Qayd etilgach, marhumning eri yoki xotini, ota-onasi va farzandlarining my.gov.uz shaxsiy kabinetiga QR-kodli ma'lumotnoma bepul yuboriladi. U gerbli guvohnoma bilan teng kuchga ega: [[My.gov.uz|https://my.gov.uz/]]
+4. Qayd etilgach, marhumning eri yoki xotini, ota-onasi va farzandlarining my.gov.uz shaxsiy kabinetiga QR-kodli ma'lumotnoma bepul yuboriladi. U gerbli guvohnoma bilan teng kuchga ega: [[Vafot etganlik ma'lumotnomasi|https://my.gov.uz/uz/service/1391]]
 5. Guvohnoma yoki ma'lumotnoma asosida qabristonda dafn etishga ruxsat rasmiylashtiriladi.
 6. Keyingi ishlar uchun (meros, pensiya, bank hisoblari) guvohnomani saqlab qo'ying.
 

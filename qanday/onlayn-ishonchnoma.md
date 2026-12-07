@@ -31,7 +31,7 @@ Mashinasini boshqa odamga haydashga bermoqchi bo'lganlarga, mol-mulkini sotish y
 ## Qadamma-qadam
 
 1. Avval qanday ishonchnoma kerakligini aniqlang. Faqat haydash uchun — elektron ishonchnoma. Sotish, sovg'a qilish, garovga qo'yish yoki chet elga olib chiqish uchun — notarial ishonchnoma.
-2. Elektron ishonchnoma uchun my.gov.uz da "Avtomototransport vositasini boshqarish huquqini beruvchi ishonchnoma" xizmatini oching: [[My.gov.uz|https://my.gov.uz/]]
+2. Elektron ishonchnoma uchun my.gov.uz da "Avtomototransport vositasini boshqarish huquqini beruvchi ishonchnoma" xizmatini oching: [[My.gov.uz|https://my.gov.uz/uz/service/640]]
 3. Mashinani tanlang va haydovchini qo'shing: qarindoshlar ro'yxatidan yoki ma'lumotlarini kiritib. Tizim haydovchilik guvohnomasini tekshiradi.
 4. Muddatni tanlang (1 oy, 6 oy yoki 3 yil), OSGO polisini tekshiring va davlat bojini to'lang. QR-kodli ishonchnoma shaxsiy kabinetda paydo bo'ladi, YPX inspektori uni onlayn ko'radi.
 5. Notarial ishonchnoma uchun e-notarius.uz ga kiring, kerakli ishonchnoma turini tanlang va videokonferensiya yoki notariusga borishni belgilang: [[E-notarius.uz|https://e-notarius.uz/]]

@@ -32,7 +32,7 @@ Anyone getting a license for the first time, or adding a new category (for examp
 
 ## Step by step
 
-1. Get the medical certificate. On my.gov.uz apply for the "Medical certificates (form 083/h)" service, then take the medical exam at a state clinic or a private clinic authorized to issue it. The result appears in your my.gov.uz account automatically: [[My.gov.uz|https://my.gov.uz/]]
+1. Get the medical certificate. On my.gov.uz apply for the "Medical certificates (form 083/h)" service, then take the medical exam at a state clinic or a private clinic authorized to issue it. The result appears in your my.gov.uz account automatically: [[My.gov.uz|https://my.gov.uz/en/service/1002]]
 2. Get two certificates from the narcology and psychoneurology dispensaries. Through my.gov.uz each costs 7,920 soum; at a Public Service Center it is 8,800 soum each.
 3. Choose a driving school. For A1 training is not required. For A and B you may study theory on your own, but practical lessons at a driving school are mandatory. For C and D both theory and practice are done at a driving school. The completion certificate is sent electronically, so you do not need to bring a paper copy to the exam.
 4. Book the theory exam online: [[Unified Examination Center|https://yim.uz/]]. The exam is 20 multiple-choice questions in 25 minutes. You need 18 correct answers to pass (16 for A1). The result shows on screen as soon as the test ends.

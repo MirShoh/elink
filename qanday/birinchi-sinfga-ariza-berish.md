@@ -29,7 +29,7 @@ Farzandi shu yili 7 yoshga to'ladigan (2026–2027 o'quv yili uchun — 2019-yil
 
 1. Qabul boshlanishini kuzating — sanani Maktabgacha va maktab ta'limi vazirligi har yili e'lon qiladi.
 2. My.maktab.uz ga kiring va manzilingizni kiritib, qaysi maktab mikrohududingizga kirishini bilib oling: [[My.maktab.uz|https://my.maktab.uz/]]
-3. OneID orqali kirib, "Bolani birinchi sinfga joylashtirish" arizasini oching. Xuddi shu xizmat my.gov.uz da ham bor: [[My.gov.uz|https://my.gov.uz/]]
+3. OneID orqali kirib, "Bolani birinchi sinfga joylashtirish" arizasini oching. Xuddi shu xizmat my.gov.uz da ham bor: [[My.gov.uz|https://my.gov.uz/uz/service/797]]
 4. Farzandingizni tanlang, maktabni va ta'lim tilini belgilang.
 5. Arizani yuboring — u shaxsiy kabinetda "Ko'rib chiqilmoqda" holatida turadi.
 6. Natijani kuting: qabul qilinganda bildirishnoma keladi. Keyin maktab aytgan kuni hujjatlarning asl nusxasi bilan boring.

@@ -27,7 +27,7 @@ Yangi uyga ko'chib o'tganlar, uy sotib olganlar, ijarada yashovchilar (vaqtincha
 
 ## Qadamma-qadam
 
-1. My.gov.uz ga OneID orqali kiring: [[My.gov.uz|https://my.gov.uz/]]
+1. My.gov.uz ga OneID orqali kiring: [[My.gov.uz|https://my.gov.uz/uz/service/363]]
 2. Qidiruvga "propiska" yoki "ro'yxatga olish" deb yozing va kerakli xizmatni tanlang: doimiy yoki vaqtinchalik.
 3. Yangi manzilni kiriting (viloyat, tuman, ko'cha, uy, xonadon) va kadastr ma'lumotlarini tekshiring.
 4. Uy sizniki bo'lmasa, uy egasini ko'rsating — unga tasdiqlash so'rovi boradi.

@@ -29,7 +29,7 @@ Citizens of Uzbekistan who want to get married. Marrying a foreign citizen requi
 ## Step by step
 
 1. Both of you go through the pre-marriage medical check-up — the result is entered into the system.
-2. One of the future spouses logs in to my.gov.uz and clicks "Apply" in the "Nikohni qayd etish" service: [[My.gov.uz|https://my.gov.uz/]]
+2. One of the future spouses logs in to my.gov.uz and clicks "Apply" in the "Nikohni qayd etish" service: [[My.gov.uz|https://my.gov.uz/en/service/133]]
 3. Fill in the details: FHDYO office, surname after marriage, preferred date.
 4. The other party logs in to their own account and chooses "Confirm application" in the same service.
 5. Pay the state fee and the certificate fee by card.

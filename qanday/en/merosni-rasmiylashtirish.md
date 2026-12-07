@@ -31,7 +31,7 @@ People whose relative has died and who want to inherit their house, apartment, c
 
 ## Step by step
 
-1. Find out where the inheritance opens: the deceased's last permanent residence. Find a notary in that area on e-notarius.uz and book a slot: [[E-notarius.uz|https://e-notarius.uz/]]
+1. Find out where the inheritance opens: the deceased's last permanent residence. Find a notary in that area on e-notarius.uz and book a slot: [[E-notarius.uz|https://e-notarius.uz/notary]]
 2. Within 6 months of the death, file an application with the notary to accept the inheritance. Other heirs also apply or renounce.
 3. The notary checks the death, kinship, other heirs and the estate. Civil registry, residence and property register data are pulled electronically.
 4. Six months after the inheritance opens, return to the notary and receive the certificate of inheritance. If it is certain there are no other heirs, the notary may issue it earlier.

@@ -31,7 +31,7 @@ Relatives of someone who has died. Burial is not allowed until the death is regi
 1. Get the medical death certificate from the hospital or family clinic.
 2. Within 3 days of it being issued, take the documents to the civil registry where the deceased lived or where the death occurred.
 3. The registry records the death and issues a death certificate. This service is free.
-4. After registration, a free QR-code certificate is sent to the my.gov.uz accounts of the deceased's spouse, parents and children. It has the same force as the official certificate: [[My.gov.uz|https://my.gov.uz/]]
+4. After registration, a free QR-code certificate is sent to the my.gov.uz accounts of the deceased's spouse, parents and children. It has the same force as the official certificate: [[Death certificate|https://my.gov.uz/en/service/1391]]
 5. The burial permit at the cemetery is issued on the basis of the certificate.
 6. Keep the certificate for later matters (inheritance, pension, bank accounts).
 

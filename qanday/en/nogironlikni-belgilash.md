@@ -29,7 +29,7 @@ Citizens whose health and daily activities are limited by a long illness or inju
 
 ## Step by step
 
-1. Apply through my.gov.uz, an "Inson" social services center, a social worker, or directly with your family doctor: [[My.gov.uz|https://my.gov.uz/]]
+1. Apply through my.gov.uz, an "Inson" social services center, a social worker, or directly with your family doctor: [[My.gov.uz|https://my.gov.uz/en/service/1157]]
 2. Within 1 working day the application goes to the family clinic where you live, and from there to your family doctor.
 3. The family doctor reviews your medical records. If there are no grounds, you get an SMS with the reason. If more tests or treatment are needed first, you are referred for them.
 4. If there are grounds, the doctor sends an electronic referral to the TIEK within 1 working day. You get an SMS when it reaches the TIEK; an application made on my.gov.uz is reviewed within 2 working days.

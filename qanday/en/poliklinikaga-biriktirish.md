@@ -27,7 +27,7 @@ People who have moved to a new place, are unhappy with their polyclinic or docto
 
 ## Step by step
 
-1. Log in to my.gov.uz with OneID or open the DMED app: [[My.gov.uz|https://my.gov.uz/]]
+1. Log in to my.gov.uz with OneID or open the DMED app: [[My.gov.uz|https://my.gov.uz/en/service/1205]]
 2. Type "polyclinic" in the search and open the service for registering with a family polyclinic.
 3. Check which polyclinic and doctor you are currently registered with.
 4. If you want to change, choose a new polyclinic and family doctor and submit the application.
