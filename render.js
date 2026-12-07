@@ -3523,8 +3523,13 @@ function init() {
   // Katalog data.js dan DARHOL chiziladi. Supabase (admin o'zgarishlari, o'chirilganlar, foydalanuvchi
   // ma'lumotlari) va qo'llanmalar fonda keladi; kelgach ro'yxat o'zgargan bo'lsa — jimgina qayta chiziladi.
   // Avval loader shularni 2.5s gacha kutardi — birinchi ochilish shu sababli sekin edi.
-  const _sig = () => DATA.map(c => c.id + ':' + (c.items || []).map(i => i.n + '|' + i.u + '|' + (i.d || '') + '|' + (i.logoUrl || '')).join('~')).join('#') + '#' + favorites.length;
-  let _sigBefore = '';
+  // Katalog va foydalanuvchi ma'lumotlari alohida solishtiriladi: faqat shaxsiy ro'yxat / saqlanganlar o'zgarsa,
+  // boshqa bo'limdagi sahifa qaytadan chizilmaydi (aks holda yangilaganda sahifa 2 marta "yuklanayotgandek" ko'rinardi).
+  const _items = c => (c.items || []).map(i => i.n + '|' + i.u + '|' + (i.d || '') + '|' + (i.logoUrl || '')).join('~');
+  const _sigCat  = () => DATA.filter(c => c.id !== 'my_apps').map(c => c.id + ':' + _items(c)).join('#');
+  const _sigUser = () => { const m = DATA.find(c => c.id === 'my_apps'); return (m ? _items(m) : '') + '#' + favorites.join('|'); };
+  const _sig = () => _sigCat() + '##' + _sigUser();
+  let _sigBefore = '', _sigCatBefore = '';
 
   // Qo'llanmalar boshqa so'rovlardan oldin kelsa — kartalardagi belgilar uchun darhol yangilaymiz
   const _guidesLoaded = loadGuides();
@@ -3543,7 +3548,13 @@ function init() {
     .catch(() => {})
     .then(() => _guidesLoaded)
     .finally(() => {
-      if (_sig() !== _sigBefore || (GUIDES.length && !_guidesShown)) _rerender();
+      if (_sig() === _sigBefore && !(GUIDES.length && !_guidesShown)) return;
+      const userView = ['my_apps', 'favorites', 'collections'].includes(activeCat);
+      if (_sigCat() === _sigCatBefore && !(GUIDES.length && !_guidesShown) && !userView) {
+        renderNav();   // faqat menyudagi sonlar yangilanadi — ko'rinib turgan bo'lim joyida qoladi
+        return;
+      }
+      _rerender();
     });
 
   {
@@ -3560,7 +3571,7 @@ function init() {
     } catch (e) {}
     renderNav();
     renderContent();
-    _sigBefore = _sig();
+    _sigBefore = _sig(); _sigCatBefore = _sigCat();
     _guidesShown = GUIDES.length > 0;
     if (typeof window._hideLoader === 'function') window._hideLoader();
     idle(() => {
