@@ -161,7 +161,7 @@ function safeEqual(a, b) {
 // Qolgan hammasi (o'chirish, o'zgartirish, boshqalarning ma'lumotini o'qish) faqat admin token bilan.
 const PUBLIC_RPC = new Set([
   'upsert_user_data', 'get_top_clicks', 'increment_click', 'increment_list_views',
-  'upsert_visit', 'get_online_count', 'get_site_stats', 'increment_list_item_click',
+  'upsert_visit', 'get_online_count', 'get_site_stats', 'increment_list_item_click', 'increment_list_saves',
 ]);
 const VISIT_BOT_RE = /bot|crawl|spider|slurp|headless|lighthouse|pagespeed|prerender|phantom|selenium|puppeteer|playwright|facebookexternalhit|^$/i;
 const PUBLIC_READ_RPC = new Set(['get_top_clicks', 'get_online_count', 'get_site_stats']);
@@ -270,7 +270,7 @@ async function handleSupabase(req, res) {
     ({ path: supaPath, body } = allowed);
     prefer = allowed.prefer;
     // Botlar tashrif sifatida sanalmaydi (brauzer tomoni ham tekshiradi — bu ikkinchi himoya)
-    if ((supaPath === '/rest/v1/rpc/upsert_visit' || supaPath === '/rest/v1/rpc/increment_list_item_click') && VISIT_BOT_RE.test(String(req.headers['user-agent'] || ''))) {
+    if (['/rest/v1/rpc/upsert_visit', '/rest/v1/rpc/increment_list_item_click', '/rest/v1/rpc/increment_list_saves'].includes(supaPath) && VISIT_BOT_RE.test(String(req.headers['user-agent'] || ''))) {
       res.writeHead(204, corsHeaders(req)); res.end(); return;
     }
   }

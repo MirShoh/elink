@@ -1972,7 +1972,7 @@ function _slIndex(code){
 function _slOpen(name){
   try{
     const it = customApps.find(a => a.n === name); if(!it) return;
-    const count = (c, i) => { if(typeof _slCount === 'function') _slCount(c, i); };
+    const count = (c, i) => { if(typeof _slCount === 'function') _slCount(c, i, 'saved'); };
     if(/^[a-z0-9_-]{4,32}$/i.test(it.sl || '') && Number.isInteger(it.si)) return count(it.sl, it.si);
     const f = Array.isArray(myFolders) ? myFolders.find(x => x.id === it.f) : null;
     const m = /^share-([a-z0-9_-]{4,32})$/i.exec((f && f.src) || ''); if(!m) return;

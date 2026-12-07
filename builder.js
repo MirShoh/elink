@@ -892,7 +892,7 @@ function _isMyShare(code){
 }
 // Resurs ulashilgan ro'yxatdan (yoki undan saqlangan shaxsiy ro'yxatdan) ochildi: bir sessiyada bir marta,
 // botlar va ro'yxat egasining o'zi sanalmaydi
-function _slCount(code, idx){
+function _slCount(code, idx, src){
   try{
     if(!/^[a-z0-9_-]{4,32}$/i.test(code || '') || !(idx >= 0 && idx < 500)) return;
     if(navigator.webdriver || /bot|crawl|spider|headless|lighthouse/i.test(navigator.userAgent)) return;
@@ -901,10 +901,22 @@ function _slCount(code, idx){
     if(sessionStorage.getItem(key)) return;
     sessionStorage.setItem(key, '1');
     fetch(SUPA_PROXY, { method:'POST', headers:{'Content-Type':'application/json'}, keepalive:true,
-      body: JSON.stringify({ path:'/rest/v1/rpc/increment_list_item_click', method:'POST', body:{ p_id: code, p_idx: idx | 0 } }) }).catch(()=>{});
+      body: JSON.stringify({ path:'/rest/v1/rpc/increment_list_item_click', method:'POST', body:{ p_id: code, p_idx: idx | 0, p_src: src === 'saved' ? 'saved' : 'link' } }) }).catch(()=>{});
   }catch(e){}
 }
 window._slCount = _slCount;
+// Ro'yxat papka qilib saqlandi: bir brauzerdan bir marta, egasining o'zi sanalmaydi
+function _slSaved(code){
+  try{
+    if(!/^[a-z0-9_-]{4,32}$/i.test(code || '') || _isMyShare(code)) return;
+    if(navigator.webdriver || /bot|crawl|spider|headless|lighthouse/i.test(navigator.userAgent)) return;
+    const key = 'sls:' + code;
+    if(localStorage.getItem(key)) return;
+    localStorage.setItem(key, '1');
+    fetch(SUPA_PROXY, { method:'POST', headers:{'Content-Type':'application/json'}, keepalive:true,
+      body: JSON.stringify({ path:'/rest/v1/rpc/increment_list_saves', method:'POST', body:{ p_id: code } }) }).catch(()=>{});
+  }catch(e){}
+}
 
 function showListPage(data, shortCode, viewCount){
   const existing = document.getElementById('importListModal');
@@ -1140,6 +1152,7 @@ window.doImport = function(){
     return;
   }
   _saveCustomApps();
+  if(slCode) _slSaved(slCode);
 
   window.closeImportModal();
   setTimeout(()=>{
