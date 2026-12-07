@@ -8,6 +8,24 @@ function safeParse(key, fallback) {
 }
 
 
+// Sahifa kodini ko'rishni qiyinlashtirish: F12, Ctrl+U, Ctrl+Shift+I/J/C (Mac: Cmd+Option+...)
+// va bo'sh joydagi o'ng tugma menyusi. Havola, rasm, matn maydoni va belgilangan matnda menyu ishlayveradi.
+// Bu faqat to'siq — brauzer menyusidan yoki "view-source:" orqali baribir ko'rish mumkin.
+(function(){
+  var K = { KeyI:1, KeyJ:1, KeyC:1, KeyU:1 };
+  document.addEventListener('keydown', function(e){
+    var mod = e.ctrlKey || e.metaKey;
+    if (e.key === 'F12' || (mod && !e.shiftKey && !e.altKey && e.code === 'KeyU') ||
+        (mod && (e.shiftKey || e.altKey) && K[e.code])) { e.preventDefault(); e.stopPropagation(); }
+  }, true);
+  document.addEventListener('contextmenu', function(e){
+    var t = e.target;
+    if (t && t.closest && t.closest('a[href],input,textarea,select,[contenteditable="true"],img')) return;
+    if (String(window.getSelection ? window.getSelection() : '')) return;
+    e.preventDefault();
+  });
+})();
+
 (function(){
   // Server data.js ni tayyor ro'yxat (window.DATA=[...]) qilib beradi — ochish shart emas
   if(Array.isArray(window.DATA) && window.DATA.length) return;

@@ -33,6 +33,32 @@ function decodeData(src, exclude, siteRes) {
   return 'window.DATA=' + JSON.stringify(data).replace(/</g, '\\u003c') + ';';
 }
 
+// Brauzerga boradigan katalogni aralashtirish: har bir ko'rinadigan ASCII belgi boshqasiga almashtiriladi
+// (almashtirish jadvali katalog mazmunidan kelib chiqadi — katalog o'zgarsa jadval ham o'zgaradi).
+// Oddiy harf almashtirish bo'lgani uchun brotli/gzip avvalgidek yaxshi siqadi (XOR shifri siqilmasdi).
+// Bu haqiqiy shifr emas — faqat "data.js ni ochib ro'yxatni ko'chirib olish"ni qiyinlashtiradi.
+function _perm(seed) {
+  const p = []; let s = seed >>> 0 || 1;
+  for (let i = 0; i < 95; i++) p[i] = i;
+  const n = () => { s ^= s << 13; s >>>= 0; s ^= s >>> 17; s ^= s << 5; s >>>= 0; return s; };
+  for (let i = 94; i > 0; i--) { const j = n() % (i + 1); const t = p[i]; p[i] = p[j]; p[j] = t; }
+  return p;
+}
+function scrambleData(plain) {
+  const m = /^window\.DATA=([\s\S]*);$/.exec(plain);
+  if (!m) throw new Error('window.DATA kutilgan edi');
+  const json = m[1];
+  const seed = crypto.createHash('sha1').update(json).digest().readUInt32LE(0);
+  const p = _perm(seed);
+  const enc = json.replace(/[ -~]/g, c => String.fromCharCode(32 + p[c.charCodeAt(0) - 32]));
+  // Brauzerdagi ochuvchi: xuddi shu jadvalni quradi va teskarisini qo'llaydi
+  const dec = 'function(e,s){var p=[],q=[],i,j,t;for(i=0;i<95;i++)p[i]=i;function n(){s^=s<<13;s>>>=0;s^=s>>>17;s^=s<<5;s>>>=0;return s}'
+    + 'for(i=94;i>0;i--){j=n()%(i+1);t=p[i];p[i]=p[j];p[j]=t}for(i=0;i<95;i++)q[p[i]]=32+i;'
+    + 'var l=e.length,a=new Uint16Array(l),o=[];for(i=0;i<l;i++){t=e.charCodeAt(i);a[i]=t>31&&t<127?q[t-32]:t}'
+    + 'for(i=0;i<l;i+=8192)o.push(String.fromCharCode.apply(null,a.subarray(i,i+8192)));return JSON.parse(o.join(""))}';
+  return 'window.DATA=(' + dec + ')(' + JSON.stringify(enc).replace(/</g, '\\u003c') + ',' + (seed >>> 0 || 1) + ');';
+}
+
 function put(name, text, type) {
   const body = Buffer.from(text);
   assets.set('/' + name, {
@@ -49,7 +75,7 @@ function put(name, text, type) {
 function buildData(staticDir, { exclude, siteRes } = {}) {
   let data = null;
   try { data = fs.readFileSync(path.join(staticDir, 'data.js'), 'utf8'); } catch { return; }
-  try { put('data.js', decodeData(data, exclude, siteRes), 'application/javascript; charset=utf-8'); }
+  try { put('data.js', scrambleData(decodeData(data, exclude, siteRes)), 'application/javascript; charset=utf-8'); }
   catch (e) { console.error('[assets] data.js ochilmadi, asl holicha beriladi:', e.message); }
 }
 
@@ -57,7 +83,8 @@ async function build(staticDir, { exclude, siteRes } = {}) {
   // JS ni kichraytirish (terser) ko'p xotira oladi — Lixev Free tarifida jarayon "Killed" bo'ldi.
   // Shuning uchun faqat ASSETS_MINIFY=1 muhit o'zgaruvchisi bo'lsa yoqiladi; brotli baribir yaxshi siqadi.
   let terser = null;
-  if (process.env.ASSETS_MINIFY === '1') {
+  // Endi o'z serverimizda xotira yetarli — sukut bo'yicha yoqilgan (o'chirish: ASSETS_MINIFY=0)
+  if (process.env.ASSETS_MINIFY !== '0') {
     try { terser = require('terser'); } catch { console.warn('[assets] terser yo\'q — JS kichraytirilmaydi'); }
   }
   const read = f => { try { return fs.readFileSync(path.join(staticDir, f), 'utf8'); } catch { return null; } };
@@ -121,4 +148,4 @@ function serve(req, res, pathname, query) {
   return true;
 }
 
-module.exports = { build, buildData, rewriteHtml, prefetchTags, serve, assets, decodeData };
+module.exports = { build, buildData, rewriteHtml, prefetchTags, serve, assets, decodeData, scrambleData };
