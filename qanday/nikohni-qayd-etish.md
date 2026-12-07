@@ -29,7 +29,7 @@ Nikohdan o'tmoqchi bo'lgan O'zbekiston fuqarolariga. Chet el fuqarosi bilan niko
 ## Qadamma-qadam
 
 1. Ikkalangiz ham nikohdan oldingi tibbiy ko'rikdan o'ting — natija tizimga kiritiladi.
-2. Bo'lajak turmush o'rtoqlardan biri my.gov.uz ga kirib, "Nikohni qayd etish" xizmatida "Ariza berish" ni bosadi: [[My.gov.uz|https://my.gov.uz/]]
+2. Bo'lajak turmush o'rtoqlardan biri my.gov.uz ga kirib, "Nikohni qayd etish" xizmatida "Ariza berish" ni bosadi: [[My.gov.uz|https://my.gov.uz/uz/service/133]]
 3. Ma'lumotlarni to'ldiring: FHDYO bo'limi, nikohdan keyingi familiya, istalgan sana.
 4. Ikkinchi tomon o'z kabinetiga kirib, xuddi shu xizmatda "Arizani tasdiqlash" ni tanlaydi.
 5. Davlat boji va guvohnoma to'lovini karta orqali to'lang.

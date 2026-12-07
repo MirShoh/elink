@@ -27,7 +27,7 @@ Parents who want to place their child in a state kindergarten (preschool educati
 
 ## Step by step
 
-1. Log in to my.gov.uz with OneID or open the MyGov app: [[My.gov.uz|https://my.gov.uz/]]
+1. Log in to my.gov.uz with OneID or open the MyGov app: [[My.gov.uz|https://my.gov.uz/en/service/285]]
 2. Type "kindergarten" in the search and select the service "Placing a child in a state preschool education institution".
 3. Select your child from the list — their details are filled in automatically.
 4. Choose the district and kindergarten, and set the group language and admission year.

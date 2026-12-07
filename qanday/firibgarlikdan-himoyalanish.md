@@ -31,7 +31,7 @@ Bank kartasi, mobil bank ilovasi yoki telefon raqami bor har bir kishiga. Ayniqs
 
 1. SMS-kod, PIN-kod, CVV, login va parolni hech kimga aytmang. O'zini bank, Markaziy bank yoki huquq-tartibot xodimi deb tanishtirgan odamga ham.
 2. Ilovalarni faqat Google Play va App Store dan o'rnating. Messenjerda kelgan APK fayllarni ochmang — ular telefoningizdan SMS-kodlarni o'g'irlaydi.
-3. Nomingizga kredit olinishini taqiqlang: my.gov.uz da "Kredit bitimini tuzishga taqiq qo'yish yoki taqiqni olib tashlash" xizmatini oching va taqiqni yoqing. [[My.gov.uz|https://my.gov.uz/]]
+3. Nomingizga kredit olinishini taqiqlang: my.gov.uz da "Kredit bitimini tuzishga taqiq qo'yish yoki taqiqni olib tashlash" xizmatini oching va taqiqni yoqing. [[My.gov.uz|https://my.gov.uz/uz/service/1242]]
 4. My.gov.uz dagi "Mening raqamlarim" xizmatida nomingizga qancha SIM-karta rasmiylashtirilganini tekshiring. Begona raqam bo'lsa, operatorga murojaat qiling.
 5. Kartangizni o'zingiz bermagan joyda ishlatilsa yoki shubhali o'tkazma ko'rsangiz, darhol kartani bank ilovasida yoki ishonch telefoni orqali bloklang.
 6. Bank ilovasidagi "Firibgarlik haqida xabar berish" tugmasini bosing va ichki ishlar organlariga (102) ariza bering.

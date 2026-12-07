@@ -27,7 +27,7 @@ Yangi joyga ko'chganlar, poliklinikasidan yoki shifokoridan norozi bo'lganlar va
 
 ## Qadamma-qadam
 
-1. My.gov.uz ga OneID orqali kiring yoki DMED ilovasini oching: [[My.gov.uz|https://my.gov.uz/]]
+1. My.gov.uz ga OneID orqali kiring yoki DMED ilovasini oching: [[My.gov.uz|https://my.gov.uz/uz/service/1205]]
 2. Qidiruvga "poliklinika" deb yozing va oilaviy poliklinikaga biriktirish xizmatini oching.
 3. Hozir qaysi poliklinika va shifokorga biriktirilganingizni tekshiring.
 4. Almashtirmoqchi bo'lsangiz, yangi poliklinikani va oilaviy shifokorni tanlab, arizani yuboring.

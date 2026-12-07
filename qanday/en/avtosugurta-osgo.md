@@ -28,7 +28,7 @@ Car owners — it is mandatory to drive. A new policy is taken out when you buy 
 
 ## Step by step
 
-1. Open the website or app of a licensed insurance company, or my.gov.uz: [[My.gov.uz|https://my.gov.uz/]]
+1. Open the website or app of a licensed insurance company, or my.gov.uz: [[My.gov.uz|https://my.gov.uz/en/service/853]]
 2. Choose the OSGO (compulsory insurance) service and enter the license plate and registration certificate details.
 3. Choose the policy term (usually 12 months).
 4. Specify the drivers: only the named drivers (cheaper) or unlimited.

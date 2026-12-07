@@ -27,7 +27,7 @@ sources:
 
 ## Qadamma-qadam
 
-1. My.gov.uz ga OneID orqali kiring: [[My.gov.uz|https://my.gov.uz/]]
+1. My.gov.uz ga OneID orqali kiring: [[My.gov.uz|https://my.gov.uz/uz/service/1017]]
 2. Oilangiz Ijtimoiy reyestrda bormi — tekshiring. Bo'lmasa, avval reyestrga kiritish uchun ariza bering (bepul).
 3. Qidiruvga "nafaqa" deb yozing va "Bolalar nafaqasi va moddiy yordam tayinlash" xizmatini oching.
 4. Oila tarkibi va daromad ma'lumotlarini tekshiring — ko'pi davlat bazalaridan avtomatik to'ladi.

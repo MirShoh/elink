@@ -33,7 +33,7 @@ Farzandi 2 yoshga to'lmagan onalarga (ayrim hollarda otaga, farzandlikka yoki va
 
 1. Qaysi tartib sizga tegishli ekanini aniqlang: byudjetdan tashqari tashkilotda ishlaysizmi, byudjet tashkilotidami, yoki ishlamaysizmi.
 2. Byudjetdan tashqari tashkilotda ishlasangiz, homiladorlik va tug'ish ta'tili tugagach ish beruvchiga bola parvarishi bo'yicha ta'til va nafaqa tayinlash haqida ariza yozing. Nafaqani ish beruvchi har oy to'laydi.
-3. Ishlamasangiz yoki oilangiz daromadi past bo'lsa, avval oilangiz Ijtimoiy reyestrda ekanini tekshiring. Bo'lmasa, reyestrga kirish uchun ariza bering: [[Ijtimoiy reyestr|https://my.gov.uz/]]
+3. Ishlamasangiz yoki oilangiz daromadi past bo'lsa, avval oilangiz Ijtimoiy reyestrda ekanini tekshiring. Bo'lmasa, reyestrga kirish uchun ariza bering: [[Ijtimoiy reyestr|https://my.gov.uz/uz/service/1017]]
 4. My.gov.uz da "Bolalar nafaqasi va moddiy yordam tayinlash" xizmatini oching yoki mahalla fuqarolar yig'iniga ariza bilan boring. Bola parvarishi nafaqasini ham shu yerda so'rang.
 5. Ma'lumotlarni tekshiring, nafaqa tushadigan bank kartasini ko'rsating va arizani yuboring.
 6. Nafaqa tayinlangach, u har oy kartangizga tushadi. Reyestr orqali tayinlangan nafaqa 12 oyga beriladi, lekin bola 2 yoshga to'lgan oydan keyingi oyga o'tmaydi. Muddat tugaganda qayta ariza bering.

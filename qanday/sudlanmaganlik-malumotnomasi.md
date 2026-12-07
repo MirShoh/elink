@@ -26,7 +26,7 @@ Ishga kirishda (ayniqsa ta'lim, tibbiyot, davlat xizmati), chet el vizasi, o'qis
 
 ## Qadamma-qadam
 
-1. My.gov.uz ga OneID orqali kiring: [[My.gov.uz|https://my.gov.uz/]]
+1. My.gov.uz ga OneID orqali kiring: [[My.gov.uz|https://my.gov.uz/uz/service/135]]
 2. Qidiruvga "sudlanganlik" deb yozing va "Sudlanganlik yo'qligi to'g'risida ma'lumotnoma berish" xizmatini oching.
 3. Shaxsiy ma'lumotlaringizni tekshiring, ma'lumotnoma maqsadini (ish joyi, viza va h.k.) va tilini belgilang.
 4. Davlat bojini karta orqali to'lang va arizani yuboring.

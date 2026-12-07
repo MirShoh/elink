@@ -32,7 +32,7 @@ Changing your surname on marriage, or returning to your old surname on divorce, 
 
 ## Step by step
 
-1. If you have no minor children, apply on my.gov.uz using the service for changing surname, first name and patronymic: [[My.gov.uz|https://my.gov.uz/]]. Otherwise go to the civil registry where you live.
+1. If you have no minor children, apply on my.gov.uz using the service for changing surname, first name and patronymic (search for "surname"). Otherwise book an appointment at the civil registry where you live: [[Civil registry appointment|https://my.gov.uz/en/service/120]]
 2. In the application give the new name or surname and the grounds, attach the documents and pay for the service.
 3. The registry sends the documents to the internal affairs bodies. They run a check within 30 days and issue a conclusion.
 4. The registry decides the application within 2 months of the filing date. For a valid reason the period can be extended by up to 1 more month.

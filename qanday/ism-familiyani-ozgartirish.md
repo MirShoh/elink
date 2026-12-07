@@ -32,7 +32,7 @@ Nikohda familiyani o'zgartirish yoki ajralganda eski familiyaga qaytish bu tarti
 
 ## Qadamma-qadam
 
-1. Voyaga yetmagan farzandingiz bo'lmasa, my.gov.uz da familiya, ism va ota ismini o'zgartirish xizmatiga ariza bering: [[My.gov.uz|https://my.gov.uz/]]. Aks holda yashash joyingizdagi FHDYo bo'limiga boring.
+1. Voyaga yetmagan farzandingiz bo'lmasa, my.gov.uz da familiya, ism va ota ismini o'zgartirish xizmatiga ariza bering (qidiruvga «familiya» deb yozing). Aks holda yashash joyingizdagi FHDYo bo'limiga navbatga yoziling: [[FHDYo rahbari qabuliga yozilish|https://my.gov.uz/uz/service/120]]
 2. Arizada yangi ism yoki familiyani va o'zgartirish asosini ko'rsating, hujjatlarni ilova qiling, xizmat haqini to'lang.
 3. FHDYo hujjatlarni ichki ishlar organiga yuboradi. U 30 kun ichida tekshiruv o'tkazib, xulosa beradi.
 4. FHDYo arizani berilgan kundan boshlab 2 oy ichida ko'rib chiqadi. Uzrli sabab bo'lsa, muddat yana 1 oygacha uzaytiriladi.

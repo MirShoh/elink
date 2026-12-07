@@ -32,7 +32,7 @@ Applicants to universities, lyceums and colleges, people starting a job, athlete
 1. Go to your clinic and say you need a check-up for Form 086. Ask which doctors and tests are required.
 2. See the listed doctors and take the tests.
 3. Wait until the doctors enter their findings into the electronic system. You can ask the clinic whether this is done.
-4. Log in to my.gov.uz and, in the "Healthcare" section, choose the "Get a Form 086 medical certificate" service: [[My.gov.uz|https://my.gov.uz/]]
+4. Log in to my.gov.uz and, in the "Healthcare" section, choose the "Get a Form 086 medical certificate" service: [[My.gov.uz|https://my.gov.uz/en/service/1366]]
 5. Download the finished certificate electronically and submit it where required.
 
 ## Common mistakes

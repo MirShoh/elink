@@ -27,7 +27,7 @@ People who have moved into a new home, bought a house or flat, rent a place to l
 
 ## Step by step
 
-1. Log in to my.gov.uz with OneID: [[My.gov.uz|https://my.gov.uz/]]
+1. Log in to my.gov.uz with OneID: [[My.gov.uz|https://my.gov.uz/en/service/363]]
 2. Type "propiska" or "registration" in the search and choose the service you need: permanent or temporary.
 3. Enter the new address (region, district, street, house, flat) and check the cadastral data.
 4. If the home is not yours, enter the homeowner — a confirmation request is sent to them.

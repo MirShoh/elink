@@ -27,7 +27,7 @@ Vehicle owners and drivers: to find out about a fine issued by a camera or an in
 
 ## Step by step
 
-1. Log in to my.gov.uz with OneID: [[My.gov.uz|https://my.gov.uz/]]
+1. Log in to my.gov.uz with OneID: [[My.gov.uz|https://my.gov.uz/en/service/567]]
 2. Type "jarima" in the search and open the YHXBB fines check service.
 3. Enter the license plate and technical passport details — all unpaid fines will appear, with their date, location and (if issued by a camera) a photo.
 4. Open each fine: check the ruling number, the amount and how long the discount is valid.

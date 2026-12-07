@@ -31,7 +31,7 @@ People who want to let someone else drive their car, hand over the sale of prope
 ## Step by step
 
 1. First decide which kind you need. Driving only — electronic. Selling, gifting, pledging or taking the car abroad — notarized.
-2. For an electronic power of attorney, open the "Power of attorney to drive a motor vehicle" service on my.gov.uz: [[My.gov.uz|https://my.gov.uz/]]
+2. For an electronic power of attorney, open the "Power of attorney to drive a motor vehicle" service on my.gov.uz: [[My.gov.uz|https://my.gov.uz/en/service/640]]
 3. Select the car and add the driver — from your relatives list or by entering their details. The system checks the driver's license.
 4. Choose the term (1 month, 6 months or 3 years), check the OSGO policy and pay the state duty. The document with a QR code appears in your account, and traffic police can see it online.
 5. For a notarized power of attorney, log in to e-notarius.uz, choose the type you need and pick a video call or an office visit: [[E-notarius.uz|https://e-notarius.uz/]]

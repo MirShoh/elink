@@ -26,7 +26,7 @@ Ishlayotgan har bir kishiga — ish beruvchi sizni rasman ishga olganini tekshir
 
 ## Qadamma-qadam
 
-1. My.gov.uz ga OneID orqali kiring: [[My.gov.uz|https://my.gov.uz/]]
+1. My.gov.uz ga OneID orqali kiring: [[My.gov.uz|https://my.gov.uz/uz/service/496]]
 2. Qidiruvga "mehnat faoliyati" yoki "elektron mehnat daftarchasi" deb yozing va xizmatni oching.
 3. Ro'yxatda barcha ish joylaringiz, lavozimlar va ishga kirish/bo'shash sanalarini tekshiring.
 4. Ma'lumotnomani PDF qilib yuklab oling — u QR kod bilan tasdiqlangan bo'ladi.

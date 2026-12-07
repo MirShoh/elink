@@ -30,7 +30,7 @@ Guvohnomasi muddati tugagan, yaroqsiz holga kelgan, yo'qolgan yoki ism-familiyas
 
 ## Qadamma-qadam
 
-1. My.gov.uz ga OneID orqali kiring: [[My.gov.uz|https://my.gov.uz/]]
+1. My.gov.uz ga OneID orqali kiring: [[My.gov.uz|https://my.gov.uz/uz/service/255]]
 2. Qidiruvga "haydovchilik guvohnomasi" deb yozing va almashtirish xizmatini tanlang.
 3. Almashtirish sababini belgilang: muddati tugagan, yo'qolgan, yaroqsiz yoki ma'lumot o'zgargan.
 4. Shaxsiy ma'lumotlar va eski guvohnoma raqamini tekshiring; kerak bo'lsa tibbiy ma'lumotnoma ma'lumotini kiriting.

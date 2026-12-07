@@ -32,7 +32,7 @@ Oliy ta'lim muassasasi, litsey yoki kollejga hujjat topshirayotgan abituriyentla
 1. Biriktirilgan poliklinikangizga borib, 086-shakl uchun ko'rikdan o'tmoqchi ekaningizni ayting. Qaysi shifokorlar va tahlillar kerakligini so'rang.
 2. Ko'rsatilgan shifokorlar ko'rigidan va tahlillardan o'ting.
 3. Shifokorlar xulosalarni elektron tizimga kiritguncha kuting. Kiritilganini poliklinikadan so'rab bilishingiz mumkin.
-4. My.gov.uz ga kiring va "Sog'liqni saqlash" bo'limidan "086-shakldagi tibbiy ma'lumotnomani olish" xizmatini tanlang: [[My.gov.uz|https://my.gov.uz/]]
+4. My.gov.uz ga kiring va "Sog'liqni saqlash" bo'limidan "086-shakldagi tibbiy ma'lumotnomani olish" xizmatini tanlang: [[My.gov.uz|https://my.gov.uz/uz/service/1366]]
 5. Tayyor ma'lumotnomani elektron shaklda yuklab oling va kerakli joyga taqdim eting.
 
 ## Ko'p uchraydigan xatolar

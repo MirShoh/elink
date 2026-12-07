@@ -28,7 +28,7 @@ Farzandi yaqinda tug'ilgan ota-onalarga. Tug'ilganlik hujjati bog'cha navbati, p
 ## Qadamma-qadam
 
 1. Tug'ruqxonada bola haqidagi tibbiy ma'lumot tizimga kiritiladi — siz alohida hujjat olib yurishingiz shart emas.
-2. Bolaning ismini tanlang va kerak bo'lsa FHDYO ga yoki my.gov.uz orqali ariza bering: [[My.gov.uz|https://my.gov.uz/]]
+2. Bolaning ismini tanlang va kerak bo'lsa FHDYO ga yoki my.gov.uz orqali ariza bering: [[My.gov.uz|https://my.gov.uz/uz/service/913]]
 3. Tug'ilish qayd etilgach, onaning shaxsiy kabinetiga bildirishnoma keladi.
 4. My.gov.uz ga OneID orqali kiring va "Mening hujjatlarim" yoki xabarnomadan tug'ilganlik haqidagi ma'lumotnomani oching.
 5. QR kodli ma'lumotnomani PDF qilib yuklab oling va saqlab qo'ying.

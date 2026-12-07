@@ -28,7 +28,7 @@ Parents whose child has recently been born. The birth document is the main one f
 ## Step by step
 
 1. At the maternity hospital, the child's medical data is entered into the system — you do not need to carry separate documents.
-2. Choose the child's name and, if needed, apply at the FHDYO or through my.gov.uz: [[My.gov.uz|https://my.gov.uz/]]
+2. Choose the child's name and, if needed, apply at the FHDYO or through my.gov.uz: [[My.gov.uz|https://my.gov.uz/en/service/913]]
 3. Once the birth is registered, a notification arrives in the mother's personal account.
 4. Log in to my.gov.uz with OneID and open the birth certificate from "My documents" or from the notification.
 5. Download the QR-coded certificate as a PDF and save it.

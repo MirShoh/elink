@@ -28,7 +28,7 @@ Avtomobil egalariga — yo'lga chiqish uchun majburiy. Avtomobil yangi sotib oli
 
 ## Qadamma-qadam
 
-1. Litsenziyasi bor sug'urta kompaniyasining sayti yoki ilovasini, yoki my.gov.uz ni oching: [[My.gov.uz|https://my.gov.uz/]]
+1. Litsenziyasi bor sug'urta kompaniyasining sayti yoki ilovasini, yoki my.gov.uz ni oching: [[My.gov.uz|https://my.gov.uz/uz/service/853]]
 2. OSGO (majburiy sug'urta) xizmatini tanlang va davlat raqami hamda texpasport ma'lumotlarini kiriting.
 3. Polis muddatini tanlang (odatda 12 oy).
 4. Haydovchilarni belgilang: faqat ko'rsatilgan haydovchilar (arzonroq) yoki cheklanmagan.

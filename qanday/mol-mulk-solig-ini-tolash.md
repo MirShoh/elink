@@ -32,7 +32,7 @@ Nomida uy, kvartira, dala hovli, garaj yoki yer uchastkasi bo'lgan har bir fuqar
 2. "Mol-mulk va yer solig'i" bo'limini oching — ro'yxatda nomingizdagi barcha obyektlar va har biri uchun hisoblangan soliq chiqadi.
 3. Obyekt ma'lumotlarini (manzil, maydon) tekshiring. Xato bo'lsa, kabinet orqali murojaat yuboring.
 4. "Qarzdorlik" qismida o'tgan yillar qoldig'i va penya bormi — ko'rib chiqing.
-5. To'lash tugmasini bosib karta orqali to'lang. Muqobil yo'l — my.gov.uz dagi "Mol-mulk va yer soliqlari" xizmati: [[My.gov.uz|https://my.gov.uz/]]
+5. To'lash tugmasini bosib karta orqali to'lang. Muqobil yo'l — my.gov.uz dagi "Mol-mulk va yer soliqlari" xizmati: [[My.gov.uz|https://my.gov.uz/uz/service/64]]
 6. To'lovdan keyin bir-ikki kun o'tib kabinetda qarz nolga tushganini tekshiring.
 
 ## Ko'p uchraydigan xatolar

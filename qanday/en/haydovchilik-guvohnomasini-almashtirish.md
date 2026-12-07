@@ -30,7 +30,7 @@ Drivers whose license has expired, become unusable or been lost, or whose name o
 
 ## Step by step
 
-1. Log in to my.gov.uz with OneID: [[My.gov.uz|https://my.gov.uz/]]
+1. Log in to my.gov.uz with OneID: [[My.gov.uz|https://my.gov.uz/en/service/255]]
 2. Type "driver's license" in the search box and choose the replacement service.
 3. Select the reason for replacement: expired, lost, unusable or details changed.
 4. Check your personal details and the old license number; if needed, enter the medical certificate details.

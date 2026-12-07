@@ -27,7 +27,7 @@ Avtomobil egalari va haydovchilarga: kamera yoki inspektor yozgan jarimani bilis
 
 ## Qadamma-qadam
 
-1. My.gov.uz ga OneID orqali kiring: [[My.gov.uz|https://my.gov.uz/]]
+1. My.gov.uz ga OneID orqali kiring: [[My.gov.uz|https://my.gov.uz/uz/service/567]]
 2. Qidiruvga "jarima" deb yozing va YHXBB jarimalarini tekshirish xizmatini oching.
 3. Davlat raqami va texpasport ma'lumotlarini kiriting — barcha to'lanmagan jarimalar, sanasi, joyi va (kamera bo'lsa) surati chiqadi.
 4. Har bir jarimani oching: qaror raqami, summa va chegirma qachongacha amal qilishini tekshiring.

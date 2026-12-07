@@ -29,7 +29,7 @@ Uzoq davom etgan kasallik yoki jarohat tufayli sog'lig'i va kundalik faoliyati c
 
 ## Qadamma-qadam
 
-1. Ariza bering: my.gov.uz orqali, "Inson" ijtimoiy xizmatlar markazi, ijtimoiy xodim yoki to'g'ridan-to'g'ri oilaviy shifokor orqali: [[My.gov.uz|https://my.gov.uz/]]
+1. Ariza bering: my.gov.uz orqali, "Inson" ijtimoiy xizmatlar markazi, ijtimoiy xodim yoki to'g'ridan-to'g'ri oilaviy shifokor orqali: [[My.gov.uz|https://my.gov.uz/uz/service/1157]]
 2. Ariza 1 ish kuni ichida yashash joyingizdagi oilaviy poliklinikaga, u yerdan oilaviy shifokorga yuboriladi.
 3. Oilaviy shifokor tibbiy hujjatlaringizni ko'rib chiqadi. Asos bo'lmasa, sababi bilan SMS keladi. Qo'shimcha tekshiruv yoki davolanish kerak bo'lsa, unga yo'llanadi.
 4. Asos bo'lsa, shifokor 1 ish kuni ichida TIEK ga elektron yo'llanma yuboradi. Yo'llanma TIEK ga yetgani haqida SMS keladi; my.gov.uz orqali berilgan ariza 2 ish kuni ichida ko'riladi.

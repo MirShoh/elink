@@ -29,7 +29,7 @@ Citizens who carry out activity that is not on the self-employed list, who trade
 
 ## Step by step
 
-1. Launch the E-IMZO module on your computer and log in to my.gov.uz with your e-signature (ERI): [[My.gov.uz|https://my.gov.uz/]]
+1. Launch the E-IMZO module on your computer and log in to my.gov.uz with your e-signature (ERI): [[My.gov.uz|https://my.gov.uz/en/service/1493]]
 2. Type "yakka tartibdagi" in the search and open the YaTT state registration service.
 3. Enter your PINFL and phone number, and check your personal data.
 4. Select the type of activity from the list and enter the address where it will be carried out.

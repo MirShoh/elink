@@ -32,7 +32,7 @@ Birinchi marta guvohnoma olmoqchi bo'lganlarga yoki yangi toifa (masalan, B ga q
 
 ## Qadamma-qadam
 
-1. Tibbiy ma'lumotnomani oling. My.gov.uz da "Tibbiy ma'lumotnomalarni olish (083/h shakldagi)" xizmatiga ariza bering, so'ng davlat yoki ruxsati bor xususiy klinikada ko'rikdan o'ting. Natija avtomatik my.gov.uz kabinetingizga tushadi: [[My.gov.uz|https://my.gov.uz/]]
+1. Tibbiy ma'lumotnomani oling. My.gov.uz da "Tibbiy ma'lumotnomalarni olish (083/h shakldagi)" xizmatiga ariza bering, so'ng davlat yoki ruxsati bor xususiy klinikada ko'rikdan o'ting. Natija avtomatik my.gov.uz kabinetingizga tushadi: [[My.gov.uz|https://my.gov.uz/uz/service/1002]]
 2. Narkologik va psixonevrologik dispanserdan ikkita ma'lumotnoma oling. My.gov.uz orqali har biri 7 920 so'm, Davlat xizmatlari markazida 8 800 so'mdan.
 3. Avtomaktabni tanlang. A1 uchun o'qish shart emas. A va B toifada nazariyani o'zingiz o'rganishingiz mumkin, lekin amaliy mashg'ulot avtomaktabda majburiy. C va D toifada nazariya ham, amaliyot ham avtomaktabda. O'qishni tugatgani haqidagi guvohnoma elektron yuboriladi, imtihonga qog'oz olib borish shart emas.
 4. Nazariy imtihonga onlayn yoziling: [[Yagona imtihon markazi|https://yim.uz/]]. Imtihon 20 ta test savoli, 25 daqiqa. O'tish uchun 18 ta to'g'ri javob kerak (A1 uchun 16). Natija test tugashi bilan ekranda chiqadi.

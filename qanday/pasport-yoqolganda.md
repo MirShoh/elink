@@ -31,7 +31,7 @@ Pasporti yoki ID kartasi yo'qolgan, o'g'irlangan yoki yaroqsiz holga kelgan fuqa
 ## Qadamma-qadam
 
 1. Yo'qolganini darhol pasport stoli (migratsiya va fuqarolikni rasmiylashtirish bo'limi) yoki Davlat xizmatlari markaziga xabar bering. O'g'irlangan bo'lsa, ichki ishlar organiga ham ariza yozing.
-2. My.gov.uz da "ID-kartani olish yoki almashtirish uchun ariza berish" xizmatini oching: [[My.gov.uz|https://my.gov.uz/]]
+2. My.gov.uz da "ID-kartani olish yoki almashtirish uchun ariza berish" xizmatini oching: [[My.gov.uz|https://my.gov.uz/uz/service/378]]
 3. Sabab sifatida yo'qolgan yoki yaroqsiz pasportni almashtirishni tanlang.
 4. Viloyat, tuman, pasport stoli va borish kunini tanlang, hujjat turi va telefon raqamini kiriting.
 5. Arizani yuboring va xizmat haqini to'lang.

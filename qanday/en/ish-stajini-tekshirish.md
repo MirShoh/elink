@@ -26,7 +26,7 @@ Every working person — to check that your employer has hired you officially; e
 
 ## Step by step
 
-1. Log in to my.gov.uz with OneID: [[My.gov.uz|https://my.gov.uz/]]
+1. Log in to my.gov.uz with OneID: [[My.gov.uz|https://my.gov.uz/en/service/496]]
 2. Type "employment history" or "electronic employment record book" in the search box and open the service.
 3. In the list, check all your workplaces, positions and the dates you started and left each job.
 4. Download the certificate as a PDF — it is verified with a QR code.

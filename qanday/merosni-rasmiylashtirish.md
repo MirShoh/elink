@@ -31,7 +31,7 @@ Yaqin insoni vafot etgan va uning uyi, kvartirasi, mashinasi, bankdagi omonati y
 
 ## Qadamma-qadam
 
-1. Meros qayerda ochilishini aniqlang: bu marhumning oxirgi doimiy yashash joyi. O'sha hududdagi notariusni e-notarius.uz da toping va navbat oling: [[E-notarius.uz|https://e-notarius.uz/]]
+1. Meros qayerda ochilishini aniqlang: bu marhumning oxirgi doimiy yashash joyi. O'sha hududdagi notariusni e-notarius.uz da toping va navbat oling: [[E-notarius.uz|https://e-notarius.uz/notary]]
 2. Vafotdan keyin 6 oy ichida notariusga merosni qabul qilish haqida ariza bering. Boshqa merosxo'rlar ham alohida ariza beradi yoki voz kechadi.
 3. Notarius vafot faktini, qarindoshlikni, boshqa merosxo'rlarni va mulk tarkibini tekshiradi. FHDYo, propiska va ko'chmas mulk bazalaridagi ma'lumotlar elektron olinadi.
 4. Meros ochilganidan 6 oy o'tgach notariusga keling va merosga bo'lgan huquq guvohnomasini oling. Boshqa merosxo'r yo'qligi aniq bo'lsa, notarius uni muddatdan oldin ham berishi mumkin.

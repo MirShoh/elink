@@ -27,7 +27,7 @@ Farzandini davlat bog'chasiga (maktabgacha ta'lim tashkilotiga) joylashtirmoqchi
 
 ## Qadamma-qadam
 
-1. My.gov.uz ga OneID orqali kiring yoki MyGov ilovasini oching: [[My.gov.uz|https://my.gov.uz/]]
+1. My.gov.uz ga OneID orqali kiring yoki MyGov ilovasini oching: [[My.gov.uz|https://my.gov.uz/uz/service/285]]
 2. Qidiruvga "bog'cha" deb yozing va "Bolani davlat maktabgacha ta'lim tashkilotiga joylashtirish" xizmatini tanlang.
 3. Farzandingizni ro'yxatdan tanlang — ma'lumotlari avtomatik to'ldiriladi.
 4. Tuman va bog'chani tanlang, guruh tili va qabul yilini belgilang.

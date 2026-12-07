@@ -33,7 +33,7 @@ Mothers whose child is under 2 (in some cases the father, adoptive parent or gua
 
 1. Work out which rules apply: do you work at a non-budget organization, at a budget one, or not at all.
 2. If you work at a non-budget organization, after maternity leave write to your employer asking for childcare leave and the allowance. The employer pays it every month.
-3. If you don't work or your family income is low, first check that your family is in the Social Registry. If not, apply to be added: [[Social Registry|https://my.gov.uz/]]
+3. If you don't work or your family income is low, first check that your family is in the Social Registry. If not, apply to be added: [[Social Registry|https://my.gov.uz/en/service/1017]]
 4. On my.gov.uz open the "Assigning child allowances and material aid" service, or go to the mahalla citizens' assembly with an application. Ask for the childcare allowance there too.
 5. Check the details, give the bank card for payments and submit the application.
 6. Once it's assigned, the allowance arrives on your card every month. Through the registry it is assigned for 12 months, but no later than the month after the child turns 2. Reapply when the term ends.

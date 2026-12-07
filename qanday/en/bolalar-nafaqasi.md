@@ -27,7 +27,7 @@ Families with a child under 18 whose income per family member is below the set m
 
 ## Step by step
 
-1. Log in to my.gov.uz with OneID: [[My.gov.uz|https://my.gov.uz/]]
+1. Log in to my.gov.uz with OneID: [[My.gov.uz|https://my.gov.uz/en/service/1017]]
 2. Check whether your family is in the Social Registry. If not, first apply to be entered in the registry (free).
 3. Type "benefit" in the search and open the service "Assigning child benefit and financial assistance".
 4. Check the family composition and income details — most of it is filled in automatically from state databases.

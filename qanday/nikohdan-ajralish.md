@@ -33,7 +33,7 @@ Nikohni rasman bekor qilmoqchi bo'lgan er-xotinga. Qaysi yo'l ekanini avval aniq
 ## Qadamma-qadam
 
 1. Yo'lni tanlang: yuqoridagi shartlarga ko'ra FHDYo yoki sud.
-2. FHDYo yo'li: my.gov.uz da nikohdan ajratish xizmatini oching yoki FHDYo bo'limiga birga boring: [[My.gov.uz|https://my.gov.uz/]]
+2. FHDYo yo'li: my.gov.uz da nikohdan ajratish xizmatini oching yoki FHDYo bo'limiga birga boring: [[Nikohdan ajralish arizasi|https://my.gov.uz/uz/service/1509]]
 3. Arizada nikohgacha bo'lgan familiyangizga qaytmoqchi bo'lsangiz, shuni ko'rsating.
 4. Ikkalangiz ham Face-ID yoki MyID bilan shaxsni tasdiqlang. Onlayn arizada bu tasdiq ajralishga rozilik deb hisoblanadi.
 5. FHDYo 3 kun ichida yashash joyingizdagi oilaviy qadriyatlar komissiyasiga xabar beradi, u yarashtirishga harakat qiladi.
