@@ -2796,18 +2796,33 @@ function _resetCaModal(){
   $('caIosField').classList.add('hidden');
   $('caModalTitle').innerHTML = '<i class="fa-solid fa-circle-plus text-violet-500"></i> Yangi resurs';
   $('caSaveTxt').textContent = 'Saqlash';
-  if($('caExtraUrls')){ $('caExtraUrls').innerHTML = ''; _caMultiHint(); }
+  if($('caExtraUrls')){ $('caExtraUrls').innerHTML = ''; $('caMulti').checked = false; $('caMultiBox').classList.add('hidden'); _caMultiHint(); }
 }
 
 // ── Bir nechta havola: "Yana havola qo'shish" ──
 const CA_MAX_URLS = 10;
 function _caMultiHint(){
-  const box = $('caExtraUrls'), hint = $('caMultiHint'), btn = $('caAddUrlBtn');
-  if(!box) return;
-  const n = box.children.length;
-  if(hint) hint.classList.toggle('hidden', !n);
-  if(btn) btn.classList.toggle('hidden', n >= CA_MAX_URLS - 1);
+  const box = $('caExtraUrls'), btn = $('caAddUrlBtn');
+  if(!box || !btn) return;
+  btn.classList.toggle('hidden', box.children.length >= CA_MAX_URLS - 1);
 }
+// "Bir nechta havola" belgisi: avval asosiy havola kiritilishi kerak; belgi olinsa qo'shimchalar tozalanadi
+window.caMultiChange = function(){
+  const cb = $('caMulti'), box = $('caMultiBox'), extra = $('caExtraUrls');
+  if(cb.checked){
+    if(!$('caUrl').value.trim()){
+      cb.checked = false;
+      $('caUrl').focus();
+      return showToast("Avval birinchi havolani kiriting", "fa-triangle-exclamation text-amber-500");
+    }
+    box.classList.remove('hidden');
+    if(!extra.children.length) caAddUrl();
+  } else {
+    box.classList.add('hidden');
+    extra.innerHTML = '';
+  }
+  _caMultiHint();
+};
 window.caAddUrl = function(val){
   const box = $('caExtraUrls'); if(!box) return;
   if(box.children.length >= CA_MAX_URLS - 1) return showToast(`Ko'pi bilan ${CA_MAX_URLS} ta havola`, "fa-triangle-exclamation text-amber-500");
@@ -2927,7 +2942,7 @@ window.openEditModal = function(name){
   const hasWeb = app.t?.includes('web') || app.u;
   const hasMob = app.t?.includes('mobil') || app.androidUrl || app.iosUrl;
 
-  if(hasWeb){ $('caUrl').value = app.u||''; (Array.isArray(app.ul) ? app.ul : []).forEach(x => caAddUrl(String(x||''))); }
+  if(hasWeb){ $('caUrl').value = app.u||''; if(Array.isArray(app.ul) && app.ul.length){ $('caMulti').checked = true; $('caMultiBox').classList.remove('hidden'); app.ul.forEach(x => caAddUrl(String(x||''))); } }
   else { _caEnabled.web=true; caToggle('web'); _caEnabled.web=false; caToggle('web'); }
 
   if(app.androidUrl){
@@ -2963,7 +2978,7 @@ window.saveCustomApp = function() {
   let   aUrl = $('caAndroidUrl').value.trim();
   let   iUrl = $('caIosUrl').value.trim();
   const editName = $('caEditName').value.trim();
-  const extraRaw = [...document.querySelectorAll('#caExtraUrls .ca-extra-url')].map(x => x.value.trim()).filter(Boolean);
+  const extraRaw = $('caMulti') && $('caMulti').checked ? [...document.querySelectorAll('#caExtraUrls .ca-extra-url')].map(x => x.value.trim()).filter(Boolean) : [];
 
   if(!n) return showToast("Nomi kiritilishi shart!", "fa-circle-xmark text-red-500");
   if(!u && extraRaw.length){ u = extraRaw.shift(); }
