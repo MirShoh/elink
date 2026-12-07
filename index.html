@@ -775,12 +775,10 @@ window.addEventListener('load',function(){
         <input type="url" id="caUrl" placeholder="https://sayt.uz" aria-required="true"
           class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700/60 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-violet-500/30 text-slate-800 dark:text-slate-200 transition-all">
         <!-- Qo'shimcha havolalar: belgi qo'yilsa ochiladi; kartochka bosilganda hammasi birdan ochiladi -->
-        <label for="caMulti" class="mt-2.5 flex items-start gap-2.5 cursor-pointer select-none rounded-xl px-3 py-2.5 bg-violet-50/60 dark:bg-violet-500/10 border border-violet-100 dark:border-violet-500/20">
-          <input type="checkbox" id="caMulti" onchange="caMultiChange()" class="mt-0.5 w-4 h-4 accent-violet-500 shrink-0 cursor-pointer">
-          <span class="text-[12px] text-slate-500 dark:text-slate-400 leading-snug">
-            <b class="text-slate-700 dark:text-slate-200"><i class="fa-solid fa-layer-group text-violet-500 mr-1" aria-hidden="true"></i>Bir nechta havola</b><br>
-            Yana havolalar qo'shing — kartochka bir bosilganda hammasi birdaniga ochiladi
-          </span>
+        <label for="caMulti" class="mt-2.5 flex items-center gap-3 cursor-pointer select-none rounded-xl px-3 py-2.5 bg-violet-50/60 dark:bg-violet-500/10 border border-violet-100 dark:border-violet-500/20">
+          <input type="checkbox" id="caMulti" onchange="caMultiChange()" class="peer sr-only">
+          <span aria-hidden="true" class="relative w-9 h-5 shrink-0 rounded-full bg-slate-300 dark:bg-slate-600 transition-colors peer-checked:bg-violet-500 peer-focus-visible:ring-2 peer-focus-visible:ring-violet-500/40 after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:w-4 after:h-4 after:rounded-full after:bg-white after:shadow after:transition-transform peer-checked:after:translate-x-4"></span>
+          <span class="text-[12px] leading-tight text-slate-500 dark:text-slate-400"><b class="text-slate-700 dark:text-slate-200">Bir nechta havola</b> · birdan ochiladi</span>
         </label>
         <div id="caMultiBox" class="hidden">
           <div id="caExtraUrls" class="space-y-2 mt-2"></div>
