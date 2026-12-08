@@ -25,7 +25,7 @@ Chet elga chiqishdan oldin, ayniqsa aeroportda kutilmagan muammo bo'lmasligi uch
 
 ## Qadamma-qadam
 
-1. my.gov.uz ga kiring va MIB (majburiy ijro) qarzdorligini tekshirish xizmatini toping: [[My.gov.uz]]
+1. my.gov.uz ga kiring va MIB (majburiy ijro) qarzdorligini tekshirish xizmatini toping: [[My.gov.uz|https://my.gov.uz/uz/service/1435]]
 2. Pasport ma'lumotlari yoki JShShIR ni kiriting.
 3. Natijada ijro ishlari, qarz summasi va cheklovlar (masalan, chiqish cheklovi) ko'rsatiladi.
 4. Qarz bo'lsa, shu yerda yoki to'lov ilovalari orqali to'lang va kvitansiyani saqlang.

@@ -29,7 +29,7 @@ For signing documents electronically, working in the tax account, registering as
 ## Step by step
 
 1. Install the E-IMZO module on your computer: [[E-IMZO|https://e-imzo.soliq.uz/]]
-2. Open the application page (on my.gov.uz the service "Getting an ERI for individuals", or e-imzo.soliq.uz): [[My.gov.uz]]
+2. Open the application page (on my.gov.uz the service "Getting an ERI for individuals", or e-imzo.soliq.uz): [[My.gov.uz|https://my.gov.uz/en/service/1091]]
 3. Enter your JShShIR and phone number.
 4. A QR code appears on the screen. Open the **Soliq Mobile** app on your phone, go to "Elektron raqamli imzo" (Electronic digital signature), tap "Elektron kalitni tasdiqlash" (Confirm electronic key), scan the QR code and confirm with Face ID. The QR code is valid for about 3 minutes — if it expires, reload the page to get a new one. If you do not have the app: [[Soliq Mobile|https://play.google.com/store/apps/details?id=uz.soliq.mobile]]
 5. Check the details shown and submit the application.

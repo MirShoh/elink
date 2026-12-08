@@ -27,7 +27,7 @@ Xorijga sayohat, o'qish yoki ishlash uchun chiqadigan O'zbekiston fuqarolariga. 
 
 ## Qadamma-qadam
 
-1. my.gov.uz ga OneID bilan kiring va "Xorijga chiqish pasportini rasmiylashtirish" xizmatini oching: [[My.gov.uz]]
+1. my.gov.uz ga OneID bilan kiring va "Xorijga chiqish pasportini rasmiylashtirish" xizmatini oching: [[My.gov.uz|https://my.gov.uz/uz/service/418]]
 2. Anketani to'ldiring — ma'lumotlarning bir qismi avtomatik chiqadi, qolganini kiritasiz.
 3. Biometrika topshiriladigan hudud va markazni tanlang.
 4. Anketa tekshirilgach, davlat bojini portalda onlayn to'lang.

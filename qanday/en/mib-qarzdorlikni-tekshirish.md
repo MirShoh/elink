@@ -25,7 +25,7 @@ Anyone going abroad, so there is no unexpected problem at the airport; also befo
 
 ## Step by step
 
-1. Go to my.gov.uz and find the service for checking MIB (compulsory enforcement) debt: [[My.gov.uz]]
+1. Go to my.gov.uz and find the service for checking MIB (compulsory enforcement) debt: [[My.gov.uz|https://my.gov.uz/en/service/1435]]
 2. Enter your passport details or PINFL.
 3. The result shows enforcement cases, the debt amount and restrictions (for example, a travel restriction).
 4. If there is debt, pay it right there or through payment apps and keep the receipt.

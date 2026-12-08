@@ -27,7 +27,7 @@ Citizens of Uzbekistan who travel abroad to visit, study or work. The domestic i
 
 ## Step by step
 
-1. Sign in to my.gov.uz with OneID and open the "Application for a passport for travel abroad" service: [[My.gov.uz]]
+1. Sign in to my.gov.uz with OneID and open the "Application for a passport for travel abroad" service: [[My.gov.uz|https://my.gov.uz/en/service/418]]
 2. Fill in the form — some of the data is filled in automatically, the rest you enter yourself.
 3. Choose the region and center where you will submit your biometric data.
 4. After the form is checked, pay the state fee online on the portal.

@@ -26,7 +26,7 @@ People who want to see a family doctor or a specialist at a time chosen in advan
 
 ## Step by step
 
-1. Log in to my.gov.uz with OneID: [[My.gov.uz]]
+1. Log in to my.gov.uz with OneID: [[My.gov.uz|https://my.gov.uz/en/service/373]]
 2. In the healthcare section, find the doctor's appointment (e-queue) service.
 3. Choose the polyclinic, the doctor's specialty and a free day and time.
 4. Confirm the booking — a confirmation arrives by SMS or appears in your account.
