@@ -26,7 +26,7 @@ Oila daromadi past bo'lgan, farzandlar uchun nafaqa yoki moddiy yordam olmoqchi 
 
 ## Qadamma-qadam
 
-1. my.gov.uz ga OneID orqali kiring: [[My.gov.uz]]
+1. my.gov.uz ga OneID orqali kiring: [[My.gov.uz|https://my.gov.uz/uz/service/587]]
 2. Ijtimoiy himoya bo'limidan nafaqa yoki moddiy yordam uchun ariza xizmatini tanlang.
 3. Oila a'zolari va daromad haqidagi ma'lumotlarni to'ldiring, karta ma'lumotini kiriting.
 4. Arizani yuboring — ma'lumotlar idoralararo tizimlar orqali tekshiriladi, kerak bo'lsa mahalla xodimi bog'lanadi.

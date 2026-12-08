@@ -29,7 +29,7 @@ Hujjatlarni elektron imzolash, soliq kabinetida ishlash, YaTT ochish, OneID akka
 ## Qadamma-qadam
 
 1. Kompyuterga E-IMZO modulini o'rnating: [[E-IMZO|https://e-imzo.soliq.uz/]]
-2. Ariza sahifasini oching (my.gov.uz da "Jismoniy shaxslar uchun ERI olish" xizmati yoki e-imzo.soliq.uz): [[My.gov.uz]]
+2. Ariza sahifasini oching (my.gov.uz da "Jismoniy shaxslar uchun ERI olish" xizmati yoki e-imzo.soliq.uz): [[My.gov.uz|https://my.gov.uz/uz/service/1091]]
 3. JShShIR va telefon raqamingizni kiriting.
 4. Ekranda QR kod chiqadi. Telefonda **Soliq Mobile** ilovasini oching, "Elektron raqamli imzo" bo'limida "Elektron kalitni tasdiqlash" tugmasini bosing, QR kodni skanerlang va Face ID (yuz) orqali tasdiqlang. QR kod taxminan 3 daqiqa amal qiladi — vaqt tugasa, sahifani yangilab yangi kod oling. Ilova yo'q bo'lsa: [[Soliq Mobile|https://play.google.com/store/apps/details?id=uz.soliq.mobile]]
 5. Ko'rsatilgan ma'lumotlarni tekshirib, arizani yuboring.

@@ -27,7 +27,7 @@ O'zbekiston fuqarolariga — ID karta ichki shaxsni tasdiqlovchi asosiy hujjat. 
 
 ## Qadamma-qadam
 
-1. my.gov.uz ga kiring va "ID karta olish yoki almashtirish" xizmatini oching: [[My.gov.uz]]
+1. my.gov.uz ga kiring va "ID karta olish yoki almashtirish" xizmatini oching: [[My.gov.uz|https://my.gov.uz/uz/service/378]]
 2. Arizani to'ldiring va topshirish joyini tanlang.
 3. Davlat bojini portalda onlayn to'lang.
 4. Migratsiya va fuqarolikni rasmiylashtirish bo'limi yoki Davlat xizmatlari markaziga boring: ma'lumotlar tekshiriladi, rasm va barmoq izlari olinadi.

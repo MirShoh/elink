@@ -26,7 +26,7 @@ Families with low income who want to receive child benefits or financial assista
 
 ## Step by step
 
-1. Log in to my.gov.uz with OneID: [[My.gov.uz]]
+1. Log in to my.gov.uz with OneID: [[My.gov.uz|https://my.gov.uz/en/service/587]]
 2. In the social protection section, choose the service for applying for a benefit or financial assistance.
 3. Fill in the details of family members and income, and enter your card details.
 4. Submit the application — the data is checked through interdepartmental systems, and a mahalla employee will contact you if needed.

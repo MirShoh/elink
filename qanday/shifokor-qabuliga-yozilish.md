@@ -26,7 +26,7 @@ Oilaviy shifokor yoki tor mutaxassis qabuliga navbatda kutmasdan, oldindan vaqt 
 
 ## Qadamma-qadam
 
-1. my.gov.uz ga OneID orqali kiring: [[My.gov.uz]]
+1. my.gov.uz ga OneID orqali kiring: [[My.gov.uz|https://my.gov.uz/uz/service/373]]
 2. Sog'liqni saqlash bo'limidan shifokor qabuliga yozilish (elektron navbat) xizmatini toping.
 3. Poliklinika, shifokor yo'nalishini va bo'sh kun-vaqtni tanlang.
 4. Yozilishni tasdiqlang — SMS yoki kabinetda tasdiq chiqadi.

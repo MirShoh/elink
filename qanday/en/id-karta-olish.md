@@ -27,7 +27,7 @@ Citizens of Uzbekistan — the ID card is the main internal identity document. I
 
 ## Step by step
 
-1. Log in to my.gov.uz and open the "Getting or replacing an ID card" service: [[My.gov.uz]]
+1. Log in to my.gov.uz and open the "Getting or replacing an ID card" service: [[My.gov.uz|https://my.gov.uz/en/service/378]]
 2. Fill in the application and choose where to submit it.
 3. Pay the state fee online on the portal.
 4. Go to the migration and citizenship registration office or the Public Services Center: your details are checked, and a photo and fingerprints are taken.
