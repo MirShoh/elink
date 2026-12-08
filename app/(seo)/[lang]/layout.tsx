@@ -1,0 +1,54 @@
+// Statik sahifalar (kategoriyalar, resurslar, "Qanday qilinadi?") — alohida root layout (asl seo.js → layout()):
+// o'z uslubi (styles/seo.css), tungi rejim skripti, tez o'tish (speculationrules), statistika va yordamchi vidjetlari.
+import type { Metadata, Viewport } from 'next';
+import '@fortawesome/fontawesome-free/css/fontawesome.min.css';
+import '@fortawesome/fontawesome-free/css/solid.min.css';
+import '@/styles/seo.css';
+import { jakarta } from '@/lib/fonts';
+import { isLang, LANGS, UI } from '@/lib/i18n/core';
+import SeoBody from '@/components/seo/SeoBody';
+import SuggestDialog from '@/components/seo/SuggestDialog';
+import { SbOverlay, ShellEffects, Toast } from '@/components/seo/ShellClient';
+import StatsWidget from '@/components/widgets/StatsWidget';
+import Yordam from '@/components/widgets/Yordam';
+
+export const revalidate = 86400; // katalog o'zgarsa — admin updateTag bilan darhol (lib/actions/admin.ts)
+export function generateStaticParams() { return LANGS.map(lang => ({ lang })); }
+
+export const metadata: Metadata = {
+  metadataBase: new URL('https://elink.uz'),
+  icons: { icon: [{ url: '/favicon.ico', sizes: 'any' }], apple: '/images/apple-touch-icon.png' },
+};
+export const viewport: Viewport = { width: 'device-width', initialScale: 1, themeColor: '#8b5cf6' };
+
+const THEME_HEAD = `(function(){var d=document.documentElement;try{var t=localStorage.getItem('lh_theme');
+if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))d.classList.add('dark');}catch(e){}})();`;
+// Tez o'tish: sichqoncha havola ustiga kelganda sahifa oldindan tayyorlanadi (Chrome/Edge)
+const SPECULATION = `{"prerender":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/api/*"}},{"not":{"href_matches":"/*?*qoralama*"}},{"not":{"selector_matches":"[target=_blank],[download],[data-no-prerender]"}}]},"eagerness":"moderate"}]}`;
+
+export default async function SeoLayout({ children, params }: { children: React.ReactNode; params: Promise<{ lang: string }> }) {
+  const { lang: l } = await params;
+  const lang = isLang(l) ? l : 'uz';   // noto'g'ri til — sahifaning o'zi 404 beradi (xato sahifasi ham shu qobiqda chizilsin)
+  const u = UI[lang];
+  const sg = { suggest: u.suggest, sgSub: u.sgSub, close: u.close, sgName: u.sgName, sgNamePh: u.sgNamePh, sgUrl: u.sgUrl, sgDesc: u.sgDesc,
+    sgDescPh: u.sgDescPh, sgContact: u.sgContact, optional: u.optional, sgContactPh: u.sgContactPh, send: u.send, sending: u.sending,
+    sgNeed: u.sgNeed, sgOk: u.sgOk, sgFail: u.sgFail };
+  return (
+    <html lang={lang} className={jakarta.variable} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_HEAD }} />
+        <script type="speculationrules" dangerouslySetInnerHTML={{ __html: SPECULATION }} />
+      </head>
+      <SeoBody>
+        <div className="bg-app" aria-hidden="true" />
+        {children}
+        <SuggestDialog u={sg} />
+        <Toast />
+        <SbOverlay />
+        <ShellEffects />
+        <StatsWidget lang={lang} />
+        <Yordam lang={lang} bottom={84} bottomMobile={14} />
+      </SeoBody>
+    </html>
+  );
+}

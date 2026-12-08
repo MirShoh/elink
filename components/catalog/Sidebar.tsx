@@ -1,0 +1,192 @@
+'use client';
+// Chap menyu (kompyuter) va telefon sarlavhasidagi bo'limlar qatori (asl render.js → renderNav)
+import { useMemo } from 'react';
+import { guidesHref, useCatalog, useCatalogApi, type CatalogState } from '@/lib/catalog/store';
+import { localHref } from '@/lib/i18n/spa';
+import { totalOf } from '@/lib/catalog/util';
+import { matchItem } from './Content';
+import SearchBox from './SearchBox';
+import { DEFAULT_COLLECTIONS_COUNT } from './collections/count';
+
+const IDLE = 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/50';
+
+/** Bo'limlar bo'yicha mos resurslar soni (qidiruv / filtrga qarab) */
+function useCounts() {
+  const api = useCatalogApi();
+  const data = useCatalog(s => s.data);
+  const cq = useCatalog(s => s.cq);
+  const filters = useCatalog(s => s.filters);
+  return useMemo(() => {
+    const s: CatalogState = api.getState();
+    const m: Record<string, number> = {};
+    data.forEach(c => { if (c.id !== 'my_apps') m[c.id] = c.items.filter(i => matchItem(s, i, c)).length; });
+    return m;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [data, cq, filters, api]);
+}
+
+function NavBtn({ onClick, icon, label, count, extraClass = '', countClass = '' }: { onClick: () => void; icon: string; label: string; count: number | string; extraClass?: string; countClass?: string }) {
+  const t = useCatalog(s => s.t);
+  const isActive = extraClass.includes('nav-active') || extraClass.includes('bg-violet-100') || extraClass.includes('bg-rose-50') || extraClass.includes('bg-violet-50');
+  return (
+    <button onClick={onClick} aria-label={t(`${label}${count ? ` (${count} ta)` : ''}`)} aria-current={isActive ? 'page' : undefined}
+      className={`sb-nav-item ${extraClass} w-full flex items-center justify-between px-3 py-1 rounded-xl transition-all text-sm group`}>
+      <div className="flex items-center gap-2.5 min-w-0 overflow-hidden">
+        <i className={`fa-solid ${icon} w-4 text-center text-xs opacity-55 group-hover:opacity-100 transition-opacity shrink-0`} aria-hidden="true" />
+        <span className="truncate text-left">{t(label)}</span>
+      </div>
+      {count ? <span className={`text-[9px] px-1.5 py-0.5 rounded-full ${countClass} shrink-0 font-bold`} aria-hidden="true">{count}</span> : null}
+    </button>
+  );
+}
+
+export function Sidebar() {
+  const api = useCatalogApi();
+  const t = useCatalog(s => s.t);
+  const prefix = useCatalog(s => s.prefix);
+  const guideDrafts = useCatalog(s => s.guideDrafts);
+  const data = useCatalog(s => s.data);
+  const activeCat = useCatalog(s => s.activeCat);
+  const myCount = useCatalog(s => s.customApps.length);
+  const favCount = useCatalog(s => s.favorites.length);
+  const collCount = useCatalog(s => s.collectionsCount ?? DEFAULT_COLLECTIONS_COUNT);
+  const counts = useCounts();
+  const total = totalOf(data);
+  const setCat = (id: string) => () => api.getState().setCat(id);
+
+  const myActive = activeCat === 'my_apps';
+  const favActive = activeCat === 'favorites';
+  const collActive = activeCat === 'collections';
+  const homeActive = activeCat === 'home';
+  const allActive = activeCat === 'all';
+
+  return (
+    <aside id="mainSidebar" role="navigation" aria-label={t('Asosiy menyu')} className="w-[17rem] hidden md:flex flex-col border-r border-slate-200/60 dark:border-slate-800/60 glass z-20 shrink-0 h-screen">
+      <div className="p-4 pb-1.5 shrink-0">
+        <div className="sb-brand flex items-center gap-3 mb-4">
+          <a href={localHref(prefix, 'https://elink.uz')} title={t('Bosh sahifa')} className="w-9 h-9 rounded-xl shrink-0 hover:scale-105 transition-transform active:scale-95 overflow-hidden">
+            <img src="/images/eLink_Logo-128.png" width={128} height={128} alt={t('eLink logotipi')} className="w-full h-full object-cover" />
+          </a>
+          <div className="sb-logo-label min-w-0">
+            <h1 onClick={() => location.reload()} title={t('Sahifani yangilash')} className="text-[17px] font-black text-slate-900 dark:text-white leading-tight tracking-tight cursor-pointer hover:text-violet-600 dark:hover:text-violet-400 transition-colors select-none">e<span className="text-violet-500">Link</span> <span className="sr-only">{t("— O'zbekiston onlayn resurslar katalogi")}</span></h1>
+            <p className="text-[9px] font-bold text-slate-400 uppercase tracking-widest" id="sidebarCount">{t(`${total} ta resurs`)}</p>
+          </div>
+        </div>
+        <SearchBox />
+        <SortSelect id="sSort" labels={['Standart tartib', '🔥 Eng mashhur', 'A → Z', 'Z → A']} />
+        <ClearFilters />
+      </div>
+
+      <div id="sidebarPinned" className="shrink-0 px-3 pt-1 pb-1 space-y-0">
+        <NavBtn onClick={setCat('home')} icon="fa-house" label="Bosh sahifa" count=""
+          extraClass={homeActive ? 'bg-violet-100 dark:bg-violet-500/20 text-violet-600 dark:text-violet-400 font-bold' : IDLE} />
+        <NavBtn onClick={setCat('my_apps')} icon="fa-folder-open" label="Shaxsiy ro'yxat" count={myCount || ''}
+          extraClass={myActive ? 'bg-violet-100 dark:bg-violet-500/20 text-violet-600 dark:text-violet-400 font-bold' : IDLE}
+          countClass={myActive ? 'bg-violet-200 dark:bg-violet-500/30 text-violet-600 dark:text-violet-300' : 'bg-slate-200 dark:bg-slate-700/80 text-slate-500'} />
+        <NavBtn onClick={setCat('favorites')} icon="fa-heart" label="Saqlanganlar" count={favCount || ''}
+          extraClass={favActive ? 'bg-rose-50 dark:bg-rose-500/15 text-rose-600 font-bold' : IDLE}
+          countClass={favActive ? 'bg-rose-200 dark:bg-rose-500/30 text-rose-600' : 'bg-rose-100 dark:bg-rose-500/20 text-rose-500'} />
+        <NavBtn onClick={setCat('collections')} icon="fa-star" label="Tavsiyalar" count={collCount || ''}
+          extraClass={collActive ? 'bg-violet-50 dark:bg-violet-500/15 text-violet-600 dark:text-violet-400 font-bold' : IDLE}
+          countClass={collActive ? 'bg-violet-200 dark:bg-violet-500/30 text-violet-600' : 'bg-slate-200 dark:bg-slate-700/80 text-slate-500'} />
+        {/* "Qanday qilinadi?" — doim ko'rinadi (qo'llanmalar hali qoralama bo'lsa ham bo'lim sahifasi ochiladi) */}
+        <a href={guidesHref({ prefix, guideDrafts })} aria-label={t("Qanday qilinadi? — qadamma-qadam qo'llanmalar")}
+          className="sb-nav-item sb-guide w-full flex items-center justify-between px-3 py-1 rounded-xl transition-all text-sm group mt-0.5">
+          <div className="flex items-center gap-2.5 min-w-0 overflow-hidden">
+            <i className="fa-solid fa-book-open w-4 text-center text-xs shrink-0" aria-hidden="true" />
+            <span className="truncate text-left">{t('Qanday qilinadi?')}</span>
+          </div>
+          <span className="guide-new" aria-hidden="true">{t('Yangi')}</span>
+        </a>
+        <div className="h-px w-full bg-slate-100 dark:bg-slate-800/80 mt-1.5 mb-0.5" />
+      </div>
+      <div className="sb-cat-label shrink-0 px-3 pt-2 pb-1.5 flex items-center gap-2">
+        <div className="h-px flex-1 bg-slate-200/80 dark:bg-slate-700/60" />
+        <p className="text-[9px] font-black text-violet-400 dark:text-violet-500 uppercase tracking-[0.1em] px-0.5">{t('Kategoriyalar')}</p>
+        <div className="h-px flex-1 bg-slate-200/80 dark:bg-slate-700/60" />
+      </div>
+      <div className="flex-1 overflow-y-auto px-3 pb-2 space-y-0" id="sidebarNav">
+        <NavBtn onClick={setCat('all')} icon="fa-border-all" label="Barchasi" count={total}
+          extraClass={allActive ? 'nav-active' : IDLE}
+          countClass={allActive ? 'bg-slate-300 dark:bg-slate-600 text-slate-600 dark:text-slate-200' : 'bg-slate-200 dark:bg-slate-700/80 text-slate-500'} />
+        {data.map(c => {
+          if (c.id === 'my_apps') return null;
+          const isAct = activeCat === c.id;
+          return (
+            <NavBtn key={c.id} onClick={setCat(c.id)} icon={c.icon} label={c.title} count={counts[c.id] || 0}
+              extraClass={isAct ? 'nav-active' : IDLE}
+              countClass={isAct ? 'bg-violet-200 dark:bg-violet-500/25 text-violet-600 dark:text-violet-300' : 'bg-slate-100 dark:bg-slate-800/80 text-slate-400'} />
+          );
+        })}
+      </div>
+
+      <div className="shrink-0 p-3 border-t border-slate-200/60 dark:border-slate-800/60 space-y-2">
+        <div className="sb-bottom-btns flex flex-col gap-2">
+          <button onClick={() => api.getState().openSuggestModal()} aria-label={t('Yangi resurs taklif qilish')} className="sb-bottom-btn w-full flex items-center justify-center gap-2 py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:opacity-90 transition-all text-white text-xs font-bold shadow-md shadow-emerald-500/20">
+            <i className="fa-solid fa-lightbulb" aria-hidden="true" /> <span className="sb-bottom-text">{t('Resurs taklif qilish')}</span>
+          </button>
+        </div>
+        <button id="themeBtn" aria-label={t('Mavzuni almashtirish')} className="hidden"><i id="themeIco" aria-hidden="true" /><span id="themeTxt" /></button>
+      </div>
+      {/* shareBtn hidden — faqat setupShare() uchun kerak, ko'rinmaydi */}
+      <button id="shareBtn" aria-label={t('Ulashish')} className="hidden" />
+    </aside>
+  );
+}
+
+/** Yashirin saralash ro'yxati (asl #sSort / #topSort — tanlov menyudagi tugmalar bilan sinxron) */
+export function SortSelect({ id, labels }: { id: string; labels: string[] }) {
+  const api = useCatalogApi();
+  const t = useCatalog(s => s.t);
+  const sortMode = useCatalog(s => s.sortMode);
+  return (
+    <select id={id} aria-label={t('Saralash tartibi')} aria-hidden="true" className="hidden" value={sortMode} onChange={e => api.getState().setSortMode(e.target.value)}>
+      {['def', 'popular', 'az', 'za'].map((v, i) => <option key={v} value={v}>{t(labels[i])}</option>)}
+    </select>
+  );
+}
+
+function ClearFilters() {
+  const api = useCatalogApi();
+  const t = useCatalog(s => s.t);
+  const has = useCatalog(s => s.filters.length > 0 || s.sortMode !== 'def');
+  return <button id="clrFilters" onClick={() => api.getState().clearAll()} aria-label={t('Filtrlarni tozalash')} className="hidden" style={{ opacity: has ? 1 : 0, pointerEvents: has ? 'auto' : 'none' }} />;
+}
+
+/** Telefon: bo'limlar qatori (asl #mobNav) */
+export function MobileNav() {
+  const api = useCatalogApi();
+  const t = useCatalog(s => s.t);
+  const prefix = useCatalog(s => s.prefix);
+  const guideDrafts = useCatalog(s => s.guideDrafts);
+  const data = useCatalog(s => s.data);
+  const activeCat = useCatalog(s => s.activeCat);
+  const myCount = useCatalog(s => s.customApps.length);
+  const favCount = useCatalog(s => s.favorites.length);
+  const counts = useCounts();
+  const total = totalOf(data);
+  const s = () => api.getState();
+  const favActive = activeCat === 'favorites';
+  const allActive = activeCat === 'all';
+  const pill = 'bg-white dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300';
+  return (
+    <div className="flex gap-1.5 px-4 pb-3 overflow-x-auto no-sc items-center" id="mobNav" aria-hidden="true">
+      <button onClick={() => s().setCat('home')} aria-label={t('Bosh sahifa')} aria-current={activeCat === 'home' ? 'page' : undefined} className={`flex-shrink-0 flex items-center justify-center w-8 h-8 rounded-full border transition-all ${activeCat === 'home' ? 'pill-active' : pill}`}><i className="fa-solid fa-house text-[11px]" aria-hidden="true" /></button>
+      <button onClick={() => s().ext.openCustomModal?.()} aria-label={t("Yangi resurs qo'shish")} className="flex-shrink-0 flex items-center justify-center w-8 h-8 rounded-full bg-gradient-to-r from-violet-500 to-fuchsia-500 text-white shadow-md shadow-violet-500/20 transition-all active:scale-95"><i className="fa-solid fa-plus" aria-hidden="true" /></button>
+      <button onClick={() => s().setCat('my_apps')} aria-label={t(`Shaxsiy ro'yxat${myCount ? ` (${myCount} ta)` : ''}`)} aria-current={activeCat === 'my_apps' ? 'page' : undefined} className={`flex-shrink-0 flex items-center gap-1.5 text-[11px] font-bold px-3 py-1.5 rounded-full border transition-all ${activeCat === 'my_apps' ? 'pill-active' : pill}`}>{t('🛠️ Shaxsiy')}{myCount ? <> <span className="text-[9px] bg-violet-100 dark:bg-violet-500/20 text-violet-600 dark:text-violet-400 px-1 rounded-full font-black" aria-hidden="true">{myCount}</span></> : null}</button>
+      <button onClick={() => s().setCat('favorites')} aria-label={t(`Saqlanganlar${favCount ? ` (${favCount} ta)` : ''}`)} aria-current={favActive ? 'page' : undefined} className={`flex-shrink-0 flex items-center gap-1.5 text-[11px] font-bold px-3 py-1.5 rounded-full border transition-all ${favActive ? 'bg-rose-500 text-white border-transparent shadow-lg shadow-rose-500/30' : pill}`}>
+        <i className="fa-solid fa-heart" aria-hidden="true" />{favCount ? <> <span className={`text-[9px] ${favActive ? 'bg-white/25' : 'bg-rose-100 text-rose-500'} px-1 rounded-full font-black`} aria-hidden="true">{favCount}</span></> : null}
+      </button>
+      <a href={guidesHref({ prefix, guideDrafts })} aria-label={t("Qanday qilinadi? — qadamma-qadam qo'llanmalar")} className="guide-pill flex-shrink-0 flex items-center gap-1.5 text-[11px] font-bold px-3 py-1.5 rounded-full border transition-all whitespace-nowrap bg-white dark:bg-slate-800 border-slate-200 dark:border-slate-700"><i className="fa-solid fa-book-open" aria-hidden="true" />{t("Qo'llanmalar")}</a>
+      <button onClick={() => s().setCat('all')} aria-label={t(`Barcha resurslar (${total} ta)`)} aria-current={allActive ? 'page' : undefined} className={`flex-shrink-0 flex items-center gap-1.5 text-[11px] font-bold px-3 py-1.5 rounded-full border transition-all ${allActive ? 'pill-active' : pill}`}>{t('Barchasi ')}<span className={`text-[9px] ${allActive ? 'bg-white/25 text-white' : 'bg-slate-100 dark:bg-slate-700 text-slate-400'} px-1.5 rounded-full font-black`} aria-hidden="true">{total}</span></button>
+      {data.map(c => {
+        if (c.id === 'my_apps') return null;
+        const cnt = counts[c.id] || 0;
+        const isAct = activeCat === c.id;
+        return (
+          <button key={c.id} onClick={() => s().setCat(c.id)} aria-label={t(`${c.title} (${cnt} ta)`)} aria-current={isAct ? 'page' : undefined} className={`flex-shrink-0 flex items-center gap-1.5 text-[11px] font-bold px-3 py-1.5 rounded-full border transition-all whitespace-nowrap ${isAct ? 'pill-active' : pill}`}>{c.title} <span className={`text-[9px] ${isAct ? 'bg-white/25 text-white' : 'bg-slate-100 dark:bg-slate-700 text-slate-400'} px-1.5 rounded-full font-black`} aria-hidden="true">{cnt}</span></button>
+        );
+      })}
+    </div>
+  );
+}

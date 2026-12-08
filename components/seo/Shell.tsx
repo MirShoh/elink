@@ -1,0 +1,92 @@
+// Statik sahifalar qobig'i (asl seo.js → layout() + sidebar() + crumbNav()): chap menyu, yuqori panel, asosiy qism, pastki qator.
+// Katalog ilovasiga havolalar oddiy <a> — boshqa root layout, sahifa to'liq yuklanadi (asl saytdagidek).
+import type { ReactNode } from 'react';
+import { LANGS, LABEL, UI, P, catName, type Lang } from '@/lib/i18n/core';
+import { catSlug } from '@/lib/catalog-meta';
+import { CountBadge, MenuButton, QandayLink, SuggestButton, ThemeButton } from './ShellClient';
+
+export type Crumb = { label: string; href?: string };
+export type NavCat = { id: string; name: string; icon: string; count: number };
+export type Nav = { cats: NavCat[]; total: number };
+/** Sahifaning boshqa tillardagi manzillari: { uz: '/r/x/', ru: '/ru/r/x/', en: '/en/r/x/' } */
+export type Alt = Record<Lang, string>;
+
+/** href "/qanday/" bo'lsa — tekshiruv rejimini hisobga oluvchi havola */
+export function A({ href, className, children, current }: { href: string; className?: string; children: ReactNode; current?: boolean }) {
+  if (href === '/qanday/') return <QandayLink className={className} aria-current={current ? 'page' : undefined}>{children}</QandayLink>;
+  return <a className={className} href={href} aria-current={current ? 'page' : undefined}>{children}</a>;
+}
+
+// active: 'qanday' | 'kategoriyalar' | 'cat:<id>'
+function Sidebar({ active, lang, nav }: { active: string; lang: Lang; nav: Nav }) {
+  const u = UI[lang];
+  const home = P(lang, '/');
+  const Item = ({ href, icon, label, extra, on = false, cls = '' }: { href: string; icon: string; label: string; extra?: ReactNode; on?: boolean; cls?: string }) => (
+    <A className={'sb-item' + (on ? ' on' : '') + (cls ? ' ' + cls : '')} href={href} current={on}>
+      <i className={'fa-solid ' + icon} aria-hidden="true" /><span>{label}</span>{extra}
+    </A>
+  );
+  return (
+    <aside className="sb glass" id="sb" aria-label={u.menu}>
+      <div className="sb-top">
+        <a className="sb-brand" href={home}><img src="/images/eLink_Logo-128.png" alt="" width={36} height={36} /><span><b>e<span>Link</span></b><small>{nav.total} {u.resources}</small></span></a>
+        <form className="sb-search" action={home} method="get" role="search"><i className="fa-solid fa-magnifying-glass" aria-hidden="true" /><input name="q" type="search" placeholder={u.search} aria-label={u.searchLabel} autoComplete="off" /></form>
+      </div>
+      <div className="sb-pin">
+        <Item href={home} icon="fa-house" label={u.home} />
+        <Item href={home + '?url=shaxsiy'} icon="fa-folder-open" label={u.myList} extra={<CountBadge kind="my" />} />
+        <Item href={home + '?url=saqlanganlar'} icon="fa-heart" label={u.saved} extra={<CountBadge kind="fav" className="fav" />} />
+        <Item href={home + '?url=tavsiyalar'} icon="fa-star" label={u.picks} extra={<CountBadge kind="picks" />} />
+        <Item href={P(lang, '/qanday/')} icon="fa-book-open" label={u.guides} extra={<b className="new">{u.isNew}</b>} on={active === 'qanday'} cls="gd" />
+        <div className="sb-hr" />
+      </div>
+      <div className="sb-label">{u.cats}</div>
+      <nav className="sb-nav" aria-label={u.cats}>
+        <Item href={home + '?url=barchasi'} icon="fa-border-all" label={u.all} extra={<em className="all">{nav.total}</em>} />
+        {nav.cats.map(c => (
+          <Item key={c.id} href={`${home}?url=${encodeURIComponent(catSlug(c.id))}`} icon={c.icon || 'fa-folder'} label={catName(c.id, c.name, lang)}
+            extra={<em>{c.count}</em>} on={active === 'cat:' + c.id} />
+        ))}
+      </nav>
+      <div className="sb-bottom"><SuggestButton className="sb-cta"><i className="fa-solid fa-lightbulb" aria-hidden="true" />{u.suggest}</SuggestButton></div>
+    </aside>
+  );
+}
+
+// "eLink › A › B" → uy belgisi, ajratgichlar va joriy sahifa (oxirgi qism) aniq ko'rinadi
+function Crumbs({ crumbs }: { crumbs: Crumb[] }) {
+  const out: ReactNode[] = [];
+  crumbs.forEach((c, i) => {
+    if (i) out.push(<i key={'s' + i} className="fa-solid fa-chevron-right sep" aria-hidden="true" />);
+    const last = i === crumbs.length - 1;
+    if (last) out.push(<span key={i} className="cur" aria-current="page">{c.label}</span>);
+    else if (i === 0) out.push(<A key={i} href={c.href}><i className="fa-solid fa-house" aria-hidden="true" /><span>{c.label}</span></A>);
+    else out.push(c.href ? <A key={i} href={c.href}>{c.label}</A> : c.label);
+  });
+  return <nav className="crumbs" aria-label="breadcrumb">{out}</nav>;
+}
+
+export default function Shell({ lang, active, crumbs, alt, nav, children }: { lang: Lang; active: string; crumbs?: Crumb[]; alt: Alt; nav: Nav; children: ReactNode }) {
+  const u = UI[lang];
+  return (
+    <div className="shell">
+      <Sidebar active={active} lang={lang} nav={nav} />
+      <div className="col">
+        <header className="topbar glass">
+          <MenuButton label={u.openMenu} />
+          <a className="tb-logo" href={P(lang, '/')}><img src="/images/eLink_Logo-128.png" alt="" width={30} height={30} /><b>e<span>Link</span></b></a>
+          {crumbs ? <Crumbs crumbs={crumbs} /> : null}
+          <span className="spacer" />
+          <nav className="lang-sw" aria-label={u.lang}>
+            {LANGS.map(l => (
+              <a key={l} href={alt[l]} hrefLang={l} lang={l} className={l === lang ? 'on' : undefined} aria-current={l === lang ? 'true' : undefined} title={LABEL[l]}>{l.toUpperCase()}</a>
+            ))}
+          </nav>
+          <ThemeButton dark={u.dark} light={u.light} toDark={u.toDark} toLight={u.toLight} />
+        </header>
+        <main>{children}</main>
+        <footer>© eLink.uz — {u.footer} · <A href={P(lang, '/kategoriya/')}>{u.allCats}</A> · <A href={P(lang, '/qanday/')}>{u.guides}</A> · <a href="https://t.me/elink_uz" rel="noopener">Telegram</a></footer>
+      </div>
+    </div>
+  );
+}

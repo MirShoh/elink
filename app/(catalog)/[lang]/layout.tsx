@@ -1,0 +1,93 @@
+// Katalog ilovasi (/, /ru/, /en/, /share-<id>) — asl index.html <head> va <body> qobig'i.
+// Statik sahifalar (kategoriya, resurs, qo'llanma) boshqa root layout'da — uslublari aralashmaydi.
+import type { Viewport } from 'next';
+import Script from 'next/script';
+import { notFound } from 'next/navigation';
+import '@fortawesome/fontawesome-free/css/fontawesome.min.css';
+import '@fortawesome/fontawesome-free/css/solid.min.css';
+import '@fortawesome/fontawesome-free/css/brands.min.css';
+import '@/styles/catalog.css';
+import { jakarta } from '@/lib/fonts';
+import { isLang, LANGS } from '@/lib/i18n/core';
+import { HOME_JSONLD, homeMetadata, ldJson } from '@/lib/server/home-meta';
+import { catalogAsset } from '@/lib/server/catalog-asset';
+
+export const dynamicParams = false;
+export function generateStaticParams() { return LANGS.map(lang => ({ lang })); }
+
+export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }) {
+  const { lang } = await params;
+  return homeMetadata(isLang(lang) ? lang : 'uz');
+}
+
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#8b5cf6' },
+    { media: '(prefers-color-scheme: dark)', color: '#8b5cf6' },
+  ],
+  colorScheme: 'light dark',
+};
+
+// Til: /ru/, /en/ yoki ?lang=uz ochilgan bo'lsa — shu til eslab qolinadi. Tanlanmagan bo'lsa — O'zbekistonda
+// o'zbekcha, MDH hududi yoki rus brauzeri — ruscha, boshqa joyda — inglizcha (asl index.html dagi birinchi skript)
+const LANG_SCRIPT = `(function(){try{var p=location.pathname,pl=/^\\/(ru|en)\\//.exec(p);
+if(pl)localStorage.setItem('elink_lang',pl[1]);else if(/[?&]lang=uz/.test(location.search))localStorage.setItem('elink_lang','uz');
+var l=localStorage.getItem('elink_lang');
+if(!l){var tz='',ls=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).toLowerCase()});
+  try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(x){}
+  if(/^Asia\\/(Tashkent|Samarkand)$/.test(tz)||ls.some(function(x){return x.indexOf('uz')===0}))l='uz';
+  else if(/^ru|^kk|^ky|^tg|^be|^uk/.test(ls[0]||'')||/^(Europe\\/(Moscow|Minsk|Kiev|Kyiv|Kaliningrad|Samara|Volgograd)|Asia\\/(Almaty|Bishkek|Dushanbe|Ashgabat|Baku|Tbilisi|Yerevan|Yekaterinburg|Novosibirsk|Omsk|Krasnoyarsk|Irkutsk|Vladivostok|Qyzylorda|Aqtobe|Aqtau|Oral|Atyrau))$/.test(tz))l='ru';
+  else if(tz)l='en';}
+if((p==='/'||p==='/index.html')&&(l==='ru'||l==='en')&&!/[?&]lang=uz/.test(location.search)&&!/bot|crawl|spider|lighthouse/i.test(navigator.userAgent))location.replace('/'+l+'/'+location.search);}catch(e){}
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-lang]');if(!a)return;
+try{localStorage.setItem('elink_lang',a.getAttribute('data-lang'))}catch(x){}var q=location.search.replace(/([?&])lang=uz&?/,'$1').replace(/[?&]$/,'');
+a.setAttribute('href',a.getAttribute('href').split('?')[0]+q);},true);})();`;
+
+// Tungi rejim — sahifa chizilishidan oldin (miltillamasin)
+const THEME_SCRIPT = `(function(){var d=document.documentElement;try{if(localStorage.lh_theme==='dark'||(!('lh_theme' in localStorage)&&window.matchMedia('(prefers-color-scheme: dark)').matches))d.classList.add('dark');else d.classList.remove('dark');}catch(e){}})();`;
+
+// Tez o'tish: sichqoncha havola ustiga kelganda sahifa oldindan tayyorlanadi (Chrome/Edge)
+const SPECULATION = `{"prerender":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/api/*"}},{"not":{"href_matches":"/*?*qoralama*"}},{"not":{"selector_matches":"[target=_blank],[download],[data-no-prerender]"}}]},"eagerness":"moderate"}]}`;
+
+const SW_SCRIPT = `if('serviceWorker' in navigator && location.hostname !== 'localhost' && !location.hostname.includes('127.0.0.1')){
+  window.addEventListener('load', function(){ navigator.serviceWorker.register('/sw.js').catch(function(e){ console.warn('[SW] Error:', e); }); });
+}`;
+
+export default async function CatalogLayout({ children, params }: { children: React.ReactNode; params: Promise<{ lang: string }> }) {
+  const { lang } = await params;
+  if (!isLang(lang)) notFound();
+  // Katalog alohida, bir yilga keshlanadigan faylda (asl data.js kabi) — gidratsiyadan oldin yuklanadi
+  const cat = await catalogAsset(lang);
+  return (
+    <html lang={lang} prefix="og: https://ogp.me/ns#" className={jakarta.variable} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: LANG_SCRIPT }} />
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson(HOME_JSONLD) }} />
+        <script type="speculationrules" dangerouslySetInnerHTML={{ __html: SPECULATION }} />
+        <link rel="preconnect" href="https://www.google.com" crossOrigin="" />
+        <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
+      </head>
+      <body className="text-slate-800 dark:text-slate-200 antialiased overflow-hidden h-screen flex relative">
+        <noscript>
+          <div className="noscript-msg">
+            <div style={{ fontSize: '3rem', marginBottom: '1rem' }}>⚠️</div>
+            <h2>JavaScript o&apos;chirilgan</h2>
+            <p>eLink.uz saytidan to&apos;liq foydalanish uchun brauzerdagi JavaScript&apos;ni yoqing. Uni yoqish uchun brauzer sozlamalariga kiring yoki boshqa brauzer ishlating.</p>
+            <p><a href="https://t.me/elink_uz">Telegram kanalimiz: @elink_uz</a></p>
+          </div>
+        </noscript>
+        <Script id="elink-data" src={`/catalog-data/${lang}.js?v=${cat.hash}`} strategy="beforeInteractive" />
+        {children}
+        <Script src="https://datafa.st/js/script.js" data-website-id="dfid_MZpbc9LEpehoLWr4MRXKx" data-domain="elink.uz" strategy="afterInteractive" />
+        {/* Google Analytics — load eventdan keyin (TBT kamaytiradi) */}
+        <Script id="ga" strategy="lazyOnload">{`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}window.gtag=gtag;
+gtag('js',new Date());gtag('config','G-2QYRFQMN3H',{send_page_view:false});
+var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-2QYRFQMN3H';s.onload=function(){gtag('event','page_view');};document.head.appendChild(s);`}</Script>
+        <Script id="sw" strategy="afterInteractive">{SW_SCRIPT}</Script>
+      </body>
+    </html>
+  );
+}

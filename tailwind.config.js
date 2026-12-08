@@ -1,19 +1,32 @@
 /** @type {import('tailwindcss').Config} */
+const fs = require('fs');
+const path = require('path');
+
+// Kategoriya ranglari (masalan "from-blue-700 to-blue-500") katalog ichida (data.js) — ular JS da
+// runtime qo'yiladi, shuning uchun Tailwind ularni kod ichidan topa olmaydi. Katalogdan o'qib safelist ga qo'shamiz.
+function catalogGradients() {
+  try {
+    const src = fs.readFileSync(path.join(__dirname, 'data.js'), 'utf8');
+    const m = src.match(/_D\s*=\s*"([^"]+)"/);
+    const b = Buffer.from(m[1], 'base64');
+    const K = 'elink_uz_2026_secure';
+    for (let i = 0; i < b.length; i++) b[i] ^= K.charCodeAt(i % K.length);
+    const data = JSON.parse(b.toString('utf8'));
+    return [...new Set(data.flatMap(c => String(c.gr || '').split(/\s+/)).filter(Boolean))];
+  } catch (e) { return []; }
+}
+
 module.exports = {
   darkMode: 'class',
   content: [
-    './index.html',
-    './core.js',
-    './render.js',
-    './builder.js',
-    './widgets.js',
-    './pentester.html',
-    './pentester.js',
+    './app/**/*.{ts,tsx}',
+    './components/**/*.{ts,tsx}',
+    './lib/**/*.{ts,tsx}',
   ],
   theme: {
     extend: {
       fontFamily: {
-        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+        sans: ['var(--font-jakarta)', '"Plus Jakarta Sans"', 'sans-serif'],
       },
       animation: {
         'fade-up': 'fadeUp .28s ease-out forwards',
@@ -34,7 +47,6 @@ module.exports = {
   },
   // Faqat JS da string birlashtirish orqali dinamik hosil bo'ladigan classlar
   safelist: [
-    // Rang classlari — JS da runtime quriladi (rankCls, myCountCls, etc.)
     'text-amber-500','text-slate-400','text-orange-500','text-violet-400',
     'text-violet-500','text-violet-600','text-rose-500','text-rose-600',
     'text-emerald-400','text-emerald-500','text-blue-500','text-sky-500',
@@ -44,20 +56,14 @@ module.exports = {
     'dark:bg-rose-500/15','dark:bg-blue-500/10','dark:bg-amber-500/10',
     'dark:bg-red-500/10','dark:text-violet-300','dark:text-violet-400',
     'dark:text-rose-400',
-    // do-pop animation
     'do-pop',
-    // opacity-0 group-hover:opacity-100 (card footer)
     'opacity-0','opacity-30','scale-95','scale-105',
-    // ring utilities
     'ring-2','ring-violet-400/50',
-    // translate
     'translate-y-0','translate-y-4',
-    // line-clamp
     'line-clamp-1','line-clamp-2','line-clamp-3',
-    // font-awesome spin
     'fa-spin',
-    // Checkbox accent rangi
     'accent-violet-500',
+    ...catalogGradients(),
   ],
   plugins: [],
-}
+};

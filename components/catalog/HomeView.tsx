@@ -1,0 +1,169 @@
+'use client';
+// ═════════════ Bosh sahifa: qisqa va tushunarli ═════════════
+// Birinchi kirganda 3000+ resurs birdan chiqmaydi: salomlashish, qidiruv, 3 qadamli yo'riqnoma,
+// mashhur bo'limlar va qo'llanmalar. Qidiruv yoki filtr yoqilsa — odatdagi natijalar ("Barchasi" kabi).
+import { useEffect, useRef, useState } from 'react';
+import { guidesHref, useCatalog, useCatalogApi } from '@/lib/catalog/store';
+import { SEARCH } from '@/lib/catalog/search';
+import { GUIDE_ICONS, matchGuides } from '@/lib/catalog/guides';
+import { totalOf } from '@/lib/catalog/util';
+import { logMiss } from '@/lib/catalog/miss';
+import type { Category, GuideListItem, Item } from '@/lib/types';
+import ItemIcon from './ItemIcon';
+import { hl } from './bits';
+
+const HOME_CATS = ['gov_uz', 'banks_uz', 'startups_uz', 'education', 'ai_chat', 'marketplace_uz', 'tools', 'telecom_uz'];
+const HOME_QUICK = ['my.gov.uz', 'Soliq', 'Pasport', 'Payme', 'ChatGPT', 'Ish topish'];
+// Bosh sahifa bo'limlari: rang va ikonka shu yerda (Tailwind gradient klasslari oldindan yig'ilgan CSS da bo'lmasligi mumkin)
+const HOME_CAT_STYLE: Record<string, [string, string, string]> = {
+  gov_uz: ['#2563eb', '#06b6d4', 'fa-landmark'],
+  banks_uz: ['#059669', '#10b981', 'fa-building-columns'],
+  startups_uz: ['#f97316', '#fb923c', 'fa-rocket'],
+  education: ['#7c3aed', '#a855f7', 'fa-graduation-cap'],
+  ai_chat: ['#8b5cf6', '#d946ef', 'fa-robot'],
+  marketplace_uz: ['#f59e0b', '#f97316', 'fa-cart-shopping'],
+  tools: ['#0ea5e9', '#6366f1', 'fa-screwdriver-wrench'],
+  telecom_uz: ['#e11d48', '#f43f5e', 'fa-tower-cell'],
+};
+
+type Live = { q: string; top: { i: Item; c: Category }[]; gd: GuideListItem[]; total: number; nameHit: boolean } | null;
+
+export default function HomeView() {
+  const api = useCatalogApi();
+  const t = useCatalog(s => s.t);
+  const data = useCatalog(s => s.data);
+  const prefix = useCatalog(s => s.prefix);
+  const guideDrafts = useCatalog(s => s.guideDrafts);
+  const total = totalOf(data);
+  const cats = HOME_CATS.map(id => data.find(c => c.id === id)).filter(Boolean) as Category[];
+  const inpRef = useRef<HTMLInputElement>(null);
+  const boxRef = useRef<HTMLDivElement>(null);
+  const swRef = useRef<HTMLDivElement>(null);
+  const [live, setLive] = useState<Live>(null);
+  const [liveOpen, setLiveOpen] = useState(false);
+  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const fmt = total.toLocaleString('ru-RU');
+
+  const homeSearch = (q: string) => {
+    q = String(q || '').trim().slice(0, 100);
+    const s = api.getState();
+    s.commitHist(q);
+    if (!q) { inpRef.current?.focus(); return; }
+    s.applySearch(q);
+  };
+
+  // Bosh sahifadagi qidiruv: yozish bilan birga ostida mos resurslar chiqadi (jonli)
+  const runLive = (raw: string) => {
+    const q = String(raw || '').replace(/\s+/g, ' ').trim();
+    if (!q) { setLiveOpen(false); setLive(null); return; }
+    const s = api.getState();
+    const seen = new Set<string>(), res: { i: Item; c: Category; sc: number }[] = [];
+    s.data.forEach(c => {
+      if (c.id === 'my_apps') return;
+      (c.items || []).forEach(i => {
+        const sc = SEARCH.score(i, c, q); if (!sc) return;
+        const k = (i.n || '').toLowerCase(); if (seen.has(k)) return; seen.add(k); res.push({ i, c, sc });
+      });
+    });
+    res.sort((a, b) => b.sc - a.sc || s.getClicks(b.i.n) - s.getClicks(a.i.n));
+    // Mos "Qanday qilinadi?" qo'llanmalari ham (masalan: jarima, pasport, haydovchilik guvohnomasi) — ro'yxat boshida
+    const gd = matchGuides(s.guides, q, 2).map(x => x.g);
+    const top = res.slice(0, gd.length ? 5 : 6);
+    // Resurs nomi bo'yicha aniq topilgan bo'lsa (masalan "Payme") — u birinchi, qo'llanmalar undan keyin
+    setLive({ q, top, gd, total: res.length, nameHit: !!(res.length && res[0].sc >= 14) });
+    setLiveOpen(true);
+    if (!top.length && !gd.length) logMiss(api, q);
+  };
+
+  useEffect(() => {
+    const onDoc = (e: MouseEvent) => { if (swRef.current && !swRef.current.contains(e.target as Node)) setLiveOpen(false); };
+    document.addEventListener('click', onDoc, true);
+    return () => { document.removeEventListener('click', onDoc, true); if (timer.current) clearTimeout(timer.current); };
+  }, []);
+
+  const onBoxKey = (e: React.KeyboardEvent) => {
+    const box = boxRef.current; if (!box) return;
+    const items = [...box.querySelectorAll<HTMLElement>('a.hm-li, .hm-li-all')], i = items.indexOf(document.activeElement as HTMLElement);
+    if (e.key === 'ArrowDown' && i < items.length - 1) { e.preventDefault(); items[i + 1].focus(); }
+    if (e.key === 'ArrowUp') { e.preventDefault(); (i > 0 ? items[i - 1] : inpRef.current)?.focus(); }
+    if (e.key === 'Escape') { inpRef.current?.focus(); }
+  };
+
+  const gdLinks = live ? live.gd.map(g => (
+    <a key={'g' + g.slug} className="hm-li" role="option" href={guidesHref({ prefix, guideDrafts }, g.slug)}>
+      <span className="hm-li-ic hm-li-gd" aria-hidden="true"><i className={`fa-solid ${GUIDE_ICONS[g.cluster] || 'fa-book-open'}`} /></span>
+      <span className="hm-li-b"><b>{hl(g.title, live.q)}</b><small>{t(`Qanday qilinadi? · qadamma-qadam qo'llanma${g.duration ? ' · ' + g.duration : ''}`)}</small></span>
+      <i className="fa-solid fa-arrow-right hm-li-go" aria-hidden="true" />
+    </a>
+  )) : null;
+
+  return (
+    <section className="hm animate-fade-up" aria-label={t('Bosh sahifa')}>
+      <div className="hm-hero">
+        <div className="hm-main">
+          <p className="hm-hello">{t('Assalomu alaykum! 👋')}</p>
+          <h3 className="hm-t">{t('Kerakli sayt va ilovani tez toping')}</h3>
+          <p className="hm-s"><b>{fmt}</b>{t(' ta foydali sayt va ilova — bitta joyda.')}</p>
+          <div className="hm-sw" ref={swRef}>
+            <form className="hm-search" role="search" onSubmit={e => { e.preventDefault(); homeSearch(inpRef.current?.value || ''); }}>
+              <i className="fa-solid fa-magnifying-glass" aria-hidden="true" />
+              <label htmlFor="hmSrc" className="sr-only">{t('Resurs qidirish')}</label>
+              <input ref={inpRef} id="hmSrc" name="q" type="search" autoComplete="off" maxLength={100} placeholder={t('Masalan: soliq, pasport, Payme, ChatGPT...')} aria-controls="hmLive" aria-autocomplete="list"
+                onInput={e => { const v = e.currentTarget.value; if (timer.current) clearTimeout(timer.current); timer.current = setTimeout(() => runLive(v), 120); }}
+                onKeyDown={e => {
+                  if (e.key === 'Escape') { e.currentTarget.value = ''; runLive(''); }
+                  if (e.key === 'ArrowDown') { const f = boxRef.current?.querySelector<HTMLElement>('a.hm-li'); if (f) { e.preventDefault(); f.focus(); } }
+                }}
+                onFocus={e => { if (e.currentTarget.value.trim()) runLive(e.currentTarget.value); }} />
+              <button type="submit">{t('Qidirish')}</button>
+            </form>
+            <div id="hmLive" ref={boxRef} className="hm-live" role="listbox" aria-label={t('Mos resurslar')} hidden={!liveOpen} onKeyDown={onBoxKey}>
+              {live && ((live.top.length || live.gd.length) ? (
+                <>
+                  {!live.nameHit && gdLinks}
+                  {live.top.map(({ i, c }, k) => {
+                    const u = /^https?:\/\//i.test(i.u || '') ? i.u : '';
+                    return (
+                      <a key={k} className="hm-li" role="option" href={u || '#'} target="_blank" rel="noopener" data-k={k}
+                        onClick={e => {
+                          if (!u) e.preventDefault();
+                          const s = api.getState();
+                          s.commitHist(live.q);
+                          try { s.addClick(i.n); } catch (_) { /* */ }
+                        }}>
+                        <span className="hm-li-ic"><ItemIcon item={i} cls="w-full h-full object-contain" /></span>
+                        <span className="hm-li-b"><b>{hl(i.n, live.q)}</b><small>{c.title}{i.d ? ' · ' + String(i.d).slice(0, 70) : ''}</small></span>
+                        <i className="fa-solid fa-arrow-up-right-from-square hm-li-go" aria-hidden="true" />
+                      </a>
+                    );
+                  })}
+                  {live.nameHit && gdLinks}
+                  {live.total ? <button type="button" className="hm-li-all" onClick={() => homeSearch(inpRef.current?.value || '')}>{t(`Barcha natijalar (${live.total}) `)}<i className="fa-solid fa-arrow-right" aria-hidden="true" /></button> : null}
+                </>
+              ) : <div className="hm-li-none">{t(`"${live.q}" bo'yicha hech narsa topilmadi — boshqacha yozib ko'ring`)}</div>)}
+            </div>
+          </div>
+          <div className="hm-quick"><span>{t("Ko'p qidiriladi:")}</span>{HOME_QUICK.map(q => <button key={q} type="button" onClick={() => homeSearch(q)}>{t(q)}</button>)}</div>
+        </div>
+        <ol className="hm-how" aria-label={t('Qanday foydalaniladi')}>
+          <li><span className="hm-n">1</span><span><b>{t('Qidiring')}</b>{t(" yoki menyudan bo'lim tanlang")}</span></li>
+          <li><span className="hm-n">2</span><span><b>{t('Oching')}</b>{t(" — sayt yoki ilovaga bir bosishda o'tasiz")}</span></li>
+          <li><span className="hm-n">3</span><span><i className="fa-regular fa-heart" aria-hidden="true" /> <b>{t('Saqlang')}</b>{t(' — "Shaxsiy ro\'yxat"da papkalarga ajrating')}</span></li>
+        </ol>
+      </div>
+
+      <div className="hm-sub"><span>{t("Mashhur bo'limlar")}</span><button type="button" onClick={() => api.getState().setCat('all')}>{t(`Barcha ${fmt} ta resurs `)}<i className="fa-solid fa-arrow-right" aria-hidden="true" /></button></div>
+      <div className="hm-cats">
+        {cats.map(c => {
+          const st = HOME_CAT_STYLE[c.id] || ['#8b5cf6', '#d946ef', c.icon || 'fa-layer-group'];
+          return (
+            <button key={c.id} type="button" className="hm-cat" onClick={() => api.getState().setCat(c.id)} aria-label={t(`${c.title} (${c.items.length} ta)`)}>
+              <span className="hm-cat-ic" style={{ background: `linear-gradient(135deg,${st[0]},${st[1]})` }} aria-hidden="true"><i className={`fa-solid ${st[2]}`} /></span>
+              <span className="hm-cat-t">{c.title}</span><span className="hm-cat-n">{t(`${c.items.length} ta`)}</span>
+            </button>
+          );
+        })}
+      </div>
+    </section>
+  );
+}

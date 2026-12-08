@@ -31,3 +31,11 @@ build/
 
 # Havolalar tekshiruvi natijalari (node tools/link-check.js)
 tekshiruv/
+
+# Next.js
+.next/
+.next-*/
+out/
+*.tsbuildinfo
+next-env.d.ts
+AGENTS.md

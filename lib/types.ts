@@ -1,0 +1,69 @@
+// Katalog ma'lumot turlari (data.js tuzilishi)
+export type Item = {
+  /** nomi */
+  n: string;
+  /** manzil */
+  u: string;
+  /** tavsif */
+  d?: string;
+  /** teglar: uz, dunyo, bepul, pullik, web, mobil + kalit so'zlar */
+  t?: string[];
+  /** tekshirilgan */
+  v?: boolean;
+  /** logo manzili */
+  l?: string;
+  logoUrl?: string;
+  androidUrl?: string;
+  iosUrl?: string;
+  _fromAdmin?: boolean;
+  /** /ru/, /en/ da asl o'zbekcha tavsif */
+  _d0?: string;
+  // Shaxsiy ro'yxat (my_apps) maydonlari
+  isCustom?: boolean;
+  /** papka id */
+  f?: string;
+  /** papka nomi */
+  fn?: string;
+  [k: string]: unknown;
+};
+
+export type Category = {
+  id: string;
+  title: string;
+  icon: string;
+  /** Tailwind gradient: "from-blue-700 to-blue-500" */
+  gr: string;
+  items: Item[];
+  /** manzil so'zi (?url=<sl>) */
+  sl?: string;
+  /** /ru/, /en/ da asl o'zbekcha nom */
+  _t0?: string;
+};
+
+export type SiteResourceRow = {
+  name: string;
+  url: string;
+  description?: string;
+  description_ru?: string;
+  description_en?: string;
+  tags?: string[];
+  verified?: boolean;
+  is_active?: boolean;
+  logo_url?: string;
+  android?: string;
+  ios?: string;
+  category_id?: string;
+  [k: string]: unknown;
+};
+
+/** Qo'llanma (qanday/*.md) ro'yxatdagi yozuvi — /qanday.json va katalog ilovasi uchun */
+export type GuideListItem = {
+  slug: string;
+  title: string;
+  cluster: string;
+  duration: string;
+  href: string;
+  hosts: string[];
+  draft: boolean;
+  checked: string;
+};

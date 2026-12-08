@@ -77,6 +77,35 @@ Loyihaga hissa qo'shmoqchimisiz? Quyidagi yo'llar bilan yordam bera olasiz:
 
 ---
 
+## 🛠️ Dasturchilar uchun (Next.js)
+
+Sayt **Next.js 16 (App Router) + React 19 + TypeScript + Tailwind CSS 3** da yozilgan.
+
+```bash
+npm install
+npm run dev          # http://localhost:3000
+npm run build && npm start
+node scripts/qanday-check.js   # qo'llanmalarni tekshirish
+```
+
+Muhit o'zgaruvchilari (`.env`): `SUPABASE_URL`, `SUPABASE_KEY`, `SUPABASE_PATH_STRIP` (ixtiyoriy), `TG_BOT_TOKEN`, `TG_CHAT_ID`, `ADMIN_PASS`, `ADMIN_SECRET` (ixtiyoriy: admin sessiya imzosi uchun qo'shimcha kalit), `CANONICAL_HOST`, `TRUST_CF_IP`.
+
+| Papka | Vazifasi |
+|-------|----------|
+| `app/(catalog)/[lang]` | Katalog ilovasi: `/`, `/ru/`, `/en/`, `/share-<id>` |
+| `app/(seo)/[lang]` | Statik sahifalar: `/kategoriya/`, `/r/<slug>/`, `/qanday/` |
+| `app/(admin)/pentester` | Admin panel (`/pentester.html`) |
+| `lib/actions/*` | Server Actions: takliflar, shikoyatlar, shaxsiy ro'yxat, ulashish (`public.ts`); admin panel (`admin.ts`) |
+| `app/api/*` | Fon so'rovlari: `live` (tashrif/onlayn), `track` (hisoblagichlar), `clicks` (CDN keshida), `yordam`, `miss` |
+| `components/` | React komponentlar |
+| `lib/` | Katalog, i18n, server yordamchilari |
+| `data.js`, `i18n/`, `qanday/` | Katalog, tarjimalar, qo'llanmalar (o'zgarmagan) |
+| `tools/` | Katalogga resurs qo'shish, havolalarni tekshirish skriptlari |
+
+**Supabase va kesh.** Supabase kaliti faqat serverda. Brauzer Supabase yo'lini yubora olmaydi — faqat aniq amallar (Server Actions) va tekshiriladigan route'lar. Admin sessiyasi — httpOnly cookie. Sahifalar statik (ISR, 1 kun); admin resursni saqlasa `updateTag('catalog')` keshni darhol tozalaydi va sahifalar keyingi so'rovda yangi ma'lumot bilan yig'iladi.
+
+---
+
 ## 📄 Litsenziya
 
 © 2026 eLink UZ. Barcha huquqlar himoyalangan.

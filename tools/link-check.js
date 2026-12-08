@@ -12,14 +12,15 @@ const fs = require('fs');
 const path = require('path');
 const http = require('http');
 const https = require('https');
-const { decodeData } = require('../assets');
 
 const ROOT = path.join(__dirname, '..');
 const OUT = path.resolve(process.argv[2] || path.join(ROOT, 'tekshiruv'));
 const CONCURRENCY = +process.env.CONC || 32, TIMEOUT = +process.env.TIMEOUT || 15000, MAX_REDIRECTS = 6;
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36';
 
-const data = new Function(decodeData(fs.readFileSync(path.join(ROOT, 'data.js'), 'utf8')).replace(/^window\.DATA=/, 'return '))();
+// data.js ni ochish (XOR + base64) — lib/server/catalog.ts dagi bilan bir xil
+const data = (() => { const b = Buffer.from(fs.readFileSync(path.join(ROOT, 'data.js'), 'utf8').match(/_D\s*=\s*"([^"]+)"/)[1], 'base64');
+  const K = 'elink_uz_2026_secure'; for (let i = 0; i < b.length; i++) b[i] ^= K.charCodeAt(i % K.length); return JSON.parse(b.toString('utf8')); })();
 const items = [];
 for (const c of data) for (const i of (c.items || [])) items.push({ cat: String(c.title || c.id).replace(/[\u{1F000}-\u{1FFFF}\u{2600}-\u{27BF}\u{FE0F}]/gu, '').trim(), name: i.n, url: i.u });
 
