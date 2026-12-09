@@ -7,7 +7,7 @@ price: Free (nothing to pay to receive the allowance)
 duration: At work — from the month you apply; via the registry — a few working days, assigned for 12 months
 where: Employer (accounting/HR), my.gov.uz or the mahalla / social protection office
 checked: 2026-12-07
-draft: true
+draft: false
 keywords: [childcare allowance, maternity childcare benefit, allowance until age 2, parental leave, bola parvarishi nafaqasi]
 related: [bolalar-nafaqasi, ijtimoiy-reestrga-kirish, tugilganlik-guvohnomasi, ish-stajini-tekshirish]
 sources:

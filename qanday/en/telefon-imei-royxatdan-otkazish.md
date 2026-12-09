@@ -7,7 +7,7 @@ price: Within 30 days — 88,000 soum, later — 110,000 soum (per IMEI); custom
 duration: Online registration — a few minutes; service returns after restarting the phone
 where: uzimei.uz, my.gov.uz or the customs desk at the airport
 checked: 2026-12-07
-draft: true
+draft: false
 keywords: [imei, uzimei, imei registration, phone blocked, phone from abroad, customs phone, imei ro'yxatdan o'tkazish]
 related: [my-gov-uz-dan-foydalanish, oneid-royxatdan-otish, myid-orqali-tasdiqlash]
 sources:

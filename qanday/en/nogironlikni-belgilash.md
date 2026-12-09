@@ -7,7 +7,7 @@ price: No fee is stated in the sources — check on the portal
 duration: Referral — 1 working day; TIEK reviews a my.gov.uz application within 2 working days
 where: Online (my.gov.uz), "Inson" center, family clinic, TIEK
 checked: 2026-12-07
-draft: true
+draft: false
 keywords: [disability, disability group, disability status, medical-social expertise, disability pension, inson center, nogironlik]
 related: [pensiyaga-chiqish, ijtimoiy-reestrga-kirish, poliklinikaga-biriktirish]
 sources:

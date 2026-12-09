@@ -7,7 +7,7 @@ price: Бесплатно
 duration: Запрет на кредит — 5 минут, действует сразу
 where: my.gov.uz, приложение банка, сайт кредитного бюро, органы внутренних дел
 checked: 2026-12-07
-draft: true
+draft: false
 keywords: [мошенничество, sms код, списали деньги с карты, запрет на кредит, кредит на моё имя, apk файл, firibgarlik]
 related: [kredit-tarixini-tekshirish, bank-kartasini-onlayn-ochish, myid-orqali-tasdiqlash, my-gov-uz-dan-foydalanish]
 sources:

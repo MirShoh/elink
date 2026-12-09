@@ -7,7 +7,7 @@ price: Exams 1.5 + 1.5 million soum, license ≈1.4 BHM; driving school extra
 duration: Usually 2–3 months (driving school takes about 2–2.5 months)
 where: Online (my.gov.uz, yim.uz) + driving school, clinic, exam track
 checked: 2026-12-07
-draft: true
+draft: false
 keywords: [driver's license, driving license, first license, get a license, driving school, driving exam, category B, medical certificate 083, yim.uz, prava olish]
 related: [haydovchilik-guvohnomasini-almashtirish, oneid-royxatdan-otish, yhxbb-jarimalarini-tekshirish]
 sources:

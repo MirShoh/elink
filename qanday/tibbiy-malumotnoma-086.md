@@ -7,7 +7,7 @@ price: my.gov.uz orqali olish — bepul
 duration: Ko'rik — poliklinikaga bog'liq; yuklab olish — ma'lumotlar kiritilgach bir necha daqiqa
 where: Biriktirilgan poliklinika (ko'rik) + my.gov.uz (ma'lumotnoma)
 checked: 2026-12-07
-draft: true
+draft: false
 keywords: [086, 086 shakl, справка 086, tibbiy ma'lumotnoma, медсправка, abituriyent tibbiy ma'lumotnoma, ishga kirish uchun spravka]
 related: [poliklinikaga-biriktirish, shifokor-qabuliga-yozilish, otmga-hujjat-topshirish, my-gov-uz-dan-foydalanish]
 sources:

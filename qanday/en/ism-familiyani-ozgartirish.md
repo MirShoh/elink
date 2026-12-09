@@ -7,7 +7,7 @@ price: The service is paid — the amount is shown on the portal
 duration: Up to 2 months (may be extended by up to 1 more month for a valid reason)
 where: Civil registry (FHDYo) or my.gov.uz
 checked: 2026-12-07
-draft: true
+draft: false
 keywords: [change name, change surname, change patronymic, civil registry, name change, ism o'zgartirish]
 related: [tugilganlik-guvohnomasi, id-karta-olish, nikohdan-ajralish]
 sources:

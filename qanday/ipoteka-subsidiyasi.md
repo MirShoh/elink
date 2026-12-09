@@ -7,7 +7,7 @@ price: Subsidiya qaytarilmaydi; ipoteka foizi va shartlari bankka bog'liq
 duration: Ariza — onlayn; qabul bosqichlari vazirlik e'lon qilgan sanalarda ochiladi
 where: Onlayn (my.gov.uz, myGov ilovasi), Davlat xizmatlari markazi + bank
 checked: 2026-12-07
-draft: true
+draft: false
 keywords: [ipoteka subsidiyasi, subsidiyali ipoteka, ипотека субсидия, boshlang'ich badal, uy-joy krediti, 30 ball, iqtisodiyot va moliya vazirligi]
 related: [kredit-tarixini-tekshirish, ijtimoiy-reestrga-kirish, my-gov-uz-dan-foydalanish]
 sources:

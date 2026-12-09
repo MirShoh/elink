@@ -7,7 +7,7 @@ price: Бесплатно
 duration: В день обращения
 where: ЗАГС (FHDYo); справка — my.gov.uz
 checked: 2026-12-07
-draft: true
+draft: false
 keywords: [свидетельство о смерти, регистрация смерти, загс, похороны, умерший, o'lim haqida guvohnoma]
 related: [my-gov-uz-dan-foydalanish, pensiyaga-chiqish]
 sources:

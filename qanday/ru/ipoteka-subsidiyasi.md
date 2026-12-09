@@ -7,7 +7,7 @@ price: Субсидия не возвращается; ставка и усло�
 duration: Заявка — онлайн; приём открывается в объявленные министерством даты
 where: Онлайн (my.gov.uz, приложение myGov), Центр госуслуг + банк
 checked: 2026-12-07
-draft: true
+draft: false
 keywords: [ипотека субсидия, субсидированная ипотека, первоначальный взнос, жилищный кредит, 30 баллов, министерство экономики и финансов, ipoteka subsidiyasi]
 related: [kredit-tarixini-tekshirish, ijtimoiy-reestrga-kirish, my-gov-uz-dan-foydalanish]
 sources:

@@ -7,7 +7,7 @@ price: The subsidy is not repaid; mortgage rate and terms depend on the bank
 duration: Application — online; intake rounds open on dates announced by the ministry
 where: Online (my.gov.uz, myGov app), Public Service Center + bank
 checked: 2026-12-07
-draft: true
+draft: false
 keywords: [mortgage subsidy, subsidised mortgage, down payment, home loan, 30 points, ministry of economy and finance, ipoteka subsidiyasi]
 related: [kredit-tarixini-tekshirish, ijtimoiy-reestrga-kirish, my-gov-uz-dan-foydalanish]
 sources:

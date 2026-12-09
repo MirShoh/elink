@@ -7,7 +7,7 @@ price: На управление через my.gov.uz: 0,18 / 0,9 / 1,8 БРВ (
 duration: Электронная — сразу после оплаты; нотариальная — в согласованное с нотариусом время
 where: my.gov.uz, приложение SafeRoad YHXX, платформа Vakolat.uz, e-notarius.uz или нотариальная контора
 checked: 2026-12-07
-draft: true
+draft: false
 keywords: [доверенность, электронная доверенность, доверенность на машину, нотариальная доверенность, vakolat.uz, e-notarius, ishonchnoma]
 related: [avtosugurta-osgo, avtomobilni-qayta-royxatdan-otkazish, my-gov-uz-dan-foydalanish, oneid-royxatdan-otish]
 sources:

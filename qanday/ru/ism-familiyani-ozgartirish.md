@@ -7,7 +7,7 @@ price: Услуга платная — сумма указана на порта
 duration: До 2 месяцев (при уважительной причине продлевается ещё до 1 месяца)
 where: ЗАГС (FHDYo) или my.gov.uz
 checked: 2026-12-07
-draft: true
+draft: false
 keywords: [смена фамилии, смена имени, смена отчества, загс, изменить фамилию, ism o'zgartirish]
 related: [tugilganlik-guvohnomasi, id-karta-olish, nikohdan-ajralish]
 sources:

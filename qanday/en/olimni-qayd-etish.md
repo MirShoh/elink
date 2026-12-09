@@ -7,7 +7,7 @@ price: Free
 duration: Same day
 where: Civil registry (FHDYo); QR certificate — my.gov.uz
 checked: 2026-12-07
-draft: true
+draft: false
 keywords: [death certificate, register a death, civil registry, burial, deceased, o'lim haqida guvohnoma]
 related: [my-gov-uz-dan-foydalanish, pensiyaga-chiqish]
 sources:

@@ -7,7 +7,7 @@ price: Soliq stavkasi 12%; deklaratsiya topshirish bepul
 duration: Deklaratsiya — taxminan 20–40 daqiqa
 where: Onlayn (my3.soliq.uz) yoki soliq inspeksiyasi
 checked: 2026-12-07
-draft: true
+draft: false
 keywords: [deklaratsiya, daromad deklaratsiyasi, декларация о доходах, jami yillik daromad, daromad solig'i, jshds, 1-aprel, my3.soliq.uz, uy sotish solig'i, ijara daromadi]
 related: [eri-olish, yatt-ochish, mol-mulk-solig-ini-tolash, stir-raqamini-bilish]
 sources:

@@ -7,7 +7,7 @@ price: В суде 2 БРВ (повторный иск 4 БРВ); пошлина
 duration: В ЗАГСе — несколько недель с этапом примирения; в суде дольше
 where: ЗАГС (FHDYo), my.gov.uz или районный (городской) суд по гражданским делам
 checked: 2026-12-07
-draft: true
+draft: false
 keywords: [развод, расторжение брака, загс, суд, алименты, вернуть фамилию, nikohdan ajralish]
 related: [nikohni-qayd-etish, myid-orqali-tasdiqlash, my-gov-uz-dan-foydalanish]
 sources:

@@ -7,7 +7,7 @@ price: Driving via my.gov.uz: 0.18 / 0.9 / 1.8 BHM (1 mo / 6 mo / 3 yrs); notari
 duration: Electronic — immediately after payment; notarized — at the time agreed with the notary
 where: my.gov.uz, SafeRoad YHXX app, Vakolat.uz platform, e-notarius.uz or a notary office
 checked: 2026-12-07
-draft: true
+draft: false
 keywords: [power of attorney, electronic power of attorney, car power of attorney, notarized power of attorney, vakolat.uz, e-notarius, ishonchnoma]
 related: [avtosugurta-osgo, avtomobilni-qayta-royxatdan-otkazish, my-gov-uz-dan-foydalanish, oneid-royxatdan-otish]
 sources:

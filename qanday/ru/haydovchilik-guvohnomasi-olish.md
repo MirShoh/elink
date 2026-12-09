@@ -7,7 +7,7 @@ price: Экзамены 1,5 + 1,5 млн сумов, удостоверение 
 duration: Обычно 2–3 месяца (автошкола около 2–2,5 месяцев)
 where: Онлайн (my.gov.uz, yim.uz) + автошкола, клиника, экзаменационная площадка
 checked: 2026-12-07
-draft: true
+draft: false
 keywords: [права, водительское удостоверение, получить права, впервые, автошкола, экзамен, категория B, справка 083, yim.uz, prava olish]
 related: [haydovchilik-guvohnomasini-almashtirish, oneid-royxatdan-otish, yhxbb-jarimalarini-tekshirish]
 sources:
