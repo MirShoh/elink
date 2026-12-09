@@ -1,0 +1,54 @@
+'use client';
+// Statik sahifalardagi uzun ro'yxatlar (chap menyu kategoriyalari, "Boshqa kategoriyalar", resurs kartalari) — ixcham shaklda.
+// Sabab: server komponentdagi har <a>/<i>/<span> sahifa ichidagi RSC ma'lumotida to'liq daraxt bo'lib takrorlanardi
+// (menyu qatori ~280 bayt, karta ~900 bayt; menyu esa "sahifa topilmadi" chegarasi uchun yana bir marta). Endi server
+// faqat qisqa massiv yuboradi, belgilash shu yerda chiziladi — HTML va ko'rinish avvalgidek, bir xil.
+import { favicon } from '@/lib/catalog-meta';
+
+/** [kategoriya id, ?url= qiymati (kodlangan), ikonka, nomi, soni] */
+export type SbRow = [string, string, string, string, number];
+
+/** Chap menyudagi kategoriyalar (Shell → Sidebar) */
+export function SbCats({ home, rows, active }: { home: string; rows: SbRow[]; active: string }) {
+  return <>{rows.map(([id, slug, icon, label, count]) => {
+    const on = active === 'cat:' + id;
+    return (
+      <a key={id} className={'sb-item' + (on ? ' on' : '')} href={`${home}?url=${slug}`} aria-current={on ? 'page' : undefined}>
+        <i className={'fa-solid ' + icon} aria-hidden="true" /><span>{label}</span><em>{count}</em>
+      </a>
+    );
+  })}</>;
+}
+
+/** [kategoriya id, slug, ikonka, nomi, soni] */
+export type CatRow = [string, string, string, string, number];
+
+/** "Boshqa kategoriyalar" / "Katalog bo'limlari"; base = P(lang, '/kategoriya/') */
+export function CatList({ base, rows }: { base: string; rows: CatRow[] }) {
+  return (
+    <ul className="cats">
+      {rows.map(([id, slug, icon, label, count]) => (
+        <li key={id}><a href={`${base}${slug}/`}><i className={'fa-solid ' + icon} aria-hidden="true" />{label} <span className="h">{count}</span></a></li>
+      ))}
+    </ul>
+  );
+}
+
+/** [resurs slug, nomi, tavsif, domen, teglar, sayt manzili, qo'llanma slug] — bo'sh qism = '' */
+export type CardRow = [string, string, string, string, string, string, string];
+
+/** Resurs kartalari (<ul className="res"> ichida): karta → resurs sahifasi, burchakdagi tugma → saytning o'zi.
+ *  rBase = P(lang, '/r/'), gBase = P(lang, '/qanday/') */
+export function Cards({ rows, rBase, gBase, openSite, guides }: { rows: CardRow[]; rBase: string; gBase: string; openSite: string; guides: string }) {
+  return <>{rows.map(([slug, name, desc, h, tags, u, guide]) => (
+    <li key={slug} className="rc card">
+      <a className="rc-main" href={`${rBase}${slug}/`}>
+        <span className="rh"><img className="logo-img" src={favicon(h)} alt="" width={36} height={36} loading="lazy" /><strong>{name}</strong></span>
+        {desc ? <p>{desc}</p> : null}
+        <span className="h">{h}{tags ? <> · <span className="tags">{tags}</span></> : null}</span>
+      </a>
+      <a className="rc-ext" href={u} target="_blank" rel="noopener" aria-label={`${openSite}: ${name}`} title={openSite}><i className="fa-solid fa-arrow-up-right-from-square" aria-hidden="true" /></a>
+      {guide ? <a className="rc-g" href={`${gBase}${guide}/`}><i className="fa-solid fa-book-open" aria-hidden="true" />{guides}</a> : null}
+    </li>
+  ))}</>;
+}

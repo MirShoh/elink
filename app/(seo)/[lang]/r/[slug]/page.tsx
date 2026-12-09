@@ -8,7 +8,7 @@ import { getSeo } from '@/lib/server/seo-data';
 import { getGuideIndex, guidesByHost } from '@/lib/server/guides';
 import { altOf, breadcrumbLd, cardOf, catLinksOf, mainTags, navOf, pageMeta } from '@/lib/server/seo-page';
 import Shell, { A } from '@/components/seo/Shell';
-import { CatLinks, JsonLd, ResourceCard } from '@/components/seo/common';
+import { CatLinks, JsonLd, ResourceCards } from '@/components/seo/common';
 import ShareButton from '@/components/seo/ShareButton';
 
 export const revalidate = 86400; // katalog o'zgarsa — admin updateTag bilan darhol (lib/actions/admin.ts)
@@ -103,7 +103,7 @@ export default async function ResourcePage({ params }: Props) {
       {near.length ? <>
         <h2>{ui.similar(name)}</h2>
         <ul className="res">
-          {near.map(n => <ResourceCard key={seo.slugOf.get(n)} lang={lang} {...cardOf(seo, gmap, lang, n)} />)}
+          <ResourceCards lang={lang} cards={near.map(n => cardOf(seo, gmap, lang, n))} />
         </ul>
         <p style={{ margin: '14px 0 0' }}><a className="g-act" href={catHref}><i className="fa-solid fa-arrow-right" aria-hidden="true" />{ui.allInCat(name, c.items.length)}</a></p>
       </> : null}

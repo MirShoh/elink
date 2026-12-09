@@ -4,6 +4,7 @@ import type { ReactNode } from 'react';
 import { LANGS, LABEL, UI, P, catName, type Lang } from '@/lib/i18n/core';
 import { catSlug } from '@/lib/catalog-meta';
 import { CountBadge, MenuButton, QandayLink, SuggestButton, ThemeButton } from './ShellClient';
+import { SbCats, type SbRow } from './Compact';
 
 export type Crumb = { label: string; href?: string };
 export type NavCat = { id: string; name: string; icon: string; count: number };
@@ -43,10 +44,7 @@ function Sidebar({ active, lang, nav }: { active: string; lang: Lang; nav: Nav }
       <div className="sb-label">{u.cats}</div>
       <nav className="sb-nav" aria-label={u.cats}>
         <Item href={home + '?url=barchasi'} icon="fa-border-all" label={u.all} extra={<em className="all">{nav.total}</em>} />
-        {nav.cats.map(c => (
-          <Item key={c.id} href={`${home}?url=${encodeURIComponent(catSlug(c.id))}`} icon={c.icon || 'fa-folder'} label={catName(c.id, c.name, lang)}
-            extra={<em>{c.count}</em>} on={active === 'cat:' + c.id} />
-        ))}
+        <SbCats home={home} active={active} rows={nav.cats.map((c): SbRow => [c.id, encodeURIComponent(catSlug(c.id)), c.icon || 'fa-folder', catName(c.id, c.name, lang), c.count])} />
       </nav>
       <div className="sb-bottom"><SuggestButton className="sb-cta"><i className="fa-solid fa-lightbulb" aria-hidden="true" />{u.suggest}</SuggestButton></div>
     </aside>

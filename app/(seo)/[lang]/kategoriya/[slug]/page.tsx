@@ -6,7 +6,7 @@ import { getSeo } from '@/lib/server/seo-data';
 import { guidesByHost } from '@/lib/server/guides';
 import { altOf, breadcrumbLd, cardOf, catLinksOf, navOf, pageMeta } from '@/lib/server/seo-page';
 import Shell from '@/components/seo/Shell';
-import { CatLinks, JsonLd, ResourceCard } from '@/components/seo/common';
+import { CatLinks, JsonLd, ResourceCards } from '@/components/seo/common';
 import { prebuildParams } from '@/lib/server/static-params';
 
 export const revalidate = 86400; // katalog o'zgarsa — admin updateTag bilan darhol (lib/actions/admin.ts)
@@ -67,7 +67,7 @@ export default async function CategoryPage({ params }: Props) {
       <h1>{ui.catH1(name, c.items.length)}</h1>
       <p className="lead">{intro || ui.catLead(name)}<CatOpen html={ui.catOpen(catSlug(c.id))} /></p>
       <ul className="res">
-        {c.items.map(i => <ResourceCard key={seo.slugOf.get(i)} lang={lang} {...cardOf(seo, gmap, lang, i)} />)}
+        <ResourceCards lang={lang} cards={c.items.map(i => cardOf(seo, gmap, lang, i))} />
       </ul>
       <h2>{ui.otherCats}</h2>
       <CatLinks lang={lang} cats={catLinksOf(seo)} />
