@@ -2,6 +2,7 @@
 import { P, UI, catName, type Lang } from '@/lib/i18n/core';
 import { host, safeUrl } from '@/lib/catalog-meta';
 import type { Item } from '@/lib/types';
+import { newsText } from '@/lib/news';
 import { Cards, CatList, type CardRow, type CatRow } from './Compact';
 
 export function JsonLd({ data }: { data: unknown }) {
@@ -22,7 +23,8 @@ export function ResourceCards({ lang, cards }: { lang: Lang; cards: CardArgs[] }
   const ui = UI[lang];
   const rows = cards.map(({ i, slug, desc, tags, guide }): CardRow => {
     const u = safeUrl(i.u);
-    return [slug || '', i.n, desc || '', host(u), tags, u, guide || ''];
+    const nw = newsText(i, lang);
+    return nw ? [slug || '', i.n, desc || '', host(u), tags, u, guide || '', nw] : [slug || '', i.n, desc || '', host(u), tags, u, guide || ''];
   });
-  return <Cards rows={rows} rBase={P(lang, '/r/')} gBase={P(lang, '/qanday/')} openSite={ui.openSite} guides={ui.guides} />;
+  return <Cards rows={rows} rBase={P(lang, '/r/')} gBase={P(lang, '/qanday/')} openSite={ui.openSite} guides={ui.guides} newBadge={ui.newBadge} />;
 }

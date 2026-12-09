@@ -9,6 +9,7 @@ import { getGuideIndex, guidesByHost } from '@/lib/server/guides';
 import { altOf, breadcrumbLd, cardOf, catLinksOf, mainTags, navOf, pageMeta } from '@/lib/server/seo-page';
 import Shell, { A } from '@/components/seo/Shell';
 import { CatLinks, JsonLd, ResourceCards } from '@/components/seo/common';
+import { newsText } from '@/lib/news';
 import ShareButton from '@/components/seo/ShareButton';
 
 export const revalidate = 86400; // katalog o'zgarsa — admin updateTag bilan darhol (lib/actions/admin.ts)
@@ -82,6 +83,7 @@ export default async function ResourcePage({ params }: Props) {
         <div>
           <h1>{i.n}</h1>
           <p className="lead">{d}</p>
+          {newsText(i, lang) ? <p className="rp-news"><span className="rc-new"><i className="fa-solid fa-bolt" aria-hidden="true" />{ui.newBadge}</span>{newsText(i, lang)}</p> : null}
           {tags.length ? <div className="rp-tags">{tags.map(t => <span key={t.k} className={'rp-tag' + (t.k === 'bepul' ? ' ok' : '')}>{t.label}</span>)}</div> : null}
           <div className="rp-btns"><a className="rp-go" href={u} target="_blank" rel="noopener">{ui.visit}<i className="fa-solid fa-arrow-up-right-from-square" aria-hidden="true" /></a>
             <a className="g-act" href={`${P(lang, '/')}?url=${encodeURIComponent(catSlug(c.id))}&q=${encodeURIComponent(i.n)}`}><i className="fa-solid fa-border-all" aria-hidden="true" />{ui.openCatalog}</a>

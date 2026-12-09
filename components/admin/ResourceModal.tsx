@@ -6,7 +6,11 @@ import { getDomain, stripEmoji, supa } from './lib';
 import { adminTranslate } from '@/lib/actions/admin';
 import { toast } from './ui';
 
-const EMPTY = { id: '', name: '', url: '', desc: '', ru: '', en: '', android: '', ios: '', logo: '', catId: '', verified: true };
+const EMPTY = { id: '', name: '', url: '', desc: '', ru: '', en: '', android: '', ios: '', logo: '', catId: '', verified: true,
+  news: '', newsRu: '', newsEn: '', newsUntil: '' };
+
+// "Yangi" belgisi muddati: bugundan N kun (Toshkent sanasi)
+const dayPlus = (n: number) => { const d = new Date(new Date().toLocaleDateString('sv-SE', { timeZone: 'Asia/Tashkent' }) + 'T00:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
 
 export default function ResourceModal({ req }: { req: { n: number; data: any } }) {
   const A = useAdmin();
@@ -21,6 +25,9 @@ export default function ResourceModal({ req }: { req: { n: number; data: any } }
   const fromSugg = useRef<any>(null);
   // Ochilgandagi holat: tavsif o'zgarsa-yu tarjimaga tegilmasa, saqlashda tarjima yangilanadi
   const tr0 = useRef({ d: '', ru: '', en: '' });
+  // "Yangi" eslatmasi ochilgandagi holati (matn o'zgarsa — news_at yangilanadi va resurs yana eng tepaga chiqadi)
+  const nw0 = useRef({ t: '', at: '' as string | null });
+  const [nwBusy, setNwBusy] = useState(false);
   const nameRef = useRef<HTMLInputElement>(null);
   const tagRef = useRef<HTMLInputElement>(null);
   const set = (k: keyof typeof EMPTY, v: any) => setF(x => ({ ...x, [k]: v }));
@@ -41,11 +48,15 @@ export default function ResourceModal({ req }: { req: { n: number; data: any } }
         android: data.android || data.androidUrl || '', ios: data.ios || data.iosUrl || '', logo: data.logo_url || data.logoUrl || '',
         verified: !!data.v, catId: data._catId || '',
         ru: (srow && srow.description_ru) || '', en: (srow && srow.description_en) || '',
+        news: (srow && srow.news) || '', newsRu: (srow && srow.news_ru) || '', newsEn: (srow && srow.news_en) || '',
+        newsUntil: (srow && srow.news_until ? String(srow.news_until).slice(0, 10) : ''),
       };
+      nw0.current = { t: nf.news.trim(), at: (srow && srow.news_at) || null };
       // Ro'yxatda yo'q kategoriya (asl select.value o'rnatilmasdi) — "Tanlang..."
       if (!A.cats.some(c => c.id === nf.catId) && !A.customCats.some(c => c.id === nf.catId)) nf.catId = '';
       (data.t || []).forEach((t: string) => { const v = normTag(t); if (v && !nt.includes(v)) nt.push(v); });
     } else {
+      nw0.current = { t: '', at: null };
       setTitle("Yangi resurs qo'shish");
       setSaveTxt('Saqlash');
     }
@@ -136,6 +147,25 @@ export default function ResourceModal({ req }: { req: { n: number; data: any } }
     return { ru, en };
   }
 
+  // "Yangi" eslatmasini ruscha / inglizchaga (resurs tavsifi bilan bir xil yo'l)
+  async function translateNews(force: boolean, cur = f): Promise<{ newsRu: string; newsEn: string }> {
+    const t = cur.news.trim();
+    let newsRu = cur.newsRu, newsEn = cur.newsEn;
+    if (!t) { if (force) toast("Avval o'zbekcha eslatmani yozing", 'fa-circle-xmark', true, true); return { newsRu, newsEn }; }
+    if (!force && newsRu.trim() && newsEn.trim()) return { newsRu, newsEn };
+    setNwBusy(true);
+    try {
+      const j = await adminTranslate(t);
+      if (j.ru && (force || !newsRu.trim())) newsRu = j.ru;
+      if (j.en && (force || !newsEn.trim())) newsEn = j.en;
+      setF(x => ({ ...x, newsRu, newsEn }));
+      if (force) toast(j.ru || j.en ? 'Tarjima tayyor — tekshirib saqlang' : 'Tarjima olinmadi', j.ru || j.en ? 'fa-language' : 'fa-circle-xmark', true, !(j.ru || j.en));
+    } catch (e) {
+      if (force) toast('Tarjima xatosi: ' + e.message, 'fa-circle-xmark', true, true);
+    } finally { setNwBusy(false); }
+    return { newsRu, newsEn };
+  }
+
   async function saveResource() {
     const name = f.name.trim(), url = f.url.trim(), desc = f.desc.trim(), catId = f.catId;
     const android = f.android.trim(), ios = f.ios.trim();
@@ -154,6 +184,16 @@ export default function ResourceModal({ req }: { req: { n: number; data: any } }
     }
     if (desc && (!ru.trim() || !en.trim())) ({ ru, en } = await translateResDesc(false, { ...f, ru, en }));
 
+    // "Yangi" belgisi: matn + muddat; matn o'zgarsa tarjimalar yangilanadi va news_at = hozir
+    const news = f.news.trim();
+    let newsRu = f.newsRu, newsEn = f.newsEn;
+    if (news && !f.newsUntil) { toast('"Yangi" belgisi uchun muddatni tanlang', 'fa-circle-xmark', true, true); return; }
+    if (news && news !== nw0.current.t) {
+      if (newsRu.trim() && nw0.current.t && f.newsRu === newsRu) newsRu = '';
+      if (newsEn.trim() && nw0.current.t && f.newsEn === newsEn) newsEn = '';
+    }
+    if (news && (!newsRu.trim() || !newsEn.trim())) ({ newsRu, newsEn } = await translateNews(false, { ...f, newsRu, newsEn }));
+
     const payload: Record<string, unknown> = {
       name, url, description: desc, category_id: catId,
       description_ru: desc ? (ru.trim() || null) : null,
@@ -162,6 +202,11 @@ export default function ResourceModal({ req }: { req: { n: number; data: any } }
       verified: f.verified, is_active: true,
       updated_at: new Date().toISOString(),
       logo_url: f.logo.trim() || null,
+      news: news || null,
+      news_ru: news ? (newsRu.trim() || null) : null,
+      news_en: news ? (newsEn.trim() || null) : null,
+      news_until: news ? f.newsUntil : null,
+      news_at: news ? (news !== nw0.current.t || !nw0.current.at ? new Date().toISOString() : nw0.current.at) : null,
     };
 
     try {
@@ -173,6 +218,12 @@ export default function ResourceModal({ req }: { req: { n: number; data: any } }
         if (r && typeof r === 'object' && r.code === 'PGRST204' && /description_(ru|en)/.test(r.message || '')) {
           delete payload.description_ru; delete payload.description_en;
           r = await supa(path, method, payload, 'return=minimal');
+        }
+        // Bazada hali "Yangi" ustunlari yo'q bo'lsa — resurs belgisiz saqlanadi
+        if (r && typeof r === 'object' && r.code === 'PGRST204' && /news/.test(r.message || '')) {
+          ['news', 'news_ru', 'news_en', 'news_until', 'news_at'].forEach(k => delete payload[k]);
+          r = await supa(path, method, payload, 'return=minimal');
+          if (!(r && r.code)) toast('Resurs saqlandi, lekin "Yangi" belgisi uchun baza hali tayyor emas', 'fa-triangle-exclamation', true, true);
         }
         if (r && typeof r === 'object' && r.code && r.message) throw new Error(r.message);
       };
@@ -254,6 +305,27 @@ export default function ResourceModal({ req }: { req: { n: number; data: any } }
             <button type="button" id="resTrBtn" disabled={trBusy} onClick={() => translateResDesc(true)} style={{ fontSize: 11, fontWeight: 700, padding: '6px 12px', borderRadius: 9, border: '1px solid var(--border2)', background: 'rgba(139,92,246,.15)', color: '#c4b5fd', cursor: 'pointer', opacity: trBusy ? 0.6 : undefined }}><i className="fa-solid fa-language" style={{ marginRight: 5 }} />Avtomatik tarjima</button>
             <span id="resTrNote" style={{ fontSize: 10, color: 'var(--muted)' }}>Saytning /ru/ va /en/ sahifalarida shu matn chiqadi. Tekshirib, kerak bo&apos;lsa tuzating.</span>
           </div>
+          {/* "YANGI" BELGISI */}
+          <div className="field" style={{ marginBottom: 14, padding: '12px 14px', borderRadius: 12, border: '1px solid rgba(16,185,129,.3)', background: 'rgba(16,185,129,.06)' }}>
+            <label style={{ display: 'flex', alignItems: 'center', gap: 6 }}><i className="fa-solid fa-bolt" style={{ color: 'var(--emerald)' }} /> &quot;Yangi&quot; belgisi <span style={{ fontWeight: 500, color: 'var(--muted)' }}>(ixtiyoriy)</span></label>
+            <textarea className="ftxt" id="resNews" rows={2} maxLength={200} placeholder="Masalan: Akkauntni tiklash soddalashtirildi — telegram.org/restore" value={f.news} onChange={e => set('news', e.target.value)} />
+            <div className="field-hint" style={{ marginTop: 4 }}>Muddat tugaguncha kartada &quot;Yangi&quot; belgisi va shu eslatma chiqadi, resurs o&apos;z kategoriyasida eng tepada turadi. {f.news.length}/200</div>
+            {f.news.trim() ? <>
+              <div className="field-row" style={{ marginTop: 10 }}>
+                <div className="field"><label>Eslatma (ruscha)</label><textarea className="ftxt" rows={2} maxLength={240} placeholder="Bo'sh qolsa — saqlashda avtomatik tarjima" value={f.newsRu} onChange={e => set('newsRu', e.target.value)} /></div>
+                <div className="field"><label>Eslatma (inglizcha)</label><textarea className="ftxt" rows={2} maxLength={240} placeholder="Bo'sh qolsa — saqlashda avtomatik tarjima" value={f.newsEn} onChange={e => set('newsEn', e.target.value)} /></div>
+              </div>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+                <span style={{ fontSize: 11, fontWeight: 700 }}>Muddat:</span>
+                {[7, 14, 30].map(n => <button key={n} type="button" className={'filter-pill' + (f.newsUntil === dayPlus(n) ? ' active' : '')} onClick={() => set('newsUntil', dayPlus(n))}>{n} kun</button>)}
+                <input className="finp" type="date" style={{ width: 150, fontSize: 11 }} min={dayPlus(0)} value={f.newsUntil} onChange={e => set('newsUntil', e.target.value)} aria-label="Oxirgi kun" />
+                <button type="button" disabled={nwBusy} onClick={() => translateNews(true)} style={{ ...btnStyle, padding: '6px 10px', opacity: nwBusy ? 0.6 : undefined }}><i className="fa-solid fa-language" /> Tarjima</button>
+                <button type="button" onClick={() => setF(x => ({ ...x, news: '', newsRu: '', newsEn: '', newsUntil: '' }))} style={{ ...btnStyle, padding: '6px 10px' }} {...hover('var(--rose)')}><i className="fa-solid fa-xmark" /> Belgini olib tashlash</button>
+              </div>
+              {f.newsUntil ? <div className="field-hint" style={{ marginTop: 6 }}>{f.newsUntil} kuni oxirigacha ko&apos;rinadi (Toshkent vaqti).</div> : null}
+            </> : null}
+          </div>
+
           <div className="field-row">
             <div className="field"><label>Android URL</label><input className="finp" id="resAndroid" type="url" placeholder="https://play.google.com/..." value={f.android} onChange={e => set('android', e.target.value)} /></div>
             <div className="field"><label>iOS URL</label><input className="finp" id="resIos" type="url" placeholder="https://apps.apple.com/..." value={f.ios} onChange={e => set('ios', e.target.value)} /></div>

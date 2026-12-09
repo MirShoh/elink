@@ -10,6 +10,7 @@ import { META } from '@/lib/catalog-meta';
 import crypto from 'crypto';
 import { dbGet, dbConfigured } from './db';
 import { CATS, norm, type Lang } from '@/lib/i18n/core';
+import { newsFirst, tashkentToday } from '@/lib/news';
 import type { Category, Item, SiteResourceRow } from '@/lib/types';
 
 const DATA_KEY = 'elink_uz_2026_secure';
@@ -56,6 +57,12 @@ export function applySiteResources(data: Category[], rows: SiteResourceRow[] | n
       _fromAdmin: true,
     });
     if (sr.logo_url) item.logoUrl = sr.logo_url;
+    // "Yangi" belgisi: muddati tugaganini ko'rsatishda tekshiriladi (lib/news.ts); bu yerda faqat ma'lumot
+    if (sr.news && sr.news.trim() && sr.news_until) {
+      item.nw = { t: sr.news.trim(), u: String(sr.news_until).slice(0, 10), a: sr.news_at || undefined };
+      if (sr.news_ru && sr.news_ru.trim()) item.nw.ru = sr.news_ru.trim();
+      if (sr.news_en && sr.news_en.trim()) item.nw.en = sr.news_en.trim();
+    } else delete item.nw;
     if (sr.android) item.androidUrl = sr.android;
     if (sr.ios) item.iosUrl = sr.ios;
     const target = sr.category_id ? data.find(c => c.id === sr.category_id) : null;
@@ -112,6 +119,9 @@ function build(exclude: Set<string>, siteRes: SiteResourceRow[] | null, version:
   const data: Category[] = JSON.parse(JSON.stringify(rawCatalog()));
   if (siteRes) applySiteResources(data, siteRes);
   if (exclude.size) data.forEach(c => { if (Array.isArray(c.items)) c.items = c.items.filter(i => !exclude.has(String(i && i.n || '').toLowerCase())); });
+  // Faol "Yangi" resurslar o'z kategoriyasida eng tepada
+  const today = tashkentToday();
+  data.forEach(c => { if (Array.isArray(c.items)) c.items = newsFirst(c.items, today); });
   // Bo'lim manzili uchun slug (?url=otmlar) — brauzer shu bilan URL yozadi va o'qiydi
   data.forEach(c => { if (c && META[c.id]) c.sl = META[c.id][0]; });
   const files = descFiles();
@@ -129,7 +139,9 @@ function build(exclude: Set<string>, siteRes: SiteResourceRow[] | null, version:
 export async function getCatalog(): Promise<CatalogState> {
   const [exclude, siteRes] = await Promise.all([fetchDeleted().catch(() => new Set<string>()), fetchSiteResources().catch(() => null)]);
   // Mazmunga bog'liq versiya: barcha instance'larda bir xil (katalog fayli ?v= xeshi ham shunga tayanadi)
-  const version = crypto.createHash('sha1').update(JSON.stringify([[...exclude].sort(), siteRes])).digest('hex').slice(0, 12);
+  // "Yangi" belgisi bor bo'lsa, katalog har kuni qayta yig'iladi (muddati tugagani tepadan tushadi)
+  const day = siteRes?.some(r => r && r.news && r.news_until) ? tashkentToday() : '';
+  const version = crypto.createHash('sha1').update(JSON.stringify([[...exclude].sort(), siteRes, day])).digest('hex').slice(0, 12);
   if (STATE && STATE.version.endsWith('-' + version)) return STATE;
   STATE = build(exclude, siteRes, version);
   return STATE;
@@ -153,7 +165,9 @@ export function catalogForLang(st: CatalogState, lang: Lang, spaCats?: Record<st
       ...c, _t0: c.title, title,
       items: (c.items || []).map(i => {
         const t = i.d ? st.desc[lang][norm(i.d)] : null;
-        return t ? { ...i, _d0: i.d, d: t } : i;
+        const x = t ? { ...i, _d0: i.d, d: t } : i;
+        // Eslatma shu tilda (tarjimasi bo'lmasa — o'zbekcha); brauzerga faqat keraklisi boradi
+        return x.nw ? { ...x, nw: { t: x.nw[lang] || x.nw.t, u: x.nw.u, a: x.nw.a } } : x;
       }),
     };
   });

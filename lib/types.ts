@@ -16,6 +16,8 @@ export type Item = {
   androidUrl?: string;
   iosUrl?: string;
   _fromAdmin?: boolean;
+  /** "Yangi" belgisi (lib/news.ts) */
+  nw?: import('./news').News;
   /** /ru/, /en/ da asl o'zbekcha tavsif */
   _d0?: string;
   // Shaxsiy ro'yxat (my_apps) maydonlari
@@ -53,6 +55,11 @@ export type SiteResourceRow = {
   android?: string;
   ios?: string;
   category_id?: string;
+  news?: string | null;
+  news_ru?: string | null;
+  news_en?: string | null;
+  news_until?: string | null;
+  news_at?: string | null;
   [k: string]: unknown;
 };
 

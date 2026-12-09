@@ -35,15 +35,17 @@ export function CatList({ base, rows }: { base: string; rows: CatRow[] }) {
 }
 
 /** [resurs slug, nomi, tavsif, domen, teglar, sayt manzili, qo'llanma slug] — bo'sh qism = '' */
-export type CardRow = [string, string, string, string, string, string, string];
+/** [slug, nom, tavsif, host, teglar, manzil, qo'llanma, "Yangi" eslatmasi] */
+export type CardRow = [string, string, string, string, string, string, string, string?];
 
 /** Resurs kartalari (<ul className="res"> ichida): karta → resurs sahifasi, burchakdagi tugma → saytning o'zi.
  *  rBase = P(lang, '/r/'), gBase = P(lang, '/qanday/') */
-export function Cards({ rows, rBase, gBase, openSite, guides }: { rows: CardRow[]; rBase: string; gBase: string; openSite: string; guides: string }) {
-  return <>{rows.map(([slug, name, desc, h, tags, u, guide]) => (
-    <li key={slug} className="rc card">
+export function Cards({ rows, rBase, gBase, openSite, guides, newBadge }: { rows: CardRow[]; rBase: string; gBase: string; openSite: string; guides: string; newBadge?: string }) {
+  return <>{rows.map(([slug, name, desc, h, tags, u, guide, news]) => (
+    <li key={slug} className={'rc card' + (news ? ' is-new' : '')}>
       <a className="rc-main" href={`${rBase}${slug}/`}>
-        <span className="rh"><img className="logo-img" src={favicon(h)} alt="" width={36} height={36} loading="lazy" /><strong>{name}</strong></span>
+        <span className="rh"><img className="logo-img" src={favicon(h)} alt="" width={36} height={36} loading="lazy" /><strong>{name}</strong>{news ? <span className="rc-new"><i className="fa-solid fa-bolt" aria-hidden="true" />{newBadge}</span> : null}</span>
+        {news ? <span className="rc-news">{news}</span> : null}
         {desc ? <p>{desc}</p> : null}
         <span className="h">{h}{tags ? <> · <span className="tags">{tags}</span></> : null}</span>
       </a>

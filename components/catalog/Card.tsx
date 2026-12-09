@@ -7,6 +7,7 @@ import { useCatalog, useCatalogApi } from '@/lib/catalog/store';
 import { copyText, hostOf, unEnt } from '@/lib/catalog/util';
 import ItemIcon from './ItemIcon';
 import { Verified, hl, openUrl } from './bits';
+import { newsActive } from '@/lib/news';
 
 /** Ko'rishlar soni (asl #cb-<nom>): klik qilinganda "sakraydi" */
 function ClickCount({ name, label }: { name: string; label: string }) {
@@ -52,6 +53,8 @@ function Card({ item, isTop = false }: { item: Item; isTop?: boolean }) {
   const safeRawUrl = /^(https?:\/\/|market:\/\/)/i.test(rawUrl) ? rawUrl : '';
   const name = isCustom ? unEnt(item.n) : item.n;
   const desc = isCustom ? unEnt(item.d || '') : (item.d || '');
+  // "Yangi" belgisi (admin qo'ygan, muddati bor) — matn katalog tilida keladi
+  const news = !isCustom && newsActive(item.nw) ? item.nw.t : '';
 
   const mainClick = () => {
     const s = api.getState();
@@ -98,6 +101,7 @@ function Card({ item, isTop = false }: { item: Item; isTop?: boolean }) {
             {isVerified && <Verified title={t('Rasmiy va ishonchli platforma')} />}
           </div>
           <div className="flex flex-wrap gap-1 mt-1.5 items-center">
+            {news && <span className="badge-new"><i className="fa-solid fa-bolt" aria-hidden="true" />{t('Yangi')}</span>}
             {itemGuides && (
               <button type="button" className="badge-guide" onClick={e => { e.stopPropagation(); api.getState().openGuides(item.n, hostOf(item.u)); }}
                 title={t(`${name} orqali nima qilish mumkin — qadamma-qadam qo'llanma`)}
@@ -113,6 +117,8 @@ function Card({ item, isTop = false }: { item: Item; isTop?: boolean }) {
           </div>
         </div>
       </div>
+
+      {news && <p className="card-news relative z-10" title={news}>{news}</p>}
 
       {/* DESCRIPTION */}
       <p className={`text-[11.5px] text-slate-500 dark:text-slate-400 group-hover:text-slate-700 dark:group-hover:text-slate-200 transition-colors line-clamp-2 leading-relaxed ${isCustom ? '' : 'flex-1'} relative z-10`}>{hl(desc, q2)}</p>

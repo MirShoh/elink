@@ -11,6 +11,7 @@ import { GUIDE_ICONS, guideStripList } from '@/lib/catalog/guides';
 import { copyText } from '@/lib/catalog/util';
 import { logMiss } from '@/lib/catalog/miss';
 import Card from './Card';
+import { newsActive, newsFirst } from '@/lib/news';
 import HomeView from './HomeView';
 // Tavsiyalar va shaxsiy ro'yxat — o'z bo'limi ochilganda yuklanadi (bosh sahifa JS'ini og'irlashtirmaydi)
 const CollectionsView = dynamic(() => import('./collections/CollectionsView'), { loading: () => <SkelGrid /> });
@@ -111,7 +112,11 @@ function Section({ s, deferred }: { s: Sec; deferred: boolean }) {
     const gc = api.getState().globalClicks;
     const withMeta = s.items.map(i => ({ i, c: gc[i.n] || 0 }));
     const top3 = new Set([...withMeta].sort((a, b) => b.c - a.c).slice(0, 3).filter(x => x.c > 0).map(x => x.i.n));
-    return [...withMeta.filter(x => top3.has(x.i.n)).map(x => ({ i: x.i, top: true })), ...withMeta.filter(x => !top3.has(x.i.n)).map(x => ({ i: x.i, top: false }))];
+    // "Yangi" belgili resurslar Top 3 dan ham oldin turadi
+    const isNew = (x: { i: Item }) => newsActive(x.i.nw);
+    return [...withMeta.filter(isNew).map(x => ({ i: x.i, top: top3.has(x.i.n) })),
+      ...withMeta.filter(x => !isNew(x) && top3.has(x.i.n)).map(x => ({ i: x.i, top: true })),
+      ...withMeta.filter(x => !isNew(x) && !top3.has(x.i.n)).map(x => ({ i: x.i, top: false }))];
   }, [s.items, api]);
 
   const shareCat = async () => {
@@ -219,6 +224,11 @@ function computeView(s: CatalogState, all: Category[]): View {
     return { kind: 'home' };
   } else {
     const _all = s.activeCat === 'all' || s.activeCat === 'home';
+    // "Barchasi": admin "Yangi" belgisi qo'ygan resurslar eng tepada alohida bo'limda (o'z kategoriyasida ham tepada turadi)
+    if (_all && !s.cq.trim() && s.sortMode === 'def') {
+      const nw = newsFirst(all.flatMap(c => c.items.filter(i => newsActive(i.nw) && matchItem(s, i, c))));
+      if (nw.length) sections.push({ heading: s.t('Yangi'), gr: 'from-emerald-500 to-cyan-500', catId: null, items: nw });
+    }
     all.forEach(c => {
       if (!_all && s.activeCat !== c.id) return;
       const items = sortItems(s, c.items.filter(i => matchItem(s, i, c)));
