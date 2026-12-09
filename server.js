@@ -534,7 +534,7 @@ function handleYordam(req, res) {
       ASSIST_L[lang] = ASSIST.buildIndex({ cats, tasks: SEO.guideTasksL[lang], staticDir: CONFIG.STATIC_DIR, lang, prefix: '/' + lang });
     } catch (e) { console.error('[yordam] ' + lang + ' indeksi yaratilmadi:', e.message); }
   }
-  const result = ASSIST.search((lang && ASSIST_L[lang]) || ASSIST_INDEX, q, { drafts: params.get('qoralama') === '1' });
+  const result = ASSIST.search((lang && ASSIST_L[lang]) || ASSIST_INDEX, q, { drafts: params.get('qoralama') === '1', lang: lang || 'uz' });
   res.writeHead(200, headers);
   res.end(JSON.stringify(result));
   // Javobi topilmagan savollar admin panelga (shikoyatlar ro'yxatiga) — yangi qo'llanma mavzulari uchun

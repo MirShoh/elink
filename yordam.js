@@ -164,6 +164,14 @@
 
   function answerHtml(q, r) {
     var g = r.guides || [], c = r.categories || [], s = r.resources || [], a = r.answers || [];
+    // Oddiy suhbat (salom, nima qila olasan, rahmat...): matnli javob + kerak bo'lsa namunaviy savollar
+    if (a.length && a[0].talk) {
+      return '<p>' + esc(a[0].a).replace(/\n/g, '<br>') + '</p>' +
+        (a[0].link && /^https:\/\//.test(a[0].link) ? '<div class="ey-chips"><a class="ey-chip" href="' + esc(a[0].link) + '" target="_blank" rel="noopener"><i class="fa-brands fa-telegram" aria-hidden="true"></i>' + esc(a[0].link.replace(/^https:\/\//, '')) + '</a></div>' : '') +
+        (a[0].chips ? '<div class="ey-chips">' + QUICK.map(function (x) {
+          return '<button type="button" class="ey-chip" data-ask="' + esc(x) + '"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>' + esc(x) + '</button>';
+        }).join('') + '</div>' : '');
+    }
     if (a.length) {
       var rest = '';
       // Javob qo'llanmadan olingan bo'lsa, o'sha qo'llanma kartasini qayta ko'rsatmaymiz

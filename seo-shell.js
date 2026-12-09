@@ -276,7 +276,11 @@ ul.tasks .meta .vw i{color:var(--brand)}ul.tasks .meta .vw b{font-weight:700}
 @media (max-width:900px){.g-tools{margin:12px 0 4px}.g-search kbd{display:none}}`;
 
 const THEME_HEAD = `<script>(function(){var d=document.documentElement;try{var t=localStorage.getItem('lh_theme');
-if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))d.classList.add('dark');}catch(e){}})();</script>`;
+if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))d.classList.add('dark');}catch(e){}
+var K={KeyI:1,KeyJ:1,KeyC:1,KeyU:1};document.addEventListener('keydown',function(e){var m=e.ctrlKey||e.metaKey;
+if(e.key==='F12'||(m&&!e.shiftKey&&!e.altKey&&e.code==='KeyU')||(m&&(e.shiftKey||e.altKey)&&K[e.code])){e.preventDefault();e.stopPropagation();}},true);
+document.addEventListener('contextmenu',function(e){var x=e.target;if(x&&x.closest&&x.closest('a[href],input,textarea,select,[contenteditable="true"],img'))return;
+if(String(window.getSelection?window.getSelection():''))return;e.preventDefault();});})();</script>`;
 
 // Tayyor tavsiyalar soni (render.js → DEFAULT_COLLECTIONS) — menyudagi "Tavsiyalar" soni katalogdagidek chiqishi uchun
 const DEFAULT_PICKS = (() => { try {
