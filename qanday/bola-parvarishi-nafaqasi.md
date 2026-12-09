@@ -7,7 +7,7 @@ price: Bepul (nafaqa olish uchun to'lov yo'q)
 duration: Ish joyida — ariza berilgan oydan; reyestr orqali — bir necha ish kuni, 12 oyga tayinlanadi
 where: Ish beruvchi (buxgalteriya/kadrlar), my.gov.uz yoki mahalla / ijtimoiy himoya bo'limi
 checked: 2026-12-07
-draft: true
+draft: false
 keywords: [bola parvarishi nafaqasi, пособие по уходу за ребенком, dekret, 2 yoshgacha nafaqa, parvarish ta'tili, ona nafaqasi, bolani parvarishlash ta'tili]
 related: [bolalar-nafaqasi, ijtimoiy-reestrga-kirish, tugilganlik-guvohnomasi, ish-stajini-tekshirish]
 sources:

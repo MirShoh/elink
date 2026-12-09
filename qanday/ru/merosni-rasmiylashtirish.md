@@ -7,7 +7,7 @@ price: За каждый объект недвижимости или транс
 duration: Заявление — в течение 6 месяцев после смерти; свидетельство — обычно через 6 месяцев
 where: Нотариус по месту открытия наследства (последнее место жительства умершего); очередь и заявление — e-notarius.uz
 checked: 2026-12-07
-draft: true
+draft: false
 keywords: [наследство, оформление наследства, завещание, свидетельство о праве на наследство, нотариус, отказ от наследства, meros]
 related: [kadastr-hujjatini-olish, avtomobilni-qayta-royxatdan-otkazish, mol-mulk-solig-ini-tolash, onlayn-ishonchnoma]
 sources:

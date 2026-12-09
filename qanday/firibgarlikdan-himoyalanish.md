@@ -7,7 +7,7 @@ price: Bepul
 duration: Kreditga taqiq — 5 daqiqa, darhol kuchga kiradi
 where: my.gov.uz, bank ilovasi, kredit byurosi sayti, ichki ishlar organlari
 checked: 2026-12-07
-draft: true
+draft: false
 keywords: [firibgarlik, мошенничество, sms kod, kartadan pul yechildi, kreditga taqiq, запрет на кредит, nomimga kredit olingan, apk fayl]
 related: [kredit-tarixini-tekshirish, bank-kartasini-onlayn-ochish, myid-orqali-tasdiqlash, my-gov-uz-dan-foydalanish]
 sources:

@@ -7,7 +7,7 @@ price: Tax rate 12%; filing the declaration is free
 duration: Declaration — about 20–40 minutes
 where: Online (my3.soliq.uz) or the tax inspectorate
 checked: 2026-12-07
-draft: true
+draft: false
 keywords: [income declaration, tax declaration individual, total annual income, personal income tax, 1 April, my3.soliq.uz, tax on selling an apartment, rental income, deklaratsiya]
 related: [eri-olish, yatt-ochish, mol-mulk-solig-ini-tolash, stir-raqamini-bilish]
 sources:

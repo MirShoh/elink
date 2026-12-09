@@ -7,7 +7,7 @@ price: Ro'yxatdan o'tkazish bepul; soliq — ijara daromadining 12 foizi
 duration: Ro'yxatdan o'tkazish — 10–15 daqiqa
 where: ijara.soliq.uz (ERI kaliti bilan)
 checked: 2026-12-07
-draft: true
+draft: false
 keywords: [ijara, аренда квартиры, ijara shartnomasi, ijara solig'i, e-ijara, ijara.soliq.uz, uyni ijaraga berish, talabaga ijara]
 related: [mol-mulk-solig-ini-tolash, eri-olish, stir-raqamini-bilish, kadastr-hujjatini-olish]
 sources:

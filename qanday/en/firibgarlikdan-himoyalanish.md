@@ -7,7 +7,7 @@ price: Free
 duration: Credit ban — 5 minutes, takes effect immediately
 where: my.gov.uz, your bank app, the credit bureau website, the police
 checked: 2026-12-07
-draft: true
+draft: false
 keywords: [fraud, scam, sms code, money taken from card, credit ban, loan in my name, apk file, firibgarlik]
 related: [kredit-tarixini-tekshirish, bank-kartasini-onlayn-ochish, myid-orqali-tasdiqlash, my-gov-uz-dan-foydalanish]
 sources:

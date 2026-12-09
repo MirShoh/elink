@@ -7,7 +7,7 @@ price: Получение через my.gov.uz — бесплатно
 duration: Осмотр — зависит от поликлиники; скачивание — несколько минут после внесения данных
 where: Поликлиника по прикреплению (осмотр) + my.gov.uz (справка)
 checked: 2026-12-07
-draft: true
+draft: false
 keywords: [086, справка 086, форма 086, медсправка, медицинская справка для поступления, справка для работы, tibbiy ma'lumotnoma]
 related: [poliklinikaga-biriktirish, shifokor-qabuliga-yozilish, otmga-hujjat-topshirish, my-gov-uz-dan-foydalanish]
 sources:

@@ -7,7 +7,7 @@ price: 0.5 BHM (220,000 soum) for each property or vehicle, 0.3 BHM (132,000 sou
 duration: Application — within 6 months of the death; certificate — usually after 6 months
 where: The notary where the inheritance opens (the deceased's last residence); booking and applications — e-notarius.uz
 checked: 2026-12-07
-draft: true
+draft: false
 keywords: [inheritance, claiming an inheritance, will, inheritance certificate, notary, renouncing inheritance, meros]
 related: [kadastr-hujjatini-olish, avtomobilni-qayta-royxatdan-otkazish, mol-mulk-solig-ini-tolash, onlayn-ishonchnoma]
 sources:

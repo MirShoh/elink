@@ -7,7 +7,7 @@ price: my.gov.uz orqali 0,801 BHM (≈352 440 so'm), markazda 0,89 BHM; yo'qotga
 duration: Ariza — 10 daqiqa, karta — hujjatlar qabul qilingach taxminan 1 ish kuni
 where: Onlayn ariza (my.gov.uz) + pasport stoli yoki Davlat xizmatlari markazi
 checked: 2026-12-07
-draft: true
+draft: false
 keywords: [pasport yo'qoldi, id karta yo'qoldi, потерял паспорт, утеря id-карты, o'g'irlandi, yangi id karta, jarima]
 related: [id-karta-olish, biometrik-pasport-olish, kredit-tarixini-tekshirish]
 sources:

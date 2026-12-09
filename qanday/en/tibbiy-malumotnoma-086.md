@@ -7,7 +7,7 @@ price: Getting it via my.gov.uz — free
 duration: Check-up — depends on the clinic; download — a few minutes once the data is entered
 where: Your assigned clinic (check-up) + my.gov.uz (certificate)
 checked: 2026-12-07
-draft: true
+draft: false
 keywords: [086, form 086, medical certificate 086, medical certificate for university, medical certificate for job, spravka 086, tibbiy ma'lumotnoma]
 related: [poliklinikaga-biriktirish, shifokor-qabuliga-yozilish, otmga-hujjat-topshirish, my-gov-uz-dan-foydalanish]
 sources:

@@ -7,7 +7,7 @@ price: To'lov manbalarda ko'rsatilmagan — portalda tekshiring
 duration: Yo'llanma — 1 ish kuni, my.gov.uz arizasini TIEK — 2 ish kuni ichida ko'radi
 where: Onlayn (my.gov.uz), "Inson" markazi, oilaviy poliklinika, TIEK
 checked: 2026-12-07
-draft: true
+draft: false
 keywords: [nogironlik, nogironlik guruhi, инвалидность, tiek, tmek, vtek, tibbiy-ijtimoiy ekspertiza, nogironlik pensiyasi, inson markazi]
 related: [pensiyaga-chiqish, ijtimoiy-reestrga-kirish, poliklinikaga-biriktirish]
 sources:

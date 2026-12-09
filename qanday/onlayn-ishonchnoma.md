@@ -7,7 +7,7 @@ price: Haydash uchun my.gov.uz: 0,18 / 0,9 / 1,8 BHM (1 oy / 6 oy / 3 yil); nota
 duration: Elektron ishonchnoma — to'lovdan keyin darhol; notarial — notarius bilan kelishilgan vaqtda
 where: my.gov.uz, SafeRoad YHXX ilovasi, vakolat.uz, e-notarius.uz yoki notarius idorasi
 checked: 2026-12-07
-draft: true
+draft: false
 keywords: [ishonchnoma, доверенность, elektron ishonchnoma, mashinaga ishonchnoma, notarial ishonchnoma, vakolat.uz, e-notarius, power of attorney]
 related: [avtosugurta-osgo, avtomobilni-qayta-royxatdan-otkazish, my-gov-uz-dan-foydalanish, oneid-royxatdan-otish]
 sources:

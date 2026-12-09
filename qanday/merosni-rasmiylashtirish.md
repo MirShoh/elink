@@ -7,7 +7,7 @@ price: Uy-joy yoki transport vositasi uchun har biriga 0,5 BHM (220 000 so'm), b
 duration: Ariza — vafotdan keyin 6 oy ichida; guvohnoma — odatda 6 oy o'tgach
 where: Meros ochilgan joydagi (marhumning oxirgi yashash joyi) notarius; navbat va ariza — e-notarius.uz
 checked: 2026-12-07
-draft: true
+draft: false
 keywords: [meros, наследство, merosni rasmiylashtirish, vasiyatnoma, завещание, meros guvohnomasi, notarius, merosdan voz kechish]
 related: [kadastr-hujjatini-olish, avtomobilni-qayta-royxatdan-otkazish, mol-mulk-solig-ini-tolash, onlayn-ishonchnoma]
 sources:

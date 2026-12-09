@@ -7,7 +7,7 @@ price: Bepul
 duration: Murojaat kuni
 where: FHDYo bo'limi; ma'lumotnoma — my.gov.uz
 checked: 2026-12-07
-draft: true
+draft: false
 keywords: [o'lim haqida guvohnoma, vafot guvohnomasi, свидетельство о смерти, o'limni qayd etish, fhdyo, dafn, marhum]
 related: [my-gov-uz-dan-foydalanish, pensiyaga-chiqish]
 sources:

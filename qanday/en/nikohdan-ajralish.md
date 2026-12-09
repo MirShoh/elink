@@ -7,7 +7,7 @@ price: In court 2 BHM (repeat claim 4 BHM); the registry fee is shown on the por
 duration: Registry — a few weeks including a reconciliation step; court takes longer
 where: Civil registry (FHDYo), my.gov.uz, or the district (city) civil court
 checked: 2026-12-07
-draft: true
+draft: false
 keywords: [divorce, dissolution of marriage, civil registry, court, alimony, maiden name, nikohdan ajralish]
 related: [nikohni-qayd-etish, myid-orqali-tasdiqlash, my-gov-uz-dan-foydalanish]
 sources:

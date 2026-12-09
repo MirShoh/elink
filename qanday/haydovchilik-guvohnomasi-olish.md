@@ -7,7 +7,7 @@ price: Imtihonlar 1,5 + 1,5 mln so'm, guvohnoma ≈1,4 BHM; avtomaktab alohida
 duration: Odatda 2–3 oy (avtomaktab taxminan 2–2,5 oy)
 where: Onlayn (my.gov.uz, yim.uz) + avtomaktab, klinika, imtihon maydonchasi
 checked: 2026-12-07
-draft: true
+draft: false
 keywords: [prava, права, haydovchilik guvohnomasi olish, водительское удостоверение, birinchi marta, avtomaktab, imtihon, B toifa, 083, yim.uz]
 related: [haydovchilik-guvohnomasini-almashtirish, oneid-royxatdan-otish, yhxbb-jarimalarini-tekshirish]
 sources:

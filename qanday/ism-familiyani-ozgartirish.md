@@ -7,7 +7,7 @@ price: Xizmat pullik — summa portalda ko'rsatiladi
 duration: 2 oygacha (uzrli sabab bilan yana 1 oyga uzaytirilishi mumkin)
 where: FHDYo bo'limi yoki my.gov.uz
 checked: 2026-12-07
-draft: true
+draft: false
 keywords: [ism o'zgartirish, familiya o'zgartirish, otasining ismi, смена фамилии, смена имени, fhdyo, ism familiya]
 related: [tugilganlik-guvohnomasi, id-karta-olish, nikohdan-ajralish]
 sources:

@@ -7,7 +7,7 @@ price: Registration is free; tax — 12% of rental income
 duration: Registration — 10–15 minutes
 where: ijara.soliq.uz (with an e-signature key)
 checked: 2026-12-07
-draft: true
+draft: false
 keywords: [renting out apartment, lease agreement, rental income tax, e-ijara, ijara.soliq.uz, rent to students, ijara]
 related: [mol-mulk-solig-ini-tolash, eri-olish, stir-raqamini-bilish, kadastr-hujjatini-olish]
 sources:

@@ -7,7 +7,7 @@ price: Через my.gov.uz 0,801 БРВ (≈352 440 сумов), в центр�
 duration: Заявление — 10 минут, карта — около 1 рабочего дня после приёма документов
 where: Онлайн-заявление (my.gov.uz) + паспортный стол или Центр госуслуг
 checked: 2026-12-07
-draft: true
+draft: false
 keywords: [потерял паспорт, утеря id-карты, украли паспорт, новая id-карта, штраф за утерю паспорта, pasport yo'qoldi]
 related: [id-karta-olish, biometrik-pasport-olish, kredit-tarixini-tekshirish]
 sources:

@@ -7,7 +7,7 @@ price: Ставка налога 12%; подача декларации бесп
 duration: Декларация — примерно 20–40 минут
 where: Онлайн (my3.soliq.uz) или налоговая инспекция
 checked: 2026-12-07
-draft: true
+draft: false
 keywords: [декларация о доходах, налоговая декларация физлица, совокупный годовой доход, подоходный налог, 1 апреля, my3.soliq.uz, налог с продажи квартиры, доход от аренды, deklaratsiya]
 related: [eri-olish, yatt-ochish, mol-mulk-solig-ini-tolash, stir-raqamini-bilish]
 sources:

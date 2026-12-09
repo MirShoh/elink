@@ -7,7 +7,7 @@ price: В течение 30 дней — 88 000 сумов, позже — 110 0
 duration: Онлайн-регистрация — несколько минут; связь восстанавливается после перезагрузки телефона
 where: uzimei.uz, my.gov.uz или таможенный пункт в аэропорту
 checked: 2026-12-07
-draft: true
+draft: false
 keywords: [imei, uzimei, регистрация imei, телефон заблокирован, телефон из-за границы, таможня телефон, imei ro'yxatdan o'tkazish]
 related: [my-gov-uz-dan-foydalanish, oneid-royxatdan-otish, myid-orqali-tasdiqlash]
 sources:

@@ -7,7 +7,7 @@ price: Sudda 2 BHM (takroriy da'vo 4 BHM); FHDYo da davlat boji portalda ko'rsat
 duration: FHDYo da yarashtirish bosqichi bilan bir necha hafta; sudda uzoqroq
 where: FHDYo, my.gov.uz yoki tuman (shahar) fuqarolik ishlari sudi
 checked: 2026-12-07
-draft: true
+draft: false
 keywords: [nikohdan ajralish, ajrashish, развод, расторжение брака, fhdyo, sud, aliment, familiyani qaytarish]
 related: [nikohni-qayd-etish, myid-orqali-tasdiqlash, my-gov-uz-dan-foydalanish]
 sources:

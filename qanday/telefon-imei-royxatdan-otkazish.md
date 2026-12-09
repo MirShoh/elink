@@ -7,7 +7,7 @@ price: 30 kun ichida — 88 000 so'm, keyin — 110 000 so'm (har bir IMEI uchun
 duration: Onlayn ro'yxatdan o'tkazish — bir necha daqiqa; aloqa telefon qayta yoqilgandan keyin tiklanadi
 where: uzimei.uz, my.gov.uz yoki aeroportdagi bojxona shoxobchasi
 checked: 2026-12-07
-draft: true
+draft: false
 keywords: [imei, uzimei, telefon ro'yxatdan o'tkazish, регистрация imei, telefon bloklandi, chetdan olib kelingan telefon, bojxona telefon]
 related: [my-gov-uz-dan-foydalanish, oneid-royxatdan-otish, myid-orqali-tasdiqlash]
 sources:

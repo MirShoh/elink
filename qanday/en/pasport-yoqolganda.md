@@ -7,7 +7,7 @@ price: Via my.gov.uz 0.801 BHM (≈352,440 soum), at a center 0.89 BHM; a fine f
 duration: Application — 10 minutes, card — about 1 working day after documents are accepted
 where: Online application (my.gov.uz) + passport desk or Public Service Center
 checked: 2026-12-07
-draft: true
+draft: false
 keywords: [lost passport, lost id card, stolen passport, new id card, fine for losing passport, pasport yo'qoldi]
 related: [id-karta-olish, biometrik-pasport-olish, kredit-tarixini-tekshirish]
 sources:

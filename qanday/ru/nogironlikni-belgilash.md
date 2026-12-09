@@ -7,7 +7,7 @@ price: Оплата в источниках не указана — уточни
 duration: Направление — 1 рабочий день, заявку с my.gov.uz TIEK рассматривает за 2 рабочих дня
 where: Онлайн (my.gov.uz), центр «Инсон», семейная поликлиника, TIEK
 checked: 2026-12-07
-draft: true
+draft: false
 keywords: [инвалидность, группа инвалидности, мсэк, втэк, медико-социальная экспертиза, пенсия по инвалидности, центр инсон, nogironlik]
 related: [pensiyaga-chiqish, ijtimoiy-reestrga-kirish, poliklinikaga-biriktirish]
 sources:

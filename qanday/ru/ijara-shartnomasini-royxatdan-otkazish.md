@@ -7,7 +7,7 @@ price: Регистрация бесплатна; налог — 12% от аре
 duration: Регистрация — 10–15 минут
 where: ijara.soliq.uz (с ключом ЭЦП)
 checked: 2026-12-07
-draft: true
+draft: false
 keywords: [аренда квартиры, договор аренды, налог на аренду, e-ijara, ijara.soliq.uz, сдать квартиру, сдать студентам, ijara]
 related: [mol-mulk-solig-ini-tolash, eri-olish, stir-raqamini-bilish, kadastr-hujjatini-olish]
 sources:

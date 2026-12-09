@@ -7,7 +7,7 @@ price: Бесплатно (за получение пособия платить
 duration: По месту работы — с месяца подачи заявления; через реестр — несколько рабочих дней, назначается на 12 месяцев
 where: Работодатель (бухгалтерия/отдел кадров), my.gov.uz или махалля / отдел соцзащиты
 checked: 2026-12-07
-draft: true
+draft: false
 keywords: [пособие по уходу за ребенком, декрет, пособие до 2 лет, отпуск по уходу за ребенком, bola parvarishi nafaqasi]
 related: [bolalar-nafaqasi, ijtimoiy-reestrga-kirish, tugilganlik-guvohnomasi, ish-stajini-tekshirish]
 sources:
