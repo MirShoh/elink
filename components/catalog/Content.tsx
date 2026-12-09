@@ -3,6 +3,7 @@
 // "Qanday qilinadi?" qatori, "hech narsa topilmadi". Bo'lim almashganda bir lahza skelet, so'ng birinchi 2 bo'lim
 // darhol, qolganlari bo'sh vaqtda (requestIdleCallback) birma-bir — 3000+ karta DOM ni birdan to'ldirmaydi.
 import { useEffect, useMemo, useState } from 'react';
+import dynamic from 'next/dynamic';
 import type { Category, Item } from '@/lib/types';
 import { guidesHref, useCatalog, useCatalogApi, type CatalogState } from '@/lib/catalog/store';
 import { SEARCH } from '@/lib/catalog/search';
@@ -11,8 +12,9 @@ import { copyText } from '@/lib/catalog/util';
 import { logMiss } from '@/lib/catalog/miss';
 import Card from './Card';
 import HomeView from './HomeView';
-import CollectionsView from './collections/CollectionsView';
-import MyAppsView from './myapps/MyAppsView';
+// Tavsiyalar va shaxsiy ro'yxat — o'z bo'limi ochilganda yuklanadi (bosh sahifa JS'ini og'irlashtirmaydi)
+const CollectionsView = dynamic(() => import('./collections/CollectionsView'), { loading: () => <SkelGrid /> });
+const MyAppsView = dynamic(() => import('./myapps/MyAppsView'), { loading: () => <SkelGrid /> });
 
 type Sec = { heading: string | null; gr: string; catId: string | null; items: Item[] };
 

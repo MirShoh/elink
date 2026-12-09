@@ -3,6 +3,7 @@
 // tayyor HTML qilib beradi; shaxsiy ma'lumotlar (saqlanganlar, tarix, shaxsiy ro'yxat, kliklar keshi) va manzildagi
 // bo'lim/qidiruv (?url=, ?q=, ?f=) birinchi chizishdan keyin qo'llanadi.
 import { useEffect, type ReactNode } from 'react';
+import dynamic from 'next/dynamic';
 import type { StoreApi } from 'zustand/vanilla';
 import { CatalogProvider, syncUserData, useCatalog, useCatalogApi, type CatalogInit, type CatalogState } from '@/lib/catalog/store';
 import { fetchClicks } from '@/lib/catalog/api';
@@ -14,11 +15,14 @@ import { MobileHeader, TopBar } from './Header';
 import { Recent, ScrollProgress, ScrollTop, StickyCatBar, Trending } from './Strips';
 import Content, { SkelGrid, isHomeView } from './Content';
 import { GuidesModal, PlatformModal, ReportModal, SuggestModal, Toast } from './Modals';
-import Onboard from './Onboard';
-import CustomAppModal from './myapps/CustomAppModal';
-import ShareHistoryDrawer from './share/ShareHistoryDrawer';
-import ListBuilder from './builder/ListBuilder';
-import SharedListPage from './builder/SharedListPage';
+// Kamdan-kam ochiladigan oynalar (onboarding, ro'yxat tuzish + QR, shaxsiy resurs, ulashish tarixi, ulashilgan ro'yxat)
+// alohida fayllarda: bosh sahifa ochilishida yuklanmaydi, sahifa tayyor bo'lgach fonda keladi (birinchi JS ~kichikroq).
+// Hammasi baribir faqat brauzerda ishlaydi (store/localStorage) — serverda chizilmasligi hech narsani o'zgartirmaydi.
+const Onboard = dynamic(() => import('./Onboard'), { ssr: false });
+const CustomAppModal = dynamic(() => import('./myapps/CustomAppModal'), { ssr: false });
+const ShareHistoryDrawer = dynamic(() => import('./share/ShareHistoryDrawer'), { ssr: false });
+const ListBuilder = dynamic(() => import('./builder/ListBuilder'), { ssr: false });
+const SharedListPage = dynamic(() => import('./builder/SharedListPage'), { ssr: false });
 
 const idle = (cb: () => void) => (typeof requestIdleCallback !== 'undefined' ? requestIdleCallback(cb) : setTimeout(cb, 80));
 
