@@ -114,13 +114,10 @@ export default function AdminApp({ data: initialData, authed: sessionOk }: { dat
 
   const loadUsers = useCallback(async () => {
     try {
-      const r = await supa('/rest/v1/user_data?select=user_id,favorites,custom_apps,created_at,last_seen&order=created_at.desc&limit=1000');
-      if (Array.isArray(r)) setUsers(r);
-      else {
-        // last_seen ustuni yo'q bo'lsa oddiy query
-        const r2 = await supa('/rest/v1/user_data?select=user_id,favorites,custom_apps,created_at&order=created_at.desc&limit=1000');
-        if (Array.isArray(r2)) setUsers(r2);
-      }
+      // user_data jadvalida faqat updated_at bor (created_at / last_seen ustunlari yo'q — eski so'rov xato berib, ro'yxat
+      // bo'sh qolardi). "So'nggi faollik" = oxirgi yangilanish; "Ro'yxatga olingan" ma'lumoti yo'q → "—"
+      const r = await supa('/rest/v1/user_data?select=user_id,favorites,custom_apps,updated_at&order=updated_at.desc.nullslast&limit=1000');
+      if (Array.isArray(r)) setUsers(r.map((u: Record<string, unknown>) => ({ ...u, last_seen: u.updated_at })));
     } catch (e) { console.warn('[users]', e.message); }
   }, []);
 
