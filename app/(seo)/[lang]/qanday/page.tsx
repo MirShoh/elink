@@ -11,6 +11,9 @@ import { CatLinks, JsonLd } from '@/components/seo/common';
 import { Ls, Lx } from '@/components/seo/guide-i18n';
 import GuideHub, { type HubGroup } from '@/components/seo/guide/GuideHub';
 
+// ?qoralama=1 o'qiladi — har so'rovda chiziladi (build'da oldindan tayyorlanmagani uchun buni aniq aytish shart)
+export const dynamic = 'force-dynamic';
+
 type Props = { params: Promise<{ lang: string }>; searchParams: Promise<Record<string, string | string[] | undefined>> };
 
 const DESC = "O'zbekistonda davlat xizmatlari, hujjatlar, soliq, ta'lim va to'lovlarni onlayn qanday bajarish bo'yicha qadamma-qadam qo'llanmalar.";
