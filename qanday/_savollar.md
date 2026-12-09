@@ -104,3 +104,8 @@ kalit: shaxsiy royxat oz saytlarim mening ilovalarim
 ### Tungi rejimni qanday yoqaman?
 kalit: tungi rejim qorongi dark mode тёмная тема
 Yuqori o'ng burchakdagi "Tungi rejim" tugmasini bosing — tanlov keyingi safar ham eslab qolinadi.
+
+### Telegram akkauntim buzildi, nima qilaman?
+kalit: telegram buzildi telegram o'g'irlandi akkaunt tiklash restore взломали телеграм восстановить
+havola: /qanday/telegram-akkauntni-tiklash/
+Rasmiy telegram.org/restore formasini oching, raqamingizni kiriting va savollarga javob bering. Kira olsangiz, Sozlamalar → Qurilmalar'da begona seanslarni tugating va ikki bosqichli parolni yoqing.
