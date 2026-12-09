@@ -87,7 +87,7 @@ function GuideStrip() {
         <a className="gs-all" href={h()}>{t(`Hammasi ${guides.length} `)}<i className="fa-solid fa-arrow-right" aria-hidden="true" /></a></div>
       <div className="gs-row">{list.map(g => (
         <a key={g.slug} className="gs-card" href={h(g.slug)}><i className={`fa-solid ${GUIDE_ICONS[g.cluster] || 'fa-book-open'} gs-ci`} aria-hidden="true" />
-          <span className="gs-t">{guideIsNew(g) ? <span className="badge-new gs-new"><i className="fa-solid fa-bolt" aria-hidden="true" />{t('Yangi')}</span> : null}{g.title}</span>{g.duration ? <span className="gs-d"><i className="fa-solid fa-clock" aria-hidden="true" />{t(g.duration.length > 34 ? g.duration.slice(0, 32) + '…' : g.duration)}</span> : null}</a>
+          {guideIsNew(g) ? <span className="badge-new gs-new"><i className="fa-solid fa-bolt" aria-hidden="true" />{t('Yangi')}</span> : null}<span className="gs-t">{g.title}</span>{g.duration ? <span className="gs-d"><i className="fa-solid fa-clock" aria-hidden="true" />{t(g.duration.length > 34 ? g.duration.slice(0, 32) + '…' : g.duration)}</span> : null}</a>
       ))}</div>
     </section>
   );
