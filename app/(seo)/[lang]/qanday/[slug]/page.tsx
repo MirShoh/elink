@@ -10,12 +10,15 @@ import { CatLinks, JsonLd } from '@/components/seo/common';
 import { Ls, Lx } from '@/components/seo/guide-i18n';
 import { Blocks } from '@/components/seo/guide/Block';
 import { Feedback, NeedList, PrintBtn, QrButton, QrDialog, ShareBtn, StepsList, TgLink, Toc, Views } from '@/components/seo/guide/GuideClient';
+import { prebuildParams } from '@/lib/server/static-params';
 
 export const revalidate = 86400; // katalog o'zgarsa — admin updateTag bilan darhol (lib/actions/admin.ts)
-export async function generateStaticParams() {
-  const out: { lang: string; slug: string }[] = [];
-  for (const lang of LANGS) (await getGuideSet(lang)).tasks.forEach(t => out.push({ lang, slug: t.slug }));
-  return out;
+export function generateStaticParams() {
+  return prebuildParams(async () => {
+    const out: { lang: string; slug: string }[] = [];
+    for (const lang of LANGS) (await getGuideSet(lang)).tasks.forEach(t => out.push({ lang, slug: t.slug }));
+    return out;
+  });
 }
 
 type Props = { params: Promise<{ lang: string; slug: string }> };

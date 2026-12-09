@@ -8,7 +8,17 @@ import path from 'path';
 import { catIntro, catName, type Lang } from '@/lib/i18n/core';
 import { descFor } from './catalog';
 import { getSeo, type SeoCat } from './seo-data';
-import { extractStructured, getGuideIndex, getGuideSet, searchNorm as norm, type Guide } from './guides';
+import { extractStructured, getGuideIndex, getGuideSet, type Guide } from './guides';
+import { smallTalk, type TalkAnswer } from './assistant-talk';
+
+// Matnni bir xil ko'rinishga keltirish (asl assistant.js norm()). guides.ts dagi searchNorm'dan farqi: ь/ъ
+// to'g'ri olib tashlanadi ("объявление" → "obyavlenie"). searchNorm o'zgartirilmaydi — undan sarlavha
+// manzillari (#anchor) yasaladi va ular eski sayt bilan bir xil qolishi kerak.
+const CYR: Record<string, string> = { 'а': 'a', 'б': 'b', 'в': 'v', 'г': 'g', 'д': 'd', 'е': 'e', 'ё': 'yo', 'ж': 'j', 'з': 'z', 'и': 'i', 'й': 'y', 'к': 'k', 'л': 'l',
+  'м': 'm', 'н': 'n', 'о': 'o', 'п': 'p', 'р': 'r', 'с': 's', 'т': 't', 'у': 'u', 'ф': 'f', 'х': 'x', 'ц': 'ts', 'ч': 'ch', 'ш': 'sh', 'щ': 'sh',
+  'ъ': '', 'ы': 'i', 'ь': '', 'э': 'e', 'ю': 'yu', 'я': 'ya', 'ў': 'o', 'қ': 'q', 'ғ': 'g', 'ҳ': 'h' };
+const norm = (s: unknown) => String(s || '').toLowerCase().replace(/[а-яёўқғҳ]/g, c => (c in CYR ? CYR[c] : c))
+  .replace(/[ʻʼ‘’'`]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
 
 // Savoldagi ma'nosiz so'zlar (o'zbek, rus, ingliz)
 const STOP = new Set(('qanday qilib qilish qilaman qilsam qilsa kerak kerakmi uchun nima nimani nega qayerda qayerdan qachon bilan va yoki ham men menga '
@@ -119,13 +129,16 @@ function buildIndex({ cats, tasks, lang = 'uz', prefix = '' }: { cats: SeoCat[];
 }
 
 export type YordamResult = {
-  answers: { q: string; a: string; link: string; title: string }[];
+  answers: ({ q: string; a: string; link: string; title: string } | TalkAnswer)[];
   guides: { slug: string; title: string; short: string; duration: string }[];
   resources: { n: string; u: string; d: string; cat: string; host: string }[];
   categories: { slug: string; name: string; icon: string; count: number }[];
 };
 
-function search(index: Index, q: string, { drafts = false } = {}): YordamResult {
+function search(index: Index, q: string, { drafts = false, lang = 'uz' as Lang } = {}): YordamResult {
+  // Oddiy suhbat (salom, nima qila olasan, rahmat...) — tayyor javob, qidiruvsiz
+  const talk = smallTalk(norm(q), lang);
+  if (talk) return { guides: [], resources: [], categories: [], answers: [talk] };
   const qt = tokens(q).slice(0, 12);
   if (!qt.length) return { guides: [], resources: [], categories: [], answers: [] };
   const top = <T extends { doc: Doc }>(list: T[], n: number, min: number) => list.map(x => ({ x, s: scoreDoc(x.doc, qt) })).filter(r => r.s >= min)
@@ -174,5 +187,5 @@ export async function yordamSearch(q: string, lang: Lang | null, drafts: boolean
     console.error('[yordam] ' + (lang || 'uz') + ' indeksi yaratilmadi:', (e as Error).message);
     idx = await indexFor('uz');
   }
-  return search(idx, q, { drafts });
+  return search(idx, q, { drafts, lang: lang || 'uz' });
 }

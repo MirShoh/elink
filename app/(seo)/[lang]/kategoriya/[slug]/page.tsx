@@ -7,11 +7,11 @@ import { guidesByHost } from '@/lib/server/guides';
 import { altOf, breadcrumbLd, cardOf, catLinksOf, navOf, pageMeta } from '@/lib/server/seo-page';
 import Shell from '@/components/seo/Shell';
 import { CatLinks, JsonLd, ResourceCard } from '@/components/seo/common';
+import { prebuildParams } from '@/lib/server/static-params';
 
 export const revalidate = 86400; // katalog o'zgarsa — admin updateTag bilan darhol (lib/actions/admin.ts)
-export async function generateStaticParams() {
-  const seo = await getSeo();
-  return LANGS.flatMap(lang => seo.cats.map(c => ({ lang, slug: c.slug })));
+export function generateStaticParams() {
+  return prebuildParams(async () => { const seo = await getSeo(); return LANGS.flatMap(lang => seo.cats.map(c => ({ lang, slug: c.slug }))); });
 }
 
 type Props = { params: Promise<{ lang: string; slug: string }> };

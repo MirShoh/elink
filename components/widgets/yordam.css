@@ -60,3 +60,4 @@
 .ey-launch{right:14px;padding:13px}
 .ey-launch span{display:none}}
 @media (max-width:768px){.ey-launch{bottom:var(--ey-bm,var(--ey-b,24px))}}
+.ey-talk{white-space:pre-line}

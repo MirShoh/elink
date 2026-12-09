@@ -21,11 +21,12 @@ export async function POST(req: Request) {
   switch (b.e) {
     case 'click': {
       const name = String(b.name || '').trim().slice(0, 200);
-      if (name) out = await rpc('increment_click', { p_name: name });
+      // Botlar (qidiruv robotlari, headless brauzerlar) bosishlar sonini shishirmasin
+      if (name && !bot) out = await rpc('increment_click', { p_name: name });
       break;
     }
     case 'list_view':
-      if (LIST_ID.test(id)) await rpc('increment_list_views', { p_id: id });
+      if (LIST_ID.test(id) && !bot) await rpc('increment_list_views', { p_id: id });
       break;
     case 'list_item':
       if (LIST_ID.test(id) && !bot) await rpc('increment_list_item_click', { p_id: id, p_idx: Number(b.idx) | 0, p_src: b.src === 'saved' ? 'saved' : 'link' });

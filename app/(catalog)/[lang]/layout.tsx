@@ -11,9 +11,11 @@ import { jakarta } from '@/lib/fonts';
 import { isLang, LANGS } from '@/lib/i18n/core';
 import { HOME_JSONLD, homeMetadata, ldJson } from '@/lib/server/home-meta';
 import { catalogAsset } from '@/lib/server/catalog-asset';
+import { prebuildParams } from '@/lib/server/static-params';
 
-export const dynamicParams = false;
-export function generateStaticParams() { return LANGS.map(lang => ({ lang })); }
+// Til noto'g'ri bo'lsa — layout notFound() beradi
+export const dynamicParams = true;
+export function generateStaticParams() { return prebuildParams(() => LANGS.map(lang => ({ lang }))); }
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }) {
   const { lang } = await params;

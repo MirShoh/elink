@@ -40,7 +40,7 @@ const QUICK: Record<Lang, string[]> = {
 };
 
 // /api/yordam javobi (asl assistant.js → search())
-type Answer = { q: string; a: string; link?: string; title?: string };
+type Answer = { q: string; a: string; link?: string; title?: string; talk?: boolean; chips?: boolean };
 type Guide = { slug: string; title: string; duration?: string };
 type Resource = { n: string; u: string; d?: string; host: string };
 type Cat = { slug: string; name: string; icon?: string; count?: number };
@@ -160,6 +160,25 @@ export default function Yordam(props: { lang: Lang; bottom?: number; bottomMobil
   const answer = (q: string, r: Result, nested?: boolean) => {
     let g = r.guides || [];
     const c = r.categories || [], s = r.resources || [], a = r.answers || [];
+    // Oddiy suhbat (salom, nima qila olasan, rahmat...): matnli javob + kerak bo'lsa namunaviy savollar
+    if (a.length && a[0].talk) {
+      const x = a[0];
+      return <>
+        <p className="ey-talk">{x.a}</p>
+        {x.link && /^https:\/\//.test(x.link) ? (
+          <div className="ey-chips">
+            <a className="ey-chip" href={x.link} target="_blank" rel="noopener"><i className="fa-solid fa-paper-plane" aria-hidden="true" />{x.link.replace(/^https:\/\//, '')}</a>
+          </div>
+        ) : null}
+        {x.chips ? (
+          <div className="ey-chips">
+            {QUICK[LANG].map((q2) => (
+              <button key={q2} type="button" className="ey-chip" data-ask={q2} onClick={() => ask(q2)}>{chipIcon}{q2}</button>
+            ))}
+          </div>
+        ) : null}
+      </>;
+    }
     if (a.length) {
       // Javob qo'llanmadan olingan bo'lsa, o'sha qo'llanma kartasini qayta ko'rsatmaymiz
       g = g.filter((x) => a[0].link !== guideHref(x.slug));

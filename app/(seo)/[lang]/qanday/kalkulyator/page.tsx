@@ -9,9 +9,10 @@ import Shell, { A } from '@/components/seo/Shell';
 import { JsonLd } from '@/components/seo/common';
 import { Ls } from '@/components/seo/guide-i18n';
 import Calculators from '@/components/seo/guide/Calculators';
+import { prebuildParams } from '@/lib/server/static-params';
 
 export const revalidate = 86400; // katalog o'zgarsa — admin updateTag bilan darhol (lib/actions/admin.ts)
-export function generateStaticParams() { return LANGS.map(lang => ({ lang })); }
+export function generateStaticParams() { return prebuildParams(() => LANGS.map(lang => ({ lang }))); }
 
 type Props = { params: Promise<{ lang: string }> };
 const PATH = '/qanday/kalkulyator/';

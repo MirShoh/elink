@@ -6,9 +6,10 @@ import { getSeo } from '@/lib/server/seo-data';
 import { altOf, navOf, pageMeta } from '@/lib/server/seo-page';
 import Shell from '@/components/seo/Shell';
 import { JsonLd } from '@/components/seo/common';
+import { prebuildParams } from '@/lib/server/static-params';
 
 export const revalidate = 86400; // katalog o'zgarsa — admin updateTag bilan darhol (lib/actions/admin.ts)
-export function generateStaticParams() { return LANGS.map(lang => ({ lang })); }
+export function generateStaticParams() { return prebuildParams(() => LANGS.map(lang => ({ lang }))); }
 
 type Props = { params: Promise<{ lang: string }> };
 const PATH = '/kategoriya/';
