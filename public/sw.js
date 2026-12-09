@@ -8,7 +8,6 @@ const NO_CACHE = [
   '/.netlify/',
   '/api/',
   '_rsc=',
-  'supabase',
   'googletagmanager',
   'gtag',
   '/qanday.json',

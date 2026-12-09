@@ -1,4 +1,4 @@
-// Brauzerdan serverga so'rovlar (asl core.js / render.js). Supabase'ga faqat server boradi:
+// Brauzerdan serverga so'rovlar (asl core.js / render.js). Bazaga faqat server boradi:
 //   foydalanuvchi amallari — Server Actions (lib/actions/public.ts), fon hisoblagichlari — /api/track,
 //   hamma uchun bir xil ma'lumot (kliklar) — CDN keshidagi /api/clicks.
 // Admin o'zgarishlari (site_resources / deleted_resources) server katalogida — brauzer qayta qo'llamaydi.
@@ -10,7 +10,7 @@ export function track(ev: Record<string, unknown>, keepalive = true) {
   return fetch('/api/track', { method: 'POST', headers: { 'Content-Type': 'application/json' }, keepalive, body: JSON.stringify(ev) });
 }
 
-export async function loadUserDataFromSupabase(userId: string): Promise<{ customApps: Item[]; favorites: string[]; updated_at?: string } | null> {
+export async function loadUserDataRemote(userId: string): Promise<{ customApps: Item[]; favorites: string[]; updated_at?: string } | null> {
   try {
     const r = await loadUserData(userId);
     return r ? { customApps: r.customApps as Item[], favorites: r.favorites } : null;
@@ -19,7 +19,7 @@ export async function loadUserDataFromSupabase(userId: string): Promise<{ custom
 
 let _syncTimer: ReturnType<typeof setTimeout> | null = null;
 /** Shaxsiy ro'yxat va saqlanganlarni bazaga yozish (900 ms kechiktirib, ketma-ket o'zgarishlar bitta so'rov) */
-export function saveUserDataToSupabase(get: () => { userId: string; customApps: Item[]; favorites: string[] }) {
+export function saveUserDataRemote(get: () => { userId: string; customApps: Item[]; favorites: string[] }) {
   if (_syncTimer) clearTimeout(_syncTimer);
   _syncTimer = setTimeout(async () => {
     const { userId, customApps, favorites } = get();

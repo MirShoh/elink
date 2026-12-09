@@ -4,7 +4,7 @@ import { headers } from 'next/headers';
 import { updateTag } from 'next/cache';
 import { ipFromHeaders, makeLimiter, safeEqual } from '@/lib/server/http';
 import { endAdminSession, isAdminSession, requireAdmin, startAdminSession } from '@/lib/server/admin-session';
-import { supabaseRequest } from '@/lib/server/supabase';
+import { dbRequest } from '@/lib/server/db';
 import { CATALOG_TAG, getCatalog } from '@/lib/server/catalog';
 import { norm } from '@/lib/i18n/core';
 
@@ -36,13 +36,13 @@ export async function adminRequest(path: string, method = 'GET', body: unknown =
   if (typeof path !== 'string' || !PATH_RE.test(path) || path.includes('..') || !METHODS.has(m)) return { status: 403, data: { error: 'Forbidden path' } };
   let r: { status: number; body: string };
   try {
-    r = await supabaseRequest(path, {
+    r = await dbRequest(path, {
       method: m,
       body: m !== 'GET' && body != null ? JSON.stringify(body) : undefined,
       prefer: prefer || undefined,
     });
   } catch (e) {
-    console.error('[admin] supabase:', (e as Error).message);
+    console.error('[admin] db:', (e as Error).message);
     return { status: 502, data: { error: (e as Error).message } };
   }
   // Resurslar o'zgardi — katalog keshi darhol tozalanadi: sayt sahifalari keyingi so'rovda yangi ma'lumot bilan yig'iladi

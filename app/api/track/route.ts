@@ -4,7 +4,7 @@
 //   { e:'list_item', id, idx, src }          → ro'yxatdagi resurs bosildi
 //   { e:'list_save', id }                    → ro'yxat saqlandi
 import { clientIp, makeLimiter, readBody } from '@/lib/server/http';
-import { rpc } from '@/lib/server/supabase';
+import { rpc } from '@/lib/server/db';
 
 export const dynamic = 'force-dynamic';
 

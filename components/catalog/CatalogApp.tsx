@@ -35,7 +35,7 @@ async function initGlobalClicks(api: StoreApi<CatalogState>) {
     rows.forEach(r => { if (r.count > 0) globalClicks[r.name] = Math.max(r.count, globalClicks[r.name] || 0); });
     try { localStorage.setItem('lh_clicks_cache', JSON.stringify(globalClicks)); } catch (e) { /* */ }
     api.setState({ globalClicks });
-  } catch (e) { console.warn('[E-Link] Supabase error:', (e as Error).message); }
+  } catch (e) { console.warn('[E-Link] DB error:', (e as Error).message); }
 }
 
 const BOOTED = new WeakSet<object>();

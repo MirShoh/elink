@@ -2,7 +2,7 @@
 'use client';
 import { useEffect, useMemo, useState } from 'react';
 import { useAdmin } from './ctx';
-import { fmtDate, getDomain, supa } from './lib';
+import { fmtDate, getDomain, repOpen, supa } from './lib';
 import { confirm2, Empty, StatusBadge, toast } from './ui';
 
 const nameOf = (r: any) => r.site_name || r.resource_name || r.title || 'Nomsiz';
@@ -20,7 +20,7 @@ export default function Reports({ visit }: { visit: number }) {
   const data = useMemo(() => {
     const q = q0.toLowerCase();
     let d = reports;
-    if (filter !== 'all') d = d.filter(r => (r.status || 'open') === filter);
+    if (filter !== 'all') d = d.filter(r => (filter === 'open') === repOpen(r));
     if (q) d = d.filter(r => (r.site_name || r.resource_name || r.title || '').toLowerCase().includes(q) || (r.reason || r.message || '').toLowerCase().includes(q));
     return d;
   }, [reports, filter, q0]);
@@ -32,7 +32,7 @@ export default function Reports({ visit }: { visit: number }) {
       const k = nameOf(r).trim().toLowerCase();
       if (!m.has(k)) m.set(k, { name: nameOf(r), url: urlOf(r), items: [], reasons: new Map(), open: 0, last: r.created_at });
       const g = m.get(k); g.items.push(r);
-      if (!r.status || r.status === 'open') g.open++;
+      if (repOpen(r)) g.open++;
       if (!g.url && urlOf(r)) g.url = urlOf(r);
       const msg = msgOf(r).trim() || '—'; g.reasons.set(msg, (g.reasons.get(msg) || 0) + 1);
       if (new Date(r.created_at) > new Date(g.last)) g.last = r.created_at;
@@ -46,7 +46,7 @@ export default function Reports({ visit }: { visit: number }) {
   const markResolved = (ids: any[]) => A.setReports(list => list.map(r => ids.includes(r.id) ? { ...r, status: 'resolved' } : r));
 
   async function resolveGroup(g: any) {
-    const ids = g.items.filter(r => !r.status || r.status === 'open').map(r => r.id).filter(Boolean);
+    const ids = g.items.filter(repOpen).map(r => r.id).filter(Boolean);
     if (!ids.length) return;
     try {
       await supa(`/rest/v1/reports?id=in.(${ids.map(encodeURIComponent).join(',')})`, 'PATCH', { status: 'resolved' }, 'return=minimal');
@@ -77,10 +77,10 @@ export default function Reports({ visit }: { visit: number }) {
       <td><span style={{ fontWeight: 700, color: 'var(--text)' }}>{nameOf(r)}</span></td>
       <td>{urlOf(r) ? <a href={urlOf(r)} target="_blank" rel="noopener" className="tbl-link">{getDomain(urlOf(r)) || urlOf(r).substring(0, 30)}</a> : '—'}</td>
       <td style={{ color: 'var(--muted)', maxWidth: 260, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }} title={msgOf(r)}>{msgOf(r).substring(0, 100)}</td>
-      <td><StatusBadge status={r.status || 'open'} type="rep" /></td>
+      <td><StatusBadge status={repOpen(r) ? 'open' : 'resolved'} type="rep" /></td>
       <td style={{ color: 'var(--muted)', whiteSpace: 'nowrap', fontSize: 11 }}>{fmtDate(r.created_at)}</td>
       <td><div className="act-btns">
-        {(!r.status || r.status === 'open') && <button className="act-btn resolve" onClick={() => resolveReport(r.id)}><i className="fa-solid fa-check" /> Hal qilish</button>}
+        {repOpen(r) && <button className="act-btn resolve" onClick={() => resolveReport(r.id)}><i className="fa-solid fa-check" /> Hal qilish</button>}
         <button className="act-btn delete" onClick={() => deleteReport(r.id)} aria-label="O'chirish"><i className="fa-solid fa-trash" /></button>
       </div></td>
     </tr>

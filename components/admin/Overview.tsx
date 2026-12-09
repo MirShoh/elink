@@ -2,8 +2,11 @@
 'use client';
 import { useMemo } from 'react';
 import { useAdmin } from './ctx';
-import { stripEmoji } from './lib';
+import { repOpen, stripEmoji } from './lib';
 import { ChartCanvas, Empty, Loading, StatCard, StatusBadge } from './ui';
+
+// Saytdagi vidjet "jami" ga ataylab qo'shadigan son (components/widgets/StatsWidget.tsx → TOTAL_BASE)
+const SITE_TOTAL_BASE = 3100;
 
 const CAT_COLORS = ['#8b5cf6', '#06b6d4', '#10b981', '#f59e0b', '#f43f5e', '#d946ef',
   '#3b82f6', '#14b8a6', '#84cc16', '#fb923c', '#a855f7', '#ec4899'];
@@ -19,12 +22,13 @@ export default function Overview(_: { visit: number }) {
     return {
       clicks: clicks.reduce((a, r) => a + (r.count || 0), 0).toLocaleString(),
       online: n(siteStats?.online), today: n(siteStats?.today), visits: n(siteStats?.total),
+      visitsSite: siteStats?.total == null ? '' : `Saytda: ${(siteStats.total + SITE_TOTAL_BASE).toLocaleString()} (+${SITE_TOTAL_BASE.toLocaleString()})`,
       guide: [...guideViews.values()].reduce((a, v) => a + v, 0).toLocaleString(),
       users: users.length,
       res: allStatic.length + supaOnly.length,
       resSub: `${cats.length} kategoriya`,
       sugg: sugg.filter(s => !s.status || s.status === 'pending').length,
-      rep: reports.filter(r => !r.status || r.status === 'open').length,
+      rep: reports.filter(repOpen).length,
       favs: users.reduce((a, u) => a + (u.favorites?.length || 0), 0).toLocaleString(),
     };
   }, [ready, clicks, sugg, reports, users, siteStats, guideViews, allStatic, supaRes, cats]);
@@ -82,7 +86,7 @@ export default function Overview(_: { visit: number }) {
       <div className="stat-grid">
         <StatCard bg="rgba(16,185,129,.12)" ico="fa-signal" color="var(--emerald)" val={k ? k.online : dash} label="Hozir onlayn" />
         <StatCard bg="rgba(14,165,233,.12)" ico="fa-calendar-day" color="var(--sky)" val={k ? k.today : dash} label="Bugungi tashriflar" />
-        <StatCard bg="rgba(139,92,246,.15)" ico="fa-chart-line" color="var(--violet)" val={k ? k.visits : dash} label="Jami tashriflar" />
+        <StatCard bg="rgba(139,92,246,.15)" ico="fa-chart-line" color="var(--violet)" val={k ? k.visits : dash} label="Jami tashriflar" sub={k ? k.visitsSite : undefined} />
         <StatCard bg="rgba(245,158,11,.12)" ico="fa-book-open" color="var(--amber)" val={k ? k.guide : dash} label="Qo'llanma ko'rishlari" />
       </div>
       <div className="stat-grid">
@@ -107,7 +111,7 @@ export default function Overview(_: { visit: number }) {
                   <div style={{ fontSize: 12, fontWeight: 700, color: 'var(--text)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{r.site_name || r.resource_name || r.title || 'Nomsiz'}</div>
                   <div style={{ fontSize: 10, color: 'var(--muted)', marginTop: 2, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{(r.reason || r.message || r.description || '').substring(0, 70)}</div>
                 </div>
-                <span className={'badge ' + ((r.status || 'open') === 'resolved' ? 'badge-resolved' : 'badge-open')}>{(r.status || 'open') === 'resolved' ? '✅ Hal' : '🔴 Ochiq'}</span>
+                <span className={'badge ' + (repOpen(r) ? 'badge-open' : 'badge-resolved')}>{!repOpen(r) ? '✅ Hal' : '🔴 Ochiq'}</span>
               </div>
             ))}
           </div>

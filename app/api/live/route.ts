@@ -1,14 +1,14 @@
 // POST /api/live { u: userId, h: 1 } — tashrif vidjeti: bitta so'rovda tashrifni yozadi (odam bo'lsa) va
 // onlayn / bugun / jami sonlarini qaytaradi. Avval bu 3 ta alohida so'rov edi (har 20 soniyada 2 tasi).
 import { clientIp, makeLimiter, readBody } from '@/lib/server/http';
-import { rpc } from '@/lib/server/supabase';
+import { rpc } from '@/lib/server/db';
 
 export const dynamic = 'force-dynamic';
 
 const BOT_RE = /bot|crawl|spider|slurp|headless|lighthouse|pagespeed|prerender|phantom|selenium|puppeteer|playwright|facebookexternalhit|^$/i;
 const rate = makeLimiter(30, 60_000);
 
-// Hamma uchun bir xil sonlar — instance xotirasida qisqa muddat (Supabase'ga kamroq so'rov)
+// Hamma uchun bir xil sonlar — instance xotirasida qisqa muddat (bazaga kamroq so'rov)
 let online: { v: number | null; at: number } = { v: null, at: 0 };
 let stats: { v: { today: number; total: number } | null; at: number } = { v: null, at: 0 };
 

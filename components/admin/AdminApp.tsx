@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { Category } from '@/lib/types';
 import { AdminCtx, type Admin } from './ctx';
-import { logout, missKey, missText, supa } from './lib';
+import { logout, missKey, missText, repOpen, supa } from './lib';
 import { ConfirmDialog, Toast, toast } from './ui';
 import Login from './Login';
 import Overview from './Overview';
@@ -281,7 +281,7 @@ export default function AdminApp({ data: initialData, authed: sessionOk }: { dat
     const week = Date.now() - 7 * 864e5;
     return {
       sugBadge: ready ? sugg.filter(s => !s.status || s.status === 'pending').length : 0,
-      repBadge: ready ? reports.filter(r => !r.status || r.status === 'open').length : 0,
+      repBadge: ready ? reports.filter(repOpen).length : 0,
       srBadge: new Set(missRows.filter(x => new Date(x.created_at).getTime() > week).map(x => missKey(missText(x)))).size,
       gdBadge: guideFb.filter(r => /yo'q|eskirgan/i.test(r.reason || '') && Date.now() - new Date(r.created_at).getTime() < 7 * 864e5).length,
     };
@@ -314,7 +314,7 @@ export default function AdminApp({ data: initialData, authed: sessionOk }: { dat
             <div className="sb-status">
               <div className="sb-status-dot" style={conn === false ? { background: 'var(--rose)', animation: 'none' } : undefined} />
               <span className="sb-status-txt" id="connStatus" style={conn === false ? { color: 'var(--rose)' } : undefined}>
-                {conn === null ? 'Ulanmoqda...' : conn ? 'Supabase ulangan' : 'Ulanmagan'}
+                {conn === null ? 'Ulanmoqda...' : conn ? 'Baza ulangan' : 'Baza ulanmagan'}
               </span>
             </div>
             <div className="sb-user" onClick={logout}>

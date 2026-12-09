@@ -137,7 +137,7 @@ export type CatalogState = {
   saveCustomApps: (apps?: Item[]) => void;
   /** Papkalarni yozish (asl _saveFolders) */
   saveFolders: (folders?: Folder[]) => void;
-  /** Bazaga sinxron (asl saveUserDataToSupabase) */
+  /** Bazaga sinxron (asl saveUserDataRemote) */
   saveUserData: () => void;
   syncFoldersFromItems: () => void;
   newFolderId: () => string;
@@ -180,7 +180,7 @@ export function createCatalogStore(init: CatalogInit): StoreApi<CatalogState> {
   return createStore<CatalogState>()((set, get) => {
     const t = makeTranslator(init.dict);
     const persist = (k: string, v: unknown) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* to'lgan */ } };
-    const saveUserData = () => api.saveUserDataToSupabase(() => get());
+    const saveUserData = () => api.saveUserDataRemote(() => get());
 
     // Tarixga faqat "yakunlangan" qidiruv yoziladi: Enter, natijani ochish, qidiruv maydonidan chiqish yoki
     // bosh sahifadagi qidiruv — va faqat katalogda kamida bitta natija topilsa (xato yozilgani saqlanmaydi)
@@ -479,7 +479,7 @@ export async function syncUserData(store: StoreApi<CatalogState>): Promise<boole
   // Brauzer oynasi (sessiya) uchun bir marta: boshqa qurilmadagi o'zgarishlar keyingi tashrifda keladi,
   // bu qurilmadagilar esa har o'zgarishda darhol saqlanadi (Vercel so'rovlari tejaladi)
   try { if (sessionStorage.getItem('lh_synced') === s.userId) return false; } catch (e) { /* */ }
-  const remote = await api.loadUserDataFromSupabase(s.userId);
+  const remote = await api.loadUserDataRemote(s.userId);
   try { sessionStorage.setItem('lh_synced', s.userId); } catch (e) { /* */ }
   if (!remote) return false;
   let changed = false;

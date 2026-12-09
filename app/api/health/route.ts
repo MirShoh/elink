@@ -2,7 +2,7 @@
 // Javob: {"db":"ok"} (200) yoki {"db":"down"} (503). Hech qanday ma'lumot qaytarmaydi.
 // /api/live va /api/clicks xotiradagi oxirgi javobni berib turadi — baza o'chsa ham "ishlayotgandek" ko'rinadi,
 // shuning uchun bu yerda bazaga haqiqiy (keshsiz) so'rov yuboriladi; ko'pi bilan 10 soniyada bir marta.
-import { supabaseConfigured, supabaseRequest } from '@/lib/server/supabase';
+import { dbConfigured, dbRequest } from '@/lib/server/db';
 
 export const dynamic = 'force-dynamic';
 
@@ -11,10 +11,10 @@ let last: { ok: boolean; at: number } = { ok: false, at: 0 };
 let pending: Promise<boolean> | null = null;
 
 async function probe(): Promise<boolean> {
-  if (!supabaseConfigured()) return false;
+  if (!dbConfigured()) return false;
   const ctl = new Promise<null>(res => setTimeout(() => res(null), 5000));
   try {
-    const r = await Promise.race([supabaseRequest('/rest/v1/clicks?select=name&limit=1'), ctl]);
+    const r = await Promise.race([dbRequest('/rest/v1/clicks?select=name&limit=1'), ctl]);
     return !!r && r.status < 300;
   } catch { return false; }
 }

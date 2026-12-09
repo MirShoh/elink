@@ -193,7 +193,7 @@ export default function Resources(_: { visit: number }) {
                       </td>
                       <td>
                         <div className="act-btns">
-                          <button className="act-btn edit" onClick={() => A.openResModal(r)} title={sid ? 'Supabase da saqlangan' : 'Lokal resurs — tahrirlasa Supabase ga saqlanadi'}>
+                          <button className="act-btn edit" onClick={() => A.openResModal(r)} title={sid ? 'Bazada saqlangan' : 'Lokal resurs — tahrirlansa bazaga saqlanadi'}>
                             <i className="fa-solid fa-pen" /> {sid ? 'Tahrirlash' : <>Tahrirlash <span style={{ fontSize: 9, opacity: 0.7, marginLeft: 2 }}>☁️</span></>}
                           </button>
                           {sid

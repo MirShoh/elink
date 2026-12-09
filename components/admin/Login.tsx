@@ -21,7 +21,7 @@ export default function Login({ hidden, onLogin }: { hidden: boolean; onLogin: (
         setTimeout(() => setShake(false), 500);
         return;
       }
-      // Muvaffaqiyat. Eski versiyalar brauzerda saqlagan token, Supabase kaliti va "parol"ni tozalaymiz.
+      // Muvaffaqiyat. Eski versiyalar brauzerda saqlagan token, eski baza kaliti va "parol"ni tozalaymiz.
       ['adm_token', 'adm_url', 'adm_key', 'adm_pass'].forEach(k => localStorage.removeItem(k));
       onLogin();
     } catch (e) {

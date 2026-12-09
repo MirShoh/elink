@@ -4,8 +4,8 @@
 // /catalog-data/ dan bazali katalogni olib boshqa son chizardi (React #418 xatosi, sahifa "sakrashi").
 // Bo'sh ro'yxat = sahifa birinchi so'rovda bazadan chiziladi va keshlanadi (ISR), keyingilari keshdan.
 import 'server-only';
-import { supabaseConfigured } from './supabase';
+import { dbConfigured } from './db';
 
 export async function prebuildParams<T>(list: () => T[] | Promise<T[]>): Promise<T[]> {
-  return supabaseConfigured() ? await list() : [];
+  return dbConfigured() ? await list() : [];
 }

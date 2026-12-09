@@ -1,21 +1,21 @@
-// Katalog: data.js (shifrlangan) + admin paneldan qo'shilgan/o'zgartirilgan resurslar (Supabase: site_resources)
+// Katalog: data.js (shifrlangan) + admin paneldan qo'shilgan/o'zgartirilgan resurslar (baza: site_resources)
 // − o'chirilganlar (deleted_resources). Asl server.js → buildAll() / assets.js → decodeData() bilan bir xil qoida.
-// Supabase javoblari Next Data Cache'da (CATALOG_TAG tegi bilan) — admin resursni saqlasa updateTag(CATALOG_TAG)
+// Baza javoblari Next Data Cache'da (CATALOG_TAG tegi bilan) — admin resursni saqlasa updateTag(CATALOG_TAG)
 // keshni darhol tozalaydi va katalogdan foydalangan barcha sahifalar keyingi so'rovda qayta yig'iladi.
-// Vaqt bo'yicha yangilash yo'q (Vercel limiti tejaladi); Supabase panelida qo'lda o'zgartirilsa — CATALOG_MAX_AGE.
+// Vaqt bo'yicha yangilash yo'q (Vercel limiti tejaladi); bazada qo'lda (SQL bilan) o'zgartirilsa — CATALOG_MAX_AGE.
 import 'server-only';
 import fs from 'fs';
 import path from 'path';
 import { META } from '@/lib/catalog-meta';
 import crypto from 'crypto';
-import { supabaseGet, supabaseConfigured } from './supabase';
+import { dbGet, dbConfigured } from './db';
 import { CATS, norm, type Lang } from '@/lib/i18n/core';
 import type { Category, Item, SiteResourceRow } from '@/lib/types';
 
 const DATA_KEY = 'elink_uz_2026_secure';
 const ROOT = process.cwd();
 export const CATALOG_TAG = 'catalog';
-/** Xavfsizlik to'ri: admin panelsiz (Supabase'da to'g'ridan-to'g'ri) qilingan o'zgarishlar ham bir kunda ko'rinadi */
+/** Xavfsizlik to'ri: admin panelsiz (bazada to'g'ridan-to'g'ri) qilingan o'zgarishlar ham bir kunda ko'rinadi */
 const CATALOG_MAX_AGE = 86400;
 const CACHE = { tags: [CATALOG_TAG], revalidate: CATALOG_MAX_AGE };
 
@@ -71,13 +71,13 @@ export function applySiteResources(data: Category[], rows: SiteResourceRow[] | n
 }
 
 async function fetchDeleted(): Promise<Set<string>> {
-  if (!supabaseConfigured()) return new Set();
-  const rows = await supabaseGet<{ name: string }[]>('/rest/v1/deleted_resources?select=name', 6000, CACHE);
+  if (!dbConfigured()) return new Set();
+  const rows = await dbGet<{ name: string }[]>('/rest/v1/deleted_resources?select=name', 6000, CACHE);
   return new Set((Array.isArray(rows) ? rows : []).map(x => String(x.name || '').toLowerCase()).filter(Boolean));
 }
 async function fetchSiteResources(): Promise<SiteResourceRow[] | null> {
-  if (!supabaseConfigured()) return null;
-  const rows = await supabaseGet<SiteResourceRow[]>('/rest/v1/site_resources?select=*', 6000, CACHE);
+  if (!dbConfigured()) return null;
+  const rows = await dbGet<SiteResourceRow[]>('/rest/v1/site_resources?select=*', 6000, CACHE);
   return Array.isArray(rows) ? rows : null;
 }
 
@@ -125,7 +125,7 @@ function build(exclude: Set<string>, siteRes: SiteResourceRow[] | null, version:
   return { data, merged: Array.isArray(siteRes), siteRes, exclude, desc, version: `${total}-${version}` };
 }
 
-/** Joriy katalog. Supabase javoblari Data Cache'dan keladi (tez); ular o'zgarmagan bo'lsa yig'ilgan katalog qayta ishlatiladi. */
+/** Joriy katalog. Baza javoblari Data Cache'dan keladi (tez); ular o'zgarmagan bo'lsa yig'ilgan katalog qayta ishlatiladi. */
 export async function getCatalog(): Promise<CatalogState> {
   const [exclude, siteRes] = await Promise.all([fetchDeleted().catch(() => new Set<string>()), fetchSiteResources().catch(() => null)]);
   // Mazmunga bog'liq versiya: barcha instance'larda bir xil (katalog fayli ?v= xeshi ham shunga tayanadi)

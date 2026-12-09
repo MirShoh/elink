@@ -125,10 +125,10 @@ export default function Settings(_: { visit: number }) {
           <div className="panel-body" style={{ display: 'flex', flexDirection: 'column', gap: 12, fontSize: 12.5, lineHeight: 1.65, color: 'var(--muted)' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 10, background: 'rgba(16,185,129,.08)', border: '1px solid rgba(16,185,129,.2)', borderRadius: 10, padding: '10px 14px' }}>
               <i className="fa-solid fa-circle-check" style={{ color: 'var(--emerald)', fontSize: 14, flexShrink: 0 }} />
-              <div><div style={{ fontSize: 12, fontWeight: 800, color: 'var(--emerald)' }}>Supabase faqat server orqali</div>
-                <div style={{ fontSize: 11, marginTop: 2 }}>Kalitlar serverda (Lixev: SUPABASE_URL, SUPABASE_KEY) saqlanadi va brauzerga hech qachon yuborilmaydi.</div></div>
+              <div><div style={{ fontSize: 12, fontWeight: 800, color: 'var(--emerald)' }}>Baza faqat server orqali</div>
+                <div style={{ fontSize: 11, marginTop: 2 }}>Baza o&apos;z serverimizda (Postgres + PostgREST). Kalitlar server .env faylida saqlanadi va brauzerga hech qachon yuborilmaydi.</div></div>
             </div>
-            <p style={{ margin: 0 }}><b style={{ color: 'var(--text)' }}>Parolni o&apos;zgartirish:</b> Lixev panelida servisning Environment bo&apos;limida <code>ADMIN_PASS</code> qiymatini yangilang va qayta deploy qiling. Kirish sessiyasi 12 soat amal qiladi.</p>
+            <p style={{ margin: 0 }}><b style={{ color: 'var(--text)' }}>Parolni o&apos;zgartirish:</b> serverdagi <code>projects/elink/.env</code> faylida <code>ADMIN_PASS</code> qiymatini yangilang va elink&apos;ni qayta ishga tushiring. Kirish sessiyasi 12 soat amal qiladi.</p>
             <button className="tb-btn" onClick={testConnection} style={{ justifyContent: 'center', padding: 10 }}><i className="fa-solid fa-wifi" /> Ulanishni tekshirish</button>
           </div>
         </div>

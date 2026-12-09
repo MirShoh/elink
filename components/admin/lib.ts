@@ -1,4 +1,4 @@
-// Admin panel yordamchilari (asl pentester.js): Supabase so'rovi (Server Action), sana, domen, emoji tozalash
+// Admin panel yordamchilari (asl pentester.js): baza so'rovi (Server Action), sana, domen, emoji tozalash
 'use client';
 import { adminLogout, adminRequest } from '@/lib/actions/admin';
 
@@ -9,7 +9,7 @@ export function logout() {
   adminLogout().catch(() => {}).finally(() => location.reload());
 }
 
-/** Supabase so'rovi — faqat serverda (Server Action, httpOnly cookie sessiya bilan): kalit brauzerga chiqmaydi */
+/** Baza so'rovi — faqat serverda (Server Action, httpOnly cookie sessiya bilan): kalit brauzerga chiqmaydi */
 export async function supa(path: string, method = 'GET', body: unknown = null, prefer: string | null = null): Promise<any> {
   const r = await adminRequest(path, method, body, prefer);
   // Sessiya tugagan (12 soat) — qayta kirish kerak
@@ -33,6 +33,9 @@ export function fmtDate(d: string) {
   return dt.toLocaleDateString('uz', { day: '2-digit', month: '2-digit', year: '2-digit' })
     + ' ' + dt.toLocaleTimeString('uz', { hour: '2-digit', minute: '2-digit' });
 }
+/** Muammo ochiqmi: bazada yangi xabar status='pending' bilan yoziladi; hal qilinmagan hammasi — ochiq */
+export const repOpen = (r: { status?: string | null }) => r.status !== 'resolved';
+
 export const daysSince = (d: string) => /^\d{4}-\d{2}-\d{2}$/.test(d || '') ? Math.floor((Date.now() - Date.parse(d + 'T00:00:00Z')) / 864e5) : null;
 
 // Topilmagan so'rovlar (reports: site_name = Qidiruv / Yordamchi)

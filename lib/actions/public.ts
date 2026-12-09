@@ -1,11 +1,11 @@
 'use server';
-// Foydalanuvchi bosgan tugmalar uchun Server Actions (forma, saqlash, ulashish). Brauzer endi Supabase yo'li yoki
+// Foydalanuvchi bosgan tugmalar uchun Server Actions (forma, saqlash, ulashish). Brauzer endi baza yo'li yoki
 // so'rov yubora olmaydi — faqat shu aniq amallar, har biri o'z kirish ma'lumotini tekshiradi.
 // Fon so'rovlari (tashrif, kliklar, hisoblagichlar) — Server Action emas, route handler: actions navbat bilan
 // bajariladi va fon so'rovi foydalanuvchi amalini kutdirib qo'ymasin (app/api/live, app/api/track).
 import { headers } from 'next/headers';
 import { ipFromHeaders, makeLimiter } from '@/lib/server/http';
-import { insertRow, supabaseConfigured, supabaseGet, supabaseRequest } from '@/lib/server/supabase';
+import { insertRow, dbConfigured, dbGet, dbRequest } from '@/lib/server/db';
 import { reportText, sendTelegram, suggestText } from '@/lib/server/telegram';
 
 const str = (v: unknown, max: number) => (v == null ? '' : String(v)).trim().slice(0, max);
@@ -50,12 +50,12 @@ export async function submitSuggestion(input: { name: string; url: string; desc?
 
 // ─── Shaxsiy ro'yxat va saqlanganlar (boshqa qurilmada tiklash uchun) ───
 // shortcut: user_id — brauzerda yaratilgan tasodifiy kalit (parol vazifasini bajaradi); kimdir uni bilsa ma'lumotni
-// o'qiy oladi. Haqiqiy hisob (login) kerak bo'lsa — Supabase Auth ga o'tish.
+// o'qiy oladi. Haqiqiy hisob (login) kerak bo'lsa — alohida login tizimi kerak bo'ladi.
 const MAX_USER_DATA = 300_000;
 
 export async function loadUserData(userId: string): Promise<{ customApps: unknown[]; favorites: string[] } | null> {
   if (!USER_ID.test(String(userId)) || !(await allowed(dataRate))) return null;
-  const rows = await supabaseGet<{ custom_apps?: unknown[]; favorites?: string[] }[]>(
+  const rows = await dbGet<{ custom_apps?: unknown[]; favorites?: string[] }[]>(
     '/rest/v1/user_data?user_id=eq.' + encodeURIComponent(userId) + '&select=custom_apps,favorites');
   const r = Array.isArray(rows) ? rows[0] : null;
   return r ? { customApps: Array.isArray(r.custom_apps) ? r.custom_apps : [], favorites: Array.isArray(r.favorites) ? r.favorites : [] } : null;
@@ -65,9 +65,9 @@ export async function saveUserData(userId: string, customApps: unknown[], favori
   if (!USER_ID.test(String(userId)) || !Array.isArray(customApps) || !Array.isArray(favorites)) return { ok: false, error: 'bad' };
   if (JSON.stringify([customApps, favorites]).length > MAX_USER_DATA) return { ok: false, error: 'too_large' };
   if (!(await allowed(dataRate))) return { ok: false, error: 'rate' };
-  if (!supabaseConfigured()) return { ok: false, error: 'offline' };
+  if (!dbConfigured()) return { ok: false, error: 'offline' };
   const body = JSON.stringify({ p_user_id: userId, p_custom_apps: customApps, p_favorites: favorites.map(f => str(f, 300)) });
-  try { return { ok: (await supabaseRequest('/rest/v1/rpc/upsert_user_data', { method: 'POST', body })).status < 300 }; }
+  try { return { ok: (await dbRequest('/rest/v1/rpc/upsert_user_data', { method: 'POST', body })).status < 300 }; }
   catch { return { ok: false, error: 'upstream' }; }
 }
 
@@ -83,7 +83,7 @@ export type SharedListRow = { id: string; data?: string; views?: number; item_cl
 /** Bitta ro'yxat (ma'lumoti bilan) */
 export async function getSharedList(id: string): Promise<SharedListRow | null> {
   if (!LIST_ID.test(String(id)) || !(await allowed(dataRate))) return null;
-  const rows = await supabaseGet<SharedListRow[]>('/rest/v1/shared_lists?id=eq.' + id + '&select=id,data,views,item_clicks');
+  const rows = await dbGet<SharedListRow[]>('/rest/v1/shared_lists?id=eq.' + id + '&select=id,data,views,item_clicks');
   return Array.isArray(rows) && rows[0] ? rows[0] : null;
 }
 
@@ -91,6 +91,6 @@ export async function getSharedList(id: string): Promise<SharedListRow | null> {
 export async function getShareViews(ids: string[]): Promise<SharedListRow[] | null> {
   const ok = Array.isArray(ids) ? ids.filter(i => LIST_ID.test(String(i))).slice(0, 50) : [];
   if (!ok.length || !(await allowed(dataRate))) return null;
-  const rows = await supabaseGet<SharedListRow[]>('/rest/v1/shared_lists?id=in.(' + ok.join(',') + ')&select=id,views,item_clicks');
+  const rows = await dbGet<SharedListRow[]>('/rest/v1/shared_lists?id=in.(' + ok.join(',') + ')&select=id,views,item_clicks');
   return Array.isArray(rows) ? rows : null;
 }
