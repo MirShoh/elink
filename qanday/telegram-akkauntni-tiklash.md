@@ -7,6 +7,7 @@ price: Bepul
 duration: Forma — bir necha daqiqa; seanslarni tugatish — darhol
 where: Onlayn (telegram.org/restore) + Telegram ilovasining sozlamalari
 checked: 2026-12-09
+new_until: 2026-12-23
 draft: false
 keywords: [telegram buzildi, telegram akkaunt o'g'irlandi, telegram tiklash, telegram restore, взломали телеграм, восстановить аккаунт телеграм, telegram hacked, begona qurilma, ikki bosqichli tasdiqlash]
 related: [firibgarlikdan-himoyalanish, telefon-imei-royxatdan-otkazish]

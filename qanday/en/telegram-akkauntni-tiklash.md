@@ -7,6 +7,7 @@ price: Free
 duration: Form — a few minutes; ending sessions — instant
 where: Online (telegram.org/restore) + Telegram app settings
 checked: 2026-12-09
+new_until: 2026-12-23
 draft: false
 keywords: [telegram hacked, recover telegram account, telegram restore, someone else in my telegram, unknown device, two-step verification, взломали телеграм, telegram buzildi]
 related: [firibgarlikdan-himoyalanish, telefon-imei-royxatdan-otkazish]

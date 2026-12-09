@@ -6,12 +6,12 @@ import { Ljs } from '../guide-i18n';
 
 export type HubItem = {
   slug: string; href: string; q: string; free: boolean; title: string; short: string; duration: string; price: string;
-  draft: boolean; /** favicon manzillari */ logos: string[]; view: string;
+  draft: boolean; /** "Yangi" belgisi */ nw?: boolean; /** favicon manzillari */ logos: string[]; view: string;
 };
 export type HubGroup = { c: string; label: string; icon: string; chip: string; items: HubItem[] };
 export type HubText = {
   ph: string; searchLabel: string; chipsLabel: string; all: string; free: string; draft: string; open: string;
-  emptyTitle: string; emptyText: string; catSearch: string; ask: string; catHome: string;
+  emptyTitle: string; emptyText: string; catSearch: string; ask: string; catHome: string; newBadge?: string;
 };
 
 // Qidiruv uchun matnni bir xil ko'rinishga keltirish (serverdagi searchNorm bilan bir xil)
@@ -114,7 +114,7 @@ export default function GuideHub({ lang, groups, total, text }: { lang: Lang; gr
             return (
               <li key={i.slug} data-q={i.q} data-free={i.free ? '' : undefined} hidden={!vis.includes(i)}><a className="card" href={i.href}>
                 {i.logos.length ? <span className="logos">{i.logos.map(h => <img key={h} className="logo-img" src={h} alt="" width={30} height={30} loading="lazy" />)}</span> : null}
-                <strong>{i.title}</strong><p>{i.short}</p>
+                <strong>{i.nw ? <span className="rc-new g-new"><i className="fa-solid fa-bolt" aria-hidden="true" />{text.newBadge}</span> : null}{i.title}</strong><p>{i.short}</p>
                 <span className="meta">{i.duration ? <span><i className="fa-solid fa-clock" aria-hidden="true" />{i.duration}</span> : null}{i.price ? <span><i className="fa-solid fa-coins" aria-hidden="true" />{i.price}</span> : null}
                   {i.draft ? <span className="dr"><i className="fa-solid fa-pen-to-square" aria-hidden="true" />{text.draft}</span>
                     : <span className="vw" data-v={i.view} hidden={!(n > 0)} title={n > 0 ? n + Ljs(lang, " marta ko'rilgan") : undefined}><i className="fa-solid fa-eye" aria-hidden="true" /><b>{n > 0 ? n.toLocaleString('ru-RU').replace(/ /g, ' ') : null}</b></span>}</span>

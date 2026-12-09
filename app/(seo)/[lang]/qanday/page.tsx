@@ -1,7 +1,7 @@
 // /qanday/ — barcha qo'llanmalar, guruhlab (asl qanday.js → hub). /qanday/?qoralama=1 — qoralamalar bilan (tekshiruv uchun, noindex).
 // ?qoralama=1 ni o'qigani uchun bu sahifa har so'rovda chiziladi (ma'lumot xotirada tayyor).
 import { notFound } from 'next/navigation';
-import { isLang, P, PREFIX, type Lang } from '@/lib/i18n/core';
+import { isLang, P, PREFIX, UI, type Lang } from '@/lib/i18n/core';
 import { SITE, favicon } from '@/lib/catalog-meta';
 import { getSeo } from '@/lib/server/seo-data';
 import { CLUSTER_ICONS, getGuideSet, searchNorm, type Guide } from '@/lib/server/guides';
@@ -10,6 +10,7 @@ import Shell from '@/components/seo/Shell';
 import { CatLinks, JsonLd } from '@/components/seo/common';
 import { Ls, Lx } from '@/components/seo/guide-i18n';
 import GuideHub, { type HubGroup } from '@/components/seo/guide/GuideHub';
+import { tashkentToday } from '@/lib/news';
 
 // ?qoralama=1 o'qiladi — har so'rovda chiziladi (build'da oldindan tayyorlanmagani uchun buni aniq aytish shart)
 export const dynamic = 'force-dynamic';
@@ -46,14 +47,18 @@ export default async function GuidesHubPage({ params, searchParams }: Props) {
   const L = (s: string) => Ls(lang, s), X = (s: string) => Lx(lang, s);
   const by = new Map<string, Guide[]>();
   list.forEach(t => { const c = t.meta.cluster || 'Boshqa'; if (!by.has(c)) by.set(c, []); by.get(c).push(t); });
-  const groups: HubGroup[] = [...by].map(([c, ts]) => ({
+  // "Yangi" qo'llanmalar (md: new_until) — bo'limlar va bo'lim ichida eng oldinda
+  const today = tashkentToday();
+  const isNew = (t: Guide) => !!t.meta.new_until && String(t.meta.new_until).slice(0, 10) >= today;
+  by.forEach((ts, c) => by.set(c, [...ts.filter(isNew), ...ts.filter(t => !isNew(t))]));
+  const groups: HubGroup[] = [...by].sort((a, b) => Number(b[1].some(isNew)) - Number(a[1].some(isNew))).map(([c, ts]) => ({
     c: L(c), label: X(c), chip: L(c), icon: CLUSTER_ICONS[c] || 'fa-bookmark',
     items: ts.map(t => {
       const pr = t.meta.price || '';
       return {
         slug: t.slug, href: P(lang, `/qanday/${t.slug}/`), q: L(searchText(t)), free: isFree(t), title: L(t.meta.title),
         short: L(short(t.meta.short || t.meta.description)), duration: L(t.meta.duration || ''), price: L(pr.length > 28 ? pr.slice(0, 26) + '…' : pr),
-        draft: !!t.meta.draft, logos: (t.hosts || []).slice(0, 3).map(h => favicon(h)), view: 'qanday/' + t.slug,
+        draft: !!t.meta.draft, nw: isNew(t), logos: (t.hosts || []).slice(0, 3).map(h => favicon(h)), view: 'qanday/' + t.slug,
       };
     }),
   }));
@@ -70,7 +75,7 @@ export default async function GuidesHubPage({ params, searchParams }: Props) {
         ph: L('Qaysi ishni bajarmoqchisiz? Masalan: pasport, soliq, ERI'), searchLabel: L("Qo'llanmalarni qidirish"), chipsLabel: L("Bo'lim bo'yicha saralash"),
         all: X('Hammasi '), free: X('Bepul'), draft: X('qoralama'), open: L("Qo'llanmani ochish"), emptyTitle: L("Bu bo'yicha qo'llanma hali yo'q"),
         emptyText: L("Katalogdan saytni qidirib ko'ring yoki bizga qaysi qo'llanma kerakligini yozing — navbatdagilardan qilamiz."),
-        catSearch: L('Katalogda qidirish'), ask: L("Qo'llanma so'rash"), catHome: P(lang, '/'),
+        catSearch: L('Katalogda qidirish'), ask: L("Qo'llanma so'rash"), catHome: P(lang, '/'), newBadge: UI[lang].newBadge,
       }} /> : <p className="lead">{L("Qo'llanmalar tez orada qo'shiladi.")}</p>}
       <h2>{L("Katalog bo'limlari")}</h2>
       <CatLinks lang={lang} cats={catLinksOf(seo)} />

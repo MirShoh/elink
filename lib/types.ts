@@ -73,4 +73,6 @@ export type GuideListItem = {
   hosts: string[];
   draft: boolean;
   checked: string;
+  /** "Yangi" — shu sanagacha (YYYY-MM-DD) qo'llanmalar ro'yxatida eng oldinda va belgisi bilan (md: new_until) */
+  nw?: string;
 };

@@ -305,3 +305,4 @@ ul.res li.rc.is-new{border-color:rgba(16,185,129,.45)}
 .rp-news{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 14px;padding:10px 12px;border-radius:12px;background:rgba(16,185,129,.1);color:#047857;font-weight:600;font-size:14px;line-height:1.5}
 .rp-news .rc-new{margin-left:0}
 .dark .rp-news{background:rgba(16,185,129,.14);color:#6ee7b7}
+.rc-new.g-new{margin:0 8px 0 0;vertical-align:2px}

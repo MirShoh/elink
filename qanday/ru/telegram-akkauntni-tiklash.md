@@ -7,6 +7,7 @@ price: Бесплатно
 duration: Форма — несколько минут; завершение сеансов — сразу
 where: Онлайн (telegram.org/restore) + настройки приложения Telegram
 checked: 2026-12-09
+new_until: 2026-12-23
 draft: false
 keywords: [взломали телеграм, восстановить аккаунт телеграм, украли телеграм, telegram restore, чужое устройство, двухэтапная аутентификация, облачный пароль, telegram buzildi]
 related: [firibgarlikdan-himoyalanish, telefon-imei-royxatdan-otkazish]
