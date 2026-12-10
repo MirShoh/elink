@@ -308,3 +308,5 @@ ul.res li.rc.is-new{border-color:rgba(16,185,129,.45)}
 ul.tasks a.card{position:relative}.rc-new.g-new{position:absolute;top:12px;right:12px;margin:0}
 @media (max-width:640px){.g-actions .g-act{display:none}}
 .g-link{color:var(--brand);font-weight:700;text-decoration:underline;text-underline-offset:2px;word-break:break-word}
+/* Takliflar (chap menyu tepasida) */
+.sb-item.sug i{color:#f59e0b}.sb-item em.sug{background:#fef3c7;color:#b45309;margin-left:auto}.dark .sb-item em.sug{background:rgba(245,158,11,.2);color:#fcd34d}.sb-item.sug em.sug+b.new{margin-left:4px}

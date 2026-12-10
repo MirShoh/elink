@@ -97,7 +97,6 @@ export function Sidebar() {
             <i className="fa-solid fa-book-open w-4 text-center text-xs shrink-0" aria-hidden="true" />
             <span className="truncate text-left">{t('Qanday qilinadi?')}</span>
           </div>
-          <span className="guide-new" aria-hidden="true">{t('Yangi')}</span>
         </a>
         {/* "Takliflar" — foydalanuvchilar taklif qilgan saytlar; ko'zga tashlanishi uchun tepada, "Yangi" belgisi bilan */}
         {sugN ? <button onClick={setCat('suggested')} aria-label={t(`Takliflar (${sugN} ta)`)} aria-current={activeCat === 'suggested' ? 'page' : undefined}

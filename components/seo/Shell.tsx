@@ -22,6 +22,7 @@ export function A({ href, className, children, current }: { href: string; classN
 function Sidebar({ active, lang, nav }: { active: string; lang: Lang; nav: Nav }) {
   const u = UI[lang];
   const home = P(lang, '/');
+  const sug = nav.cats.find(c => c.id === 'suggested' && c.count);
   const Item = ({ href, icon, label, extra, on = false, cls = '' }: { href: string; icon: string; label: string; extra?: ReactNode; on?: boolean; cls?: string }) => (
     <A className={'sb-item' + (on ? ' on' : '') + (cls ? ' ' + cls : '')} href={href} current={on}>
       <i className={'fa-solid ' + icon} aria-hidden="true" /><span>{label}</span>{extra}
@@ -38,13 +39,16 @@ function Sidebar({ active, lang, nav }: { active: string; lang: Lang; nav: Nav }
         <Item href={home + '?url=shaxsiy'} icon="fa-folder-open" label={u.myList} extra={<CountBadge kind="my" />} />
         <Item href={home + '?url=saqlanganlar'} icon="fa-heart" label={u.saved} extra={<CountBadge kind="fav" className="fav" />} />
         <Item href={home + '?url=tavsiyalar'} icon="fa-star" label={u.picks} extra={<CountBadge kind="picks" />} />
-        <Item href={P(lang, '/qanday/')} icon="fa-book-open" label={u.guides} extra={<b className="new">{u.isNew}</b>} on={active === 'qanday'} cls="gd" />
+        <Item href={P(lang, '/qanday/')} icon="fa-book-open" label={u.guides} on={active === 'qanday'} cls="gd" />
+        {/* "Takliflar" — katalogdagidek tepada, "Yangi" belgisi bilan (bo'sh bo'lsa ko'rinmaydi) */}
+        {sug ? <Item href={home + '?url=' + encodeURIComponent(catSlug('suggested'))} icon="fa-lightbulb" label={catName('suggested', sug.name, lang)}
+          extra={<><em className="sug">{sug.count}</em><b className="new">{u.isNew}</b></>} on={active === 'cat:suggested'} cls="sug" /> : null}
         <div className="sb-hr" />
       </div>
       <div className="sb-label">{u.cats}</div>
       <nav className="sb-nav" aria-label={u.cats}>
         <Item href={home + '?url=barchasi'} icon="fa-border-all" label={u.all} extra={<em className="all">{nav.total}</em>} />
-        <SbCats home={home} active={active} rows={nav.cats.map((c): SbRow => [c.id, encodeURIComponent(catSlug(c.id)), c.icon || 'fa-folder', catName(c.id, c.name, lang), c.count])} />
+        <SbCats home={home} active={active} rows={nav.cats.filter(c => c.id !== 'suggested').map((c): SbRow => [c.id, encodeURIComponent(catSlug(c.id)), c.icon || 'fa-folder', catName(c.id, c.name, lang), c.count])} />
       </nav>
       <div className="sb-bottom"><SuggestButton className="sb-cta"><i className="fa-solid fa-lightbulb" aria-hidden="true" />{u.suggest}</SuggestButton></div>
     </aside>
