@@ -57,6 +57,7 @@ export function Sidebar() {
   const myActive = activeCat === 'my_apps';
   const favActive = activeCat === 'favorites';
   const collActive = activeCat === 'collections';
+  const sugN = (data.find(c => c.id === 'suggested')?.items || []).length;
   const homeActive = activeCat === 'home';
   const allActive = activeCat === 'all';
 
@@ -98,6 +99,15 @@ export function Sidebar() {
           </div>
           <span className="guide-new" aria-hidden="true">{t('Yangi')}</span>
         </a>
+        {/* "Takliflar" — foydalanuvchilar taklif qilgan saytlar; ko'zga tashlanishi uchun tepada, "Yangi" belgisi bilan */}
+        {sugN ? <button onClick={setCat('suggested')} aria-label={t(`Takliflar (${sugN} ta)`)} aria-current={activeCat === 'suggested' ? 'page' : undefined}
+          className={`sb-nav-item w-full flex items-center justify-between px-3 py-1 rounded-xl transition-all text-sm group mt-0.5 ${activeCat === 'suggested' ? 'bg-amber-50 dark:bg-amber-500/15 text-amber-700 dark:text-amber-400 font-bold' : IDLE}`}>
+          <div className="flex items-center gap-2.5 min-w-0 overflow-hidden">
+            <i className="fa-solid fa-lightbulb w-4 text-center text-xs text-amber-500 shrink-0" aria-hidden="true" />
+            <span className="truncate text-left">{t('Takliflar')}</span>
+          </div>
+          <span className="flex items-center gap-1 shrink-0"><span className="text-[9px] px-1.5 py-0.5 rounded-full bg-amber-100 dark:bg-amber-500/20 text-amber-700 dark:text-amber-300 font-bold" aria-hidden="true">{sugN}</span><span className="guide-new" aria-hidden="true">{t('Yangi')}</span></span>
+        </button> : null}
         <div className="h-px w-full bg-slate-100 dark:bg-slate-800/80 mt-1.5 mb-0.5" />
       </div>
       <div className="sb-cat-label shrink-0 px-3 pt-2 pb-1.5 flex items-center gap-2">
@@ -110,7 +120,7 @@ export function Sidebar() {
           extraClass={allActive ? 'nav-active' : IDLE}
           countClass={allActive ? 'bg-slate-300 dark:bg-slate-600 text-slate-600 dark:text-slate-200' : 'bg-slate-200 dark:bg-slate-700/80 text-slate-500'} />
         {data.map(c => {
-          if (c.id === 'my_apps' || !(c.items || []).length) return null;   // bo'sh bo'lim (hali bo'sh Takliflar) ko'rsatilmaydi
+          if (c.id === 'my_apps' || c.id === 'suggested' || !(c.items || []).length) return null;   // bo'sh bo'lim (hali bo'sh Takliflar) ko'rsatilmaydi
           const isAct = activeCat === c.id;
           return (
             <NavBtn key={c.id} onClick={setCat(c.id)} icon={c.icon} label={c.title} count={counts[c.id] || 0}
@@ -160,6 +170,7 @@ export function MobileNav() {
   const prefix = useCatalog(s => s.prefix);
   const guideDrafts = useCatalog(s => s.guideDrafts);
   const data = useCatalog(s => s.data);
+  const sugN = (data.find(c => c.id === 'suggested')?.items || []).length;
   const activeCat = useCatalog(s => s.activeCat);
   const myCount = useCatalog(s => s.customApps.length);
   const favCount = useCatalog(s => s.favorites.length);
@@ -178,9 +189,10 @@ export function MobileNav() {
         <i className="fa-solid fa-heart" aria-hidden="true" />{favCount ? <> <span className={`text-[9px] ${favActive ? 'bg-white/25' : 'bg-rose-100 text-rose-500'} px-1 rounded-full font-black`} aria-hidden="true">{favCount}</span></> : null}
       </button>
       <a href={guidesHref({ prefix, guideDrafts })} aria-label={t("Qanday qilinadi? — qadamma-qadam qo'llanmalar")} className="guide-pill flex-shrink-0 flex items-center gap-1.5 text-[11px] font-bold px-3 py-1.5 rounded-full border transition-all whitespace-nowrap bg-white dark:bg-slate-800 border-slate-200 dark:border-slate-700"><i className="fa-solid fa-book-open" aria-hidden="true" />{t("Qo'llanmalar")}</a>
+      {sugN ? <button onClick={() => s().setCat('suggested')} aria-label={t(`Takliflar (${sugN} ta)`)} aria-current={activeCat === 'suggested' ? 'page' : undefined} className={`flex-shrink-0 flex items-center gap-1.5 text-[11px] font-bold px-3 py-1.5 rounded-full border transition-all whitespace-nowrap ${activeCat === 'suggested' ? 'pill-active' : pill}`}><i className="fa-solid fa-lightbulb text-amber-500" aria-hidden="true" />{t('Takliflar')} <span className="guide-new" aria-hidden="true">{t('Yangi')}</span></button> : null}
       <button onClick={() => s().setCat('all')} aria-label={t(`Barcha resurslar (${total} ta)`)} aria-current={allActive ? 'page' : undefined} className={`flex-shrink-0 flex items-center gap-1.5 text-[11px] font-bold px-3 py-1.5 rounded-full border transition-all ${allActive ? 'pill-active' : pill}`}>{t('Barchasi ')}<span className={`text-[9px] ${allActive ? 'bg-white/25 text-white' : 'bg-slate-100 dark:bg-slate-700 text-slate-400'} px-1.5 rounded-full font-black`} aria-hidden="true">{total}</span></button>
       {data.map(c => {
-        if (c.id === 'my_apps' || !(c.items || []).length) return null;   // bo'sh bo'lim (hali bo'sh Takliflar) ko'rsatilmaydi
+        if (c.id === 'my_apps' || c.id === 'suggested' || !(c.items || []).length) return null;   // bo'sh bo'lim (hali bo'sh Takliflar) ko'rsatilmaydi
         const cnt = counts[c.id] || 0;
         const isAct = activeCat === c.id;
         return (
