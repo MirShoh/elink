@@ -30,6 +30,7 @@ export default function Suggestions(_: { visit: number }) {
   const [filter, setFilter] = useState('pending');
   const [checks, setChecks] = useState<Record<string, SiteCheck>>({});
   const [checking, setChecking] = useState(false);
+  const [sel, setSel] = useState<Set<string>>(new Set());
   const [q0, setQ] = useState('');
 
   const resKeys = useMemo(() => new Set(allStatic.map(r => urlKey(r.u || '')).concat(supaRes.map(r => urlKey(r.url || '')))), [allStatic, supaRes]);
@@ -82,6 +83,22 @@ export default function Suggestions(_: { visit: number }) {
     }, false);
   }
 
+  // Belgilanganlarni butunlay o'chirish
+  function deleteSelected() {
+    const ids = [...sel].filter(id => /^[0-9a-f-]+$/i.test(id) && sugg.some(s => String(s.id) === id));
+    if (!ids.length) return;
+    confirm2(`${ids.length} ta belgilangan taklifni o'chirasizmi?`, "Ular bazadan butunlay o'chiriladi, bu amalni qaytarib bo'lmaydi.", async () => {
+      try {
+        await supa(`/rest/v1/suggestions?id=in.(${ids.join(',')})`, 'DELETE', null, 'return=minimal');
+        const set = new Set(ids);
+        A.setSugg(list => list.filter(s => !set.has(String(s.id))));
+        setSel(new Set());
+        toast(`${ids.length} ta taklif o'chirildi`);
+      } catch (e) { toast('Xato: ' + e.message, 'fa-circle-xmark', true, true); }
+    }, false);
+  }
+  const toggle = (id: unknown) => setSel(x => { const n = new Set(x); const k = String(id); if (n.has(k)) n.delete(k); else n.add(k); return n; });
+
   const q = q0.toLowerCase();
   let data = sugg;
   if (filter !== 'all') data = data.filter(s => (s.status || 'pending') === filter);
@@ -109,6 +126,7 @@ export default function Suggestions(_: { visit: number }) {
           <button className="act-btn edit" disabled={checking} onClick={checkSites} style={{ opacity: checking ? 0.6 : undefined }}>
             <i className={'fa-solid ' + (checking ? 'fa-spinner fa-spin' : 'fa-globe')} /> {checking ? 'Tekshirilmoqda...' : `Saytlarni tekshirish (${pending.length})`}</button>
           <button className="act-btn reject" onClick={autoReject}><i className="fa-solid fa-broom" /> Keraksizlarni rad etish ({toReject.length})</button>
+          {sel.size ? <button className="act-btn delete" onClick={deleteSelected}><i className="fa-solid fa-trash" /> Belgilanganlarni o&apos;chirish ({sel.size})</button> : null}
           <button className="act-btn delete" onClick={deleteRejected} title="Rad etilgan takliflarning hammasini butunlay o'chiradi"><i className="fa-solid fa-trash" /> Rad etilganlarni o&apos;chirish ({rejected.length})</button>
           <span style={{ fontSize: 11, color: 'var(--muted)' }}>Keraksiz: noto&apos;g&apos;ri havola, katalogda bor yoki sayt ochilmaydi. Yaxshisini &quot;Katalogga qo&apos;shish&quot; (mos kategoriyaga) yoki &quot;Takliflarga&quot; (alohida &quot;Takliflar&quot; bo&apos;limi, xalqaro saytlar uchun) bilan qo&apos;shing — 14 kun &quot;Yangi&quot; belgisi bilan chiqadi.</span>
         </div> : null}
@@ -116,11 +134,14 @@ export default function Suggestions(_: { visit: number }) {
           {!data.length ? <Empty ico="fa-lightbulb" text="Takliflar topilmadi" /> : (
             <div style={{ overflowX: 'auto' }}><table className="tbl">
               <thead><tr>
+                <th><input type="checkbox" aria-label="Ko'rinayotganlarning hammasini belgilash" checked={!!data.length && data.every(s => sel.has(String(s.id)))}
+                  onChange={e => setSel(x => { const n = new Set(x); data.forEach(s => { if (e.target.checked) n.add(String(s.id)); else n.delete(String(s.id)); }); return n; })} /></th>
                 <th>#</th><th>Nomi</th><th>URL</th><th>Tavsif</th>
                 <th>Muallif</th><th>Status</th><th>Sana</th><th>Amallar</th>
               </tr></thead>
               <tbody>{data.map((s, i) => (
                 <tr key={s.id ?? i}>
+                  <td><input type="checkbox" aria-label={`${s.name || 'Taklif'}ni belgilash`} checked={sel.has(String(s.id))} onChange={() => toggle(s.id)} /></td>
                   <td style={{ color: 'var(--muted)' }}>{i + 1}</td>
                   <td><span style={{ fontWeight: 700, color: 'var(--text)' }}>{s.name || '—'}</span>{exists(s) ? <> <span className="tag-mini" title="Shu manzil katalogda allaqachon bor">katalogda bor</span></> : null}
                     {s.status === 'approved' && !exists(s) ? <> <span className="badge badge-pending" title="Tasdiqlangan, lekin saytda hali yo'q — Katalogga qo'shish yoki Takliflarga tugmasini bosing">saytda yo&apos;q</span></> : null}
