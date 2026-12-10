@@ -2,7 +2,7 @@
 title: Telegram account hacked — how to recover it
 description: If someone else got into your Telegram account or you can't log in: the official telegram.org/restore form, ending unknown sessions and two-step verification.
 cluster: Raqamli kirish
-short: If someone else got into your account, open the official telegram.org/restore form, enter your phone number and answer a few questions. If possible, use the phone and internet connection you normally use for Telegram. If you still have access, end unknown sessions in Settings → Devices right away and turn on two-step verification.
+short: Open the telegram.org/restore form and enter your number. If you can still log in, end unknown sessions and turn on two-step verification.
 price: Free
 duration: Form — a few minutes; ending sessions — instant
 where: Online (telegram.org/restore) + Telegram app settings

@@ -53,8 +53,7 @@ export function MobileHeader() {
           </button>
         </div>
       </div>
-      <SearchBox mob />
-      <MobileNav />
+      {/* Telefonda qidiruv va menyu qatori ko'rsatilmaydi (bo'limlar — bosh sahifadagi kartalar orqali) */}
     </header>
   );
 }
