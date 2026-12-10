@@ -121,7 +121,7 @@ function Card({ item, isTop = false }: { item: Item; isTop?: boolean }) {
       {news && <p className="card-news relative z-10" title={news}>{news}</p>}
 
       {/* DESCRIPTION */}
-      <p className={`text-[11.5px] text-slate-500 dark:text-slate-400 group-hover:text-slate-700 dark:group-hover:text-slate-200 transition-colors line-clamp-2 leading-relaxed ${isCustom ? '' : 'flex-1'} relative z-10`}>{hl(desc, q2)}</p>
+      <p className={`text-[11.5px] text-slate-500 dark:text-slate-400 group-hover:text-slate-700 dark:group-hover:text-slate-200 transition-colors leading-relaxed ${isCustom ? '' : 'flex-1'} relative z-10`}>{hl(desc, q2)}</p>
 
       {/* CARD FOOTER */}
       <div className={`flex items-center justify-between ${isCustom ? 'mt-1.5 pt-1.5' : 'mt-2.5 pt-2'} border-t border-slate-100/80 dark:border-slate-800/50 relative z-10`}>
