@@ -231,11 +231,11 @@ export default function ResourceModal({ req }: { req: { n: number; data: any } }
       };
       if (realId) {
         await send(`/rest/v1/site_resources?id=eq.${realId}`, 'PATCH');
-        toast('Resurs yangilandi ✅');
+        toast("Resurs yangilandi ✅ Saytda 1–2 daqiqada ko'rinadi (ochiq sahifani yangilang)");
       } else {
         payload.created_at = new Date().toISOString();
         await send('/rest/v1/site_resources', 'POST');
-        toast('Resurs saqlandi ✅');
+        toast("Resurs saqlandi ✅ Saytda 1–2 daqiqada ko'rinadi (ochiq sahifani yangilang)");
       }
       // Shu nom avval o'chirilgan bo'lsa (deleted_resources) — sayt uni yashirib qo'yardi; qayta saqlangani uchun tiklanadi
       try { await supa(`/rest/v1/deleted_resources?name=ilike.${encodeURIComponent(name.replace(/[*%_]/g, ''))}`, 'DELETE', null, 'return=minimal'); }
