@@ -2,7 +2,7 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
 import { useAdmin } from './ctx';
-import { getDomain, stripEmoji, supa } from './lib';
+import { getDomain, stripEmoji, supa, staleCheck, STALE_MSG } from './lib';
 import { adminTranslate } from '@/lib/actions/admin';
 import { toast } from './ui';
 
@@ -138,7 +138,7 @@ export default function ResourceModal({ req }: { req: { n: number; data: any } }
     if (!force && ru.trim() && en.trim()) return { ru, en };
     setTrBusy(true);
     try {
-      const j = await adminTranslate(desc);
+      const j = await adminTranslate(desc).catch(e => { if (staleCheck(e)) throw new Error(STALE_MSG); throw e; });
       if (j.ru && (force || !ru.trim())) ru = j.ru;
       if (j.en && (force || !en.trim())) en = j.en;
       setF(x => ({ ...x, ru, en }));

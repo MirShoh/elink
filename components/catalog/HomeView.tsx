@@ -12,6 +12,32 @@ import type { Category, GuideListItem, Item } from '@/lib/types';
 import ItemIcon from './ItemIcon';
 import { hl } from './bits';
 
+/** Yangi yil taymeri (bezak davrida, html.ny): 1-yanvar 00:00 Toshkent vaqtigacha (= 31-dekabr 19:00 UTC); yanvarda — tabrik */
+function NyCountdown() {
+  const t = useCatalog(s => s.t);
+  const [now, setNow] = useState<number | null>(null);
+  useEffect(() => {
+    if (!document.documentElement.classList.contains('ny')) return;
+    setNow(Date.now());
+    const id = setInterval(() => setNow(Date.now()), 1000);
+    return () => clearInterval(id);
+  }, []);
+  if (now === null) return null;
+  const tash = new Date(now + 5 * 3600e3);                 // Toshkent = UTC+5
+  const y = tash.getUTCMonth() === 11 ? tash.getUTCFullYear() + 1 : tash.getUTCFullYear();
+  const left = Date.UTC(y - 1, 11, 31, 19) - now;
+  if (left <= 0) return <p className="ny-cd ny-cd-happy">🎉 {t('Yangi yil muborak!')}</p>;
+  const d = Math.floor(left / 864e5), h = Math.floor(left / 36e5) % 24, m = Math.floor(left / 6e4) % 60, s = Math.floor(left / 1e3) % 60;
+  const p2 = (n: number) => String(n).padStart(2, '0');
+  return (
+    <p className="ny-cd" role="timer" aria-live="off">
+      <span aria-hidden="true">🎄</span> {t('Yangi yilgacha')}
+      {d ? <><b>{d}</b> {t('kun')}</> : null}
+      <b className="ny-cd-clock">{p2(h)}:{p2(m)}:{p2(s)}</b>
+    </p>
+  );
+}
+
 const HOME_CATS = ['gov_uz', 'banks_uz', 'startups_uz', 'education', 'ai_chat', 'marketplace_uz', 'tools', 'telecom_uz'];
 const HOME_QUICK = ['my.gov.uz', 'Soliq', 'Pasport', 'Payme', 'ChatGPT', 'Ish topish'];
 // Bosh sahifa bo'limlari: rang va ikonka shu yerda (Tailwind gradient klasslari oldindan yig'ilgan CSS da bo'lmasligi mumkin)
@@ -102,6 +128,7 @@ export default function HomeView() {
       <div className="hm-hero">
         <div className="hm-main">
           <p className="hm-hello">{t('Assalomu alaykum! 👋')}</p>
+          <NyCountdown />
           <h3 className="hm-t">{t('Kerakli sayt va ilovani tez toping')}</h3>
           <p className="hm-s"><b>{fmt}</b>{t(' ta foydali sayt va ilova — bitta joyda.')}</p>
           <div className="hm-sw" ref={swRef}>

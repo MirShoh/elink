@@ -9,9 +9,25 @@ export function logout() {
   adminLogout().catch(() => {}).finally(() => location.reload());
 }
 
+/** Sayt yangi versiyaga o'tgan (eski sahifa eski Server Action'ni chaqirdi): foydalanuvchiga aytib, sahifani yangilash.
+ *  Bir sahifada bir marta so'raladi; "Bekor" bosilsa — kiritilgan ma'lumotni nusxalab olish imkoni qoladi. */
+let staleAsked = false;
+export function staleCheck(e: unknown): boolean {
+  const m = String((e as Error)?.message || e || '');
+  if (!/was not found on the server|failed-to-find-server-action/i.test(m)) return false;
+  if (!staleAsked) {
+    staleAsked = true;
+    if (confirm("Sayt yangi versiyaga o'tdi, shu sabab saqlab bo'lmadi.\n\nSahifani yangilaymizmi? (Oynadagi kiritilgan ma'lumotlar saqlanmaydi — kerak bo'lsa, avval nusxalab oling va \"Bekor qilish\" bosing.)")) location.reload();
+  }
+  return true;
+}
+export const STALE_MSG = "Sayt yangilangan — sahifani yangilang (F5) va qaytadan saqlang";
+
 /** Baza so'rovi — faqat serverda (Server Action, httpOnly cookie sessiya bilan): kalit brauzerga chiqmaydi */
 export async function supa(path: string, method = 'GET', body: unknown = null, prefer: string | null = null): Promise<any> {
-  const r = await adminRequest(path, method, body, prefer);
+  let r: Awaited<ReturnType<typeof adminRequest>>;
+  try { r = await adminRequest(path, method, body, prefer); }
+  catch (e) { if (staleCheck(e)) throw new Error(STALE_MSG); throw e; }
   // Sessiya tugagan (12 soat) — qayta kirish kerak
   if (r.status === 401) {
     logout();

@@ -76,6 +76,10 @@ export async function adminTranslate(text: string): Promise<{ ru: string | null;
     if (d) { out[l] = d; src[l] = 'dict'; continue; }
     out[l] = await googleTr(t, l); src[l] = out[l] ? 'auto' : null;
   }
+  // Ba'zan tarjimalar almashib keladi (ruscha maydonga inglizcha): rus matnida kirill bo'lishi kerak, ingliz matnida — yo'q
+  const cyr = (x: string | null) => !!x && /[А-Яа-яЁё]/.test(x);
+  if (out.ru && out.en && !cyr(out.ru) && cyr(out.en)) [out.ru, out.en] = [out.en, out.ru];
+  if (out.en && cyr(out.en)) { out.en = null; src.en = null; }
   return { ru: out.ru, en: out.en, src };
 }
 

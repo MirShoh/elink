@@ -3,7 +3,7 @@
 import { useMemo, useState } from 'react';
 import { adminCheckSites, type SiteCheck } from '@/lib/actions/admin';
 import { useAdmin } from './ctx';
-import { fmtDate, supa } from './lib';
+import { fmtDate, supa, staleCheck, STALE_MSG } from './lib';
 import { confirm2, Empty, StatusBadge, toast } from './ui';
 
 // Manzil kaliti: domen + yo'l (katalogda bormi tekshiruvi uchun)
@@ -47,7 +47,7 @@ export default function Suggestions(_: { visit: number }) {
     if (!urls.length) { toast('Tekshiradigan havola yo\'q'); return; }
     setChecking(true);
     try {
-      const r = await adminCheckSites(urls);
+      const r = await adminCheckSites(urls).catch(e => { if (staleCheck(e)) throw new Error(STALE_MSG); throw e; });
       setChecks(c => ({ ...c, ...r }));
       const bad = Object.values(r).filter(x => !x.ok).length;
       toast(`${urls.length} ta sayt tekshirildi: ${urls.length - bad} tasi ishlaydi, ${bad} tasi ochilmadi`, 'fa-circle-check');
