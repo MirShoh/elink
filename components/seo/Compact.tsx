@@ -13,7 +13,7 @@ export function SbCats({ home, rows, active }: { home: string; rows: SbRow[]; ac
   return <>{rows.map(([id, slug, icon, label, count]) => {
     const on = active === 'cat:' + id;
     return (
-      <a key={id} className={'sb-item' + (on ? ' on' : '')} href={`${home}?url=${slug}`} aria-current={on ? 'page' : undefined}>
+      <a key={id} className={'sb-item' + (on ? ' on' : '')} href={`${home}?url=${slug}`} aria-current={on ? 'page' : undefined} title={label}>
         <i className={'fa-solid ' + icon} aria-hidden="true" /><span>{label}</span><em>{count}</em>
       </a>
     );

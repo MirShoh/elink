@@ -30,7 +30,7 @@ export function ShellEffects() {
 }
 
 /** /qanday/ havolasi — tekshiruv rejimida /qanday/?qoralama=1 */
-export function QandayLink({ className, children, ...rest }: { className?: string; children: ReactNode; 'aria-current'?: 'page' }) {
+export function QandayLink({ className, children, ...rest }: { className?: string; children: ReactNode; 'aria-current'?: 'page'; title?: string }) {
   const q = useShell(s => s.qoralama);
   return <a className={className} href={q ? '/qanday/?qoralama=1' : '/qanday/'} {...rest}>{children}</a>;
 }

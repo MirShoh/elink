@@ -1,5 +1,6 @@
 'use client';
 // Chap menyu (kompyuter) va telefon sarlavhasidagi bo'limlar qatori (asl render.js → renderNav)
+import SbToggle from '@/components/SbToggle';
 import { PINNED, PINNED_CATS } from '@/lib/nav-menu';
 import { useMemo } from 'react';
 import { guidesHref, useCatalog, useCatalogApi, type CatalogState } from '@/lib/catalog/store';
@@ -30,7 +31,7 @@ function NavBtn({ onClick, icon, label, count, extraClass = '', countClass = '' 
   const t = useCatalog(s => s.t);
   const isActive = extraClass.includes('nav-active') || extraClass.includes('bg-violet-100') || extraClass.includes('bg-rose-50') || extraClass.includes('bg-violet-50');
   return (
-    <button onClick={onClick} aria-label={t(`${label}${count ? ` (${count} ta)` : ''}`)} aria-current={isActive ? 'page' : undefined}
+    <button onClick={onClick} title={t(label)} aria-label={t(`${label}${count ? ` (${count} ta)` : ''}`)} aria-current={isActive ? 'page' : undefined}
       className={`sb-nav-item ${extraClass} w-full flex items-center justify-between px-3 py-1 rounded-xl transition-all text-sm group`}>
       <div className="flex items-center gap-2.5 min-w-0 overflow-hidden">
         <i className={`fa-solid ${icon} w-4 text-center text-xs opacity-55 group-hover:opacity-100 transition-opacity shrink-0`} aria-hidden="true" />
@@ -58,6 +59,7 @@ export function Sidebar() {
   const favCount = useCatalog(s => s.favorites.length);
   const collCount = useCatalog(s => s.collectionsCount ?? DEFAULT_COLLECTIONS_COUNT);
   const counts = useCounts();
+  const guidesN = useCatalog(s => s.guides.length);
   const total = totalOf(data);
   const setCat = (id: string) => () => api.getState().setCat(id);
 
@@ -70,10 +72,11 @@ export function Sidebar() {
           <a href={localHref(prefix, 'https://elink.uz')} title={t('Bosh sahifa')} className="w-9 h-9 rounded-xl shrink-0 hover:scale-105 transition-transform active:scale-95 overflow-hidden">
             <img src="/images/eLink_Logo-128.png" width={128} height={128} alt={t('eLink logotipi')} className="w-full h-full object-cover" />
           </a>
-          <div className="sb-logo-label min-w-0">
+          <div className="sb-logo-label min-w-0 flex-1">
             <h1 onClick={() => location.reload()} title={t('Sahifani yangilash')} className="text-[17px] font-black text-slate-900 dark:text-white leading-tight tracking-tight cursor-pointer hover:text-violet-600 dark:hover:text-violet-400 transition-colors select-none">e<span className="text-violet-500">Link</span> <span className="sr-only">{t("— O'zbekiston onlayn resurslar katalogi")}</span></h1>
             <p className="text-[9px] font-bold text-slate-400 uppercase tracking-widest" id="sidebarCount">{t(`${total} ta resurs`)}</p>
           </div>
+          <SbToggle label={t("Menyuni yig'ish / ochish")} />
         </div>
         <SearchBox />
         <SortSelect id="sSort" labels={['Standart tartib', '🔥 Eng mashhur', 'A → Z', 'Z → A']} />
@@ -84,21 +87,24 @@ export function Sidebar() {
         {/* Tepa bandlar — umumiy ro'yxatdan (lib/nav-menu.ts), statik sahifalar menyusi bilan bir xil */}
         {PINNED.map(p => {
           const n = p.count === 'my' ? myCount : p.count === 'fav' ? favCount : p.count === 'picks' ? collCount
-            : p.count === 'cat' ? (data.find(c => c.id === p.cat)?.items || []).length : 0;
+            : p.count === 'cat' ? (data.find(c => c.id === p.cat)?.items || []).length : p.count === 'guides' ? guidesN : 0;
           if (p.hideEmpty && !n) return null;
           const on = p.cat ? activeCat === p.cat : false;
           const newB = p.isNew ? <span className="guide-new" aria-hidden="true">{t('Yangi')}</span> : null;
           if (p.id === 'guides') return (
-            <a key={p.id} href={guidesHref({ prefix, guideDrafts })} aria-label={t("Qanday qilinadi? — qadamma-qadam qo'llanmalar")}
+            <a key={p.id} href={guidesHref({ prefix, guideDrafts })} aria-label={t("Qanday qilinadi? — qadamma-qadam qo'llanmalar")} title={t(p.label)}
               className={`sb-nav-item w-full flex items-center justify-between px-3 py-1 rounded-xl transition-all text-sm group ${IDLE}`}>
               <div className="flex items-center gap-2.5 min-w-0 overflow-hidden">
                 <i className={`fa-solid ${p.icon} w-4 text-center text-xs opacity-55 group-hover:opacity-100 transition-opacity shrink-0`} aria-hidden="true" />
                 <span className="truncate text-left">{t(p.label)}</span>
-              </div>{newB}
+              </div>
+              <span className="flex items-center gap-1 shrink-0">
+                {n ? <span className="text-[9px] px-1.5 py-0.5 rounded-full font-bold bg-slate-200 dark:bg-slate-700/80 text-slate-500" aria-hidden="true">{n}</span> : null}{newB}
+              </span>
             </a>);
           const tone = TONES[p.tone || 'violet'];
           return (
-            <button key={p.id} onClick={setCat(p.cat as string)} aria-label={t(`${p.label}${n ? ` (${n} ta)` : ''}`)} aria-current={on ? 'page' : undefined}
+            <button key={p.id} onClick={setCat(p.cat as string)} title={t(p.label)} aria-label={t(`${p.label}${n ? ` (${n} ta)` : ''}`)} aria-current={on ? 'page' : undefined}
               className={`sb-nav-item w-full flex items-center justify-between px-3 py-1 rounded-xl transition-all text-sm group ${on ? tone.on : IDLE}`}>
               <div className="flex items-center gap-2.5 min-w-0 overflow-hidden">
                 <i className={`fa-solid ${p.icon} w-4 text-center text-xs ${tone.icon || 'opacity-55 group-hover:opacity-100 transition-opacity'} shrink-0`} aria-hidden="true" />

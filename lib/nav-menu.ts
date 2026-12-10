@@ -4,7 +4,7 @@
 
 export type PinId = 'home' | 'my_apps' | 'favorites' | 'collections' | 'guides' | 'suggested';
 /** Sanoq qayerdan: shaxsiy ro'yxat, saqlanganlar, tavsiyalar (brauzer xotirasi) yoki kategoriya resurslari soni */
-export type PinCount = 'my' | 'fav' | 'picks' | 'cat';
+export type PinCount = 'my' | 'fav' | 'picks' | 'cat' | 'guides';
 
 export type Pin = {
   id: PinId;
@@ -29,7 +29,7 @@ export const PINNED: Pin[] = [
   { id: 'my_apps', icon: 'fa-folder-open', label: "Shaxsiy ro'yxat", ui: 'myList', cat: 'my_apps', count: 'my' },
   { id: 'favorites', icon: 'fa-heart', label: 'Saqlanganlar', ui: 'saved', cat: 'favorites', count: 'fav', tone: 'rose' },
   { id: 'collections', icon: 'fa-star', label: 'Tavsiyalar', ui: 'picks', cat: 'collections', count: 'picks' },
-  { id: 'guides', icon: 'fa-book-open', label: 'Qanday qilinadi?', ui: 'guides' },
+  { id: 'guides', icon: 'fa-book-open', label: 'Qanday qilinadi?', ui: 'guides', count: 'guides' },
   { id: 'suggested', icon: 'fa-lightbulb', label: 'Takliflar', cat: 'suggested', count: 'cat', tone: 'amber', isNew: true, hideEmpty: true },
 ];
 

@@ -86,7 +86,7 @@ export const UI = {
   uz: {
     menu: 'Asosiy menyu', resources: 'ta resurs', search: 'Qidirish... (Ctrl+K)', searchLabel: 'Resurslarni qidirish',
     free: 'Bepul', app: 'Ilova', web: 'Veb', home: 'Bosh sahifa', myList: "Shaxsiy ro'yxat", saved: 'Saqlanganlar', picks: 'Tavsiyalar',
-    guides: 'Qanday qilinadi?', allGuides: "Barcha qo'llanmalar", isNew: 'Yangi', cats: 'Kategoriyalar', all: 'Barchasi', suggest: 'Resurs taklif qilish',
+    guides: 'Qanday qilinadi?', allGuides: "Barcha qo'llanmalar", isNew: 'Yangi', sbToggle: "Menyuni yig'ish / ochish", cats: 'Kategoriyalar', all: 'Barchasi', suggest: 'Resurs taklif qilish',
     openMenu: 'Menyuni ochish', dark: 'Tungi rejim', light: 'Kunduzgi rejim', toDark: "Tungi rejimga o'tish", toLight: "Kunduzgi rejimga o'tish",
     footer: "O'zbekiston uchun onlayn resurslar katalogi", allCats: 'Barcha kategoriyalar',
     sgSub: "Foydali sayt yoki ilovani bilsangiz, katalogga qo'shamiz", sgName: 'Sayt / ilova nomi', sgNamePh: 'Masalan: Zoodpay',
@@ -117,7 +117,7 @@ export const UI = {
   ru: {
     menu: 'Главное меню', resources: 'ресурсов', search: 'Поиск... (Ctrl+K)', searchLabel: 'Поиск ресурсов',
     free: 'Бесплатно', app: 'Приложение', web: 'Веб', home: 'Главная', myList: 'Мой список', saved: 'Избранное', picks: 'Подборки',
-    guides: 'Как сделать?', allGuides: 'Все инструкции', isNew: 'Новое', cats: 'Категории', all: 'Все', suggest: 'Предложить ресурс',
+    guides: 'Как сделать?', allGuides: 'Все инструкции', isNew: 'Новое', sbToggle: 'Свернуть / развернуть меню', cats: 'Категории', all: 'Все', suggest: 'Предложить ресурс',
     openMenu: 'Открыть меню', dark: 'Тёмная тема', light: 'Светлая тема', toDark: 'Включить тёмную тему', toLight: 'Включить светлую тему',
     footer: 'Каталог онлайн-ресурсов для Узбекистана', allCats: 'Все категории',
     sgSub: 'Знаете полезный сайт или приложение? Добавим его в каталог', sgName: 'Название сайта / приложения', sgNamePh: 'Например: Zoodpay',
@@ -146,7 +146,7 @@ export const UI = {
   en: {
     menu: 'Main menu', resources: 'resources', search: 'Search... (Ctrl+K)', searchLabel: 'Search resources',
     free: 'Free', app: 'App', web: 'Web', home: 'Home', myList: 'My list', saved: 'Saved', picks: 'Picks',
-    guides: 'How-to guides', allGuides: 'All guides', isNew: 'New', cats: 'Categories', all: 'All', suggest: 'Suggest a resource',
+    guides: 'How-to guides', allGuides: 'All guides', isNew: 'New', sbToggle: 'Collapse / expand menu', cats: 'Categories', all: 'All', suggest: 'Suggest a resource',
     openMenu: 'Open menu', dark: 'Dark mode', light: 'Light mode', toDark: 'Switch to dark mode', toLight: 'Switch to light mode',
     footer: 'Catalog of online resources for Uzbekistan', allCats: 'All categories',
     sgSub: 'Know a useful website or app? We will add it to the catalog', sgName: 'Website / app name', sgNamePh: 'e.g. Zoodpay',

@@ -6,6 +6,8 @@ import { catSlug } from '@/lib/catalog-meta';
 import { CountBadge, MenuButton, QandayLink, SuggestButton, ThemeButton } from './ShellClient';
 import { SbCats, type SbRow } from './Compact';
 import { PINNED, PINNED_CATS } from '@/lib/nav-menu';
+import SbToggle from '@/components/SbToggle';
+import { getGuideList } from '@/lib/server/guides';
 
 export type Crumb = { label: string; href?: string };
 export type NavCat = { id: string; name: string; icon: string; count: number };
@@ -14,30 +16,31 @@ export type Nav = { cats: NavCat[]; total: number };
 export type Alt = Record<Lang, string>;
 
 /** href "/qanday/" bo'lsa — tekshiruv rejimini hisobga oluvchi havola */
-export function A({ href, className, children, current }: { href: string; className?: string; children: ReactNode; current?: boolean }) {
-  if (href === '/qanday/') return <QandayLink className={className} aria-current={current ? 'page' : undefined}>{children}</QandayLink>;
-  return <a className={className} href={href} aria-current={current ? 'page' : undefined}>{children}</a>;
+export function A({ href, className, children, current, title }: { href: string; className?: string; children: ReactNode; current?: boolean; title?: string }) {
+  if (href === '/qanday/') return <QandayLink className={className} aria-current={current ? 'page' : undefined} title={title}>{children}</QandayLink>;
+  return <a className={className} href={href} aria-current={current ? 'page' : undefined} title={title}>{children}</a>;
 }
 
 // active: 'qanday' | 'kategoriyalar' | 'cat:<id>'
-function Sidebar({ active, lang, nav }: { active: string; lang: Lang; nav: Nav }) {
+async function Sidebar({ active, lang, nav }: { active: string; lang: Lang; nav: Nav }) {
+  const guidesN = (await getGuideList(lang).catch(() => [])).length;
   const u = UI[lang];
   const home = P(lang, '/');
   const Item = ({ href, icon, label, extra, on = false, cls = '' }: { href: string; icon: string; label: string; extra?: ReactNode; on?: boolean; cls?: string }) => (
-    <A className={'sb-item' + (on ? ' on' : '') + (cls ? ' ' + cls : '')} href={href} current={on}>
+    <A className={'sb-item' + (on ? ' on' : '') + (cls ? ' ' + cls : '')} href={href} current={on} title={label}>
       <i className={'fa-solid ' + icon} aria-hidden="true" /><span>{label}</span>{extra}
     </A>
   );
   return (
     <aside className="sb glass" id="sb" aria-label={u.menu}>
       <div className="sb-top">
-        <a className="sb-brand" href={home}><img src="/images/eLink_Logo-128.png" alt="" width={36} height={36} /><span><b>e<span>Link</span></b><small>{nav.total} {u.resources}</small></span></a>
+        <div className="sb-head"><a className="sb-brand" href={home} title="eLink"><img src="/images/eLink_Logo-128.png" alt="" width={36} height={36} /><span><b>e<span>Link</span></b><small>{nav.total} {u.resources}</small></span></a><SbToggle label={u.sbToggle} /></div>
         <form className="sb-search" action={home} method="get" role="search"><i className="fa-solid fa-magnifying-glass" aria-hidden="true" /><input name="q" type="search" placeholder={u.search} aria-label={u.searchLabel} autoComplete="off" /></form>
       </div>
       <div className="sb-pin">
         {/* Tepa bandlar — umumiy ro'yxatdan (lib/nav-menu.ts), katalog menyusi bilan bir xil */}
         {PINNED.map(p => {
-          const cnt = p.count === 'cat' ? (nav.cats.find(c => c.id === p.cat)?.count || 0) : 0;
+          const cnt = p.count === 'cat' ? (nav.cats.find(c => c.id === p.cat)?.count || 0) : p.count === 'guides' ? guidesN : 0;
           if (p.hideEmpty && !cnt) return null;
           const label = p.ui ? u[p.ui] : catName(p.cat as string, nav.cats.find(c => c.id === p.cat)?.name || p.label, lang);
           const href = p.id === 'guides' ? P(lang, '/qanday/') : p.id === 'home' ? home : home + '?url=' + encodeURIComponent(catSlug(p.cat as string));

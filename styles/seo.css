@@ -310,3 +310,20 @@ ul.tasks a.card{position:relative}.rc-new.g-new{position:absolute;top:12px;right
 .g-link{color:var(--brand);font-weight:700;text-decoration:underline;text-underline-offset:2px;word-break:break-word}
 /* Takliflar (chap menyu tepasida) */
 .sb-item.sug i{color:#f59e0b}.sb-item em.sug{background:#fef3c7;color:#b45309;margin-left:auto}.dark .sb-item em.sug{background:rgba(245,158,11,.2);color:#fcd34d}.sb-item.sug em.sug+b.new{margin-left:4px}
+/* Chap menyuni yig'ish (html.sb-mini) — components/SbToggle.tsx */
+.sb-toggle{margin-left:auto;flex:none;width:28px;height:28px;border-radius:8px;border:1px solid rgba(148,163,184,.3);background:transparent;color:#94a3b8;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:11px;transition:color .15s,background .15s}
+.sb-toggle:hover{color:#8b5cf6;background:rgba(139,92,246,.08)}
+html.sb-mini .sb-toggle i{transform:rotate(180deg)}
+.sb-head{display:flex;align-items:center;gap:8px;margin-bottom:14px}.sb-head .sb-brand{margin:0;flex:1;min-width:0}
+@media (min-width:901px){
+html.sb-mini .sb{width:4.5rem}
+html.sb-mini .sb-head{flex-direction:column;margin-bottom:8px}
+html.sb-mini .sb-toggle{margin:0}
+html.sb-mini .sb-brand>span,html.sb-mini .sb-search,html.sb-mini .sb-chips{display:none}
+html.sb-mini .sb-item{justify-content:center;padding-left:0;padding-right:0;gap:0}
+html.sb-mini .sb-item>span,html.sb-mini .sb-item em,html.sb-mini .sb-item .new{display:none}
+html.sb-mini .sb-label{font-size:0;gap:0}
+html.sb-mini .sb-cta{font-size:0;gap:0}html.sb-mini .sb-cta i{font-size:13px}
+html.sb-mini .sb-nav{scrollbar-width:none}
+}
+@media (max-width:900px){.sb-toggle{display:none}}

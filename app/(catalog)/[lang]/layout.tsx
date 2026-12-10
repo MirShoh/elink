@@ -48,7 +48,7 @@ try{localStorage.setItem('elink_lang',a.getAttribute('data-lang'))}catch(x){}var
 a.setAttribute('href',a.getAttribute('href').split('?')[0]+q);},true);})();`;
 
 // Tungi rejim — sahifa chizilishidan oldin (miltillamasin)
-const THEME_SCRIPT = `(function(){var d=document.documentElement;try{if(localStorage.lh_theme==='dark'||(!('lh_theme' in localStorage)&&window.matchMedia('(prefers-color-scheme: dark)').matches))d.classList.add('dark');else d.classList.remove('dark');}catch(e){}})();`;
+const THEME_SCRIPT = `(function(){var d=document.documentElement;try{if(localStorage.lh_sb_mini==='1')d.classList.add('sb-mini');if(localStorage.lh_theme==='dark'||(!('lh_theme' in localStorage)&&window.matchMedia('(prefers-color-scheme: dark)').matches))d.classList.add('dark');else d.classList.remove('dark');}catch(e){}})();`;
 
 // Tez o'tish: sichqoncha havola ustiga kelganda sahifa oldindan tayyorlanadi (Chrome/Edge)
 const SPECULATION = `{"prerender":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/api/*"}},{"not":{"href_matches":"/*?*qoralama*"}},{"not":{"selector_matches":"[target=_blank],[download],[data-no-prerender]"}}]},"eagerness":"moderate"}]}`;
