@@ -105,6 +105,11 @@ kalit: shaxsiy royxat oz saytlarim mening ilovalarim
 kalit: tungi rejim qorongi dark mode тёмная тема
 Yuqori o'ng burchakdagi "Tungi rejim" tugmasini bosing — tanlov keyingi safar ham eslab qolinadi.
 
+### Ichki ishlar organlariga ishga qanday kiraman?
+kalit: iiv ishga kirish ichki ishlar militsiya politsiya ishga olish kb.iiv.uz bo'sh ish o'rni работа мвд вакансии мвд
+havola: /qanday/iiv-ishga-hujjat-topshirish/
+kb.iiv.uz saytida OneID orqali kiring, hududingiz bo'yicha e'lonni tanlang, "E'lon asosiy talablari"ni tekshiring va "Hujjatlarni yuborish"ni bosing. Bepul; e'lonlar tez yopiladi.
+
 ### Telegram akkauntim buzildi, nima qilaman?
 kalit: telegram buzildi telegram o'g'irlandi akkaunt tiklash restore взломали телеграм восстановить
 havola: /qanday/telegram-akkauntni-tiklash/
