@@ -339,8 +339,6 @@ body.fd-dragging .fd-tile[data-folder],body.fd-dragging [data-drop-main]{outline
 .badge-guide{display:inline-flex;align-items:center;gap:3px;font:inherit;font-size:9px;font-weight:800;padding:2px 6px;border-radius:6px;border:0;cursor:pointer;background:rgba(237,233,254,.95);color:#6d28d9;transition:background .15s}
 .badge-guide:hover{background:#ddd6fe}.dark .badge-guide{background:rgba(139,92,246,.18);color:#c4b5fd}.dark .badge-guide:hover{background:rgba(139,92,246,.32)}
 .guide-new{font-size:9px;font-weight:800;padding:2px 6px;border-radius:999px;color:#fff;background:linear-gradient(135deg,#8b5cf6,#d946ef);flex-shrink:0}
-.sb-guide{color:#6d28d9!important;font-weight:700}.sb-guide i{color:#8b5cf6}
-.sb-guide:hover{background:rgba(139,92,246,.1)}.dark .sb-guide{color:#c4b5fd!important}
 .guide-pill{color:#6d28d9!important}.guide-pill i{color:#8b5cf6}
 .dark .guide-pill{color:#c4b5fd!important}
 .gd-back{position:fixed;inset:0;z-index:1200;background:rgba(15,23,42,.55);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:16px;animation:gdIn .15s ease}

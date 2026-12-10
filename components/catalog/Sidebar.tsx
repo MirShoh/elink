@@ -1,5 +1,6 @@
 'use client';
 // Chap menyu (kompyuter) va telefon sarlavhasidagi bo'limlar qatori (asl render.js → renderNav)
+import { PINNED, PINNED_CATS } from '@/lib/nav-menu';
 import { useMemo } from 'react';
 import { guidesHref, useCatalog, useCatalogApi, type CatalogState } from '@/lib/catalog/store';
 import { localHref } from '@/lib/i18n/spa';
@@ -40,6 +41,12 @@ function NavBtn({ onClick, icon, label, count, extraClass = '', countClass = '' 
   );
 }
 
+const TONES = {
+  violet: { on: 'bg-violet-100 dark:bg-violet-500/20 text-violet-600 dark:text-violet-400 font-bold', icon: '', cnt: 'bg-slate-200 dark:bg-slate-700/80 text-slate-500', cntOn: 'bg-violet-200 dark:bg-violet-500/30 text-violet-600 dark:text-violet-300' },
+  rose: { on: 'bg-rose-50 dark:bg-rose-500/15 text-rose-600 font-bold', icon: '', cnt: 'bg-rose-100 dark:bg-rose-500/20 text-rose-500', cntOn: 'bg-rose-200 dark:bg-rose-500/30 text-rose-600' },
+  amber: { on: 'bg-amber-50 dark:bg-amber-500/15 text-amber-700 dark:text-amber-400 font-bold', icon: 'text-amber-500', cnt: 'bg-amber-100 dark:bg-amber-500/20 text-amber-700 dark:text-amber-300', cntOn: 'bg-amber-200 dark:bg-amber-500/30 text-amber-700' },
+};
+
 export function Sidebar() {
   const api = useCatalogApi();
   const t = useCatalog(s => s.t);
@@ -54,11 +61,6 @@ export function Sidebar() {
   const total = totalOf(data);
   const setCat = (id: string) => () => api.getState().setCat(id);
 
-  const myActive = activeCat === 'my_apps';
-  const favActive = activeCat === 'favorites';
-  const collActive = activeCat === 'collections';
-  const sugN = (data.find(c => c.id === 'suggested')?.items || []).length;
-  const homeActive = activeCat === 'home';
   const allActive = activeCat === 'all';
 
   return (
@@ -79,34 +81,34 @@ export function Sidebar() {
       </div>
 
       <div id="sidebarPinned" className="shrink-0 px-3 pt-1 pb-1 space-y-0">
-        <NavBtn onClick={setCat('home')} icon="fa-house" label="Bosh sahifa" count=""
-          extraClass={homeActive ? 'bg-violet-100 dark:bg-violet-500/20 text-violet-600 dark:text-violet-400 font-bold' : IDLE} />
-        <NavBtn onClick={setCat('my_apps')} icon="fa-folder-open" label="Shaxsiy ro'yxat" count={myCount || ''}
-          extraClass={myActive ? 'bg-violet-100 dark:bg-violet-500/20 text-violet-600 dark:text-violet-400 font-bold' : IDLE}
-          countClass={myActive ? 'bg-violet-200 dark:bg-violet-500/30 text-violet-600 dark:text-violet-300' : 'bg-slate-200 dark:bg-slate-700/80 text-slate-500'} />
-        <NavBtn onClick={setCat('favorites')} icon="fa-heart" label="Saqlanganlar" count={favCount || ''}
-          extraClass={favActive ? 'bg-rose-50 dark:bg-rose-500/15 text-rose-600 font-bold' : IDLE}
-          countClass={favActive ? 'bg-rose-200 dark:bg-rose-500/30 text-rose-600' : 'bg-rose-100 dark:bg-rose-500/20 text-rose-500'} />
-        <NavBtn onClick={setCat('collections')} icon="fa-star" label="Tavsiyalar" count={collCount || ''}
-          extraClass={collActive ? 'bg-violet-50 dark:bg-violet-500/15 text-violet-600 dark:text-violet-400 font-bold' : IDLE}
-          countClass={collActive ? 'bg-violet-200 dark:bg-violet-500/30 text-violet-600' : 'bg-slate-200 dark:bg-slate-700/80 text-slate-500'} />
-        {/* "Qanday qilinadi?" — doim ko'rinadi (qo'llanmalar hali qoralama bo'lsa ham bo'lim sahifasi ochiladi) */}
-        <a href={guidesHref({ prefix, guideDrafts })} aria-label={t("Qanday qilinadi? — qadamma-qadam qo'llanmalar")}
-          className="sb-nav-item sb-guide w-full flex items-center justify-between px-3 py-1 rounded-xl transition-all text-sm group mt-0.5">
-          <div className="flex items-center gap-2.5 min-w-0 overflow-hidden">
-            <i className="fa-solid fa-book-open w-4 text-center text-xs shrink-0" aria-hidden="true" />
-            <span className="truncate text-left">{t('Qanday qilinadi?')}</span>
-          </div>
-        </a>
-        {/* "Takliflar" — foydalanuvchilar taklif qilgan saytlar; ko'zga tashlanishi uchun tepada, "Yangi" belgisi bilan */}
-        {sugN ? <button onClick={setCat('suggested')} aria-label={t(`Takliflar (${sugN} ta)`)} aria-current={activeCat === 'suggested' ? 'page' : undefined}
-          className={`sb-nav-item w-full flex items-center justify-between px-3 py-1 rounded-xl transition-all text-sm group mt-0.5 ${activeCat === 'suggested' ? 'bg-amber-50 dark:bg-amber-500/15 text-amber-700 dark:text-amber-400 font-bold' : IDLE}`}>
-          <div className="flex items-center gap-2.5 min-w-0 overflow-hidden">
-            <i className="fa-solid fa-lightbulb w-4 text-center text-xs text-amber-500 shrink-0" aria-hidden="true" />
-            <span className="truncate text-left">{t('Takliflar')}</span>
-          </div>
-          <span className="flex items-center gap-1 shrink-0"><span className="text-[9px] px-1.5 py-0.5 rounded-full bg-amber-100 dark:bg-amber-500/20 text-amber-700 dark:text-amber-300 font-bold" aria-hidden="true">{sugN}</span><span className="guide-new" aria-hidden="true">{t('Yangi')}</span></span>
-        </button> : null}
+        {/* Tepa bandlar — umumiy ro'yxatdan (lib/nav-menu.ts), statik sahifalar menyusi bilan bir xil */}
+        {PINNED.map(p => {
+          const n = p.count === 'my' ? myCount : p.count === 'fav' ? favCount : p.count === 'picks' ? collCount
+            : p.count === 'cat' ? (data.find(c => c.id === p.cat)?.items || []).length : 0;
+          if (p.hideEmpty && !n) return null;
+          const on = p.cat ? activeCat === p.cat : false;
+          const newB = p.isNew ? <span className="guide-new" aria-hidden="true">{t('Yangi')}</span> : null;
+          if (p.id === 'guides') return (
+            <a key={p.id} href={guidesHref({ prefix, guideDrafts })} aria-label={t("Qanday qilinadi? — qadamma-qadam qo'llanmalar")}
+              className={`sb-nav-item w-full flex items-center justify-between px-3 py-1 rounded-xl transition-all text-sm group ${IDLE}`}>
+              <div className="flex items-center gap-2.5 min-w-0 overflow-hidden">
+                <i className={`fa-solid ${p.icon} w-4 text-center text-xs opacity-55 group-hover:opacity-100 transition-opacity shrink-0`} aria-hidden="true" />
+                <span className="truncate text-left">{t(p.label)}</span>
+              </div>{newB}
+            </a>);
+          const tone = TONES[p.tone || 'violet'];
+          return (
+            <button key={p.id} onClick={setCat(p.cat as string)} aria-label={t(`${p.label}${n ? ` (${n} ta)` : ''}`)} aria-current={on ? 'page' : undefined}
+              className={`sb-nav-item w-full flex items-center justify-between px-3 py-1 rounded-xl transition-all text-sm group ${on ? tone.on : IDLE}`}>
+              <div className="flex items-center gap-2.5 min-w-0 overflow-hidden">
+                <i className={`fa-solid ${p.icon} w-4 text-center text-xs ${tone.icon || 'opacity-55 group-hover:opacity-100 transition-opacity'} shrink-0`} aria-hidden="true" />
+                <span className="truncate text-left">{t(p.label)}</span>
+              </div>
+              <span className="flex items-center gap-1 shrink-0">
+                {n ? <span className={`text-[9px] px-1.5 py-0.5 rounded-full font-bold ${on ? tone.cntOn : tone.cnt}`} aria-hidden="true">{n}</span> : null}{newB}
+              </span>
+            </button>);
+        })}
         <div className="h-px w-full bg-slate-100 dark:bg-slate-800/80 mt-1.5 mb-0.5" />
       </div>
       <div className="sb-cat-label shrink-0 px-3 pt-2 pb-1.5 flex items-center gap-2">
@@ -119,7 +121,7 @@ export function Sidebar() {
           extraClass={allActive ? 'nav-active' : IDLE}
           countClass={allActive ? 'bg-slate-300 dark:bg-slate-600 text-slate-600 dark:text-slate-200' : 'bg-slate-200 dark:bg-slate-700/80 text-slate-500'} />
         {data.map(c => {
-          if (c.id === 'my_apps' || c.id === 'suggested' || !(c.items || []).length) return null;   // bo'sh bo'lim (hali bo'sh Takliflar) ko'rsatilmaydi
+          if (c.id === 'my_apps' || PINNED_CATS.has(c.id) || !(c.items || []).length) return null;   // bo'sh bo'lim (hali bo'sh Takliflar) ko'rsatilmaydi
           const isAct = activeCat === c.id;
           return (
             <NavBtn key={c.id} onClick={setCat(c.id)} icon={c.icon} label={c.title} count={counts[c.id] || 0}
@@ -191,7 +193,7 @@ export function MobileNav() {
       {sugN ? <button onClick={() => s().setCat('suggested')} aria-label={t(`Takliflar (${sugN} ta)`)} aria-current={activeCat === 'suggested' ? 'page' : undefined} className={`flex-shrink-0 flex items-center gap-1.5 text-[11px] font-bold px-3 py-1.5 rounded-full border transition-all whitespace-nowrap ${activeCat === 'suggested' ? 'pill-active' : pill}`}><i className="fa-solid fa-lightbulb text-amber-500" aria-hidden="true" />{t('Takliflar')} <span className="guide-new" aria-hidden="true">{t('Yangi')}</span></button> : null}
       <button onClick={() => s().setCat('all')} aria-label={t(`Barcha resurslar (${total} ta)`)} aria-current={allActive ? 'page' : undefined} className={`flex-shrink-0 flex items-center gap-1.5 text-[11px] font-bold px-3 py-1.5 rounded-full border transition-all ${allActive ? 'pill-active' : pill}`}>{t('Barchasi ')}<span className={`text-[9px] ${allActive ? 'bg-white/25 text-white' : 'bg-slate-100 dark:bg-slate-700 text-slate-400'} px-1.5 rounded-full font-black`} aria-hidden="true">{total}</span></button>
       {data.map(c => {
-        if (c.id === 'my_apps' || c.id === 'suggested' || !(c.items || []).length) return null;   // bo'sh bo'lim (hali bo'sh Takliflar) ko'rsatilmaydi
+        if (c.id === 'my_apps' || PINNED_CATS.has(c.id) || !(c.items || []).length) return null;   // bo'sh bo'lim (hali bo'sh Takliflar) ko'rsatilmaydi
         const cnt = counts[c.id] || 0;
         const isAct = activeCat === c.id;
         return (
