@@ -1,5 +1,5 @@
 ---
-title: Telegram akkaunt buzib kirilsa — qanday tiklash mumkin
+title: Buzilgan Telegram akkauntni tiklash
 description: Telegram akkauntingizga begona odam kirgan bo'lsa yoki o'zingiz kira olmayotgan bo'lsangiz: telegram.org/restore rasmiy formasi, begona seanslarni o'chirish va ikki bosqichli parol.
 cluster: Raqamli kirish
 short: telegram.org/restore formasini oching va raqamingizni kiriting. Akkauntga kira olsangiz — begona seanslarni o'chiring va ikki bosqichli parolni yoqing.

@@ -1,5 +1,5 @@
 ---
-title: Ichki ishlar organlariga ishga kirish — onlayn hujjat topshirish (kb.iiv.uz)
+title: Ichki ishlar organlariga ishga kirish
 description: IIV bo'sh ish o'rinlariga uydan chiqmasdan ariza berish: kb.iiv.uz saytida OneID orqali kirish, e'lon talablarini tekshirish va "Hujjatlarni yuborish".
 cluster: Ish va pensiya
 short: kb.iiv.uz saytida OneID orqali kiring, o'zingizga mos e'lonni tanlang va "Hujjatlarni yuborish" tugmasini bosing. Talablar har bir e'londa alohida.

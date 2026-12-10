@@ -1,5 +1,5 @@
 ---
-title: Applying online to a university (my.uzbmb.uz)
+title: Applying online to a university
 description: How to apply online to a higher education institution (OTM) via my.uzbmb.uz: creating a personal account, registering for the test, choosing a program and tracking the result.
 cluster: Ta'lim
 short: Applicants create a personal account on my.uzbmb.uz with their passport, PINFL (JShShIR) and phone number, and apply in the "Admission to higher and professional education institutions" section. Admission starts every summer (in 2026 — from 5 June), and there is no need to visit the university (OTM).

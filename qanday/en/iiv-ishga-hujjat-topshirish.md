@@ -1,5 +1,5 @@
 ---
-title: Jobs in Uzbekistan's internal affairs bodies — apply online (kb.iiv.uz)
+title: Getting a job at the Interior Ministry
 description: How to apply for Ministry of Internal Affairs vacancies from home: log in to kb.iiv.uz with OneID, check the vacancy requirements and send your documents.
 cluster: Ish va pensiya
 short: Log in to kb.iiv.uz with OneID, pick a matching vacancy and press "Hujjatlarni yuborish" (send documents). Each vacancy has its own requirements.

@@ -1,5 +1,5 @@
 ---
-title: OTMga onlayn hujjat topshirish (my.uzbmb.uz)
+title: OTMga onlayn hujjat topshirish
 description: Oliy ta'lim muassasasiga my.uzbmb.uz orqali onlayn hujjat topshirish: shaxsiy kabinet ochish, test uchun ro'yxatdan o'tish, yo'nalish tanlash va natijani kuzatish.
 cluster: Ta'lim
 short: Abituriyentlar my.uzbmb.uz saytida pasport, JShShIR va telefon raqami bilan shaxsiy kabinet ochib, "Oliy va professional ta'lim muassasalariga qabul" bo'limidan ariza beradi. Qabul har yili yozda (2026 yilda — 5-iyundan) boshlanadi, OTMga borish shart emas.
