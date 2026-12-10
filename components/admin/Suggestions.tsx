@@ -67,6 +67,21 @@ export default function Suggestions(_: { visit: number }) {
     });
   }
 
+  // Rad etilganlarning hammasini bazadan butunlay o'chirish (tasdiq so'raladi; qaytarib bo'lmaydi)
+  const rejected = sugg.filter(s => s.status === 'rejected');
+  function deleteRejected() {
+    if (!rejected.length) { toast("Rad etilgan taklif yo'q"); return; }
+    confirm2(`${rejected.length} ta rad etilgan taklifni o'chirasizmi?`, "Ular bazadan butunlay o'chiriladi, bu amalni qaytarib bo'lmaydi.", async () => {
+      const ids = rejected.map(s => s.id).filter(id => /^[0-9a-f-]+$/i.test(String(id)));
+      try {
+        await supa(`/rest/v1/suggestions?id=in.(${ids.join(',')})`, 'DELETE', null, 'return=minimal');
+        const set = new Set(ids.map(String));
+        A.setSugg(list => list.filter(s => !set.has(String(s.id))));
+        toast(`${ids.length} ta taklif o'chirildi`);
+      } catch (e) { toast('Xato: ' + e.message, 'fa-circle-xmark', true, true); }
+    }, false);
+  }
+
   const q = q0.toLowerCase();
   let data = sugg;
   if (filter !== 'all') data = data.filter(s => (s.status || 'pending') === filter);
@@ -90,10 +105,11 @@ export default function Suggestions(_: { visit: number }) {
           <div className="fb-search"><i className="fa-solid fa-magnifying-glass" /><input type="text" id="suggSearch" placeholder="Qidirish..." value={q0} onChange={e => setQ(e.target.value)} /></div>
           {PILLS.map(([k, l]) => <button key={k} className={'filter-pill' + (filter === k ? ' active' : '')} data-sf={k} onClick={() => setFilter(k)}>{l}</button>)}
         </div>
-        {pending.length ? <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center', margin: '4px 0 12px' }}>
+        {pending.length || rejected.length ? <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center', margin: '4px 0 12px' }}>
           <button className="act-btn edit" disabled={checking} onClick={checkSites} style={{ opacity: checking ? 0.6 : undefined }}>
             <i className={'fa-solid ' + (checking ? 'fa-spinner fa-spin' : 'fa-globe')} /> {checking ? 'Tekshirilmoqda...' : `Saytlarni tekshirish (${pending.length})`}</button>
           <button className="act-btn reject" onClick={autoReject}><i className="fa-solid fa-broom" /> Keraksizlarni rad etish ({toReject.length})</button>
+          <button className="act-btn delete" onClick={deleteRejected} title="Rad etilgan takliflarning hammasini butunlay o'chiradi"><i className="fa-solid fa-trash" /> Rad etilganlarni o&apos;chirish ({rejected.length})</button>
           <span style={{ fontSize: 11, color: 'var(--muted)' }}>Keraksiz: noto&apos;g&apos;ri havola, katalogda bor yoki sayt ochilmaydi. Yaxshisini &quot;Katalogga qo&apos;shish&quot; (mos kategoriyaga) yoki &quot;Takliflarga&quot; (alohida &quot;Takliflar&quot; bo&apos;limi, xalqaro saytlar uchun) bilan qo&apos;shing — 14 kun &quot;Yangi&quot; belgisi bilan chiqadi.</span>
         </div> : null}
         <div id="suggTable">
