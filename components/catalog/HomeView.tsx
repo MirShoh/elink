@@ -127,8 +127,7 @@ export default function HomeView() {
     <section className="hm animate-fade-up" aria-label={t('Bosh sahifa')}>
       <div className="hm-hero">
         <div className="hm-main">
-          <p className="hm-hello">{t('Assalomu alaykum! 👋')}</p>
-          <NyCountdown />
+          <div className="hm-hello-row"><p className="hm-hello">{t('Assalomu alaykum!')}</p><NyCountdown /></div>
           <h3 className="hm-t">{t('Kerakli sayt va ilovani tez toping')}</h3>
           <p className="hm-s"><b>{fmt}</b>{t(' ta foydali sayt va ilova — bitta joyda.')}</p>
           <div className="hm-sw" ref={swRef}>
