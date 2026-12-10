@@ -66,52 +66,39 @@ function CollectionCard({ col, act }: { col: Collection; act: Act }) {
   const previewItems = getColItems(data, col);
   const found = previewItems.length;
   const cTitle = col.title || '', cDesc = col.desc || '';
+  // Ixcham karta: rangli belgi + nom + soni, bir qator tavsif, kichik logolar (katta rangli sarlavhasiz)
   return (
-    <div onClick={() => act.view(col.id)} className="col-card group cursor-pointer rounded-2xl overflow-hidden border border-slate-200/70 dark:border-slate-700/60 bg-white dark:bg-slate-800/90 hover:shadow-xl hover:shadow-black/8 dark:hover:shadow-black/30 hover:-translate-y-0.5 transition-all duration-200">
-      <div className={`bg-gradient-to-br ${col.color} relative overflow-hidden px-4 pt-4 pb-3`}>
-        <div className="absolute inset-0 opacity-20" style={{ background: 'radial-gradient(circle at 85% 15%,rgba(255,255,255,0.6),transparent 55%)' }} />
-        <div className="absolute -bottom-4 -right-4 w-20 h-20 rounded-full bg-white/10" />
-        <div className="relative z-10 flex items-start justify-between gap-2">
-          <div className="w-10 h-10 rounded-xl bg-white/25 backdrop-blur-sm flex items-center justify-center shrink-0 shadow-sm">
-            <i className={`fa-solid ${col.faIcon || 'fa-layer-group'} text-white text-[16px]`} />
-          </div>
+    <div onClick={() => act.view(col.id)} onKeyDown={e => { if (e.key === 'Enter') act.view(col.id); }} role="button" tabIndex={0}
+      className="col-card group cursor-pointer rounded-2xl border border-slate-200/80 dark:border-slate-700/60 bg-white dark:bg-slate-800/90 hover:border-violet-300 dark:hover:border-violet-500/50 hover:shadow-lg hover:shadow-black/5 transition-all duration-200 p-3.5 flex flex-col gap-2.5">
+      <div className="flex items-center gap-3">
+        <div className={`w-10 h-10 rounded-xl ${acc.bg} border ${acc.border} flex items-center justify-center shrink-0`}>
+          <i className={`fa-solid ${col.faIcon || 'fa-layer-group'} ${acc.text} text-[15px]`} aria-hidden="true" />
+        </div>
+        <div className="min-w-0 flex-1">
+          <h4 className="text-[13.5px] font-extrabold text-slate-800 dark:text-slate-100 leading-snug truncate">{t(cTitle)}</h4>
+          <p className="text-[11px] font-semibold text-slate-400">{t(`${found} ta resurs`)}</p>
+        </div>
+        {isUser ? (
           <div className="flex gap-1 shrink-0">
-            {isUser ? (
-              <>
-                <button onClick={e => { e.stopPropagation(); act.edit(col.id); }} aria-label={t(`${cTitle} to'plamini tahrirlash`)}
-                  className="w-7 h-7 rounded-full bg-white/20 hover:bg-white/40 text-white flex items-center justify-center transition-all opacity-0 group-hover:opacity-100">
-                  <i className="fa-solid fa-pen text-[9px]" aria-hidden="true" />
-                </button>
-                <button onClick={e => { e.stopPropagation(); act.del(col.id); }} aria-label={t(`${cTitle} to'plamini o'chirish`)}
-                  className="w-7 h-7 rounded-full bg-white/20 hover:bg-red-400/80 text-white flex items-center justify-center transition-all opacity-0 group-hover:opacity-100">
-                  <i className="fa-solid fa-trash text-[9px]" aria-hidden="true" />
-                </button>
-              </>
-            ) : <span className="text-[9px] font-bold bg-white/25 text-white px-2 py-0.5 rounded-full backdrop-blur-sm">{t('✦ Tavsiya')}</span>}
+            <button onClick={e => { e.stopPropagation(); act.edit(col.id); }} aria-label={t(`${cTitle} to'plamini tahrirlash`)}
+              className="w-7 h-7 rounded-full text-slate-400 hover:text-violet-500 hover:bg-violet-50 dark:hover:bg-violet-500/10 flex items-center justify-center transition-all">
+              <i className="fa-solid fa-pen text-[10px]" aria-hidden="true" />
+            </button>
+            <button onClick={e => { e.stopPropagation(); act.del(col.id); }} aria-label={t(`${cTitle} to'plamini o'chirish`)}
+              className="w-7 h-7 rounded-full text-slate-400 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-500/10 flex items-center justify-center transition-all">
+              <i className="fa-solid fa-trash text-[10px]" aria-hidden="true" />
+            </button>
           </div>
-        </div>
-        <div className="relative z-10 mt-2.5">
-          <h4 className="text-[13px] font-black text-white leading-snug">{t(cTitle)}</h4>
-          <p className="text-[10px] text-white/80 leading-snug mt-0.5 line-clamp-2" title={t(cDesc)}>{t(cDesc)}</p>
-        </div>
+        ) : <i className="fa-solid fa-arrow-right text-[11px] text-slate-300 group-hover:text-violet-500 group-hover:translate-x-0.5 transition-all shrink-0" aria-hidden="true" />}
       </div>
-      <div className="px-4 py-3">
-        <div className="flex items-center -space-x-1.5 mb-3">
-          {previewItems.slice(0, 5).map(it => (
-            <MiniIcon key={it.n} it={it} label list={PAL6}
-              cls="w-7 h-7 rounded-lg object-contain bg-white dark:bg-slate-700 border-2 border-white dark:border-slate-800 shadow-sm"
-              txt="w-7 h-7 rounded-lg flex items-center justify-center text-white text-[9px] font-bold border-2 border-white dark:border-slate-800" />
-          ))}
-          {found > 5 ? <div className="w-7 h-7 rounded-lg bg-slate-100 dark:bg-slate-700 flex items-center justify-center text-[9px] font-bold text-slate-500 dark:text-slate-400 border-2 border-white dark:border-slate-800">+{found - 5}</div> : null}
-        </div>
-        <div className="flex items-center justify-between">
-          <span className={`text-[11px] font-bold ${acc.text} flex items-center gap-1.5 ${acc.bg} px-2.5 py-1 rounded-full border ${acc.border}`}>
-            <i className="fa-solid fa-layer-group text-[8px]" />{t(` ${found} ta resurs`)}
-          </span>
-          <span className="flex items-center gap-1 text-[10px] text-slate-400 group-hover:text-violet-500 dark:group-hover:text-violet-400 transition-colors font-semibold">
-            {t('Ochish ')}<i className="fa-solid fa-arrow-right text-[9px] transition-transform group-hover:translate-x-1" />
-          </span>
-        </div>
+      {cDesc ? <p className="text-[12px] text-slate-500 dark:text-slate-400 leading-snug line-clamp-1" title={t(cDesc)}>{t(cDesc)}</p> : null}
+      <div className="flex items-center gap-1">
+        {previewItems.slice(0, 6).map(it => (
+          <MiniIcon key={it.n} it={it} label list={PAL6}
+            cls="w-6 h-6 rounded-md object-contain bg-white dark:bg-slate-700 border border-slate-100 dark:border-slate-600"
+            txt="w-6 h-6 rounded-md flex items-center justify-center text-white text-[9px] font-bold" />
+        ))}
+        {found > 6 ? <span className="text-[10px] font-bold text-slate-400 ml-1">+{found - 6}</span> : null}
       </div>
     </div>
   );
@@ -174,26 +161,12 @@ function CollectionsGrid({ act }: { act: Act }) {
             </div>
             <p className="text-sm font-bold text-slate-400">{t('Hech narsa topilmadi')}</p>
           </div>
-        ) : GROUP_ORDER.concat(Object.keys(grouped).filter(k => !GROUP_ORDER.includes(k))).map(gKey => {
-          const cols = grouped[gKey];
-          if (!cols || !cols.length) return null;
-          const meta = GROUP_META[gKey] || { label: gKey, icon: 'fa-layer-group', color: 'text-slate-500', bg: 'bg-slate-50 dark:bg-slate-800', border: 'border-slate-200' };
-          return (
-            <div key={gKey} className="mb-4">
-              <div className="flex items-center gap-2.5 mb-3">
-                <div className={`flex items-center gap-2 ${meta.bg} border ${meta.border} rounded-xl px-3 py-1.5`}>
-                  <i className={`fa-solid ${meta.icon} ${meta.color} text-[11px]`} />
-                  <span className={`text-[12px] font-black ${meta.color} tracking-tight`}>{t(meta.label)}</span>
-                  <span className="text-[10px] font-bold text-slate-400 dark:text-slate-500 ml-0.5">{cols.length}</span>
-                </div>
-                <div className="flex-1 h-px bg-slate-100 dark:bg-slate-800" />
-              </div>
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 col-group-grid">
-                {cols.map(col => <CollectionCard key={col.id} col={col} act={act} />)}
-              </div>
-            </div>
-          );
-        })}
+        ) : (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 col-group-grid">
+            {[...GROUP_ORDER, ...Object.keys(grouped).filter(k => !GROUP_ORDER.includes(k))].flatMap(g => grouped[g] || [])
+              .map(col => <CollectionCard key={col.id} col={col} act={act} />)}
+          </div>
+        )}
       </div>
     </div>
   );

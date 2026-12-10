@@ -52,6 +52,8 @@ export default function ResourceModal({ req }: { req: { n: number; data: any } }
         newsUntil: (srow && srow.news_until ? String(srow.news_until).slice(0, 10) : ''),
       };
       nw0.current = { t: nf.news.trim(), at: (srow && srow.news_at) || null };
+      // Taklifdan qo'shilayotgan resurs — 14 kun "Yangi" belgisi bilan (o'zgartirish yoki olib tashlash mumkin)
+      if (data._suggId && !nf.news) { nf.news = "Katalogga yangi qo'shildi"; nf.newsUntil = dayPlus(14); }
       // Ro'yxatda yo'q kategoriya (asl select.value o'rnatilmasdi) — "Tanlang..."
       if (!A.cats.some(c => c.id === nf.catId) && !A.customCats.some(c => c.id === nf.catId)) nf.catId = '';
       (data.t || []).forEach((t: string) => { const v = normTag(t); if (v && !nt.includes(v)) nt.push(v); });

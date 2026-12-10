@@ -7,6 +7,8 @@ import { endAdminSession, isAdminSession, requireAdmin, startAdminSession } from
 import { dbRequest } from '@/lib/server/db';
 import { CATALOG_TAG, getCatalog } from '@/lib/server/catalog';
 import { norm } from '@/lib/i18n/core';
+import { lookup } from 'dns/promises';
+import { isIP } from 'net';
 
 // Parol tanlashni (brute force) sekinlatish: IP bo'yicha 10 daqiqada 10 urinish
 const loginRate = makeLimiter(10, 10 * 60_000);
@@ -75,4 +77,59 @@ export async function adminTranslate(text: string): Promise<{ ru: string | null;
     out[l] = await googleTr(t, l); src[l] = out[l] ? 'auto' : null;
   }
   return { ru: out.ru, en: out.en, src };
+}
+
+// ── Takliflarni tekshirish: sayt ochiladimi, sarlavhasi va tavsifi (faqat admin; ichki tarmoq manzillari yopiq) ──
+
+const privateIp = (ip: string) => /^(10\.|127\.|0\.|169\.254\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.|100\.(6[4-9]|[7-9]\d|1[01]\d|12[0-7])\.|::1$|f[cd]|fe80:|::ffff:(10|127|192\.168|169\.254)\.)/i.test(ip);
+async function publicUrl(u: string): Promise<URL | null> {
+  let x: URL;
+  try { x = new URL(u); } catch { return null; }
+  if (!/^https?:$/.test(x.protocol) || !x.hostname.includes('.') || x.username || x.password) return null;
+  try {
+    const addrs = isIP(x.hostname) ? [{ address: x.hostname }] : await lookup(x.hostname, { all: true });
+    if (!addrs.length || addrs.some(a => privateIp(a.address))) return null;
+  } catch { return null; }
+  return x;
+}
+const unent = (s: string) => s.replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#0?39;|&apos;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/\s+/g, ' ').trim();
+
+export type SiteCheck = { ok: boolean; status: number; title: string; desc: string; final: string };
+async function checkOne(url: string): Promise<SiteCheck> {
+  const bad = { ok: false, status: 0, title: '', desc: '', final: '' };
+  let cur = url;
+  for (let hop = 0; hop < 4; hop++) {
+    const x = await publicUrl(cur);
+    if (!x) return bad;
+    let r: Response;
+    try {
+      r = await fetch(x, { redirect: 'manual', signal: AbortSignal.timeout(7000), cache: 'no-store',
+        headers: { 'user-agent': 'Mozilla/5.0 (compatible; eLinkBot/1.0; +https://elink.uz)', accept: 'text/html,*/*' } });
+    } catch { return bad; }
+    const loc = r.headers.get('location');
+    if (r.status >= 300 && r.status < 400 && loc) { cur = new URL(loc, x).toString(); continue; }
+    let title = '', desc = '';
+    if ((r.headers.get('content-type') || '').includes('html') && r.body) {
+      const reader = r.body.getReader(); let html = ''; const dec = new TextDecoder();
+      while (html.length < 120_000) { const { done, value } = await reader.read(); if (done) break; html += dec.decode(value, { stream: true }); }
+      reader.cancel().catch(() => {});
+      title = unent((html.match(/<title[^>]*>([^<]{1,200})/i) || [])[1] || '');
+      desc = unent((html.match(/<meta[^>]+name=["']description["'][^>]+content=["']([^"']{1,400})/i) || html.match(/<meta[^>]+content=["']([^"']{1,400})["'][^>]+name=["']description["']/i) || [])[1] || '');
+    } else r.body?.cancel().catch(() => {});
+    return { ok: r.status < 400, status: r.status, title, desc, final: x.toString() };
+  }
+  return bad;
+}
+
+/** Bir nechta taklif manzilini birga tekshiradi (ko'pi bilan 80 ta, 6 tadan parallel) */
+export async function adminCheckSites(urls: string[]): Promise<Record<string, SiteCheck>> {
+  await requireAdmin();
+  const list = [...new Set((Array.isArray(urls) ? urls : []).filter(u => typeof u === 'string' && u.length < 600))].slice(0, 80);
+  const out: Record<string, SiteCheck> = {};
+  for (let i = 0; i < list.length; i += 6) {
+    const part = list.slice(i, i + 6);
+    const res = await Promise.all(part.map(checkOne));
+    part.forEach((u, k) => { out[u] = res[k]; });
+  }
+  return out;
 }

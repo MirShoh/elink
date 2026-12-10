@@ -1,6 +1,7 @@
 // Resurs takliflari (asl renderSuggestions / setSuggStatus / deleteSugg / addFromSugg)
 'use client';
 import { useMemo, useState } from 'react';
+import { adminCheckSites, type SiteCheck } from '@/lib/actions/admin';
 import { useAdmin } from './ctx';
 import { fmtDate, supa } from './lib';
 import { confirm2, Empty, StatusBadge, toast } from './ui';
@@ -8,16 +9,63 @@ import { confirm2, Empty, StatusBadge, toast } from './ui';
 // Manzil kaliti: domen + yo'l (katalogda bormi tekshiruvi uchun)
 const urlKey = (u: string) => { try { const x = new URL(u); return x.hostname.replace(/^www\./, '') + x.pathname.replace(/\/$/, ''); } catch { return ''; } };
 
+// Reklama belgilari (utm, referral) olib tashlangan manzil
+const cleanUrl = (u: string) => { try { const x = new URL(u.trim()); [...x.searchParams.keys()].forEach(k => { if (/^(utm_|ref$|referral|fbclid|gclid)/i.test(k)) x.searchParams.delete(k); }); return x.toString(); } catch { return u.trim(); } };
+/** Ishlatib bo'lmaydigan taklif: noto'g'ri havola, bir nechta havola, nomi yo'q */
+function junkReason(s: any): string | null {
+  const u = String(s.url || '').trim();
+  if (/\s/.test(u)) return 'Bir nechta havola';
+  let x: URL; try { x = new URL(u); } catch { return "Noto'g'ri havola"; }
+  if (!/^https?:$/.test(x.protocol) || !/\.[a-z]{2,}$/i.test(x.hostname)) return "Noto'g'ri havola";
+  if (String(s.name || '').trim().length < 2) return "Nomi yo'q";
+  return null;
+}
+const adHint = (s: any) => /[?&](utm_[a-z]+|ref|referral)=/i.test(String(s.url || ''));
+
 const PILLS: [string, string][] = [['all', 'Barchasi'], ['pending', '⏳ Kutmoqda'], ['approved', '✅ Tasdiqlandi'], ['rejected', '❌ Rad etildi']];
 
 export default function Suggestions(_: { visit: number }) {
   const A = useAdmin();
   const { sugg, allStatic, supaRes } = A;
-  const [filter, setFilter] = useState('all');
+  const [filter, setFilter] = useState('pending');
+  const [checks, setChecks] = useState<Record<string, SiteCheck>>({});
+  const [checking, setChecking] = useState(false);
   const [q0, setQ] = useState('');
 
   const resKeys = useMemo(() => new Set(allStatic.map(r => urlKey(r.u || '')).concat(supaRes.map(r => urlKey(r.url || '')))), [allStatic, supaRes]);
   const exists = (s: any) => { const k = urlKey(s.url || ''); return !!k && resKeys.has(k); };
+
+  const pending = sugg.filter(s => (s.status || 'pending') === 'pending');
+  const chk = (s: any) => checks[String(s.url || '').trim()];
+  // Avtomatik rad etiladiganlar: ishlatib bo'lmaydigan, katalogda bor yoki tekshiruvda ochilmagan
+  const autoReason = (s: any) => junkReason(s) || (exists(s) ? 'Katalogda bor' : null) || (chk(s) && !chk(s).ok ? 'Sayt ochilmadi' : null);
+  const toReject = pending.filter(autoReason);
+
+  async function checkSites() {
+    const urls = pending.filter(s => !junkReason(s)).map(s => String(s.url).trim());
+    if (!urls.length) { toast('Tekshiradigan havola yo\'q'); return; }
+    setChecking(true);
+    try {
+      const r = await adminCheckSites(urls);
+      setChecks(c => ({ ...c, ...r }));
+      const bad = Object.values(r).filter(x => !x.ok).length;
+      toast(`${urls.length} ta sayt tekshirildi: ${urls.length - bad} tasi ishlaydi, ${bad} tasi ochilmadi`, 'fa-circle-check');
+    } catch (e) { toast('Tekshiruv xatosi: ' + e.message, 'fa-circle-xmark', true, true); }
+    finally { setChecking(false); }
+  }
+
+  function autoReject() {
+    if (!toReject.length) { toast('Rad etiladigan taklif yo\'q'); return; }
+    confirm2(`${toReject.length} ta taklifni rad etasizmi?`, "Ishlatib bo'lmaydigan, katalogda bor yoki ochilmaydigan takliflar \"Rad etildi\" bo'ladi. O'chirilmaydi — \"Rad etildi\" filtrida turadi.", async () => {
+      const ids = toReject.map(s => s.id).filter(id => /^[0-9a-f-]+$/i.test(String(id)));
+      try {
+        await supa(`/rest/v1/suggestions?id=in.(${ids.join(',')})`, 'PATCH', { status: 'rejected' }, 'return=minimal');
+        const set = new Set(ids.map(String));
+        A.setSugg(list => list.map(s => set.has(String(s.id)) ? { ...s, status: 'rejected' } : s));
+        toast(`${ids.length} ta taklif rad etildi`);
+      } catch (e) { toast('Xato: ' + e.message, 'fa-circle-xmark', true, true); }
+    });
+  }
 
   const q = q0.toLowerCase();
   let data = sugg;
@@ -42,6 +90,12 @@ export default function Suggestions(_: { visit: number }) {
           <div className="fb-search"><i className="fa-solid fa-magnifying-glass" /><input type="text" id="suggSearch" placeholder="Qidirish..." value={q0} onChange={e => setQ(e.target.value)} /></div>
           {PILLS.map(([k, l]) => <button key={k} className={'filter-pill' + (filter === k ? ' active' : '')} data-sf={k} onClick={() => setFilter(k)}>{l}</button>)}
         </div>
+        {pending.length ? <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center', margin: '4px 0 12px' }}>
+          <button className="act-btn edit" disabled={checking} onClick={checkSites} style={{ opacity: checking ? 0.6 : undefined }}>
+            <i className={'fa-solid ' + (checking ? 'fa-spinner fa-spin' : 'fa-globe')} /> {checking ? 'Tekshirilmoqda...' : `Saytlarni tekshirish (${pending.length})`}</button>
+          <button className="act-btn reject" onClick={autoReject}><i className="fa-solid fa-broom" /> Keraksizlarni rad etish ({toReject.length})</button>
+          <span style={{ fontSize: 11, color: 'var(--muted)' }}>Keraksiz: noto&apos;g&apos;ri havola, katalogda bor yoki sayt ochilmaydi. Yaxshisini &quot;Katalogga qo&apos;shish&quot; bilan qo&apos;shing — 14 kun &quot;Yangi&quot; belgisi bilan chiqadi.</span>
+        </div> : null}
         <div id="suggTable">
           {!data.length ? <Empty ico="fa-lightbulb" text="Takliflar topilmadi" /> : (
             <div style={{ overflowX: 'auto' }}><table className="tbl">
@@ -52,7 +106,11 @@ export default function Suggestions(_: { visit: number }) {
               <tbody>{data.map((s, i) => (
                 <tr key={s.id ?? i}>
                   <td style={{ color: 'var(--muted)' }}>{i + 1}</td>
-                  <td><span style={{ fontWeight: 700, color: 'var(--text)' }}>{s.name || '—'}</span>{exists(s) ? <> <span className="tag-mini" title="Shu manzil katalogda allaqachon bor">katalogda bor</span></> : null}</td>
+                  <td><span style={{ fontWeight: 700, color: 'var(--text)' }}>{s.name || '—'}</span>{exists(s) ? <> <span className="tag-mini" title="Shu manzil katalogda allaqachon bor">katalogda bor</span></> : null}
+                    {junkReason(s) ? <> <span className="badge badge-rejected">{junkReason(s)}</span></> : null}
+                    {adHint(s) ? <> <span className="badge badge-pending" title="Havolada reklama belgisi (utm/ref) bor — saytdan havola olish uchun yuborilgan bo'lishi mumkin">reklama havolasi?</span></> : null}
+                    {chk(s) ? <> <span className={'badge ' + (chk(s).ok ? 'badge-approved' : 'badge-rejected')}>{chk(s).ok ? 'ishlaydi' : 'ochilmadi' + (chk(s).status ? ' (' + chk(s).status + ')' : '')}</span></> : null}
+                    {chk(s) && chk(s).title ? <div style={{ fontSize: 11, color: 'var(--muted)', maxWidth: 260 }}>{chk(s).title.slice(0, 90)}</div> : null}</td>
                   <td>{s.url ? <a href={s.url} target="_blank" className="tbl-link">{s.url.substring(0, 35)}…</a> : '—'}</td>
                   <td style={{ color: 'var(--muted)', maxWidth: 180, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{(s.description || '').substring(0, 60)}</td>
                   <td style={{ color: 'var(--muted)', fontSize: 11 }}>{s.contact || '—'}</td>
@@ -63,7 +121,7 @@ export default function Suggestions(_: { visit: number }) {
                       {(!s.status || s.status === 'pending') && <>
                         <button className="act-btn approve" onClick={() => A.setSuggStatus(s.id, 'approved')}><i className="fa-solid fa-check" /> Tasdiqlash</button>
                         <button className="act-btn reject" onClick={() => A.setSuggStatus(s.id, 'rejected')}><i className="fa-solid fa-xmark" /> Rad</button>
-                        <button className="act-btn edit" onClick={() => A.openResModal({ n: s.name || '', u: s.url || '', d: s.description || '', v: false, _suggId: s.id })} title="Resurs formasini taklif ma'lumotlari bilan ochadi"><i className="fa-solid fa-plus" /> Katalogga qo&apos;shish</button>
+                        <button className="act-btn edit" onClick={() => A.openResModal({ n: s.name || '', u: cleanUrl(s.url || ''), d: s.description || (chk(s) && chk(s).desc) || '', v: false, _suggId: s.id })} title="Resurs formasini taklif ma'lumotlari bilan ochadi"><i className="fa-solid fa-plus" /> Katalogga qo&apos;shish</button>
                       </>}
                       <button className="act-btn delete" onClick={() => deleteSugg(s.id)}><i className="fa-solid fa-trash" /></button>
                     </div>
