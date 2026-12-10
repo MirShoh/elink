@@ -38,8 +38,8 @@ export function MobileHeader() {
     <header className="md:hidden glass border-b border-slate-200/60 dark:border-slate-800/60 z-40 shrink-0 pt-safe" role="banner" aria-label={t('Mobil sarlavha')}>
       <div className="flex items-center justify-between px-4 pt-3 pb-2">
         <div className="flex items-center gap-2.5">
-          <a href={localHref(prefix, 'https://elink.uz')} aria-label={t('eLink - Bosh sahifa')} className="w-8 h-8 rounded-xl shrink-0 overflow-hidden shadow-md">
-            <img src="/images/eLink_Logo-128.png" width={128} height={128} alt={t('eLink logotipi')} className="w-full h-full object-cover" />
+          <a href={localHref(prefix, 'https://elink.uz')} aria-label={t('eLink - Bosh sahifa')} className="ny-hat relative w-8 h-8 rounded-xl shrink-0 shadow-md">
+            <img src="/images/eLink_Logo-128.png" width={128} height={128} alt={t('eLink logotipi')} className="w-full h-full object-cover rounded-xl" />
           </a>
           <div>
             <span onClick={() => location.reload()} onKeyDown={e => { if (e.key === 'Enter') location.reload(); }} role="button" tabIndex={0} aria-label={t('Sahifani yangilash')} className="font-black text-slate-900 dark:text-white text-[15px] cursor-pointer hover:text-violet-600 dark:hover:text-violet-400 transition-colors select-none">eLink <span className="text-violet-500">UZ</span></span>
