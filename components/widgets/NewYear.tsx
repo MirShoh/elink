@@ -48,7 +48,7 @@ export default function NewYear({ label }: { label: string }) {
       const icon = Math.random() < 0.14 ? Math.floor(Math.random() * ICONS.length) : -1;
       return {
         x: Math.random() * W, y: top ? -20 - Math.random() * 40 : Math.random() * H, z,
-        r: icon >= 0 ? 10 + z * 12 : 1 + z * 3.2, vy: 0.25 + z * 1.1, sw: 0.3 + Math.random() * 0.8,
+        r: icon >= 0 ? 11 + z * 13 : 1.4 + z * 3.6, vy: 0.25 + z * 1.1, sw: 0.3 + Math.random() * 0.8,
         ph: Math.random() * Math.PI * 2, rot: Math.random() * 6.28, vr: (Math.random() - 0.5) * 0.02, icon,
       };
     };
@@ -71,13 +71,13 @@ export default function NewYear({ label }: { label: string }) {
         p.rot += p.vr * dt;
         if (p.y > H + 30) Object.assign(p, mk(true));
         if (p.x < -30) p.x = W + 20; else if (p.x > W + 30) p.x = -20;
-        const a = 0.35 + p.z * 0.6;
+        const a = dark ? 0.35 + p.z * 0.6 : 0.5 + p.z * 0.5;
         if (p.icon >= 0) {
-          ctx.save(); ctx.globalAlpha = a * 0.85; ctx.translate(p.x, p.y); ctx.rotate(p.rot);
+          ctx.save(); ctx.globalAlpha = Math.min(1, a); ctx.translate(p.x, p.y); ctx.rotate(p.rot);
           ctx.drawImage(sprites[p.icon], -p.r, -p.r, p.r * 2, p.r * 2); ctx.restore();
         } else {
           ctx.globalAlpha = a;
-          ctx.fillStyle = dark ? '#ffffff' : '#a5b4fc';   // kunduzgi rejimda och fonda ko'rinishi uchun ko'kish
+          ctx.fillStyle = dark ? '#ffffff' : '#8b9cf0';   // kunduzgi rejimda och fonda ko'rinishi uchun ko'kish
           ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.283); ctx.fill();
         }
       }
