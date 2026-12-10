@@ -63,6 +63,8 @@ export const CATS: Record<string, [string, string, string, string]> = {
     'No-code builders', 'Build websites, apps and automations without code: site builders, no-code and low-code platforms.'],
   data_analysis: ['Анализ данных', 'Инструменты анализа и визуализации данных: таблицы, BI, статистика, сервисы для Python и SQL.',
     'Data analysis', 'Data analysis and visualization tools: spreadsheets, BI, statistics, Python and SQL services.'],
+  suggested: ['Предложения', 'Полезные сайты, которые предложили пользователи и проверил eLink, — онлайн-инструменты и сервисы со всего мира.',
+    'Suggestions', 'Useful websites suggested by users and checked by eLink — online tools and services from around the world.'],
   games_uz: ['Игры', 'Онлайн-игры и игровые платформы — игры в браузере, игровые магазины и сообщества игроков.',
     'Games', 'Online games and gaming platforms — browser games, game stores and player communities.'],
   ui_components: ['UI-компоненты', 'Готовые UI-компоненты и библиотеки для веб-интерфейсов: Tailwind, React-компоненты, анимации и шаблоны.',

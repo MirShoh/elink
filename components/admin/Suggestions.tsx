@@ -94,7 +94,7 @@ export default function Suggestions(_: { visit: number }) {
           <button className="act-btn edit" disabled={checking} onClick={checkSites} style={{ opacity: checking ? 0.6 : undefined }}>
             <i className={'fa-solid ' + (checking ? 'fa-spinner fa-spin' : 'fa-globe')} /> {checking ? 'Tekshirilmoqda...' : `Saytlarni tekshirish (${pending.length})`}</button>
           <button className="act-btn reject" onClick={autoReject}><i className="fa-solid fa-broom" /> Keraksizlarni rad etish ({toReject.length})</button>
-          <span style={{ fontSize: 11, color: 'var(--muted)' }}>Keraksiz: noto&apos;g&apos;ri havola, katalogda bor yoki sayt ochilmaydi. Yaxshisini &quot;Katalogga qo&apos;shish&quot; bilan qo&apos;shing — 14 kun &quot;Yangi&quot; belgisi bilan chiqadi.</span>
+          <span style={{ fontSize: 11, color: 'var(--muted)' }}>Keraksiz: noto&apos;g&apos;ri havola, katalogda bor yoki sayt ochilmaydi. Yaxshisini &quot;Katalogga qo&apos;shish&quot; (mos kategoriyaga) yoki &quot;Takliflarga&quot; (alohida &quot;Takliflar&quot; bo&apos;limi, xalqaro saytlar uchun) bilan qo&apos;shing — 14 kun &quot;Yangi&quot; belgisi bilan chiqadi.</span>
         </div> : null}
         <div id="suggTable">
           {!data.length ? <Empty ico="fa-lightbulb" text="Takliflar topilmadi" /> : (
@@ -122,6 +122,7 @@ export default function Suggestions(_: { visit: number }) {
                         <button className="act-btn approve" onClick={() => A.setSuggStatus(s.id, 'approved')}><i className="fa-solid fa-check" /> Tasdiqlash</button>
                         <button className="act-btn reject" onClick={() => A.setSuggStatus(s.id, 'rejected')}><i className="fa-solid fa-xmark" /> Rad</button>
                         <button className="act-btn edit" onClick={() => A.openResModal({ n: s.name || '', u: cleanUrl(s.url || ''), d: s.description || (chk(s) && chk(s).desc) || '', v: false, _suggId: s.id })} title="Resurs formasini taklif ma'lumotlari bilan ochadi"><i className="fa-solid fa-plus" /> Katalogga qo&apos;shish</button>
+                        <button className="act-btn approve" onClick={() => A.openResModal({ n: s.name || '', u: cleanUrl(s.url || ''), d: s.description || (chk(s) && chk(s).desc) || '', v: false, _suggId: s.id, _catId: 'suggested' })} title="Saytdagi alohida &quot;Takliflar&quot; bo'limiga qo'shadi (xalqaro saytlar uchun)"><i className="fa-solid fa-lightbulb" /> Takliflarga</button>
                       </>}
                       <button className="act-btn delete" onClick={() => deleteSugg(s.id)}><i className="fa-solid fa-trash" /></button>
                     </div>

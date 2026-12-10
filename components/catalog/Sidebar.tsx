@@ -110,7 +110,7 @@ export function Sidebar() {
           extraClass={allActive ? 'nav-active' : IDLE}
           countClass={allActive ? 'bg-slate-300 dark:bg-slate-600 text-slate-600 dark:text-slate-200' : 'bg-slate-200 dark:bg-slate-700/80 text-slate-500'} />
         {data.map(c => {
-          if (c.id === 'my_apps') return null;
+          if (c.id === 'my_apps' || !(c.items || []).length) return null;   // bo'sh bo'lim (hali bo'sh Takliflar) ko'rsatilmaydi
           const isAct = activeCat === c.id;
           return (
             <NavBtn key={c.id} onClick={setCat(c.id)} icon={c.icon} label={c.title} count={counts[c.id] || 0}
@@ -180,7 +180,7 @@ export function MobileNav() {
       <a href={guidesHref({ prefix, guideDrafts })} aria-label={t("Qanday qilinadi? — qadamma-qadam qo'llanmalar")} className="guide-pill flex-shrink-0 flex items-center gap-1.5 text-[11px] font-bold px-3 py-1.5 rounded-full border transition-all whitespace-nowrap bg-white dark:bg-slate-800 border-slate-200 dark:border-slate-700"><i className="fa-solid fa-book-open" aria-hidden="true" />{t("Qo'llanmalar")}</a>
       <button onClick={() => s().setCat('all')} aria-label={t(`Barcha resurslar (${total} ta)`)} aria-current={allActive ? 'page' : undefined} className={`flex-shrink-0 flex items-center gap-1.5 text-[11px] font-bold px-3 py-1.5 rounded-full border transition-all ${allActive ? 'pill-active' : pill}`}>{t('Barchasi ')}<span className={`text-[9px] ${allActive ? 'bg-white/25 text-white' : 'bg-slate-100 dark:bg-slate-700 text-slate-400'} px-1.5 rounded-full font-black`} aria-hidden="true">{total}</span></button>
       {data.map(c => {
-        if (c.id === 'my_apps') return null;
+        if (c.id === 'my_apps' || !(c.items || []).length) return null;   // bo'sh bo'lim (hali bo'sh Takliflar) ko'rsatilmaydi
         const cnt = counts[c.id] || 0;
         const isAct = activeCat === c.id;
         return (
