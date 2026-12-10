@@ -4,8 +4,8 @@ description: Если в ваш аккаунт Telegram вошёл постор�
 cluster: Raqamli kirish
 short: Откройте форму telegram.org/restore и введите свой номер. Если доступ есть — завершите чужие сеансы и включите облачный пароль.
 price: Бесплатно
-duration: Форма — несколько минут; завершение сеансов — сразу
-where: Онлайн (telegram.org/restore) + настройки приложения Telegram
+duration: Несколько минут
+where: telegram.org/restore и настройки Telegram
 checked: 2026-12-09
 new_until: 2026-12-23
 draft: false

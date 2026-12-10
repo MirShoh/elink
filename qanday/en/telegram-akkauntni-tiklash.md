@@ -4,8 +4,8 @@ description: If someone else got into your Telegram account or you can't log in:
 cluster: Raqamli kirish
 short: Open the telegram.org/restore form and enter your number. If you can still log in, end unknown sessions and turn on two-step verification.
 price: Free
-duration: Form — a few minutes; ending sessions — instant
-where: Online (telegram.org/restore) + Telegram app settings
+duration: A few minutes
+where: telegram.org/restore and Telegram settings
 checked: 2026-12-09
 new_until: 2026-12-23
 draft: false

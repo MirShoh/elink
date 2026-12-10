@@ -9,6 +9,7 @@ import Shell, { A } from '@/components/seo/Shell';
 import { CatLinks, JsonLd } from '@/components/seo/common';
 import { Ls, Lx } from '@/components/seo/guide-i18n';
 import { Blocks } from '@/components/seo/guide/Block';
+import { Linkify } from '@/components/seo/guide/Linkify';
 import { Feedback, NeedList, ShareBtn, StepsList, Toc, Views } from '@/components/seo/guide/GuideClient';
 import { prebuildParams } from '@/lib/server/static-params';
 
@@ -60,9 +61,9 @@ export default async function GuidePage({ params }: Props) {
         <div className="g-top"><A className="g-back" href={Q('/qanday/')}><i className="fa-solid fa-arrow-left" aria-hidden="true" />{L("Barcha qo'llanmalar")}</A>
           {m.cluster ? <A className="chip" href={Q('/qanday/')}><i className={'fa-solid ' + (CLUSTER_ICONS[m.cluster] || 'fa-bookmark')} aria-hidden="true" />{X(m.cluster)}</A> : null}</div>
         <h1>{L(m.title)}</h1>
-        {m.short ? <div className="answer"><span className="ic-box" aria-hidden="true"><i className="fa-solid fa-lightbulb" /></span><div><b>{L('Qisqa javob')}</b>{L(m.short)}</div></div> : null}
+        {m.short ? <div className="answer"><span className="ic-box" aria-hidden="true"><i className="fa-solid fa-lightbulb" /></span><div><b>{L('Qisqa javob')}</b><Linkify text={L(m.short)} /></div></div> : null}
         {v.facts.length ? <div className="facts">{v.facts.map(([ic, k, val]) => (
-          <div key={k} className="fact card"><span className="ic-box" aria-hidden="true"><i className={'fa-solid ' + ic} /></span><div><small>{X(k)}</small><span>{L(val)}</span>
+          <div key={k} className="fact card"><span className="ic-box" aria-hidden="true"><i className={'fa-solid ' + ic} /></span><div><small>{X(k)}</small><span><Linkify text={L(val)} /></span>
             {k === 'Narxi' && v.priceSom ? <a className="som" href={Q('/qanday/kalkulyator/#bhm')} title={L(`1 BHM = ${som(BHM.value)}`)}>{L(`≈ ${som(v.priceSom)}`)}</a> : null}</div></div>
         ))}</div> : null}
         <div className="g-actions">
