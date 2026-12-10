@@ -8,7 +8,8 @@ import '@fortawesome/fontawesome-free/css/solid.min.css';
 import '@fortawesome/fontawesome-free/css/brands.min.css';
 import '@/styles/catalog.css';
 import { jakarta } from '@/lib/fonts';
-import { isLang, LANGS } from '@/lib/i18n/core';
+import { isLang, LANGS, UI } from '@/lib/i18n/core';
+import NewYear from '@/components/widgets/NewYear';
 import { HOME_JSONLD, homeMetadata, ldJson } from '@/lib/server/home-meta';
 import { catalogAsset } from '@/lib/server/catalog-asset';
 import { prebuildParams } from '@/lib/server/static-params';
@@ -48,7 +49,7 @@ try{localStorage.setItem('elink_lang',a.getAttribute('data-lang'))}catch(x){}var
 a.setAttribute('href',a.getAttribute('href').split('?')[0]+q);},true);})();`;
 
 // Tungi rejim — sahifa chizilishidan oldin (miltillamasin)
-const THEME_SCRIPT = `(function(){var d=document.documentElement;try{if(localStorage.lh_sb_mini==='1')d.classList.add('sb-mini');if(localStorage.lh_theme==='dark'||(!('lh_theme' in localStorage)&&window.matchMedia('(prefers-color-scheme: dark)').matches))d.classList.add('dark');else d.classList.remove('dark');}catch(e){}})();`;
+const THEME_SCRIPT = `(function(){var d=document.documentElement;try{var _n=new Date(),_m=_n.getMonth(),_d=_n.getDate();if((_m===11&&_d>=10)||(_m===0&&_d<=14))d.classList.add('ny');if(localStorage.lh_sb_mini==='1')d.classList.add('sb-mini');if(localStorage.lh_theme==='dark'||(!('lh_theme' in localStorage)&&window.matchMedia('(prefers-color-scheme: dark)').matches))d.classList.add('dark');else d.classList.remove('dark');}catch(e){}})();`;
 
 // Tez o'tish: sichqoncha havola ustiga kelganda sahifa oldindan tayyorlanadi (Chrome/Edge)
 const SPECULATION = `{"prerender":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/api/*"}},{"not":{"href_matches":"/*?*qoralama*"}},{"not":{"selector_matches":"[target=_blank],[download],[data-no-prerender]"}}]},"eagerness":"moderate"}]}`;
@@ -83,6 +84,7 @@ export default async function CatalogLayout({ children, params }: { children: Re
         </noscript>
         <Script id="elink-data" src={`/catalog-data/${lang}.js?v=${cat.hash}`} strategy="beforeInteractive" />
         {children}
+        <NewYear label={UI[isLang(lang) ? lang : 'uz'].nySnow} />
         <Script src="https://datafa.st/js/script.js" data-website-id="dfid_MZpbc9LEpehoLWr4MRXKx" data-domain="elink.uz" strategy="afterInteractive" />
         {/* Google Analytics — load eventdan keyin (TBT kamaytiradi) */}
         <Script id="ga" strategy="lazyOnload">{`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}window.gtag=gtag;

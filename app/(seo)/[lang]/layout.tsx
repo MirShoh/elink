@@ -11,6 +11,7 @@ import SuggestDialog from '@/components/seo/SuggestDialog';
 import { SbOverlay, ShellEffects, Toast } from '@/components/seo/ShellClient';
 import StatsWidget from '@/components/widgets/StatsWidget';
 import Yordam from '@/components/widgets/Yordam';
+import NewYear from '@/components/widgets/NewYear';
 import { prebuildParams } from '@/lib/server/static-params';
 
 export const revalidate = 86400; // katalog o'zgarsa — admin updateTag bilan darhol (lib/actions/admin.ts)
@@ -22,7 +23,7 @@ export const metadata: Metadata = {
 };
 export const viewport: Viewport = { width: 'device-width', initialScale: 1, themeColor: '#8b5cf6' };
 
-const THEME_HEAD = `(function(){var d=document.documentElement;try{if(localStorage.getItem('lh_sb_mini')==='1')d.classList.add('sb-mini');var t=localStorage.getItem('lh_theme');
+const THEME_HEAD = `(function(){var d=document.documentElement;try{var _n=new Date(),_m=_n.getMonth(),_d=_n.getDate();if((_m===11&&_d>=10)||(_m===0&&_d<=14))d.classList.add('ny');if(localStorage.getItem('lh_sb_mini')==='1')d.classList.add('sb-mini');var t=localStorage.getItem('lh_theme');
 if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))d.classList.add('dark');}catch(e){}
 var K={KeyI:1,KeyJ:1,KeyC:1,KeyU:1};document.addEventListener('keydown',function(e){var m=e.ctrlKey||e.metaKey;
 if(e.key==='F12'||(m&&!e.shiftKey&&!e.altKey&&e.code==='KeyU')||(m&&(e.shiftKey||e.altKey)&&K[e.code])){e.preventDefault();e.stopPropagation();}},true);
@@ -54,6 +55,7 @@ export default async function SeoLayout({ children, params }: { children: React.
         <ShellEffects />
         <StatsWidget lang={lang} />
         <Yordam lang={lang} bottom={84} bottomMobile={14} />
+        <NewYear label={u.nySnow} />
       </SeoBody>
     </html>
   );
