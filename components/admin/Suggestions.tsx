@@ -107,6 +107,7 @@ export default function Suggestions(_: { visit: number }) {
                 <tr key={s.id ?? i}>
                   <td style={{ color: 'var(--muted)' }}>{i + 1}</td>
                   <td><span style={{ fontWeight: 700, color: 'var(--text)' }}>{s.name || '—'}</span>{exists(s) ? <> <span className="tag-mini" title="Shu manzil katalogda allaqachon bor">katalogda bor</span></> : null}
+                    {s.status === 'approved' && !exists(s) ? <> <span className="badge badge-pending" title="Tasdiqlangan, lekin saytda hali yo'q — Katalogga qo'shish yoki Takliflarga tugmasini bosing">saytda yo&apos;q</span></> : null}
                     {junkReason(s) ? <> <span className="badge badge-rejected">{junkReason(s)}</span></> : null}
                     {adHint(s) ? <> <span className="badge badge-pending" title="Havolada reklama belgisi (utm/ref) bor — saytdan havola olish uchun yuborilgan bo'lishi mumkin">reklama havolasi?</span></> : null}
                     {chk(s) ? <> <span className={'badge ' + (chk(s).ok ? 'badge-approved' : 'badge-rejected')}>{chk(s).ok ? 'ishlaydi' : 'ochilmadi' + (chk(s).status ? ' (' + chk(s).status + ')' : '')}</span></> : null}
@@ -118,10 +119,10 @@ export default function Suggestions(_: { visit: number }) {
                   <td style={{ color: 'var(--muted)', whiteSpace: 'nowrap', fontSize: 11 }}>{fmtDate(s.created_at)}</td>
                   <td>
                     <div className="act-btns">
-                      {(!s.status || s.status === 'pending') && <>
-                        <button className="act-btn approve" onClick={() => A.setSuggStatus(s.id, 'approved')}><i className="fa-solid fa-check" /> Tasdiqlash</button>
-                        <button className="act-btn reject" onClick={() => A.setSuggStatus(s.id, 'rejected')}><i className="fa-solid fa-xmark" /> Rad</button>
-                        <button className="act-btn edit" onClick={() => A.openResModal({ n: s.name || '', u: cleanUrl(s.url || ''), d: s.description || (chk(s) && chk(s).desc) || '', v: false, _suggId: s.id })} title="Resurs formasini taklif ma'lumotlari bilan ochadi"><i className="fa-solid fa-plus" /> Katalogga qo&apos;shish</button>
+                      {(!s.status || s.status === 'pending') && <button className="act-btn reject" onClick={() => A.setSuggStatus(s.id, 'rejected')}><i className="fa-solid fa-xmark" /> Rad</button>}
+                      {/* Kutmoqda yoki tasdiqlangan, lekin hali katalogda yo'q — qo'shish (saqlanganda taklif "Tasdiqlandi" bo'ladi) */}
+                      {(!s.status || s.status === 'pending' || (s.status === 'approved' && !exists(s))) && <>
+                        <button className="act-btn edit" onClick={() => A.openResModal({ n: s.name || '', u: cleanUrl(s.url || ''), d: s.description || (chk(s) && chk(s).desc) || '', v: false, _suggId: s.id })} title="Mos kategoriyaga qo'shadi"><i className="fa-solid fa-plus" /> Katalogga qo&apos;shish</button>
                         <button className="act-btn approve" onClick={() => A.openResModal({ n: s.name || '', u: cleanUrl(s.url || ''), d: s.description || (chk(s) && chk(s).desc) || '', v: false, _suggId: s.id, _catId: 'suggested' })} title="Saytdagi alohida &quot;Takliflar&quot; bo'limiga qo'shadi (xalqaro saytlar uchun)"><i className="fa-solid fa-lightbulb" /> Takliflarga</button>
                       </>}
                       <button className="act-btn delete" onClick={() => deleteSugg(s.id)}><i className="fa-solid fa-trash" /></button>
