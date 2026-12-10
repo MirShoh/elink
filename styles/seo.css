@@ -306,3 +306,4 @@ ul.res li.rc.is-new{border-color:rgba(16,185,129,.45)}
 .rp-news .rc-new{margin-left:0}
 .dark .rp-news{background:rgba(16,185,129,.14);color:#6ee7b7}
 ul.tasks a.card{position:relative}.rc-new.g-new{position:absolute;top:12px;right:12px;margin:0}
+@media (max-width:640px){.g-actions .g-act{display:none}}

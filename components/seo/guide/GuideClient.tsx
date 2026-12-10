@@ -98,8 +98,8 @@ export function Views({ lang, name }: { lang: Lang; name: string }) {
       .then(v => { if (typeof v === 'number' && v > 0) setN(v); }).catch(() => {});
   }, [name]);
   return (
-    <span className="views" id="gViews" data-name={name} hidden={!n}><i className="fa-solid fa-eye" aria-hidden="true" />
-      <span>{n ? n.toLocaleString('ru-RU').replace(/ /g, ' ') + Ljs(lang, " marta ko'rilgan") : null}</span></span>
+    <span className="views" id="gViews" data-name={name} hidden={!n} title={n ? n + Ljs(lang, " marta ko'rilgan") : undefined}><i className="fa-solid fa-eye" aria-hidden="true" />
+      <span>{n ? n.toLocaleString('ru-RU').replace(/ /g, ' ') : null}</span></span>
   );
 }
 

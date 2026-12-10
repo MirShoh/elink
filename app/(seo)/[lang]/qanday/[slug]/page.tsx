@@ -9,7 +9,7 @@ import Shell, { A } from '@/components/seo/Shell';
 import { CatLinks, JsonLd } from '@/components/seo/common';
 import { Ls, Lx } from '@/components/seo/guide-i18n';
 import { Blocks } from '@/components/seo/guide/Block';
-import { Feedback, NeedList, PrintBtn, QrButton, QrDialog, ShareBtn, StepsList, TgLink, Toc, Views } from '@/components/seo/guide/GuideClient';
+import { Feedback, NeedList, ShareBtn, StepsList, Toc, Views } from '@/components/seo/guide/GuideClient';
 import { prebuildParams } from '@/lib/server/static-params';
 
 export const revalidate = 86400; // katalog o'zgarsa — admin updateTag bilan darhol (lib/actions/admin.ts)
@@ -69,16 +69,10 @@ export default async function GuidePage({ params }: Props) {
           {m.checked ? <span className="checked"><i className="fa-solid fa-circle-check" aria-hidden="true" />{L(`Tekshirilgan: ${uzDate(m.checked)}`)}</span> : null}
           {m.draft ? null : <Views lang={lang} name={viewName} />}
           <span className="spacer" />
+          {/* Faqat "Ulashish" (kompyuterda; telefonda kerak emas) */}
           <ShareBtn lang={lang} title={L(m.title)} label={X('Ulashish')} />
-          <TgLink initial={`https://t.me/share/url?url=${encodeURIComponent(url)}`} title={L(m.title)} />
-          <QrButton label={X('QR kod')} />
-          {hasList ? <a className="g-act" href={Q(`/qanday/${t.slug}/royxat/`)}><i className="fa-solid fa-clipboard-list" aria-hidden="true" /><span>{L("Ro'yxat (PDF)")}</span></a> : null}
-          <PrintBtn label={X('Chop etish')} />
         </div>
       </div>
-      <QrDialog file={`elink-${t.slug}-qr.png`} title={L(m.title)} src={`/qr.svg?u=${encodeURIComponent(url)}`} alt={L(`${m.title} — QR kod`)}
-        host={L(url.replace(/^https?:\/\//, ''))} text={L("Telefon kamerasi bilan skanerlang. Chop etib, devorga yoki stendga osib qo'yish mumkin.")}
-        closeLabel={X('Yopish')} pngLabel={L('PNG yuklab olish')} list={hasList ? { href: Q(`/qanday/${t.slug}/royxat/`), label: L("QR bilan ro'yxat") } : undefined} />
       <div className="g-layout">
         {v.toc.length ? <Toc label={L('Mundarija')} items={v.toc.map(x => ({ id: x.id, title: L(x.title) }))} /> : <div />}
         <article className="guide">

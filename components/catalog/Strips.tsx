@@ -45,7 +45,7 @@ export function Trending() {
   useEffect(() => () => cancelAnimationFrame(raf.current), []);
 
   return (
-    <div id="trendingSection" className={`${hidden ? 'hidden ' : ''}sticky top-0 z-40 bg-white/85 dark:bg-slate-900/85 backdrop-blur-xl border-b border-slate-200/60 dark:border-slate-700/40 shadow-sm`}>
+    <div id="trendingSection" className={`${hidden ? 'hidden ' : 'hidden md:block '}sticky top-0 z-40 bg-white/85 dark:bg-slate-900/85 backdrop-blur-xl border-b border-slate-200/60 dark:border-slate-700/40 shadow-sm`}>
       <div className="max-w-screen-2xl mx-auto px-4 md:px-6 py-2.5">
         <div className="flex items-center gap-3" onMouseMove={onMove} onMouseLeave={() => cancelAnimationFrame(raf.current)}>
           <div className="flex items-center gap-2 shrink-0">
