@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#05060d">
+<title>{{TITLE}}</title>
+<link rel="icon" href="img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+{{FONTS}}
+<style>
+/* ---- deck.css (taqdimotdan 1:1) ---- */
+{{DECK_CSS}}
+
+/* ---- pleyer ---- */
+html, body { margin: 0; height: 100%; background: #05060d; overflow: hidden; }
+body { -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent; user-select: none; }
+#viewport { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; }
+#deck { position: relative; width: 1920px; height: 1080px; flex: none; transform-origin: center center; overflow: hidden; background: #0A0B18; box-shadow: 0 0 80px rgba(0,0,0,.6); }
+#deck > section { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: hidden; display: none; }
+#deck > section.current { display: flex; animation: slide-in 450ms ease both; }
+#deck > section.current.back { animation-name: slide-in-back; }
+@keyframes slide-in { from { opacity: 0; } }
+@keyframes slide-in-back { from { opacity: 0; } }
+#deck > section > aside { display: none; }
+#deck .footer::after { content: attr(data-page); }
+#deck p { margin: 0; }
+#deck .eyebrow { margin: 0 0 16px; }
+#deck .sub { margin: 16px 0 0; }
+#deck img { display: block; }
+
+x-icon { display: inline-block; flex: none; width: 24px; height: 24px; }
+x-icon svg { width: 100%; height: 100%; display: block; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+x-connector { display: block; flex: none; }
+x-connector.coord { position: absolute; left: 0; top: 0; width: 0; height: 0; overflow: visible; pointer-events: none; }
+x-connector svg { overflow: visible; display: block; }
+iframe.x-embed { position: absolute; border: 0; background: transparent; color-scheme: normal; }
+
+/* boshqaruv paneli */
+#ui { position: fixed; right: 20px; bottom: 16px; display: flex; align-items: center; gap: 10px; font: 600 14px/1 'Plus Jakarta Sans', system-ui, sans-serif; color: #CFCDEA; opacity: 0; transition: opacity .3s; z-index: 5; }
+body.ui-on #ui { opacity: 1; }
+#ui button { all: unset; cursor: pointer; width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.14); backdrop-filter: blur(12px); }
+#ui button:hover { background: rgba(255,255,255,.16); }
+#ui svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+#count { min-width: 56px; text-align: center; }
+#bar { position: fixed; left: 0; bottom: 0; height: 3px; background: linear-gradient(90deg, #8B5CF6, #EC4899); transition: width .4s ease; z-index: 5; }
+#hint { position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%); padding: 10px 18px; border-radius: 12px; background: rgba(10,11,24,.7); border: 1px solid rgba(255,255,255,.14); backdrop-filter: blur(12px); font: 500 14px/1.3 'Plus Jakarta Sans', system-ui, sans-serif; color: #CFCDEA; transition: opacity .6s; z-index: 5; pointer-events: none; }
+body:not(.ui-on) { cursor: none; }
+</style>
+</head>
+<body class="ui-on">
+<div id="viewport"><div id="deck">
+{{SLIDES}}
+</div></div>
+<div id="bar"></div>
+<div id="hint">← → yoki bosish bilan varaqlang · F — to'liq ekran</div>
+<div id="ui">
+  <button id="prev" aria-label="Oldingi"><svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button>
+  <span id="count"></span>
+  <button id="next" aria-label="Keyingi"><svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button>
+  <button id="fs" aria-label="To'liq ekran"><svg viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"/></svg></button>
+</div>
+<script>
+(function () {
+  'use strict';
+  var NS = 'http://www.w3.org/2000/svg';
+
+  // ---- ikonlar ----
+  var ICONS = {
+    Book: '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>',
+    Chat: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
+    CheckCircle: '<circle cx="12" cy="12" r="10"/><path d="m8.5 12 2.5 2.5 4.5-5"/>',
+    Clock: '<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',
+    Database: '<ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.7 4 3 9 3s9-1.3 9-3V5"/><path d="M3 12c0 1.7 4 3 9 3s9-1.3 9-3"/>',
+    Globe: '<circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>',
+    GraduationCap: '<path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/><path d="M22 10v6"/>',
+    Home: '<path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/>',
+    Lightbulb: '<path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.3h6c0-1 .4-1.8 1-2.3A7 7 0 0 0 12 2z"/>',
+    Lightning: '<path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/>',
+    Link: '<path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/>',
+    PaperPlane: '<path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/>',
+    Search: '<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',
+    Settings: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',
+    Star: '<path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/>',
+    Users: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9"/><path d="M16 3.1a4 4 0 0 1 0 7.8"/>',
+    Verified: '<path d="M12 2l2.4 1.8 3-.2.9 2.9 2.5 1.7-1 2.8 1 2.8-2.5 1.7-.9 2.9-3-.2L12 22l-2.4-1.8-3 .2-.9-2.9-2.5-1.7 1-2.8-1-2.8 2.5-1.7.9-2.9 3 .2z"/><path d="m9 12 2 2 4-4"/>',
+    Warning: '<path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4"/><path d="M12 17h.01"/>'
+  };
+  document.querySelectorAll('x-icon').forEach(function (el) {
+    el.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + (ICONS[el.getAttribute('name')] || '') + '</svg>';
+  });
+
+  // ---- chiziqlar (x-connector) ----
+  function svgEl(tag, attrs) { var e = document.createElementNS(NS, tag); for (var k in attrs) e.setAttribute(k, attrs[k]); return e; }
+  function head(g, x, y, ang, size, color) {
+    var a1 = ang + Math.PI * 0.82, a2 = ang - Math.PI * 0.82;
+    g.appendChild(svgEl('path', { d: 'M' + x + ' ' + y + 'L' + (x + size * Math.cos(a1)) + ' ' + (y + size * Math.sin(a1)) + 'L' + (x + size * Math.cos(a2)) + ' ' + (y + size * Math.sin(a2)) + 'Z', fill: color, stroke: 'none' }));
+  }
+  function drawLine(svg, x1, y1, x2, y2, cs, headAttr) {
+    var color = cs.color, w = parseFloat(cs.borderTopWidth) || 2, style = cs.borderTopStyle;
+    var dash = style === 'dashed' ? (w * 4) + ' ' + (w * 3) : style === 'dotted' ? '0 ' + (w * 2.5) : null;
+    var size = Math.max(12, w * 5);
+    var ang = Math.atan2(y2 - y1, x2 - x1);
+    var hs = headAttr === 'none' ? [] : headAttr === 'both' ? ['s', 'e'] : ['e'];
+    var sx = x1, sy = y1, ex = x2, ey = y2;
+    if (hs.indexOf('e') >= 0) { ex -= Math.cos(ang) * size * 0.6; ey -= Math.sin(ang) * size * 0.6; }
+    if (hs.indexOf('s') >= 0) { sx += Math.cos(ang) * size * 0.6; sy += Math.sin(ang) * size * 0.6; }
+    var line = svgEl('line', { x1: sx, y1: sy, x2: ex, y2: ey, stroke: color, 'stroke-width': w, 'stroke-linecap': style === 'dotted' ? 'round' : 'butt' });
+    if (dash) line.setAttribute('stroke-dasharray', dash);
+    svg.appendChild(line);
+    if (hs.indexOf('e') >= 0) head(svg, x2, y2, ang, size, color);
+    if (hs.indexOf('s') >= 0) head(svg, x1, y1, ang + Math.PI, size, color);
+  }
+  function buildConnectors(scope) {
+    scope.querySelectorAll('x-connector:not([data-done])').forEach(function (el) {
+      var cs = getComputedStyle(el);
+      var svg = svgEl('svg', {});
+      if (el.hasAttribute('x1')) {
+        el.classList.add('coord');
+        svg.setAttribute('width', '1'); svg.setAttribute('height', '1');
+        drawLine(svg, +el.getAttribute('x1'), +el.getAttribute('y1'), +el.getAttribute('x2'), +el.getAttribute('y2'), cs, el.getAttribute('head'));
+      } else {
+        var w = el.getBoundingClientRect().width / scale || parseFloat(el.style.width) || 96;
+        w = parseFloat(el.style.width) || w;
+        var h = 16; svg.setAttribute('width', w); svg.setAttribute('height', h);
+        drawLine(svg, 2, h / 2, w - 2, h / 2, cs, el.getAttribute('head'));
+      }
+      el.appendChild(svg);
+      el.setAttribute('data-done', '');
+    });
+  }
+
+  // ---- slaydlar ----
+  var deck = document.getElementById('deck');
+  var slides = Array.prototype.slice.call(deck.querySelectorAll(':scope > section'));
+  var cur = -1, scale = 1;
+  slides.forEach(function (s, i) {
+    var f = s.querySelector('.footer'); if (f) f.setAttribute('data-page', String(i + 1));
+  });
+  function frags(s) {
+    var list = Array.prototype.slice.call(s.querySelectorAll('.fragment'));
+    return list.map(function (el, i) { return { el: el, k: el.hasAttribute('data-fragment-index') ? +el.getAttribute('data-fragment-index') : 1e6 + i }; })
+      .sort(function (a, b) { return a.k - b.k; }).map(function (o) { return o.el; });
+  }
+  function show(i, opts) {
+    opts = opts || {};
+    if (i < 0 || i >= slides.length) return;
+    var back = i < cur;
+    if (cur >= 0) slides[cur].classList.remove('current', 'back');
+    cur = i;
+    var s = slides[i];
+    frags(s).forEach(function (el) {
+      el.classList.toggle('visible', !!opts.allFrags);
+      el.classList.remove('current-fragment');
+    });
+    s.classList.toggle('back', back);
+    // animatsiyalar har safar qaytadan o'ynasin
+    void s.offsetWidth;
+    s.classList.add('current');
+    buildConnectors(s);
+    document.getElementById('count').textContent = (i + 1) + ' / ' + slides.length;
+    document.getElementById('bar').style.width = ((i + 1) / slides.length * 100) + '%';
+    if (location.hash !== '#' + (i + 1)) history.replaceState(null, '', '#' + (i + 1));
+  }
+  function next() {
+    var s = slides[cur], hidden = frags(s).filter(function (el) { return !el.classList.contains('visible'); });
+    if (hidden.length) {
+      var k = hidden[0].getAttribute('data-fragment-index');
+      s.querySelectorAll('.current-fragment').forEach(function (el) { el.classList.remove('current-fragment'); });
+      hidden.filter(function (el, j) { return j === 0 || (k !== null && el.getAttribute('data-fragment-index') === k); })
+        .forEach(function (el) { el.classList.add('visible', 'current-fragment'); });
+      return;
+    }
+    show(cur + 1);
+  }
+  function prev() {
+    var s = slides[cur], vis = frags(s).filter(function (el) { return el.classList.contains('visible'); });
+    if (vis.length) { var last = vis[vis.length - 1]; last.classList.remove('visible', 'current-fragment'); return; }
+    show(cur - 1, { allFrags: true });
+  }
+
+  // ---- o'lcham ----
+  function fit() {
+    scale = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
+    deck.style.transform = 'scale(' + scale + ')';
+  }
+  window.addEventListener('resize', fit);
+  fit();
+
+  // ---- boshqaruv ----
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var k = e.key;
+    if (k === 'ArrowRight' || k === 'ArrowDown' || k === 'PageDown' || k === ' ' || k === 'Enter') { e.preventDefault(); next(); }
+    else if (k === 'ArrowLeft' || k === 'ArrowUp' || k === 'PageUp' || k === 'Backspace') { e.preventDefault(); prev(); }
+    else if (k === 'Home') show(0);
+    else if (k === 'End') show(slides.length - 1, { allFrags: true });
+    else if (k === 'f' || k === 'F') toggleFs();
+    poke();
+  });
+  document.getElementById('viewport').addEventListener('click', function (e) {
+    if (e.clientX < window.innerWidth * 0.3) prev(); else next();
+  });
+  document.getElementById('next').addEventListener('click', function (e) { e.stopPropagation(); next(); });
+  document.getElementById('prev').addEventListener('click', function (e) { e.stopPropagation(); prev(); });
+  document.getElementById('fs').addEventListener('click', function (e) { e.stopPropagation(); toggleFs(); });
+  function toggleFs() {
+    var d = document;
+    if (d.fullscreenElement || d.webkitFullscreenElement) (d.exitFullscreen || d.webkitExitFullscreen).call(d);
+    else { var r = d.documentElement; (r.requestFullscreen || r.webkitRequestFullscreen).call(r); }
+  }
+  var tx = null, ty = null;
+  document.addEventListener('touchstart', function (e) { tx = e.touches[0].clientX; ty = e.touches[0].clientY; }, { passive: true });
+  document.addEventListener('touchend', function (e) {
+    if (tx === null) return;
+    var dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) { e.preventDefault(); dx < 0 ? next() : prev(); }
+    tx = null;
+  });
+  var idle;
+  function poke() {
+    document.body.classList.add('ui-on');
+    clearTimeout(idle);
+    idle = setTimeout(function () { document.body.classList.remove('ui-on'); }, 2500);
+  }
+  document.addEventListener('mousemove', poke);
+  poke();
+  setTimeout(function () { document.getElementById('hint').style.opacity = '0'; }, 4000);
+
+  function fromHash() {
+    var n = parseInt((location.hash || '').slice(1), 10);
+    return n >= 1 && n <= slides.length ? n - 1 : 0;
+  }
+  window.addEventListener('hashchange', function () { var i = fromHash(); if (i !== cur) show(i); });
+  show(fromHash());
+})();
+</script>
+</body>
+</html>

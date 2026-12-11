@@ -5,11 +5,10 @@
 //   /kategoriya/x             → 301 /kategoriya/x/  (SEO sahifalari doim "/" bilan)
 //   /share-<id>               → ulashilgan ro'yxat (katalog ilovasi)
 //   /pentester.html           → admin panel
-//   /taqdimot                 → 302 loyiha taqdimoti (claude.ai artifact)
+//   /taqdimot/                → loyiha taqdimoti (public/taqdimot/index.html)
 import { NextResponse, type NextRequest } from 'next/server';
 
 const CANONICAL_HOST = process.env.CANONICAL_HOST || 'elink.uz';
-const PRESENTATION_URL = 'https://claude.ai/artifact/4MeDYe7EFVFzZ1RX5xC1AG';
 
 function rewrite(req: NextRequest, pathname: string, lang?: string) {
   const url = req.nextUrl.clone();
@@ -32,11 +31,10 @@ export function proxy(req: NextRequest) {
     return NextResponse.redirect(`https://${CANONICAL_HOST}${p}${req.nextUrl.search}`, { status: 301, headers: { 'Cache-Control': 'public, max-age=86400' } });
   }
 
-  // /taqdimot → loyiha taqdimoti (Claude artifact, animatsiyali). claude.ai iframe'ga ruxsat bermaydi,
-  // shuning uchun yo'naltiramiz. 302 + no-store: havola keyin almashsa, brauzer eskisini eslab qolmaydi.
-  if (p === '/taqdimot' || p === '/taqdimot/') {
-    return NextResponse.redirect(PRESENTATION_URL, { status: 302, headers: { 'Cache-Control': 'no-store' } });
-  }
+  // /taqdimot → loyiha taqdimoti: public/taqdimot/ dagi mustaqil sahifa (animatsiyali slaydlar).
+  // "/" bilan tugashi shart, aks holda ichidagi img/... havolalari /img/ ga ketib qoladi.
+  if (p === '/taqdimot') return redirect(req, '/taqdimot/');
+  if (p === '/taqdimot/') return NextResponse.rewrite(new URL('/taqdimot/index.html', req.url));
 
   if (p === '/index.html') return rewrite(req, '/uz/', 'uz');
   if (p === '/pentester.html') return rewrite(req, '/pentester/');
