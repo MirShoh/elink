@@ -4,9 +4,10 @@
 // Foydalanuvchi faqat tasodifiy ID bilan ko'rinadi (ism/kontakt saqlanmaydi). Ma'lumot AdminApp.loadUsers dan.
 'use client';
 import { Fragment, useMemo, useState } from 'react';
+import { adminCheckSites, type SiteCheck } from '@/lib/actions/admin';
 import { useAdmin } from './ctx';
-import { csvQ, downloadCsv, fmtDate, getDomain, urlKey } from './lib';
-import { Empty, StatCard } from './ui';
+import { csvQ, downloadCsv, fmtDate, getDomain, staleCheck, STALE_MSG, urlKey } from './lib';
+import { Empty, StatCard, toast } from './ui';
 
 type Entry = { n: string; u: string; d: string; t: string[]; fn: string; fromList: boolean; userId: string; android: string; ios: string; logo: string };
 type Site = { key: string; u: string; names: Map<string, number>; d: string; t: string[]; users: Set<string>; count: number; fromList: number; folders: Map<string, number>; inCatalog: boolean; android: string; ios: string; logo: string };
@@ -31,6 +32,8 @@ export default function CustomResources(_: { visit: number }) {
   const [filter, setFilter] = useState('new');
   const [q0, setQ] = useState('');
   const [open, setOpen] = useState<string | null>(null);
+  const [checks, setChecks] = useState<Record<string, SiteCheck>>({});
+  const [checking, setChecking] = useState('');
   const q = q0.trim().toLowerCase();
 
   const resKeys = useMemo(() => new Set(allStatic.map(r => urlKey(r.u || '')).concat(supaRes.map(r => urlKey(r.url || ''))).filter(Boolean)), [allStatic, supaRes]);
@@ -73,8 +76,27 @@ export default function CustomResources(_: { visit: number }) {
   const peopleRows = q ? people.filter(p => p.id.toLowerCase().includes(q) || p.items.some(e => (e.n + ' ' + e.u).toLowerCase().includes(q))) : people;
 
   function addToCatalog(s: Site) {
-    A.openResModal({ n: topKey(s.names) || getDomain(s.u), u: s.u, d: s.d, t: s.t, v: false, android: s.android, ios: s.ios, logoUrl: s.logo, _fromCustom: true });
+    A.openResModal({ n: topKey(s.names) || getDomain(s.u), u: s.u, d: s.d || chk(s)?.desc || '', t: s.t, v: false, android: s.android, ios: s.ios, logoUrl: s.logo, _fromCustom: true });
   }
+
+  // Katalogda yo'q saytlarni tekshirish: ishlaydimi, sarlavhasi, tavsifi (80 tadan bo'lib, serverda)
+  async function checkSites() {
+    const urls = newSites.map(s => s.u).filter(u => /^https?:\/\//.test(u) && !checks[u]);
+    if (!urls.length) { toast("Tekshiradigan yangi sayt yo'q"); return; }
+    const got: Record<string, SiteCheck> = {};
+    try {
+      for (let i = 0; i < urls.length; i += 80) {
+        setChecking(`${Math.min(i + 80, urls.length)}/${urls.length}`);
+        const r = await adminCheckSites(urls.slice(i, i + 80)).catch(e => { if (staleCheck(e)) throw new Error(STALE_MSG); throw e; });
+        Object.assign(got, r);
+        setChecks(c => ({ ...c, ...r }));
+      }
+      const bad = Object.values(got).filter(x => !x.ok).length;
+      toast(`${urls.length} ta sayt tekshirildi: ${urls.length - bad} tasi ishlaydi, ${bad} tasi ochilmadi`, 'fa-circle-check');
+    } catch (e) { toast('Tekshiruv xatosi: ' + e.message, 'fa-circle-xmark', true, true); }
+    finally { setChecking(''); }
+  }
+  const chk = (s: Site) => checks[s.u];
 
   function exportCsv() {
     const lines = [['#', 'Nomi', 'URL', 'Foydalanuvchilar', 'Jami qo\'shilgan', "Ulashilgan ro'yxatdan", 'Katalogda', 'Papkalar', 'Tavsif'].map(csvQ).join(',')];
@@ -105,6 +127,8 @@ export default function CustomResources(_: { visit: number }) {
           <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center', margin: '4px 0 12px' }}>
             {PILLS.map(([k, l]) => <button key={k} className={'filter-pill' + (filter === k ? ' active' : '')} onClick={() => setFilter(k)}>{l}</button>)}
             <button className="act-btn edit" onClick={exportCsv} disabled={!siteRows.length}><i className="fa-solid fa-file-csv" /> CSV</button>
+            {filter === 'new' && newSites.length ? <button className="act-btn approve" onClick={checkSites} disabled={!!checking} style={{ opacity: checking ? 0.6 : undefined }}>
+              <i className={'fa-solid ' + (checking ? 'fa-spinner fa-spin' : 'fa-globe')} /> {checking ? `Tekshirilmoqda ${checking}` : `Saytlarni tekshirish (${newSites.length})`}</button> : null}
             <span style={{ fontSize: 11, color: 'var(--muted)' }}>&quot;Foydalanuvchi&quot; — nechta odamda bor. &quot;Ulashilgan ro&apos;yxatdan&quot; — boshqa birov ulashgan ro&apos;yxatdan saqlab olingan nusxalar.</span>
           </div>
           {!siteRows.length ? <Empty ico="fa-folder-open" text="Resurslar topilmadi" /> : (
@@ -116,6 +140,8 @@ export default function CustomResources(_: { visit: number }) {
                   <td style={{ maxWidth: 260 }}>
                     <span style={{ fontWeight: 700, color: 'var(--text)' }}>{name(s)}</span>
                     {s.inCatalog ? <span className="tag-mini" title="Shu manzil katalogda bor">katalogda bor</span> : null}
+                    {chk(s) ? <> <span className={'badge ' + (chk(s).ok ? 'badge-approved' : 'badge-rejected')}>{chk(s).ok ? 'ishlaydi' : 'ochilmadi' + (chk(s).status ? ' (' + chk(s).status + ')' : '')}</span></> : null}
+                    {chk(s) && chk(s).title ? <div style={{ fontSize: 11, color: 'var(--sky)' }} title="Saytning o'z sarlavhasi">{chk(s).title.slice(0, 90)}</div> : null}
                     {altNames(s).length ? <div style={{ fontSize: 10, color: 'var(--muted)' }}>boshqa nomlar: {altNames(s).join(', ')}</div> : null}
                     {s.d ? <div style={{ fontSize: 11, color: 'var(--muted)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }} title={s.d}>{s.d.slice(0, 80)}</div> : null}
                   </td>
@@ -126,7 +152,7 @@ export default function CustomResources(_: { visit: number }) {
                   <td>{!s.inCatalog
                     ? <div className="act-btns">
                         <button className="act-btn edit" onClick={() => addToCatalog(s)} title="Mos kategoriyaga qo'shadi"><i className="fa-solid fa-plus" /> Katalogga</button>
-                        <button className="act-btn approve" onClick={() => A.openResModal({ n: name(s), u: s.u, d: s.d, t: s.t, v: false, android: s.android, ios: s.ios, logoUrl: s.logo, _fromCustom: true, _catId: 'suggested' })} title="Saytdagi alohida &quot;Takliflar&quot; bo'limiga qo'shadi (xalqaro saytlar uchun)"><i className="fa-solid fa-lightbulb" /> Takliflarga</button>
+                        <button className="act-btn approve" onClick={() => A.openResModal({ n: name(s), u: s.u, d: s.d || chk(s)?.desc || '', t: s.t, v: false, android: s.android, ios: s.ios, logoUrl: s.logo, _fromCustom: true, _catId: 'suggested' })} title="Saytdagi alohida &quot;Takliflar&quot; bo'limiga qo'shadi (xalqaro saytlar uchun)"><i className="fa-solid fa-lightbulb" /> Takliflarga</button>
                       </div>
                     : <span style={{ fontSize: 11, color: 'var(--muted)' }}>—</span>}</td>
                 </tr>

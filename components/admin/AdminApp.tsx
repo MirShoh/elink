@@ -18,6 +18,7 @@ import Searches from './Searches';
 import Guides from './Guides';
 import Users from './Users';
 import CustomResources from './CustomResources';
+import LinkChecks from './LinkChecks';
 import Settings from './Settings';
 
 const TAB_TITLES: Record<string, string> = {
@@ -31,6 +32,7 @@ const TAB_TITLES: Record<string, string> = {
   searches: '🔍 Topilmagan qidiruvlar',
   users: '👥 Foydalanuvchilar',
   custom: '📁 Shaxsiy resurslar',
+  links: '🔗 Havolalar tekshiruvi',
   lists: "🔗 Ulashilgan ro'yxatlar",
   settings: '⚙️ Sozlamalar',
 };
@@ -38,9 +40,9 @@ const TAB_TITLES: Record<string, string> = {
 // Bo'lim komponentlari (visit — shu bo'limga har o'tishda oshadi: asl switchTab qayta chizardi)
 const PANELS: Record<string, React.ComponentType<{ visit: number }>> = {
   overview: Overview, resources: Resources, clicks: Clicks, lists: SharedLists, sections: Sections,
-  suggestions: Suggestions, reports: Reports, searches: Searches, guides: Guides, users: Users, custom: CustomResources, settings: Settings,
+  suggestions: Suggestions, reports: Reports, searches: Searches, guides: Guides, users: Users, custom: CustomResources, links: LinkChecks, settings: Settings,
 };
-const ORDER = ['overview', 'resources', 'clicks', 'lists', 'sections', 'suggestions', 'reports', 'searches', 'guides', 'users', 'custom', 'settings'];
+const ORDER = ['overview', 'resources', 'clicks', 'lists', 'links', 'sections', 'suggestions', 'reports', 'searches', 'guides', 'users', 'custom', 'settings'];
 
 const NAV: (string | [string, string, string, string?])[] = [
   'Asosiy',
@@ -50,6 +52,7 @@ const NAV: (string | [string, string, string, string?])[] = [
   ['clicks', 'fa-arrow-pointer', 'Kliklar statistikasi'],
   ['sections', 'fa-table-list', "Bo'limlar hisoboti"],
   ['lists', 'fa-share-nodes', "Ulashilgan ro'yxatlar"],
+  ['links', 'fa-link-slash', 'Havolalar tekshiruvi'],
   'Murojaat',
   ['suggestions', 'fa-lightbulb', 'Takliflar', 'sugBadge'],
   ['searches', 'fa-magnifying-glass-minus', 'Topilmagan qidiruvlar', 'srBadge'],
