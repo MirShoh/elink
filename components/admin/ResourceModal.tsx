@@ -39,10 +39,11 @@ export default function ResourceModal({ req }: { req: { n: number; data: any } }
     let nf = { ...EMPTY }, nt: string[] = [];
     fromSugg.current = (data && data._suggId) || null;
     if (data && typeof data === 'object') {
-      setTitle(data._suggId ? "Taklifdan katalogga qo'shish" : 'Resursni tahrirlash');
-      setSaveTxt(data._suggId ? "Qo'shish va tasdiqlash" : 'Yangilash');
+      setTitle(data._suggId ? "Taklifdan katalogga qo'shish" : data._fromCustom ? "Shaxsiy resursdan katalogga qo'shish" : 'Resursni tahrirlash');
+      setSaveTxt(data._suggId ? "Qo'shish va tasdiqlash" : data._fromCustom ? "Qo'shish" : 'Yangilash');
       // Tarjimalar (site_resources.description_ru / _en) — bazadagi yozuvdan
-      const srow = A.supaRes.find(x => (data._supaId && x.id === data._supaId) || (x.name || '').toLowerCase() === String(data.n || '').toLowerCase());
+      // Shaxsiy resursdan qo'shilayotgani — yangi yozuv: bir xil nomli boshqa resursning tarjimalari olinmaydi
+      const srow = data._fromCustom ? undefined : A.supaRes.find(x => (data._supaId && x.id === data._supaId) || (x.name || '').toLowerCase() === String(data.n || '').toLowerCase());
       nf = {
         id: data._supaId || data._sid || '', name: data.n || '', url: data.u || '', desc: data.d || '',
         android: data.android || data.androidUrl || '', ios: data.ios || data.iosUrl || '', logo: data.logo_url || data.logoUrl || '',
@@ -53,7 +54,7 @@ export default function ResourceModal({ req }: { req: { n: number; data: any } }
       };
       nw0.current = { t: nf.news.trim(), at: (srow && srow.news_at) || null };
       // Taklifdan qo'shilayotgan resurs — 14 kun "Yangi" belgisi bilan (o'zgartirish yoki olib tashlash mumkin)
-      if (data._suggId && !nf.news) { nf.news = "Katalogga yangi qo'shildi"; nf.newsUntil = dayPlus(14); }
+      if ((data._suggId || data._fromCustom) && !nf.news) { nf.news = "Katalogga yangi qo'shildi"; nf.newsUntil = dayPlus(14); }
       // Ro'yxatda yo'q kategoriya (asl select.value o'rnatilmasdi) — "Tanlang..."
       if (!A.cats.some(c => c.id === nf.catId) && !A.customCats.some(c => c.id === nf.catId)) nf.catId = '';
       (data.t || []).forEach((t: string) => { const v = normTag(t); if (v && !nt.includes(v)) nt.push(v); });

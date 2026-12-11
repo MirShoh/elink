@@ -3,11 +3,8 @@
 import { useMemo, useState } from 'react';
 import { adminCheckSites, type SiteCheck } from '@/lib/actions/admin';
 import { useAdmin } from './ctx';
-import { fmtDate, supa, staleCheck, STALE_MSG } from './lib';
+import { fmtDate, supa, staleCheck, STALE_MSG, urlKey } from './lib';
 import { confirm2, Empty, StatusBadge, toast } from './ui';
-
-// Manzil kaliti: domen + yo'l (katalogda bormi tekshiruvi uchun)
-const urlKey = (u: string) => { try { const x = new URL(u); return x.hostname.replace(/^www\./, '') + x.pathname.replace(/\/$/, ''); } catch { return ''; } };
 
 // Reklama belgilari (utm, referral) olib tashlangan manzil
 const cleanUrl = (u: string) => { try { const x = new URL(u.trim()); [...x.searchParams.keys()].forEach(k => { if (/^(utm_|ref$|referral|fbclid|gclid)/i.test(k)) x.searchParams.delete(k); }); return x.toString(); } catch { return u.trim(); } };

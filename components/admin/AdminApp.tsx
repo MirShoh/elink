@@ -17,6 +17,7 @@ import Reports from './Reports';
 import Searches from './Searches';
 import Guides from './Guides';
 import Users from './Users';
+import CustomResources from './CustomResources';
 import Settings from './Settings';
 
 const TAB_TITLES: Record<string, string> = {
@@ -29,6 +30,7 @@ const TAB_TITLES: Record<string, string> = {
   guides: "📘 Qo'llanmalar",
   searches: '🔍 Topilmagan qidiruvlar',
   users: '👥 Foydalanuvchilar',
+  custom: '📁 Shaxsiy resurslar',
   lists: "🔗 Ulashilgan ro'yxatlar",
   settings: '⚙️ Sozlamalar',
 };
@@ -36,9 +38,9 @@ const TAB_TITLES: Record<string, string> = {
 // Bo'lim komponentlari (visit — shu bo'limga har o'tishda oshadi: asl switchTab qayta chizardi)
 const PANELS: Record<string, React.ComponentType<{ visit: number }>> = {
   overview: Overview, resources: Resources, clicks: Clicks, lists: SharedLists, sections: Sections,
-  suggestions: Suggestions, reports: Reports, searches: Searches, guides: Guides, users: Users, settings: Settings,
+  suggestions: Suggestions, reports: Reports, searches: Searches, guides: Guides, users: Users, custom: CustomResources, settings: Settings,
 };
-const ORDER = ['overview', 'resources', 'clicks', 'lists', 'sections', 'suggestions', 'reports', 'searches', 'guides', 'users', 'settings'];
+const ORDER = ['overview', 'resources', 'clicks', 'lists', 'sections', 'suggestions', 'reports', 'searches', 'guides', 'users', 'custom', 'settings'];
 
 const NAV: (string | [string, string, string, string?])[] = [
   'Asosiy',
@@ -55,6 +57,7 @@ const NAV: (string | [string, string, string, string?])[] = [
   'Foydalanuvchilar',
   ['guides', 'fa-book-open', "Qo'llanmalar", 'gdBadge'],
   ['users', 'fa-users', 'Foydalanuvchilar'],
+  ['custom', 'fa-folder-open', 'Shaxsiy resurslar'],
   'Tizim',
   ['settings', 'fa-gear', 'Sozlamalar'],
 ];

@@ -37,6 +37,9 @@ export async function supa(path: string, method = 'GET', body: unknown = null, p
   return r.data;
 }
 
+/** Manzil kaliti: domen + yo'l (katalogda bormi tekshiruvi uchun) */
+export const urlKey = (u: string) => { try { const x = new URL(u); return x.hostname.replace(/^www\./, '') + x.pathname.replace(/\/$/, ''); } catch { return ''; } };
+
 export function getDomain(url: string) {
   try { return new URL(url).hostname.replace('www.', ''); } catch { return ''; }
 }
