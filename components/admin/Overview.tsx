@@ -18,7 +18,7 @@ export default function Overview(_: { visit: number }) {
   const k = useMemo(() => {
     if (!ready) return null;
     const n = (v: number | null | undefined) => v == null ? '—' : Number(v).toLocaleString();
-    const supaOnly = supaRes.filter(sr => !allStatic.find(a => a.n?.toLowerCase() === sr.name?.toLowerCase()));
+    const supaOnly = supaRes.filter(sr => sr.is_active !== false && !allStatic.find(a => a.n?.toLowerCase() === sr.name?.toLowerCase()));
     return {
       clicks: clicks.reduce((a, r) => a + (r.count || 0), 0).toLocaleString(),
       online: n(siteStats?.online), today: n(siteStats?.today), visits: n(siteStats?.total),

@@ -16,7 +16,7 @@ export default function Resources(_: { visit: number }) {
 
   const stats = useMemo(() => {
     // supaResources ni static ro'yxatga qo'shib jami hisoblash
-    const supaOnly = supaRes.filter(sr => !allStatic.find(a => a.n?.toLowerCase() === sr.name?.toLowerCase()));
+    const supaOnly = supaRes.filter(sr => sr.is_active !== false && !allStatic.find(a => a.n?.toLowerCase() === sr.name?.toLowerCase()));
     return {
       all: allStatic.length + supaOnly.length,
       withApp: allStatic.filter(r => (r.t || []).includes('mobil')).length + supaRes.filter(r => (r.tags || []).includes('mobil')).length,
