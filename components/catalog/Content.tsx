@@ -17,7 +17,8 @@ import HomeView from './HomeView';
 const CollectionsView = dynamic(() => import('./collections/CollectionsView'), { loading: () => <SkelGrid /> });
 const MyAppsView = dynamic(() => import('./myapps/MyAppsView'), { loading: () => <SkelGrid /> });
 
-type Sec = { heading: string | null; gr: string; catId: string | null; items: Item[] };
+// flat — qidiruv natijalari: bitta ro'yxat, faqat moslik bo'yicha tartib (Top 3 ko'tarilmaydi), kartada bo'lim nomi
+type Sec = { heading: string | null; gr: string; catId: string | null; items: Item[]; flat?: boolean; catOf?: Map<Item, string> };
 
 const GRID = 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 gap-2.5 md:gap-3';
 
@@ -110,6 +111,7 @@ function Section({ s, deferred }: { s: Sec; deferred: boolean }) {
   // Top 3 ni kliklarga qarab aniqlash va tepaga chiqarish (chizish paytidagi kliklar bo'yicha)
   const finalItems = useMemo(() => {
     const gc = api.getState().globalClicks;
+    if (s.flat) return s.items.map(i => ({ i, top: false }));
     const withMeta = s.items.map(i => ({ i, c: gc[i.n] || 0 }));
     const top3 = new Set([...withMeta].sort((a, b) => b.c - a.c).slice(0, 3).filter(x => x.c > 0).map(x => x.i.n));
     // "Yangi" belgili resurslar Top 3 dan ham oldin turadi
@@ -117,7 +119,7 @@ function Section({ s, deferred }: { s: Sec; deferred: boolean }) {
     return [...withMeta.filter(isNew).map(x => ({ i: x.i, top: top3.has(x.i.n) })),
       ...withMeta.filter(x => !isNew(x) && top3.has(x.i.n)).map(x => ({ i: x.i, top: true })),
       ...withMeta.filter(x => !isNew(x) && !top3.has(x.i.n)).map(x => ({ i: x.i, top: false }))];
-  }, [s.items, api]);
+  }, [s.items, s.flat, api]);
 
   const shareCat = async () => {
     const st = api.getState();
@@ -148,7 +150,7 @@ function Section({ s, deferred }: { s: Sec; deferred: boolean }) {
         </div>
       )}
       <div className={GRID}>
-        {finalItems.map(({ i, top }, k) => <Card key={k} item={i} isTop={top} />)}
+        {finalItems.map(({ i, top }, k) => <Card key={k} item={i} isTop={top} catLabel={s.catOf?.get(i)} />)}
       </div>
     </div>
   );
@@ -229,7 +231,20 @@ function computeView(s: CatalogState, all: Category[]): View {
       const nw = newsFirst(all.flatMap(c => c.items.filter(i => newsActive(i.nw) && matchItem(s, i, c))));
       if (nw.length) sections.push({ heading: s.t('Yangi'), gr: 'from-emerald-500 to-cyan-500', catId: null, items: nw });
     }
-    all.forEach(c => {
+    // Qidiruv "Barchasi"da: barcha bo'limlardagi mos resurslar bitta ro'yxatda, eng mosi tepada
+    if (_all && s.cq.trim()) {
+      const catOf = new Map<Item, string>();
+      const seen = new Set<string>();
+      const found: Item[] = [];
+      all.forEach(c => c.items.forEach(i => {
+        if (!matchItem(s, i, c)) return;
+        const k = i.n.toLowerCase();
+        if (seen.has(k)) return;   // bir xil nomdagi resurs ikki bo'limda bo'lsa — bir marta
+        seen.add(k); found.push(i); if (c.title) catOf.set(i, c.title);
+      }));
+      if (found.length) sections.push({ heading: null, gr: 'from-violet-500 to-fuchsia-500', catId: null, items: sortItems(s, found), flat: true, catOf });
+      totalFound = found.length;
+    } else all.forEach(c => {
       if (!_all && s.activeCat !== c.id) return;
       const items = sortItems(s, c.items.filter(i => matchItem(s, i, c)));
       if (!items.length) return;

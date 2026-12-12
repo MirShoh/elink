@@ -7,7 +7,7 @@
 
 type SItem = { n?: string; u?: string; d?: string; _d0?: string; t?: string[] };
 type SCat = { title?: string; _t0?: string } | null | undefined;
-type Field = { w: number; words: string[] };
+type Field = { w: number; words: string[]; pairs: string[] };
 type Doc = { name: string; fields: Field[] };
 
 const CYR: Record<string, string> = {'а':'a','б':'b','в':'v','г':'g','д':'d','е':'e','ё':'yo','ж':'j','з':'z','и':'i','й':'y','к':'k','л':'l','м':'m','н':'n','о':'o',
@@ -57,7 +57,11 @@ const docs = new WeakMap<object, Doc>();
 function docOf(item: SItem, cat: SCat): Doc {
   let d = docs.get(item);
   if (d) return d;
-  const f = (text: unknown, w: number): Field => ({ w, words: words(text).map(stem) });
+  // pairs — yonma-yon ikki so'z qo'shib yozilgani: "livestream" → "live stream", "chatbot" → "chat bot"
+  const f = (text: unknown, w: number): Field => {
+    const raw = norm(text).split(' ').filter(Boolean);
+    return { w, words: words(text).map(stem), pairs: raw.slice(1).map((x, k) => raw[k] + x) };
+  };
   d = {
     name: norm(item.n),
     fields: [f(item.n, 6), f(host(item.u).replace(/\./g, ' '), 4), f(item.d, 2.2), f(item._d0, 1.6),
@@ -83,19 +87,21 @@ function lev1(a: string, b: string, max: number) {   // tahrir masofasi (max dan
 function tokScore(t: string, w: string) {
   if (w === t) return 1;
   if (t.length >= 2 && w.startsWith(t)) return t.length <= 3 && w.length > t.length ? 0.55 : 0.85;   // qisqa so'z boshqa so'zning boshi bo'lsa — kuchsizroq
-  if (t.length >= 4 && w.length >= 4 && t.startsWith(w)) return 0.7;
+  // Savol so'zi resurs so'zidan biroz uzun ("telegramm" → "telegram"); resurs so'zi savolning 60% idan qisqa bo'lsa — mos emas
+  // ("livebrid" → "live" emas: aks holda nomida/tavsifida "live" bor hamma narsa chiqib qolardi)
+  if (t.length >= 4 && w.length >= 4 && t.startsWith(w) && w.length >= t.length * 0.6) return 0.7;
   // Imlo xatosi: 6+ harfli so'zda 1 ta, 9+ harflida 2 ta xato; birinchi harf bir xil bo'lishi kerak
   if (t.length >= 6 && w[0] === t[0]) { const max = t.length >= 9 ? 2 : 1; const d = lev1(t, w.slice(0, t.length + max), max); if (d <= max) return d === 1 ? 0.6 : 0.45; }
   if (t.length >= 3 && w.length > t.length && w.endsWith(t)) return 0.3;   // kuchsiz: "nalog" → "Analog", "karta" → "Flipkart" oldinga chiqmasin   // qo'shma nom: "vpn" → "protonvpn"
   if (t.length >= 6 && w.length >= 5 && w.startsWith(t.slice(0, t.length - 2))) return 0.45;   // umumiy o'zak: "udalit" → "udalenie"
   return 0;
 }
-type QTok = { t: string; syn: string[] };
+type QTok = { t: string; raw: string; syn: string[] };
 let lastQ: string | null = null, qTokens: QTok[] = [], qNorm = '', cache = new WeakMap<object, number>();
 function prepare(q: string) {
   if (q === lastQ) return;
   lastQ = q; cache = new WeakMap(); qNorm = norm(q);
-  qTokens = words(q).map(stem).map(t => ({ t, syn: [...(SYN_OF.get(t) || [])].filter(x => x !== t) }));
+  qTokens = words(q).map(raw => { const t = stem(raw); return { t, raw, syn: [...(SYN_OF.get(t) || [])].filter(x => x !== t) }; });
 }
 /** Moslik bali (0 — mos emas). cat — bo'lim (nomi ham qidiriladi) */
 export function score(item: SItem, cat: SCat, q: string): number {
@@ -104,12 +110,24 @@ export function score(item: SItem, cat: SCat, q: string): number {
   if (cache.has(item)) return cache.get(item)!;
   const d = docOf(item, cat);
   let total = 0, hit = 0;
-  for (const { t, syn } of qTokens) {
+  for (const { t, raw, syn } of qTokens) {
     let best = 0;
     for (const fl of d.fields) for (const w of fl.words) {
       let s = tokScore(t, w);
+      // Nomdagi 5+ harfli so'z savol so'zining boshi bo'lsa — kuchsiz moslik ("prezentatsiya" → Prezi, Prezo)
+      if (!s && fl === d.fields[0] && w.length >= 5 && t.startsWith(w)) s = 0.5;
       if (s < 0.85) for (const x of syn) { if (synHit(w, x)) { s = Math.max(s, 0.35); break; } }   // sinonim — aniq so'zdan pastroq ("to'lov": avval Click/Payme, keyin Apple Pay)
       if (s * fl.w > best) best = s * fl.w;
+    }
+    if (raw.length >= 5) for (const fl of d.fields) if (0.9 * fl.w > best && fl.pairs.includes(raw)) best = 0.9 * fl.w;
+    // Qo'shib yozilgan savol: "livestream" — resursda "stream" va "live" alohida bo'lsa ham (ikkala qismi ham bo'lishi shart)
+    if (!best && raw.length >= 7) {
+      const all = d.fields.flatMap(fl => fl.words.map(w => ({ w, fw: fl.w })));
+      for (const { w, fw } of all) {
+        if (w.length < 3 || !raw.startsWith(w)) continue;
+        const rest = raw.slice(w.length);
+        if (rest.length >= 3 && all.some(x => x.w === rest || x.w === stem(rest) || (rest.length >= 4 && x.w.startsWith(rest)))) { best = Math.max(best, 0.8 * fw); }
+      }
     }
     if (best > 0) hit++;
     total += best;
@@ -121,6 +139,7 @@ export function score(item: SItem, cat: SCat, q: string): number {
   if (qNorm && d.name === qNorm) s += 30;
   else if (qNorm && d.name.startsWith(qNorm)) s += 15;
   else if (qNorm.length >= 3 && (' ' + d.name + ' ').includes(' ' + qNorm + ' ')) s += 8;
+  else if (s > 0 && qNorm.length >= 3 && d.name.replace(/ /g, '').includes(qNorm.replace(/ /g, ''))) s += 4;   // "vpn" → ProtonVPN, NordVPN
   cache.set(item, s);
   return s;
 }

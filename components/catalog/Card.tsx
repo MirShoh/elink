@@ -32,7 +32,8 @@ function ClickCount({ name, label }: { name: string; label: string }) {
   );
 }
 
-function Card({ item, isTop = false }: { item: Item; isTop?: boolean }) {
+/** catLabel — qidiruv natijalarida resurs qaysi bo'limdanligi */
+function Card({ item, isTop = false, catLabel }: { item: Item; isTop?: boolean; catLabel?: string }) {
   const api = useCatalogApi();
   const t = useCatalog(s => s.t);
   const q2 = useCatalog(s => s.cq.trim());
@@ -112,6 +113,7 @@ function Card({ item, isTop = false }: { item: Item; isTop?: boolean }) {
             {isBepul && <span className="badge-bepul">{t('✓ Bepul')}</span>}
             {isPullik && <span className="badge-pullik">{t('💎 Pullik')}</span>}
             {isCustom && <span className="badge-custom">{t('Shaxsiy')}</span>}
+            {catLabel && <span className="inline-flex items-center max-w-[150px] truncate text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-slate-100 text-slate-500 dark:bg-slate-800/80 dark:text-slate-400" title={catLabel}>{catLabel}</span>}
             {hasWeb && isMob && <span className="badge-web" title={t('Veb-sayt')}><i className="fa-solid fa-globe text-[9px]" /></span>}
             {isMob && <span className="badge-mob" title={t('Mobil ilova')}><i className="fa-solid fa-mobile-screen-button text-[9px]" /></span>}
           </div>
