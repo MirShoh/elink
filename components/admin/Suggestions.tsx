@@ -1,7 +1,7 @@
 // Resurs takliflari (asl renderSuggestions / setSuggStatus / deleteSugg / addFromSugg)
 'use client';
 import { useMemo, useState } from 'react';
-import { adminCheckSites, type SiteCheck } from '@/lib/actions/admin';
+import { adminApproveSuggestion, adminCheckSites, type SiteCheck } from '@/lib/actions/admin';
 import { useAdmin } from './ctx';
 import { fmtDate, supa, staleCheck, STALE_MSG, urlKey } from './lib';
 import { confirm2, Empty, StatusBadge, toast } from './ui';
@@ -29,6 +29,7 @@ export default function Suggestions(_: { visit: number }) {
   const [checking, setChecking] = useState(false);
   const [sel, setSel] = useState<Set<string>>(new Set());
   const [q0, setQ] = useState('');
+  const [busy, setBusy] = useState<Set<string>>(new Set());
 
   const resKeys = useMemo(() => new Set(allStatic.map(r => urlKey(r.u || '')).concat(supaRes.map(r => urlKey(r.url || '')))), [allStatic, supaRes]);
   const exists = (s: any) => { const k = urlKey(s.url || ''); return !!k && resKeys.has(k); };
@@ -94,6 +95,33 @@ export default function Suggestions(_: { visit: number }) {
       } catch (e) { toast('Xato: ' + e.message, 'fa-circle-xmark', true, true); }
     }, false);
   }
+  // Bir tugma bilan tasdiqlash: "Takliflar" bo'limiga, o'zbekcha tavsif + ruscha/inglizcha tarjima server tomonida yoziladi
+  const canApprove = (s: any) => (s.status || 'pending') === 'pending' && !junkReason(s) && !exists(s);
+  async function approveOne(s: any, quiet = false): Promise<boolean> {
+    const id = String(s.id);
+    setBusy(b => new Set(b).add(id));
+    try {
+      const r = await adminApproveSuggestion(id).catch(e => { if (staleCheck(e)) throw new Error(STALE_MSG); throw e; });
+      if (!r.ok) { toast(`${s.name}: ${(r as { error: string }).error}`, 'fa-circle-xmark', true, true); return false; }
+      A.setSugg(list => list.map(x => String(x.id) === id ? { ...x, status: 'approved' } : x));
+      if (!quiet) { toast(`${r.name} saytga qo'shildi ✅ (Takliflar bo'limi, 1–2 daqiqada ko'rinadi)`); await A.loadSupaResources(); }
+      return true;
+    } catch (e) { toast('Xato: ' + e.message, 'fa-circle-xmark', true, true); return false; }
+    finally { setBusy(b => { const n = new Set(b); n.delete(id); return n; }); }
+  }
+  async function approveSelected() {
+    const list = sugg.filter(s => sel.has(String(s.id)) && canApprove(s));
+    if (!list.length) { toast("Belgilanganlar ichida tasdiqlanadigan taklif yo'q"); return; }
+    confirm2(`${list.length} ta taklifni saytga qo'shasizmi?`, "Har biri \"Takliflar\" bo'limiga o'zbekcha tavsif va ruscha/inglizcha tarjima bilan qo'shiladi.", async () => {
+      let ok = 0;
+      for (const s of list) { if (await approveOne(s, true)) ok++; }
+      setSel(new Set());
+      await A.loadSupaResources();
+      toast(`${ok} ta taklif saytga qo'shildi ✅${ok < list.length ? `, ${list.length - ok} tasi qo'shilmadi` : ''}`);
+    }, false);
+  }
+  const nSelOk = sugg.filter(s => sel.has(String(s.id)) && canApprove(s)).length;
+
   const toggle = (id: unknown) => setSel(x => { const n = new Set(x); const k = String(id); if (n.has(k)) n.delete(k); else n.add(k); return n; });
 
   const q = q0.toLowerCase();
@@ -123,9 +151,10 @@ export default function Suggestions(_: { visit: number }) {
           <button className="act-btn edit" disabled={checking} onClick={checkSites} style={{ opacity: checking ? 0.6 : undefined }}>
             <i className={'fa-solid ' + (checking ? 'fa-spinner fa-spin' : 'fa-globe')} /> {checking ? 'Tekshirilmoqda...' : `Saytlarni tekshirish (${pending.length})`}</button>
           <button className="act-btn reject" onClick={autoReject}><i className="fa-solid fa-broom" /> Keraksizlarni rad etish ({toReject.length})</button>
+          {nSelOk ? <button className="act-btn approve" onClick={approveSelected} disabled={!!busy.size}><i className="fa-solid fa-check-double" /> Belgilanganlarni tasdiqlash ({nSelOk})</button> : null}
           {sel.size ? <button className="act-btn delete" onClick={deleteSelected}><i className="fa-solid fa-trash" /> Belgilanganlarni o&apos;chirish ({sel.size})</button> : null}
           <button className="act-btn delete" onClick={deleteRejected} title="Rad etilgan takliflarning hammasini butunlay o'chiradi"><i className="fa-solid fa-trash" /> Rad etilganlarni o&apos;chirish ({rejected.length})</button>
-          <span style={{ fontSize: 11, color: 'var(--muted)' }}>Keraksiz: noto&apos;g&apos;ri havola, katalogda bor yoki sayt ochilmaydi. Yaxshisini &quot;Katalogga qo&apos;shish&quot; (mos kategoriyaga) yoki &quot;Takliflarga&quot; (alohida &quot;Takliflar&quot; bo&apos;limi, xalqaro saytlar uchun) bilan qo&apos;shing — 14 kun &quot;Yangi&quot; belgisi bilan chiqadi.</span>
+          <span style={{ fontSize: 11, color: 'var(--muted)' }}>Keraksiz: noto&apos;g&apos;ri havola, katalogda bor yoki sayt ochilmaydi. Yaxshisini &quot;Tasdiqlash&quot; bilan bir bosishda qo&apos;shing — &quot;Takliflar&quot; bo&apos;limiga o&apos;zbekcha tavsif va ruscha/inglizcha tarjima bilan tushadi. Boshqa bo&apos;limga kerak bo&apos;lsa — &quot;Katalogga qo&apos;shish&quot; (mos kategoriyaga) yoki &quot;Takliflarga&quot; (alohida &quot;Takliflar&quot; bo&apos;limi, xalqaro saytlar uchun) bilan qo&apos;shing — 14 kun &quot;Yangi&quot; belgisi bilan chiqadi.</span>
         </div> : null}
         <div id="suggTable">
           {!data.length ? <Empty ico="fa-lightbulb" text="Takliflar topilmadi" /> : (
@@ -153,6 +182,8 @@ export default function Suggestions(_: { visit: number }) {
                   <td style={{ color: 'var(--muted)', whiteSpace: 'nowrap', fontSize: 11 }}>{fmtDate(s.created_at)}</td>
                   <td>
                     <div className="act-btns">
+                      {canApprove(s) && <button className="act-btn approve" disabled={busy.has(String(s.id))} onClick={() => approveOne(s)} title="Takliflar bo'limiga o'zbekcha tavsif va ruscha/inglizcha tarjima bilan qo'shadi" style={{ opacity: busy.has(String(s.id)) ? 0.6 : undefined }}>
+                        <i className={'fa-solid ' + (busy.has(String(s.id)) ? 'fa-spinner fa-spin' : 'fa-check')} /> {busy.has(String(s.id)) ? 'Qo\'shilmoqda...' : 'Tasdiqlash'}</button>}
                       {(!s.status || s.status === 'pending') && <button className="act-btn reject" onClick={() => A.setSuggStatus(s.id, 'rejected')}><i className="fa-solid fa-xmark" /> Rad</button>}
                       {/* Kutmoqda yoki tasdiqlangan, lekin hali katalogda yo'q — qo'shish (saqlanganda taklif "Tasdiqlandi" bo'ladi) */}
                       {(!s.status || s.status === 'pending' || (s.status === 'approved' && !exists(s))) && <>
