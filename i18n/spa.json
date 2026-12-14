@@ -2307,5 +2307,13 @@
    "Не открыто ссылок: $1",
    "$1 links were not opened"
   ]
+ ],
+ "Community'ga kirish": [
+  "Войти в Community",
+  "Go to Community"
+ ],
+ "Community": [
+  "Community",
+  "Community"
  ]
 }
