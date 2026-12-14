@@ -8,6 +8,8 @@ import { ct } from '@/lib/community/texts';
 import Avatar from '@/components/community/Avatar';
 import PostCard from '@/components/community/PostCard';
 import Rail from '@/components/community/Rail';
+import PageHead from '@/components/community/PageHead';
+import { paletteFor } from '@/lib/catalog/util';
 
 type Props = { params: Promise<{ lang: string; username: string }> };
 
@@ -31,25 +33,16 @@ export default async function ProfilePage({ params }: Props) {
   return (
     <>
       <main id="main" className="main">
-        <section className="card hero" aria-labelledby="un">
-          <Avatar name={u.display_name} src={u.avatar_url} size={84} />
-          <div className="hero-t">
-            <h1 id="un">{u.display_name}</h1>
-            <div className="sub">@{u.username}{u.role !== 'user' ? <> · <span className="chip chip-acc">{u.role}</span></> : null}</div>
-            {u.bio ? <p>{u.bio}</p> : null}
-            <div className="stats">
-              <span><b>{pub}</b> {ct(lang, 'posts')}</span>
-              <span><b>{fc.followers}</b> {ct(lang, 'followers')}</span>
-              <span><b>{fc.following}</b> {ct(lang, 'followingN')}</span>
-              <span>{ct(lang, 'joined')} {joined}</span>
-            </div>
-          </div>
-          {own ? <a className="btn" href={`${PREFIX[lang]}/kirish/?qaytish=${encodeURIComponent(`${PREFIX[lang]}/u/${u.username}/`)}`}><i className="fa-solid fa-gear" aria-hidden="true" />{ct(lang, 'account')}</a> : null}
-        </section>
+        <PageHead id="un" title={u.display_name} colors={paletteFor(u.username)} media={<Avatar name={u.display_name} src={u.avatar_url} size={84} />}
+          sub={<>@{u.username}{u.role !== 'user' ? <span className="chip chip-acc">{u.role}</span> : null}</>}
+          lead={u.bio || undefined}
+          chips={<span className="chip"><i className="fa-regular fa-calendar" aria-hidden="true" />{ct(lang, 'joined')} {joined}</span>}
+          stats={[{ n: pub, label: ct(lang, 'posts') }, { n: fc.followers, label: ct(lang, 'followers') }, { n: fc.following, label: ct(lang, 'followingN') }]}
+          actions={own ? <a className="btn btn-sm" href={`${PREFIX[lang]}/kirish/?qaytish=${encodeURIComponent(`${PREFIX[lang]}/u/${u.username}/`)}`}><i className="fa-solid fa-gear" aria-hidden="true" />{ct(lang, 'account')}</a> : undefined} />
         {own ? <p className="sub" style={{ margin: '-6px 4px 14px', fontSize: 13, color: 'var(--mute)' }}>{ct(lang, 'editHint')}</p> : null}
         <h2 className="sec">{own ? ct(lang, 'myPosts') : ct(lang, 'userPosts')}</h2>
         {posts.length ? <div className="feed">{posts.map(p => <PostCard key={p.id} post={p} lang={lang} hit={hits[p.url_key]} />)}</div>
-          : <div className="card empty"><i className="fa-regular fa-paper-plane" aria-hidden="true" /><p>{ct(lang, 'noUserPosts')}</p>{own ? <a className="btn btn-acc" href={PREFIX[lang] + '/yangi/'}>{ct(lang, 'navNew')}</a> : null}</div>}
+          : <div className="card empty"><span className="empty-ico" aria-hidden="true"><i className="fa-regular fa-paper-plane" /></span><p>{ct(lang, 'noUserPosts')}</p>{own ? <a className="btn btn-acc" href={PREFIX[lang] + '/yangi/'}>{ct(lang, 'navNew')}</a> : null}</div>}
       </main>
       <Rail lang={lang} />
     </>

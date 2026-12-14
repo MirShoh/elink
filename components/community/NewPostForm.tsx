@@ -62,6 +62,12 @@ export default function NewPostForm({ lang, cats, initialUrl, username }: { lang
 
   return (
     <div className="feed">
+      <ol className="steps" aria-label={ct(lang, 'newTitle')} style={{ listStyle: 'none', padding: 0, margin: 0 }}>
+        {(['step1', 'step2', 'step3'] as const).map((k, i) => {
+          const cur = chk && !chk.mine ? (busy === 'post' ? 2 : 1) : 0;
+          return <li key={k} className={'step' + (i === cur ? ' on' : i < cur ? ' done' : '')} aria-current={i === cur ? 'step' : undefined}><b>{i < cur ? <i className="fa-solid fa-check" aria-hidden="true" /> : i + 1}</b>{ct(lang, k)}</li>;
+        })}
+      </ol>
       {ok === 'pending' && !chk ? <div className="msg msg-ok fade" role="status"><i className="fa-solid fa-circle-check" aria-hidden="true" />{ct(lang, 'okPending')}</div> : null}
       <form className="card form" onSubmit={check}>
         <div className="field">

@@ -6,6 +6,7 @@ import { catalogCategories } from '@/lib/server/community';
 import { ct } from '@/lib/community/texts';
 import NewPostForm from '@/components/community/NewPostForm';
 import Rail from '@/components/community/Rail';
+import PageHead from '@/components/community/PageHead';
 
 type Props = { params: Promise<{ lang: string }>; searchParams: Promise<{ u?: string }> };
 
@@ -26,11 +27,11 @@ export default async function NewPostPage({ params, searchParams }: Props) {
   return (
     <>
       <main id="main" className="main">
-        <div className="page-h"><div><h1>{ct(lang, 'newTitle')}</h1><p>{ct(lang, 'newLead')}</p></div></div>
+        <PageHead id="nt" title={ct(lang, 'newTitle')} icon="fa-paper-plane" colors={['#84cc16', '#10b981']} lead={ct(lang, 'newLead')} />
         {me ? <NewPostForm lang={lang} cats={cats} initialUrl={u} username={me.username} />
           : (
             <div className="card empty">
-              <i className="fa-solid fa-right-to-bracket" aria-hidden="true" />
+              <span className="empty-ico" aria-hidden="true"><i className="fa-solid fa-right-to-bracket" /></span>
               <p>{ct(lang, 'signInToPost')}</p>
               <a className="btn btn-ink" href={`${P}/kirish/?qaytish=${encodeURIComponent(back)}`}>{ct(lang, 'signIn')}</a>
             </div>

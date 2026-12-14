@@ -213,3 +213,14 @@ export async function communityStats() {
 
 /** Katalogdagi resurslar soni (takrorlanmas manzillar) */
 export async function catalogSize() { return (await catalogIndex()).map.size; }
+
+/** Bo'limdagi resurslar (katalog tartibida, tekshirilganlari oldin) */
+export async function categoryResources(catId: string, lang: Lang, n = 8): Promise<CatalogHit[]> {
+  const idx = await catalogIndex();
+  const keys: string[] = [];
+  for (const [k, r] of idx.map) if (r.cat === catId) keys.push(k);
+  keys.sort((a, b) => Number(idx.map.get(b)!.v) - Number(idx.map.get(a)!.v));
+  const out: CatalogHit[] = [];
+  for (const k of keys.slice(0, n)) { const h = await catalogHit(k, lang); if (h) out.push(h); }
+  return out;
+}
