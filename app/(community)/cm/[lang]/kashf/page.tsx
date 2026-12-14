@@ -2,9 +2,10 @@
 // ko'p muhokama qilinayotganlar, yangi a'zolar
 import type { Metadata } from 'next';
 import { isLang, PREFIX, type Lang } from '@/lib/i18n/core';
+import { currentUser } from '@/lib/server/auth';
 import { paletteFor } from '@/lib/catalog/util';
 import {
-  catalogCategories, catalogSize, categoryResources, communityStats, hitsFor, hotResources, latestPosts, newMembers, PAGE, postsPerCategory,
+  cardViewer, catalogCategories, catalogSize, categoryResources, communityStats, hitsFor, hotResources, latestPosts, newMembers, PAGE, postsPerCategory,
 } from '@/lib/server/community';
 import { ct } from '@/lib/community/texts';
 import { domainOf } from '@/lib/community/url';
@@ -37,7 +38,7 @@ export default async function ExplorePage({ params, searchParams }: Props) {
   let posts = cat ? await latestPosts({ category: cat.id, before }) : [];
   let next = '';
   if (posts.length > PAGE) { posts = posts.slice(0, PAGE); next = posts[posts.length - 1].published_at || ''; }
-  const [hits, top] = await Promise.all([hitsFor(posts, lang), cat ? categoryResources(cat.id, lang, 8) : Promise.resolve([])]);
+  const [hits, top, v] = await Promise.all([hitsFor(posts, lang), cat ? categoryResources(cat.id, lang, 8) : Promise.resolve([]), currentUser().then(me => cardViewer(me, posts))]);
 
   const grid = (
     <div className="cats">
@@ -79,7 +80,7 @@ export default async function ExplorePage({ params, searchParams }: Props) {
               </section>
             ) : null}
             <h2 className="sec">{ct(lang, 'catPosts')}</h2>
-            {posts.length ? <div className="feed">{posts.map(p => <PostCard key={p.id} post={p} lang={lang} hit={hits[p.url_key]} />)}</div>
+            {posts.length ? <div className="feed">{posts.map(p => <PostCard key={p.id} post={p} lang={lang} hit={hits[p.url_key]} v={v} />)}</div>
               : <div className="card empty"><span className="empty-ico" aria-hidden="true"><i className="fa-regular fa-paper-plane" /></span><p>{ct(lang, 'emptyFeed')}</p><a className="btn btn-acc" href={P + '/yangi/'}><i className="fa-solid fa-plus" aria-hidden="true" />{ct(lang, 'navNew')}</a></div>}
             {next ? <div className="more"><a className="btn" href={`${P}/kashf/?b=${cat.id}&oldin=${encodeURIComponent(next)}`}>{ct(lang, 'more')}</a></div> : null}
             <h2 className="sec">{ct(lang, 'categories')}</h2>

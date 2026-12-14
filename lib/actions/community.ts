@@ -98,3 +98,121 @@ export async function cmCreatePost(input: NewPost): Promise<PostResult> {
   const id = (JSON.parse(r.body) as { id: number }[])[0]?.id;
   return { ok: true, id, status, key };
 }
+
+// ── 4-bosqich: like, saqlash, obuna, izoh, bildirishnomalar ──
+
+type Toggle = { ok: boolean; error?: CmKey; on?: boolean; count?: number };
+
+async function publishedPost(id: number) {
+  if (!Number.isInteger(id) || id <= 0) return null;
+  const r = await dbGet<{ id: number; user_id: number; like_count: number; bookmark_count: number }[]>(`/rest/v1/cm_posts?select=id,user_id,like_count,bookmark_count&id=eq.${id}&status=eq.published&limit=1`);
+  return r && r[0] ? r[0] : null;
+}
+
+/** Bildirishnoma (o'ziga yuborilmaydi; like/obuna takrorlansa eskisi almashtiriladi) */
+async function notify(n: { user_id: number; actor_id: number; kind: string; post_id?: number | null; comment_id?: number | null }) {
+  if (n.user_id === n.actor_id) return;
+  if (n.kind === 'like' || n.kind === 'follow') {
+    const f = `user_id=eq.${n.user_id}&actor_id=eq.${n.actor_id}&kind=eq.${n.kind}` + (n.post_id ? `&post_id=eq.${n.post_id}` : '');
+    await dbRequest('/rest/v1/cm_notifications?' + f, { method: 'DELETE', prefer: 'return=minimal' });
+  }
+  await dbRequest('/rest/v1/cm_notifications', { method: 'POST', prefer: 'return=minimal', body: JSON.stringify({ ...n, post_id: n.post_id || null, comment_id: n.comment_id || null }) });
+}
+async function unnotify(user_id: number, actor_id: number, kind: string, post_id?: number) {
+  await dbRequest(`/rest/v1/cm_notifications?user_id=eq.${user_id}&actor_id=eq.${actor_id}&kind=eq.${kind}` + (post_id ? `&post_id=eq.${post_id}` : '') + '&read_at=is.null', { method: 'DELETE', prefer: 'return=minimal' });
+}
+
+/** Bor bo'lsa o'chiradi, yo'q bo'lsa qo'shadi. true = endi bor */
+async function toggleRow(table: string, row: Record<string, number>): Promise<boolean | null> {
+  const f = Object.entries(row).map(([k, v]) => `${k}=eq.${v}`).join('&');
+  const del = await dbRequest(`/rest/v1/${table}?${f}`, { method: 'DELETE', prefer: 'return=representation' });
+  if (del.status >= 300) return null;
+  if (JSON.parse(del.body || '[]').length) return false;
+  const ins = await dbRequest(`/rest/v1/${table}?on_conflict=${Object.keys(row).join(',')}`, { method: 'POST', prefer: 'resolution=ignore-duplicates,return=minimal', body: JSON.stringify(row) });
+  return ins.status < 300 ? true : null;
+}
+
+async function actor(kind: string) {
+  const me = await currentUser();
+  if (!me) return { me: null, error: 'eAuth' as CmKey };
+  if (!(await hit(`cm_${kind}:${me.id}`, 600, 150))) return { me: null, error: 'eLimit' as CmKey };
+  return { me, error: undefined };
+}
+
+export async function cmToggleLike(postId: number): Promise<Toggle> {
+  const { me, error } = await actor('act');
+  if (!me) return { ok: false, error };
+  const p = await publishedPost(postId);
+  if (!p) return { ok: false, error: 'eServer' };
+  const on = await toggleRow('cm_likes', { user_id: me.id, post_id: p.id });
+  if (on === null) return { ok: false, error: 'eServer' };
+  if (on) await notify({ user_id: p.user_id, actor_id: me.id, kind: 'like', post_id: p.id });
+  else await unnotify(p.user_id, me.id, 'like', p.id);
+  const after = await publishedPost(p.id);
+  return { ok: true, on, count: after ? after.like_count : undefined };
+}
+
+export async function cmToggleSave(postId: number): Promise<Toggle> {
+  const { me, error } = await actor('act');
+  if (!me) return { ok: false, error };
+  const p = await publishedPost(postId);
+  if (!p) return { ok: false, error: 'eServer' };
+  const on = await toggleRow('cm_bookmarks', { user_id: me.id, post_id: p.id });
+  if (on === null) return { ok: false, error: 'eServer' };
+  return { ok: true, on };
+}
+
+export async function cmToggleFollow(userId: number): Promise<Toggle> {
+  const { me, error } = await actor('act');
+  if (!me) return { ok: false, error };
+  if (!Number.isInteger(userId) || userId === me.id) return { ok: false, error: 'eServer' };
+  const u = await dbGet<{ id: number }[]>(`/rest/v1/cm_users?select=id&id=eq.${userId}&status=eq.active&limit=1`);
+  if (!u || !u.length) return { ok: false, error: 'eServer' };
+  const on = await toggleRow('cm_follows', { follower_id: me.id, followee_id: userId });
+  if (on === null) return { ok: false, error: 'eServer' };
+  if (on) await notify({ user_id: userId, actor_id: me.id, kind: 'follow' });
+  else await unnotify(userId, me.id, 'follow');
+  const f = await dbGet<unknown[]>(`/rest/v1/cm_follows?select=follower_id&followee_id=eq.${userId}&limit=10000`);
+  return { ok: true, on, count: (f || []).length };
+}
+
+export type CommentResult = { ok: boolean; error?: CmKey; id?: number };
+
+export async function cmAddComment(postId: number, bodyRaw: string, parentId?: number | null): Promise<CommentResult> {
+  const me = await currentUser();
+  if (!me) return { ok: false, error: 'eAuth' };
+  const body = String(bodyRaw || '').replace(/\r\n/g, '\n').replace(/\n{3,}/g, '\n\n').trim();
+  if (body.length < 1 || body.length > 1000) return { ok: false, error: 'eComment' };
+  if (!(await hit(`cm_comment:${me.id}`, 600, 20))) return { ok: false, error: 'eLimit' };
+  const p = await publishedPost(postId);
+  if (!p) return { ok: false, error: 'eServer' };
+  let parent: { id: number; user_id: number } | null = null;
+  if (parentId) {
+    const r = await dbGet<{ id: number; user_id: number; parent_id: number | null }[]>(`/rest/v1/cm_comments?select=id,user_id,parent_id&id=eq.${Number(parentId)}&post_id=eq.${p.id}&status=eq.published&limit=1`);
+    const c = r && r[0];
+    if (!c) return { ok: false, error: 'eServer' };
+    parent = c.parent_id ? { id: c.parent_id, user_id: c.user_id } : { id: c.id, user_id: c.user_id };   // bir daraja: javobga javob ham ota-izohga
+  }
+  const r = await dbRequest('/rest/v1/cm_comments?select=id', { method: 'POST', prefer: 'return=representation', body: JSON.stringify({ post_id: p.id, user_id: me.id, parent_id: parent ? parent.id : null, body }) });
+  if (r.status >= 300) { console.warn('[cm] comment', r.status, r.body.slice(0, 200)); return { ok: false, error: 'eServer' }; }
+  const id = (JSON.parse(r.body) as { id: number }[])[0]?.id;
+  await notify({ user_id: p.user_id, actor_id: me.id, kind: 'comment', post_id: p.id, comment_id: id });
+  if (parent && parent.user_id !== p.user_id) await notify({ user_id: parent.user_id, actor_id: me.id, kind: 'reply', post_id: p.id, comment_id: id });
+  return { ok: true, id };
+}
+
+/** O'z izohini o'chirish (yashiriladi, hisoblagich kamayadi) */
+export async function cmDeleteComment(id: number): Promise<{ ok: boolean; error?: CmKey }> {
+  const me = await currentUser();
+  if (!me) return { ok: false, error: 'eAuth' };
+  if (!Number.isInteger(id)) return { ok: false, error: 'eServer' };
+  const r = await dbRequest(`/rest/v1/cm_comments?id=eq.${id}&user_id=eq.${me.id}&status=eq.published`, { method: 'PATCH', prefer: 'return=representation', body: JSON.stringify({ status: 'removed', updated_at: new Date().toISOString() }) });
+  return { ok: r.status < 300 && JSON.parse(r.body || '[]').length > 0 };
+}
+
+export async function cmMarkRead(): Promise<{ ok: boolean }> {
+  const me = await currentUser();
+  if (!me) return { ok: false };
+  const r = await dbRequest(`/rest/v1/cm_notifications?user_id=eq.${me.id}&read_at=is.null`, { method: 'PATCH', prefer: 'return=minimal', body: JSON.stringify({ read_at: new Date().toISOString() }) });
+  return { ok: r.status < 300 };
+}

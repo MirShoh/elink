@@ -1,7 +1,7 @@
 // Sahifa sarlavhasi: rangli muqova + ikonka/rasm + nom, tavsif, sonlar va tugmalar (Kashf, bo'lim, resurs, profil, ulashish)
 import type { ReactNode } from 'react';
 
-export type HeadStat = { n: number | string; label: string };
+export type HeadStat = { n: number | string; label: string; id?: string };
 
 export default function PageHead({ id, title, sub, lead, icon, media, colors, stats, actions, chips }: {
   id: string; title: string; sub?: ReactNode; lead?: ReactNode; icon?: string; media?: ReactNode;
@@ -21,7 +21,7 @@ export default function PageHead({ id, title, sub, lead, icon, media, colors, st
         {chips ? <div className="phead-chips">{chips}</div> : null}
         {stats?.length ? (
           <div className="phead-stats">
-            {stats.map(s => <div key={s.label}><b>{typeof s.n === 'number' ? s.n.toLocaleString('ru-RU') : s.n}</b><span>{s.label}</span></div>)}
+            {stats.map(s => <div key={s.label}><b id={s.id}>{typeof s.n === 'number' ? s.n.toLocaleString('ru-RU') : s.n}</b><span>{s.label}</span></div>)}
           </div>
         ) : null}
       </div>

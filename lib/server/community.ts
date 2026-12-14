@@ -230,3 +230,87 @@ export async function categoryResources(catId: string, lang: Lang, n = 8): Promi
   for (const k of keys.slice(0, n)) { const h = await catalogHit(k, lang); if (h) out.push(h); }
   return out;
 }
+
+// ── 4-bosqich: kim nima qilgan (like / saqlash / obuna), izohlar, bildirishnomalar, qidiruv ──
+
+export type Viewer = { liked: number[]; saved: number[] };
+
+/** Kirgan odam shu postlardan qaysilarini yoqtirgan / saqlagan */
+export async function viewerState(me: SessionUser | null, postIds: number[]): Promise<Viewer> {
+  const ids = [...new Set(postIds)].filter(n => Number.isInteger(n));
+  if (!me || !ids.length) return { liked: [], saved: [] };
+  const q = `user_id=eq.${me.id}&post_id=in.(${ids.join(',')})&select=post_id`;
+  const [l, s] = await Promise.all([dbGet<{ post_id: number }[]>('/rest/v1/cm_likes?' + q), dbGet<{ post_id: number }[]>('/rest/v1/cm_bookmarks?' + q)]);
+  return { liked: (l || []).map(x => x.post_id), saved: (s || []).map(x => x.post_id) };
+}
+
+export async function postById(id: number): Promise<Post | null> {
+  if (!Number.isInteger(id) || id <= 0) return null;
+  const r = await list(`id=eq.${id}&limit=1`);
+  return r[0] || null;
+}
+
+export type Comment = { id: number; post_id: number; parent_id: number | null; body: string; status: string; created_at: string; user: Author };
+export async function commentsOf(postId: number): Promise<Comment[]> {
+  return (await dbGet<Comment[]>(`/rest/v1/cm_comments?select=id,post_id,parent_id,body,status,created_at,user:cm_users!cm_comments_user_id_fkey(id,username,display_name,avatar_url)&post_id=eq.${postId}&status=eq.published&order=created_at.asc&limit=500`)) || [];
+}
+
+export async function isFollowing(me: SessionUser | null, userId: number) {
+  if (!me || me.id === userId) return false;
+  const r = await dbGet<unknown[]>(`/rest/v1/cm_follows?select=followee_id&follower_id=eq.${me.id}&followee_id=eq.${userId}&limit=1`);
+  return !!(r && r.length);
+}
+
+/** Saqlangan postlar (faqat o'zi ko'radi) */
+export async function savedPosts(userId: number) {
+  const r = await dbGet<{ post_id: number }[]>(`/rest/v1/cm_bookmarks?select=post_id&user_id=eq.${userId}&order=created_at.desc&limit=100`);
+  const ids = (r || []).map(x => x.post_id);
+  if (!ids.length) return [];
+  const posts = await list(`status=eq.published&id=in.(${ids.join(',')})`);
+  const pos = new Map(ids.map((id, i) => [id, i]));
+  return posts.sort((a, b) => (pos.get(a.id) ?? 0) - (pos.get(b.id) ?? 0));
+}
+
+export type Note = {
+  id: number; kind: 'follow' | 'like' | 'comment' | 'reply' | 'post_published' | 'post_rejected';
+  post_id: number | null; comment_id: number | null; read_at: string | null; created_at: string;
+  actor: Author | null; post: { id: number; title: string } | null;
+};
+export async function notificationsOf(userId: number) {
+  return (await dbGet<Note[]>(`/rest/v1/cm_notifications?select=id,kind,post_id,comment_id,read_at,created_at,actor:cm_users!cm_notifications_actor_id_fkey(id,username,display_name,avatar_url),post:cm_posts(id,title)&user_id=eq.${userId}&order=created_at.desc&limit=60`)) || [];
+}
+export async function unreadCount(userId: number) {
+  const r = await dbGet<unknown[]>(`/rest/v1/cm_notifications?select=id&user_id=eq.${userId}&read_at=is.null&limit=100`);
+  return (r || []).length;
+}
+
+/** Qidiruv: postlar (sarlavha/matn), a'zolar, katalog resurslari. So'z PostgREST filtriga xavfsiz qilib tozalanadi. */
+export function cleanQuery(q: unknown) {
+  return String(q || '').replace(/[%*,()."'\\:]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 60);
+}
+export async function search(qRaw: string, lang: Lang) {
+  const q = cleanQuery(qRaw);
+  if (q.length < 2) return { q, posts: [] as Post[], users: [] as Author[], resources: [] as CatalogHit[] };
+  const pat = enc(`*${q}*`);
+  const [posts, users] = await Promise.all([
+    list(`status=eq.published&or=(title.ilike.${pat},body.ilike.${pat})&order=published_at.desc&limit=20`),
+    dbGet<Author[]>(`/rest/v1/cm_users?select=id,username,display_name,avatar_url&status=eq.active&or=(username.ilike.${pat},display_name.ilike.${pat})&limit=8`),
+  ]);
+  const idx = await catalogIndex();
+  const low = q.toLowerCase();
+  const keys: string[] = [];
+  for (const [k, r] of idx.map) {
+    if (r.n.toLowerCase().includes(low) || k.includes(low)) keys.push(k);
+    if (keys.length >= 40) break;
+  }
+  keys.sort((a, b) => Number(idx.map.get(b)!.n.toLowerCase().startsWith(low)) - Number(idx.map.get(a)!.n.toLowerCase().startsWith(low)));
+  const resources: CatalogHit[] = [];
+  for (const k of keys.slice(0, 8)) { const h = await catalogHit(k, lang); if (h) resources.push(h); }
+  return { q, posts, users: users || [], resources };
+}
+
+/** Post kartalari uchun: kirganmi, qaysilarini yoqtirgan/saqlagan */
+export async function cardViewer(me: SessionUser | null, posts: Post[]) {
+  const v = await viewerState(me, posts.map(p => p.id));
+  return { signedIn: !!me, ...v };
+}

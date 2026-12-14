@@ -10,7 +10,7 @@ import '@/styles/community.css';
 import { jakarta } from '@/lib/fonts';
 import { isLang, LANGS, PREFIX, type Lang } from '@/lib/i18n/core';
 import { currentUser } from '@/lib/server/auth';
-import { catalogSize, siteInfo } from '@/lib/server/community';
+import { catalogSize, siteInfo, unreadCount } from '@/lib/server/community';
 import { ct } from '@/lib/community/texts';
 import Avatar from '@/components/community/Avatar';
 import ThemeToggle from '@/components/community/ThemeToggle';
@@ -30,6 +30,7 @@ export default async function CommunityLayout({ children, params }: { children: 
   if (!isLang(l)) notFound();
   const lang: Lang = l;
   const [me, site, size] = await Promise.all([currentUser(), siteInfo(), catalogSize()]);
+  const unread = me ? await unreadCount(me.id) : 0;
   const P = PREFIX[lang];
   const nav: NavItem[] = [
     { href: P + '/', label: ct(lang, 'navFeed'), icon: 'fa-house', match: '/' },
@@ -56,6 +57,12 @@ export default async function CommunityLayout({ children, params }: { children: 
             <nav className="langs" aria-label={ct(lang, 'lang')}>
               {LANGS.map(x => <a key={x} href={PREFIX[x] + '/'} hrefLang={x} lang={x} aria-current={x === lang ? 'true' : undefined}>{x.toUpperCase()}</a>)}
             </nav>
+            <a className="btn btn-ico" href={P + '/qidiruv/'} aria-label={ct(lang, 'searchTitle')} title={ct(lang, 'searchTitle')}><i className="fa-solid fa-magnifying-glass" aria-hidden="true" /></a>
+            {me ? (
+              <a className="btn btn-ico bell" href={P + '/bildirishnomalar/'} aria-label={ct(lang, 'notifTitle') + (unread ? ` (${unread})` : '')} title={ct(lang, 'notifTitle')}>
+                <i className={(unread ? 'fa-solid' : 'fa-regular') + ' fa-bell'} aria-hidden="true" />{unread ? <span className="badge" aria-hidden="true">{unread > 99 ? '99+' : unread}</span> : null}
+              </a>
+            ) : null}
             <ThemeToggle label={ct(lang, 'theme')} />
             <a className="btn btn-acc hide-m" href={P + '/yangi/'}><i className="fa-solid fa-plus" aria-hidden="true" />{ct(lang, 'navNew')}</a>
             {me ? (
@@ -68,7 +75,7 @@ export default async function CommunityLayout({ children, params }: { children: 
           </div>
         </header>
         <div className="wrap">
-          <SideNav items={nav} user={me ? { name: me.display_name, username: me.username, avatar: me.avatar_url, href: `${P}/u/${me.username}/` } : null}
+          <SideNav items={[...nav.slice(0, 2), { href: P + '/qidiruv/', label: ct(lang, 'searchTitle'), icon: 'fa-magnifying-glass', match: '/qidiruv/' }, ...(me ? [{ href: P + '/bildirishnomalar/', label: ct(lang, 'notifTitle') + (unread ? ` (${unread})` : ''), icon: 'fa-bell', match: '/bildirishnomalar/' }] : []), ...nav.slice(2)]} user={me ? { name: me.display_name, username: me.username, avatar: me.avatar_url, href: `${P}/u/${me.username}/` } : null}
             extra={{ href: site.catalog + P + '/', label: ct(lang, 'navCatalog'), sub: ct(lang, 'catalogSub').replace('{n}', size.toLocaleString(lang === 'en' ? 'en-US' : 'ru-RU')) }} />
           {children}
         </div>

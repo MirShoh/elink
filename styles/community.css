@@ -261,3 +261,59 @@ html.dark .msg-err { color: #fca5a5; }
 .step.on b { background: var(--acc); color: var(--accInk); }
 .step.done b { background: var(--lime); color: var(--limeInk); }
 @media (max-width: 640px) { .steps { grid-template-columns: 1fr; } .step { padding: 10px; } }
+
+/* ── Post tugmalari ── */
+.acts { display: flex; align-items: center; gap: 4px; margin: 12px -6px -4px; padding-top: 10px; border-top: 1px solid var(--line); position: relative; }
+.acts-sp { flex: 1; }
+.act { display: inline-flex; align-items: center; gap: 7px; height: 36px; padding: 0 12px; border-radius: 999px; border: 0; background: none; color: var(--ink2); font-weight: 700; font-size: 14px; cursor: pointer; transition: background .15s, color .15s, transform .12s; }
+.act:hover { background: var(--bg2); color: var(--ink); }
+.act:active { transform: scale(.94); }
+.act i { font-size: 16px; }
+.act-like, .act-like:hover { color: #e11d48; }
+.act-like:hover { background: color-mix(in srgb, #e11d48 10%, transparent); }
+.act-like i { animation: pop .3s ease-out; }
+.act-save { color: var(--acc); }
+@keyframes pop { 50% { transform: scale(1.35); } }
+.acts-msg { position: absolute; right: 0; bottom: calc(100% + 6px); background: var(--ink); color: var(--bg); font-size: 12px; font-weight: 700; padding: 6px 10px; border-radius: 10px; white-space: nowrap; }
+.post-h1 { margin: 12px 0 6px; font-size: 24px; line-height: 1.25; letter-spacing: -.02em; }
+
+/* ── Izohlar ── */
+.cms { padding: 20px; margin-top: 14px; }
+.cms h2 { margin: 0 0 14px; font-size: 18px; letter-spacing: -.01em; }
+.cm { display: flex; gap: 10px; padding: 12px 0; border-top: 1px solid var(--line); }
+.cm:first-of-type { border-top: 0; }
+.cm-b { min-width: 0; flex: 1; }
+.cm-top { font-size: 13px; color: var(--mute); display: flex; gap: 6px; flex-wrap: wrap; align-items: baseline; }
+.cm-top b { color: var(--ink); }
+.cm-t { margin: 3px 0 4px; white-space: pre-line; overflow-wrap: anywhere; }
+.cm-acts { display: flex; gap: 12px; }
+.cm-acts button { border: 0; background: none; padding: 0; color: var(--mute); font-size: 12px; font-weight: 700; cursor: pointer; }
+.cm-acts button:hover { color: var(--acc); }
+.cm-replies { margin: 6px 0 0; padding-left: 14px; border-left: 2px solid var(--line); }
+.cm-replies .cm { padding: 8px 0; }
+.cm-form { display: flex; gap: 10px; align-items: flex-start; margin-top: 10px; }
+.cm-form textarea { min-height: 44px; height: 44px; resize: vertical; }
+.cm-form textarea:focus { height: 90px; }
+.cm-form .btn { flex-shrink: 0; }
+
+/* ── Bildirishnomalar ── */
+.notes { display: flex; flex-direction: column; }
+.note-i { display: flex; gap: 12px; align-items: center; padding: 14px 18px; border-top: 1px solid var(--line); }
+.note-i:first-child { border-top: 0; }
+.note-i.unread { background: color-mix(in srgb, var(--acc) 7%, transparent); }
+.note-i .t { min-width: 0; flex: 1; font-size: 14px; }
+.note-i .t small { display: block; color: var(--mute); font-size: 12px; margin-top: 2px; }
+.note-ico { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; flex-shrink: 0; color: #fff; }
+.dot-new { width: 8px; height: 8px; border-radius: 50%; background: var(--acc); flex-shrink: 0; }
+.bell { position: relative; }
+.bell .badge { position: absolute; top: -3px; right: -3px; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 999px; background: #e11d48; color: #fff; font-size: 11px; font-weight: 800; display: grid; place-items: center; border: 2px solid var(--bg); }
+
+/* ── Qidiruv, obuna ── */
+.sbox { display: flex; gap: 10px; margin-bottom: 18px; }
+.sbox .inp { flex: 1; height: 48px; border-radius: 999px; padding: 0 20px; }
+.ptabs { display: flex; gap: 6px; margin: 0 0 14px; }
+.ptabs a { padding: 8px 14px; border-radius: 999px; font-weight: 700; font-size: 14px; color: var(--ink2); background: var(--bg2); }
+.ptabs a[aria-current] { background: var(--ink); color: var(--bg); }
+.btn-on { background: var(--bg2); color: var(--ink); }
+
+@media (max-width: 420px) { .logo > span:last-child { display: none; } .hdr-in { gap: 8px; } }

@@ -2,7 +2,7 @@
 import type { Metadata } from 'next';
 import { isLang, PREFIX, type Lang } from '@/lib/i18n/core';
 import { currentUser } from '@/lib/server/auth';
-import { followingPosts, forYouPosts, hitsFor, latestPosts, PAGE, type Post } from '@/lib/server/community';
+import { cardViewer, followingPosts, forYouPosts, hitsFor, latestPosts, PAGE, type Post } from '@/lib/server/community';
 import { ct } from '@/lib/community/texts';
 import PostCard from '@/components/community/PostCard';
 import Rail from '@/components/community/Rail';
@@ -33,7 +33,7 @@ export default async function FeedPage({ params, searchParams }: Props) {
   else if (tab === 'obunalar') posts = me ? await followingPosts(me.id, before) : [];
   else posts = await latestPosts({ before });
   if (tab && posts.length > PAGE) { posts = posts.slice(0, PAGE); next = posts[posts.length - 1].published_at || ''; }
-  const hits = await hitsFor(posts, lang);
+  const [hits, v] = await Promise.all([hitsFor(posts, lang), cardViewer(me, posts)]);
 
   const tabs: [string, string, string][] = [['', ct(lang, 'tabForYou'), 'fa-wand-magic-sparkles'], ['obunalar', ct(lang, 'tabFollowing'), 'fa-user-group'], ['yangi', ct(lang, 'tabLatest'), 'fa-bolt']];
   const empty = tab === 'obunalar' ? (me ? ct(lang, 'emptyFollowing') : ct(lang, 'followingSignIn')) : ct(lang, 'emptyFeed');
@@ -45,7 +45,7 @@ export default async function FeedPage({ params, searchParams }: Props) {
           {tabs.map(([k, label, ico]) => <a key={k} href={k ? `${P}/?tab=${k}` : P + '/'} aria-current={k === tab ? 'page' : undefined}><i className={'fa-solid ' + ico} aria-hidden="true" />{label}</a>)}
         </nav>
         {posts.length ? (
-          <div className="feed">{posts.map(p => <PostCard key={p.id} post={p} lang={lang} hit={hits[p.url_key]} />)}</div>
+          <div className="feed">{posts.map(p => <PostCard key={p.id} post={p} lang={lang} hit={hits[p.url_key]} v={v} />)}</div>
         ) : (
           <>
             <div className="card empty">

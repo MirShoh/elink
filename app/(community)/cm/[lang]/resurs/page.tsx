@@ -2,7 +2,8 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { isLang, PREFIX, type Lang } from '@/lib/i18n/core';
-import { catalogHit, categoryResources, hitsFor, refOf, resourcePosts } from '@/lib/server/community';
+import { cardViewer, catalogHit, categoryResources, hitsFor, refOf, resourcePosts } from '@/lib/server/community';
+import { currentUser } from '@/lib/server/auth';
 import { paletteFor } from '@/lib/catalog/util';
 import PageHead from '@/components/community/PageHead';
 import { resHref } from '@/components/community/PostCard';
@@ -40,7 +41,7 @@ export default async function ResourcePage({ params, searchParams }: Props) {
   const url = d.hit ? d.hit.url : d.posts[0].url;
   const name = d.hit ? d.hit.name : d.ref?.name || d.key;
   const domain = domainOf(url);
-  const [hits, more] = await Promise.all([hitsFor(d.posts, lang), d.hit ? categoryResources(d.hit.catId, lang, 9) : Promise.resolve([])]);
+  const [hits, more, v] = await Promise.all([hitsFor(d.posts, lang), d.hit ? categoryResources(d.hit.catId, lang, 9) : Promise.resolve([]), currentUser().then(me => cardViewer(me, d.posts))]);
   const related = more.filter(r => r.key !== d.key).slice(0, 6);
   return (
     <>
@@ -56,7 +57,7 @@ export default async function ResourcePage({ params, searchParams }: Props) {
             <a className="btn btn-sm btn-acc" href={`${P}/yangi/?u=${encodeURIComponent(url)}`}><i className="fa-solid fa-pen" aria-hidden="true" />{ct(lang, 'shareThis')}</a>
           </>} />
         <h2 className="sec">{ct(lang, 'resourcePosts')}</h2>
-        {d.posts.length ? <div className="feed">{d.posts.map(p => <PostCard key={p.id} post={p} lang={lang} hit={hits[p.url_key]} showRes={false} />)}</div>
+        {d.posts.length ? <div className="feed">{d.posts.map(p => <PostCard key={p.id} post={p} lang={lang} hit={hits[p.url_key]} showRes={false} v={v} />)}</div>
           : <div className="card empty"><span className="empty-ico" aria-hidden="true"><i className="fa-regular fa-comments" /></span><p>{ct(lang, 'noResourcePosts')}</p><a className="btn btn-acc" href={`${P}/yangi/?u=${encodeURIComponent(url)}`}><i className="fa-solid fa-pen" aria-hidden="true" />{ct(lang, 'shareThis')}</a></div>}
         {related.length && d.hit ? (
           <section className="card ideas" aria-labelledby="rel">
