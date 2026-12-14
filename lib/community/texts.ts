@@ -88,6 +88,7 @@ const T = {
   rSpam: ['Spam yoki reklama', 'Спам или реклама', 'Spam or advertising'],
   rLink: ["Havola noto'g'ri yoki xavfli", 'Ссылка неверная или опасная', 'Broken or dangerous link'],
   rAbuse: ['Haqorat yoki nomaqbul', 'Оскорбление или неприемлемое', 'Abusive or inappropriate'],
+  postHiddenNote: ["Bu post yashirilgan yoki rad etilgan — uni faqat moderatorlar ko'radi.", 'Пост скрыт или отклонён — его видят только модераторы.', 'This post is hidden or rejected — only moderators can see it.'],
   modTitle: ['Moderatsiya', 'Модерация', 'Moderation'],
   modLead: ["Yangi resurslar haqidagi postlar, shikoyatlar va yashirilganlar. Har amal jurnalga yoziladi.", 'Посты о новых ресурсах, жалобы и скрытое. Каждое действие записывается в журнал.', 'Posts about new resources, reports and hidden items. Every action is logged.'],
   modQueue: ['Navbat', 'Очередь', 'Queue'],

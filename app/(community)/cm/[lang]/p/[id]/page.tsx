@@ -23,7 +23,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { lang, id } = await params;
   const l: Lang = isLang(lang) ? lang : 'uz';
   const p = await postById(Number(id));
-  if (!p || p.status !== 'published') return { title: ct(l, 'notFound') };
+  if (!p) return { title: ct(l, 'notFound') };
+  if (p.status !== 'published') return { title: `${p.title} — ${ct(l, 'brand')}`, robots: 'noindex' };
   return { title: `${p.title} — ${ct(l, 'brand')}`, description: (p.body || p.meta?.site_desc || '').slice(0, 160) || undefined };
 }
 
@@ -49,7 +50,8 @@ export default async function PostPage({ params }: Props) {
           <Comments lang={lang} postId={p.id} comments={comments}
             me={me ? { id: me.id, name: me.display_name, avatar: me.avatar_url, mod } : null}
             loginHref={`${P}/kirish/?qaytish=${encodeURIComponent(`${P}/p/${p.id}/#izohlar`)}`} />
-        ) : <div className="note" style={{ marginTop: 14 }}><i className="fa-solid fa-hourglass-half" aria-hidden="true" />{ct(lang, 'pendingHint')}</div>}
+        ) : p.status === 'pending' ? <div className="note" style={{ marginTop: 14 }}><i className="fa-solid fa-hourglass-half" aria-hidden="true" />{ct(lang, 'pendingHint')}</div>
+          : <div className="note" style={{ marginTop: 14 }}><i className="fa-solid fa-eye-slash" aria-hidden="true" />{ct(lang, 'postHiddenNote')}</div>}
       </main>
       <Rail lang={lang} />
     </>
