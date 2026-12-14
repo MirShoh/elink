@@ -53,7 +53,7 @@ export function proxy(req: NextRequest) {
     if (!lm[2]) return redirect(req, `/${lm[1]}/`);
     return rewrite(req, p, lm[1]);
   }
-  if (/^(\/(ru|en))?\/(kategoriya|r|qanday)(\/|$)/.test(p) && !p.endsWith('/')) return redirect(req, p + '/');
+  if (/^(\/(ru|en))?\/(kategoriya|r|qanday|kirish)(\/|$)/.test(p) && !p.endsWith('/')) return redirect(req, p + '/');
 
   const pl = /^\/(ru|en)\//.exec(p);
   if (pl) return rewrite(req, p, pl[1]);

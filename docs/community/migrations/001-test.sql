@@ -1,0 +1,27 @@
+-- 001 sinovi: hammasi tranzaksiya ichida, oxirida ROLLBACK (bazada hech narsa qolmaydi). service_role sifatida.
+begin;
+set local role service_role;
+select 'login1', cm_login('telegram','111','', 'Ali Valiyev','https://t.me/i/a.jpg','ali_v', repeat('a',64), 30, 'ua','1.1.1.1');
+select 'login2 same', cm_login('telegram','111','', 'Ali','', 'ali_v', repeat('b',64), 30, 'ua','1.1.1.1');
+select 'login3 new', cm_login('google','g-222','ali@example.com','Ali G','', '', repeat('c',64), 30, 'ua','1.1.1.1');
+select 'link', cm_login('google','g-333','x@example.com','X','', '', repeat('d',64), 30, 'ua','1.1.1.1', (select user_id from cm_identities where subject='111'));
+select 'link again', cm_login('google','g-444','y@example.com','Y','', '', repeat('e',64), 30, 'ua','1.1.1.1', (select user_id from cm_identities where subject='111'));
+select 'users', string_agg(username||'/'||display_name, ', ' order by id) from cm_users;
+select 'session', cm_session_user(repeat('a',64), 30);
+select 'bad session', cm_session_user(repeat('f',64), 30) is null;
+insert into cm_resource_refs(url_key, name) values ('example.com/x', 'X');
+insert into cm_posts(user_id, url_key, url, title, status, published_at) select id, 'example.com/x', 'https://example.com/x', 'Test', 'published', now() from cm_users limit 1;
+insert into cm_likes select u.id, p.id from cm_users u, cm_posts p;
+insert into cm_comments(post_id, user_id, body) select p.id, u.id, 'zo''r' from cm_users u, cm_posts p;
+select 'counts', like_count, comment_count from cm_posts;
+update cm_comments set status='hidden' where id = (select min(id) from cm_comments);
+delete from cm_likes where user_id = (select min(id) from cm_users);
+select 'counts2', like_count, comment_count from cm_posts;
+select 'rate', cm_hit('t',60,2), cm_hit('t',60,2), cm_hit('t',60,2);
+update cm_users set status='banned' where id=(select user_id from cm_identities where subject='g-222');
+select 'banned login', cm_login('google','g-222','','','','', repeat('9',64), 30, '','');
+reset role;
+set local role anon;
+select 'anon blocked';
+select count(*) from cm_users;
+rollback;
