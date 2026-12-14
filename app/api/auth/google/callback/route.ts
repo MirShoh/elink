@@ -2,7 +2,7 @@
 import { cookies } from 'next/headers';
 import { authCfg, loginWith } from '@/lib/server/auth';
 import { fail, go, reqMeta, returnUrl } from '@/lib/server/auth-route';
-import { readGoogleIdToken } from '@/lib/auth/core';
+import { nameSlug, readGoogleIdToken } from '@/lib/auth/core';
 
 export const dynamic = 'force-dynamic';
 const OAUTH_COOKIE = 'elink_oauth';
@@ -37,7 +37,7 @@ export async function GET(req: Request) {
 
   const g = readGoogleIdToken(idToken, cfg.gId);
   if (!g) return fail('google_bad', back);
-  const res = await loginWith({ provider: 'google', subject: g.sub, email: g.email, name: g.name, avatar: g.picture, usernameHint: g.email.split('@')[0] }, reqMeta(req));
+  const res = await loginWith({ provider: 'google', subject: g.sub, email: g.email, name: g.name, avatar: g.picture, usernameHint: nameSlug(g.name) }, reqMeta(req));
   if (!res.ok) return fail(res.error, back);
   return go(back);
 }

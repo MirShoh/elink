@@ -76,3 +76,15 @@ export function originAllowed(origin: string | null, allowedHosts: string[]): bo
   try { const u = new URL(origin); return u.protocol === 'https:' && allowedHosts.includes(u.hostname.toLowerCase()); }
   catch { return false; }
 }
+
+/**
+ * Ismdan username taklifi ("Shohjahon Mirakov" → "shohjahon_mirakov"). Google uchun emaildan olinmaydi:
+ * username ochiq ko'rinadi, emailning birinchi qismi esa manzilni oshkor qiladi.
+ */
+export function nameSlug(name: string): string {
+  const CYR: Record<string, string> = { а: 'a', б: 'b', в: 'v', г: 'g', ғ: 'g', д: 'd', е: 'e', ё: 'yo', ж: 'j', з: 'z', и: 'i', й: 'y', к: 'k', қ: 'q', л: 'l', м: 'm', н: 'n', о: 'o', ў: 'o', п: 'p', р: 'r', с: 's', т: 't', у: 'u', ф: 'f', х: 'x', ҳ: 'h', ц: 'ts', ч: 'ch', ш: 'sh', щ: 'sh', ъ: '', ы: 'i', ь: '', э: 'e', ю: 'yu', я: 'ya' };
+  const s = String(name || '').toLowerCase().replace(/[а-яёўқғҳ]/g, ch => CYR[ch] ?? '')
+    .normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[ʻʼ'`‘’]/g, '')
+    .replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '').slice(0, 20).replace(/_+$/, '');
+  return s.length >= 3 ? s : 'user';
+}
