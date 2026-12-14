@@ -18,7 +18,7 @@ function staleReload(e: unknown) {
   return false;
 }
 
-export default function NewPostForm({ lang, cats, initialUrl }: { lang: Lang; cats: Cat[]; initialUrl: string }) {
+export default function NewPostForm({ lang, cats, initialUrl, username }: { lang: Lang; cats: Cat[]; initialUrl: string; username: string }) {
   const [url, setUrl] = useState(initialUrl);
   const [chk, setChk] = useState<UrlCheck | null>(null);
   const [busy, setBusy] = useState<'' | 'check' | 'post'>('');
@@ -83,8 +83,8 @@ export default function NewPostForm({ lang, cats, initialUrl }: { lang: Lang; ca
               <i className={'fa-solid ' + (chk.catalog ? 'fa-circle-check' : 'fa-hourglass-half')} aria-hidden="true" />
               {chk.catalog ? ct(lang, 'foundInCatalog') : ct(lang, 'notInCatalog')}
             </div>
-            {chk.mine ? <div className="msg msg-err" role="alert"><i className="fa-solid fa-copy" aria-hidden="true" />{ct(lang, 'youPosted')} <a href={`${P}/resurs/?k=${encodeURIComponent(chk.key || '')}`} style={{ textDecoration: 'underline' }}>{name}</a></div>
-              : chk.posts ? <div className="msg msg-info"><i className="fa-solid fa-comments" aria-hidden="true" />{ct(lang, 'othersPosted')} <a href={`${P}/resurs/?k=${encodeURIComponent(chk.key || '')}`} style={{ textDecoration: 'underline' }}>{chk.posts} {ct(lang, 'posts')}</a></div> : null}
+            {chk.mine ? <div className="msg msg-err" role="alert"><i className="fa-solid fa-copy" aria-hidden="true" /><span>{ct(lang, 'youPosted')} <a href={`${P}/u/${username}/`} style={{ textDecoration: 'underline' }}>{ct(lang, 'myPosts')}</a></span></div>
+              : chk.posts ? <div className="msg msg-info"><i className="fa-solid fa-comments" aria-hidden="true" /><span>{ct(lang, 'othersPosted')} <a href={`${P}/resurs/?k=${encodeURIComponent(chk.key || '')}`} style={{ textDecoration: 'underline' }}>{chk.posts} {ct(lang, 'posts')}</a></span></div> : null}
           </div>
         ) : null}
       </form>

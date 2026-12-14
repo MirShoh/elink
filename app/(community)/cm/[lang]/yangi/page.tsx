@@ -27,7 +27,7 @@ export default async function NewPostPage({ params, searchParams }: Props) {
     <>
       <main id="main" className="main">
         <div className="page-h"><div><h1>{ct(lang, 'newTitle')}</h1><p>{ct(lang, 'newLead')}</p></div></div>
-        {me ? <NewPostForm lang={lang} cats={cats} initialUrl={u} />
+        {me ? <NewPostForm lang={lang} cats={cats} initialUrl={u} username={me.username} />
           : (
             <div className="card empty">
               <i className="fa-solid fa-right-to-bracket" aria-hidden="true" />

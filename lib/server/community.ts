@@ -24,7 +24,7 @@ const enc = encodeURIComponent;
 export const PAGE = 20;
 
 // ── Katalog indeksi: resurs kaliti → resurs (katalog versiyasi o'zgarsa qayta quriladi) ──
-type Idx = { version: string; map: Map<string, { n: string; u: string; d?: string; cat: string; catTitle: string; logo: string }>; cats: { id: string; title: string; icon: string; count: number }[] };
+type Idx = { version: string; map: Map<string, { n: string; u: string; d?: string; cat: string; catTitle: string; logo: string; v: boolean }>; cats: { id: string; title: string; icon: string; count: number }[] };
 let IDX: Idx | null = null;
 async function catalogIndex(): Promise<Idx> {
   const st = await getCatalog();
@@ -37,7 +37,7 @@ async function catalogIndex(): Promise<Idx> {
     for (const i of c.items) {
       const k = resourceKey(i.u);
       if (!k || map.has(k)) continue;
-      map.set(k, { n: String(i.n || ''), u: String(i.u), d: i.d, cat: c.id, catTitle: c.title, logo: String(i.logoUrl || i.logo_url || '') });
+      map.set(k, { n: String(i.n || ''), u: String(i.u), d: i.d, cat: c.id, catTitle: c.title, logo: String(i.logoUrl || i.logo_url || ''), v: !!i.v });
     }
   }
   IDX = { version: st.version, map, cats };
@@ -183,3 +183,33 @@ export async function hitsFor(posts: Post[], lang: Lang): Promise<Record<string,
   for (const p of posts) if (!(p.url_key in out)) out[p.url_key] = await catalogHit(p.url_key, lang);
   return out;
 }
+
+/** Bo'sh lenta uchun g'oyalar: katalogdagi tekshirilgan resurslardan har kuni boshqacha, har bo'limdan bittadan */
+export async function shareIdeas(lang: Lang, n = 6): Promise<CatalogHit[]> {
+  const idx = await catalogIndex();
+  const day = Math.floor(Date.now() / 86400_000);
+  const byCat = new Map<string, string[]>();
+  for (const [k, r] of idx.map) if (r.v && r.cat !== 'suggested' && r.cat !== 'my_apps') (byCat.get(r.cat) || byCat.set(r.cat, []).get(r.cat)!).push(k);
+  const cats = [...byCat.keys()].sort();
+  const out: CatalogHit[] = [];
+  for (let i = 0; i < cats.length && out.length < n; i++) {
+    const c = cats[(day * 7 + i * 5) % cats.length];
+    const keys = byCat.get(c)!;
+    const hit = await catalogHit(keys[(day * 13 + i) % keys.length], lang);
+    if (hit && !out.some(o => o.catId === hit.catId)) out.push(hit);
+  }
+  return out;
+}
+
+/** Umumiy sonlar: a'zolar, chiqqan postlar, katalog resurslari */
+export async function communityStats() {
+  const [u, p, idx] = await Promise.all([
+    dbGet<{ id: number }[]>('/rest/v1/cm_users?select=id&status=eq.active&limit=100000'),
+    dbGet<{ id: number }[]>('/rest/v1/cm_posts?select=id&status=eq.published&limit=100000'),
+    catalogIndex(),
+  ]);
+  return { members: (u || []).length, posts: (p || []).length, resources: idx.map.size };
+}
+
+/** Katalogdagi resurslar soni (takrorlanmas manzillar) */
+export async function catalogSize() { return (await catalogIndex()).map.size; }

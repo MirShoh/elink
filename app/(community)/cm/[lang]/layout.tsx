@@ -10,7 +10,7 @@ import '@/styles/community.css';
 import { jakarta } from '@/lib/fonts';
 import { isLang, LANGS, PREFIX, type Lang } from '@/lib/i18n/core';
 import { currentUser } from '@/lib/server/auth';
-import { siteInfo } from '@/lib/server/community';
+import { catalogSize, siteInfo } from '@/lib/server/community';
 import { ct } from '@/lib/community/texts';
 import Avatar from '@/components/community/Avatar';
 import ThemeToggle from '@/components/community/ThemeToggle';
@@ -29,7 +29,7 @@ export default async function CommunityLayout({ children, params }: { children: 
   const { lang: l } = await params;
   if (!isLang(l)) notFound();
   const lang: Lang = l;
-  const [me, site] = await Promise.all([currentUser(), siteInfo()]);
+  const [me, site, size] = await Promise.all([currentUser(), siteInfo(), catalogSize()]);
   const P = PREFIX[lang];
   const nav: NavItem[] = [
     { href: P + '/', label: ct(lang, 'navFeed'), icon: 'fa-house', match: '/' },
@@ -68,7 +68,8 @@ export default async function CommunityLayout({ children, params }: { children: 
           </div>
         </header>
         <div className="wrap">
-          <SideNav items={nav} extra={{ href: site.catalog + P + '/', label: ct(lang, 'navCatalog') }} />
+          <SideNav items={nav} user={me ? { name: me.display_name, username: me.username, avatar: me.avatar_url, href: `${P}/u/${me.username}/` } : null}
+            extra={{ href: site.catalog + P + '/', label: ct(lang, 'navCatalog'), sub: ct(lang, 'catalogSub').replace('{n}', size.toLocaleString(lang === 'en' ? 'en-US' : 'ru-RU')) }} />
           {children}
         </div>
         <TabBar items={nav} />
