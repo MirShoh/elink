@@ -8,6 +8,7 @@ import { localHref } from '@/lib/i18n/spa';
 import { totalOf } from '@/lib/catalog/util';
 import { matchItem } from './Content';
 import SearchBox from './SearchBox';
+import CommunityLink from './CommunityLink';
 import { DEFAULT_COLLECTIONS_COUNT } from './collections/count';
 
 const IDLE = 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/50';
@@ -139,6 +140,7 @@ export function Sidebar() {
 
       <div className="shrink-0 p-3 border-t border-slate-200/60 dark:border-slate-800/60 space-y-2">
         <div className="sb-bottom-btns flex flex-col gap-2">
+          <CommunityLink variant="sidebar" />
           <button onClick={() => api.getState().openSuggestModal()} aria-label={t('Yangi resurs taklif qilish')} className="sb-bottom-btn w-full flex items-center justify-center gap-2 py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:opacity-90 transition-all text-white text-xs font-bold shadow-md shadow-emerald-500/20">
             <i className="fa-solid fa-lightbulb" aria-hidden="true" /> <span className="sb-bottom-text">{t('Resurs taklif qilish')}</span>
           </button>
@@ -195,6 +197,7 @@ export function MobileNav() {
       <button onClick={() => s().setCat('favorites')} aria-label={t(`Saqlanganlar${favCount ? ` (${favCount} ta)` : ''}`)} aria-current={favActive ? 'page' : undefined} className={`flex-shrink-0 flex items-center gap-1.5 text-[11px] font-bold px-3 py-1.5 rounded-full border transition-all ${favActive ? 'bg-rose-500 text-white border-transparent shadow-lg shadow-rose-500/30' : pill}`}>
         <i className="fa-solid fa-heart" aria-hidden="true" />{favCount ? <> <span className={`text-[9px] ${favActive ? 'bg-white/25' : 'bg-rose-100 text-rose-500'} px-1 rounded-full font-black`} aria-hidden="true">{favCount}</span></> : null}
       </button>
+      <CommunityLink variant="pill" />
       <a href={guidesHref({ prefix, guideDrafts })} aria-label={t("Qanday qilinadi? — qadamma-qadam qo'llanmalar")} className="guide-pill flex-shrink-0 flex items-center gap-1.5 text-[11px] font-bold px-3 py-1.5 rounded-full border transition-all whitespace-nowrap bg-white dark:bg-slate-800 border-slate-200 dark:border-slate-700"><i className="fa-solid fa-book-open" aria-hidden="true" />{t("Qo'llanmalar")}</a>
       {sugN ? <button onClick={() => s().setCat('suggested')} aria-label={t(`Takliflar (${sugN} ta)`)} aria-current={activeCat === 'suggested' ? 'page' : undefined} className={`flex-shrink-0 flex items-center gap-1.5 text-[11px] font-bold px-3 py-1.5 rounded-full border transition-all whitespace-nowrap ${activeCat === 'suggested' ? 'pill-active' : pill}`}><i className="fa-solid fa-lightbulb text-amber-500" aria-hidden="true" />{t('Takliflar')} <span className="guide-new" aria-hidden="true">{t('Yangi')}</span></button> : null}
       <button onClick={() => s().setCat('all')} aria-label={t(`Barcha resurslar (${total} ta)`)} aria-current={allActive ? 'page' : undefined} className={`flex-shrink-0 flex items-center gap-1.5 text-[11px] font-bold px-3 py-1.5 rounded-full border transition-all ${allActive ? 'pill-active' : pill}`}>{t('Barchasi ')}<span className={`text-[9px] ${allActive ? 'bg-white/25 text-white' : 'bg-slate-100 dark:bg-slate-700 text-slate-400'} px-1.5 rounded-full font-black`} aria-hidden="true">{total}</span></button>
