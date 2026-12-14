@@ -40,7 +40,7 @@ export default async function SearchPage({ params, searchParams }: Props) {
 
         {r.resources.length ? (
           <section aria-labelledby="sr-r">
-            <h2 id="sr-r" className="sec">{ct(lang, 'catalogInfo')}</h2>
+            <h2 id="sr-r" className="sec">{ct(lang, 'catalogSites')}</h2>
             <div className="cats">
               {r.resources.map(h => (
                 <a key={h.key} className="card cat" href={resHref(lang, h.key)}>

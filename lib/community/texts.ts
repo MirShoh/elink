@@ -73,6 +73,7 @@ const T = {
   searchShort: ['Kamida 2 ta harf yozing.', 'Введите хотя бы 2 символа.', 'Type at least 2 characters.'],
   searchNone: ['Hech narsa topilmadi.', 'Ничего не найдено.', 'Nothing found.'],
   people: ['Odamlar', 'Люди', 'People'],
+  catalogSites: ['Katalogdagi saytlar', 'Сайты из каталога', 'Catalog websites'],
   tabForYou: ['Siz uchun', 'Для вас', 'For you'],
   tabFollowing: ['Obunalar', 'Подписки', 'Following'],
   tabLatest: ['Eng yangi', 'Новое', 'Latest'],
