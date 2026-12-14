@@ -9,6 +9,15 @@ import ResIcon from './ResIcon';
 
 type Cat = { id: string; title: string };
 
+/** Sayt yangi versiyaga o'tgan bo'lsa (eski sahifadagi server action topilmaydi) — sahifa bir marta yangilanadi */
+function staleReload(e: unknown) {
+  const m = String((e as Error)?.message || e);
+  if (/server action|failed to find|unrecognized action/i.test(m) && !sessionStorage.getItem('cm_reloaded')) {
+    sessionStorage.setItem('cm_reloaded', '1'); window.location.reload(); return true;
+  }
+  return false;
+}
+
 export default function NewPostForm({ lang, cats, initialUrl }: { lang: Lang; cats: Cat[]; initialUrl: string }) {
   const [url, setUrl] = useState(initialUrl);
   const [chk, setChk] = useState<UrlCheck | null>(null);
@@ -20,7 +29,7 @@ export default function NewPostForm({ lang, cats, initialUrl }: { lang: Lang; ca
   const [tags, setTags] = useState('');
   const P = PREFIX[lang];
   const [ok, setOk] = useState<string | null>(null);
-  useEffect(() => { setOk(new URLSearchParams(window.location.search).get('ok')); }, []);
+  useEffect(() => { setOk(new URLSearchParams(window.location.search).get('ok')); sessionStorage.removeItem('cm_reloaded'); }, []);
 
   async function check(e?: React.FormEvent) {
     e?.preventDefault();
@@ -33,7 +42,7 @@ export default function NewPostForm({ lang, cats, initialUrl }: { lang: Lang; ca
         setChk(r); setUrl(r.url || url);
         if (!title && r.siteTitle) setTitle(r.siteTitle.slice(0, 140));
       }
-    } catch { setErr(ct(lang, 'eServer')); }
+    } catch (e) { if (staleReload(e)) return; setErr(ct(lang, 'eServer')); }
     setBusy('');
   }
 
@@ -46,7 +55,7 @@ export default function NewPostForm({ lang, cats, initialUrl }: { lang: Lang; ca
       if (!r.ok) { setErr(ct(lang, r.error || 'eServer')); setBusy(''); return; }
       const msg = r.status === 'published' ? 'ok=1' : 'ok=pending';
       window.location.href = r.status === 'published' ? `${P}/resurs/?k=${encodeURIComponent(r.key || '')}&${msg}` : `${P}/yangi/?${msg}`;
-    } catch { setErr(ct(lang, 'eServer')); setBusy(''); }
+    } catch (e) { if (staleReload(e)) return; setErr(ct(lang, 'eServer')); setBusy(''); }
   }
 
   const name = chk?.catalog ? chk.catalog.name : chk?.siteTitle || domainOf(chk?.url);
