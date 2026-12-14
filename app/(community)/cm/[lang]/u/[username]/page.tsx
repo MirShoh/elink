@@ -3,7 +3,9 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { isLang, PREFIX, type Lang } from '@/lib/i18n/core';
 import { currentUser } from '@/lib/server/auth';
-import { cardViewer, followCounts, hitsFor, isFollowing, savedPosts, userByName, userPosts } from '@/lib/server/community';
+import { cardViewer, followCounts, hitsFor, isFollowing, isMod, savedPosts, userByName, userPosts } from '@/lib/server/community';
+import ReportButton from '@/components/community/ReportButton';
+import ModButtons from '@/components/community/ModButtons';
 import { ct } from '@/lib/community/texts';
 import Avatar from '@/components/community/Avatar';
 import PostCard from '@/components/community/PostCard';
@@ -25,7 +27,8 @@ export default async function ProfilePage({ params, searchParams }: Props) {
   const { lang: l, username } = await params;
   const lang: Lang = isLang(l) ? l : 'uz';
   const [u, me] = await Promise.all([userByName(username), currentUser()]);
-  if (!u || (u.status === 'banned' && me?.id !== u.id)) notFound();
+  const mod = isMod(me);
+  if (!u || (u.status === 'banned' && me?.id !== u.id && !mod)) notFound();
   const own = me?.id === u.id;
   const tab = own && (await searchParams).tab === 'saqlangan' ? 'saqlangan' : '';
   const P = PREFIX[lang];
@@ -47,7 +50,16 @@ export default async function ProfilePage({ params, searchParams }: Props) {
           stats={[{ n: pub, label: ct(lang, 'posts') }, { n: fc.followers, label: ct(lang, 'followers'), id: 'followers-n' }, { n: fc.following, label: ct(lang, 'followingN') }]}
           actions={own
             ? <a className="btn btn-sm" href={`${P}/kirish/?qaytish=${encodeURIComponent(base)}`}><i className="fa-solid fa-gear" aria-hidden="true" />{ct(lang, 'account')}</a>
-            : <FollowButton lang={lang} userId={u.id} following={following} signedIn={!!me} loginHref={`${P}/kirish/?qaytish=${encodeURIComponent(base)}`} />} />
+            : <>
+                <FollowButton lang={lang} userId={u.id} following={following} signedIn={!!me} loginHref={`${P}/kirish/?qaytish=${encodeURIComponent(base)}`} />
+                <ReportButton lang={lang} target={{ user: u.id }} signedIn={!!me} loginHref={`${P}/kirish/?qaytish=${encodeURIComponent(base)}`} variant="btn" />
+              </>} />
+        {mod && !own && u.role !== 'admin' ? (
+          <div className="mod-bar" style={{ margin: '-4px 0 14px' }}><b><i className="fa-solid fa-shield-halved" aria-hidden="true" /> {ct(lang, 'modTitle')}</b>
+            {u.status === 'banned' ? <span className="chip chip-warn">{ct(lang, 'banned')}</span> : null}
+            <ModButtons lang={lang} kind="user" id={u.id} acts={u.status === 'banned' ? ['unban'] : ['ban']} />
+          </div>
+        ) : null}
         {own ? (
           <nav className="ptabs" aria-label={ct(lang, 'navProfile')}>
             <a href={base} aria-current={!tab ? 'page' : undefined}>{ct(lang, 'myPosts')}</a>

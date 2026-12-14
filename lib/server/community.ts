@@ -274,10 +274,10 @@ export async function savedPosts(userId: number) {
 export type Note = {
   id: number; kind: 'follow' | 'like' | 'comment' | 'reply' | 'post_published' | 'post_rejected';
   post_id: number | null; comment_id: number | null; read_at: string | null; created_at: string;
-  actor: Author | null; post: { id: number; title: string } | null;
+  actor: Author | null; post: { id: number; title: string; status: string; meta: { reject_note?: string } | null } | null;
 };
 export async function notificationsOf(userId: number) {
-  return (await dbGet<Note[]>(`/rest/v1/cm_notifications?select=id,kind,post_id,comment_id,read_at,created_at,actor:cm_users!cm_notifications_actor_id_fkey(id,username,display_name,avatar_url),post:cm_posts(id,title)&user_id=eq.${userId}&order=created_at.desc&limit=60`)) || [];
+  return (await dbGet<Note[]>(`/rest/v1/cm_notifications?select=id,kind,post_id,comment_id,read_at,created_at,actor:cm_users!cm_notifications_actor_id_fkey(id,username,display_name,avatar_url),post:cm_posts(id,title,status,meta)&user_id=eq.${userId}&order=created_at.desc&limit=60`)) || [];
 }
 export async function unreadCount(userId: number) {
   const r = await dbGet<unknown[]>(`/rest/v1/cm_notifications?select=id&user_id=eq.${userId}&read_at=is.null&limit=100`);
@@ -312,5 +312,57 @@ export async function search(qRaw: string, lang: Lang) {
 /** Post kartalari uchun: kirganmi, qaysilarini yoqtirgan/saqlagan */
 export async function cardViewer(me: SessionUser | null, posts: Post[]) {
   const v = await viewerState(me, posts.map(p => p.id));
-  return { signedIn: !!me, ...v };
+  return { signedIn: !!me, uid: me?.id ?? 0, ...v };
+}
+
+// ── 5-bosqich: moderatsiya paneli uchun o'qish ──
+
+export const isMod = (me: SessionUser | null) => !!me && (me.role === 'moderator' || me.role === 'admin');
+
+export async function modQueue() { return list('status=eq.pending&order=created_at.asc&limit=100'); }
+export async function modHiddenPosts() { return list('status=eq.hidden&order=updated_at.desc&limit=50'); }
+
+const AU = 'id,username,display_name,avatar_url';
+export type ModComment = { id: number; post_id: number; body: string; status: string; created_at: string; user: Author };
+export async function modHiddenComments() {
+  return (await dbGet<ModComment[]>(`/rest/v1/cm_comments?select=id,post_id,body,status,created_at,user:cm_users!cm_comments_user_id_fkey(${AU})&status=eq.hidden&order=updated_at.desc&limit=50`)) || [];
+}
+
+export type ModReport = {
+  id: number; reason: string; status: string; created_at: string;
+  reporter: Author | null;
+  post: { id: number; title: string; status: string; user_id: number } | null;
+  comment: { id: number; post_id: number; body: string; status: string; user_id: number } | null;
+  target: (Author & { status: string; role: string }) | null;
+};
+export async function modReports() {
+  const sel = [
+    'id,reason,status,created_at',
+    `reporter:cm_users!cm_reports_reporter_id_fkey(${AU})`,
+    'post:cm_posts!cm_reports_post_id_fkey(id,title,status,user_id)',
+    'comment:cm_comments!cm_reports_comment_id_fkey(id,post_id,body,status,user_id)',
+    `target:cm_users!cm_reports_target_user_id_fkey(${AU},status,role)`,
+  ].join(',');
+  const r = await dbRequest(`/rest/v1/cm_reports?select=${sel}&status=eq.open&order=created_at.asc&limit=100`, { method: 'GET' });
+  if (r.status >= 300) { console.warn('[cm] reports', r.status, r.body.slice(0, 200)); return []; }
+  return JSON.parse(r.body) as ModReport[];
+}
+
+export type ModLog = { id: number; action: string; target_type: string; target_id: number; note: string; created_at: string; moderator: Author | null };
+export async function modLog() {
+  return (await dbGet<ModLog[]>(`/rest/v1/cm_moderation_log?select=id,action,target_type,target_id,note,created_at,moderator:cm_users!cm_moderation_log_moderator_id_fkey(${AU})&order=created_at.desc&limit=100`)) || [];
+}
+
+export async function modCounts() {
+  const [q, r] = await Promise.all([
+    dbGet<unknown[]>('/rest/v1/cm_posts?select=id&status=eq.pending&limit=500'),
+    dbGet<unknown[]>('/rest/v1/cm_reports?select=id&status=eq.open&limit=500'),
+  ]);
+  return { queue: (q || []).length, reports: (r || []).length };
+}
+
+/** Bitta foydalanuvchi (id bo'yicha) — ban/unban paneli uchun */
+export async function userById(id: number) {
+  const r = await dbGet<(Author & { status: string; role: string })[]>(`/rest/v1/cm_users?select=${AU},status,role&id=eq.${id}&limit=1`);
+  return r && r[0] ? r[0] : null;
 }

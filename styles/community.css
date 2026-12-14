@@ -317,3 +317,28 @@ html.dark .msg-err { color: #fca5a5; }
 .btn-on { background: var(--bg2); color: var(--ink); }
 
 @media (max-width: 420px) { .logo > span:last-child { display: none; } .hdr-in { gap: 8px; } }
+
+/* ── Moderatsiya ── */
+.main-wide { grid-column: span 2; }
+@media (max-width: 1180px) { .main-wide { grid-column: auto; } }
+.mod-item { display: flex; flex-direction: column; gap: 0; }
+.mod-item > .post { border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+.mod-box { padding: 14px 18px; border-top: 1px dashed var(--line); border-top-left-radius: 0; border-top-right-radius: 0; margin-top: -1px; background: color-mix(in srgb, var(--acc) 5%, var(--card)); }
+.mod-meta { margin: 0 0 10px; font-size: 13px; color: var(--ink2); }
+.mod-meta small { color: var(--mute); }
+.mod-acts { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.mod-target { display: block; margin-top: 8px; font-size: 13px; overflow-wrap: anywhere; }
+.btn-danger { background: color-mix(in srgb, #e11d48 12%, var(--card)); color: #be123c; border-color: transparent; }
+.btn-danger:hover { background: #e11d48; color: #fff; }
+html.dark .btn-danger { color: #fda4af; }
+.mod-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 10px 0 0; padding: 10px 14px; border-radius: 14px; border: 1px dashed var(--line); }
+.mod-bar > b { font-size: 12px; color: var(--mute); text-transform: uppercase; letter-spacing: .04em; margin-right: 4px; }
+
+/* ── Shikoyat oynasi ── */
+.dlg { border: 0; padding: 0; border-radius: 22px; background: var(--card); color: var(--ink); width: min(440px, calc(100vw - 24px)); box-shadow: var(--shadow); }
+.dlg::backdrop { background: rgb(0 0 0 / .45); backdrop-filter: blur(2px); }
+.dlg-in { padding: 22px; display: flex; flex-direction: column; gap: 12px; }
+.dlg-in h2 { margin: 0; font-size: 18px; }
+.dlg-quick { display: flex; flex-wrap: wrap; gap: 6px; }
+.dlg-quick .chip { border: 0; cursor: pointer; font-size: 13px; padding: 6px 12px; }
+.dlg-acts { display: flex; justify-content: flex-end; gap: 8px; }

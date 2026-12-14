@@ -4,8 +4,9 @@ import { useState } from 'react';
 import { cmToggleLike, cmToggleSave } from '@/lib/actions/community';
 import { ct } from '@/lib/community/texts';
 import type { Lang } from '@/lib/i18n/core';
+import ReportButton from './ReportButton';
 
-type Props = { lang: Lang; postId: number; likes: number; comments: number; liked: boolean; saved: boolean; signedIn: boolean; loginHref: string; postHref: string };
+type Props = { lang: Lang; postId: number; likes: number; comments: number; liked: boolean; saved: boolean; signedIn: boolean; loginHref: string; postHref: string; own?: boolean };
 
 export default function PostActions(p: Props) {
   const [liked, setLiked] = useState(p.liked);
@@ -58,6 +59,7 @@ export default function PostActions(p: Props) {
       <button type="button" className="act" onClick={share} aria-label={ct(p.lang, 'share')} title={ct(p.lang, 'share')}>
         <i className="fa-solid fa-link" aria-hidden="true" />
       </button>
+      {!p.own ? <ReportButton lang={p.lang} target={{ post: p.postId }} signedIn={p.signedIn} loginHref={p.loginHref} /> : null}
       {msg ? <span className="acts-msg" role="status">{msg}</span> : null}
     </div>
   );

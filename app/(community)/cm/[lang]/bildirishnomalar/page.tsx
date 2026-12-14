@@ -47,7 +47,8 @@ export default async function NotificationsPage({ params }: Props) {
           <div className="card notes">
             {notes.map(n => {
               const k = KIND[n.kind];
-              const href = n.post_id ? `${P}/p/${n.post_id}/${n.comment_id ? '#c' + n.comment_id : ''}` : n.actor ? `${P}/u/${n.actor.username}/` : P + '/';
+              const gone = n.post && n.post.status !== 'published';
+              const href = n.post_id && !gone ? `${P}/p/${n.post_id}/${n.comment_id ? '#c' + n.comment_id : ''}` : n.actor ? `${P}/u/${n.actor.username}/` : me ? `${P}/u/${me.username}/` : P + '/';
               return (
                 <a key={n.id} className={'note-i' + (n.read_at ? '' : ' unread')} href={href}>
                   {n.actor ? <Avatar name={n.actor.display_name} src={n.actor.avatar_url} size={40} />
@@ -55,6 +56,7 @@ export default async function NotificationsPage({ params }: Props) {
                   <span className="t">
                     {n.actor ? <b>{n.actor.display_name} </b> : null}{ct(lang, k.k)}
                     {n.post ? <> — <q>{n.post.title}</q></> : null}
+                    {n.kind === 'post_rejected' && n.post?.meta?.reject_note ? <em style={{ display: 'block', marginTop: 4 }}>{n.post.meta.reject_note}</em> : null}
                     <small><i className={'fa-solid ' + k.icon} style={{ color: k.bg }} aria-hidden="true" /> {ago(lang, n.created_at)}</small>
                   </span>
                   {!n.read_at ? <span className="dot-new" aria-hidden="true" /> : null}

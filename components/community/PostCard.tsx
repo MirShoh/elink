@@ -12,7 +12,7 @@ export const userHref = (lang: Lang, u: string) => `${PREFIX[lang]}/u/${u}/`;
 export const postHref = (lang: Lang, id: number) => `${PREFIX[lang]}/p/${id}/`;
 
 /** Kartadagi tugmalar uchun: kim ko'ryapti */
-export type CardViewer = { signedIn: boolean; liked: number[]; saved: number[] };
+export type CardViewer = { signedIn: boolean; uid?: number; liked: number[]; saved: number[] };
 
 export default function PostCard({ post, lang, hit, showRes = true, v, full = false }: { post: Post; lang: Lang; hit: CatalogHit | null; showRes?: boolean; v?: CardViewer; full?: boolean }) {
   const href = postHref(lang, post.id);
@@ -44,7 +44,7 @@ export default function PostCard({ post, lang, hit, showRes = true, v, full = fa
       </div>
       {post.status === 'published' ? (
         <PostActions lang={lang} postId={post.id} likes={post.like_count} comments={post.comment_count}
-          liked={!!v?.liked.includes(post.id)} saved={!!v?.saved.includes(post.id)} signedIn={!!v?.signedIn}
+          liked={!!v?.liked.includes(post.id)} saved={!!v?.saved.includes(post.id)} signedIn={!!v?.signedIn} own={!!v?.uid && v.uid === post.user_id}
           loginHref={`${PREFIX[lang]}/kirish/?qaytish=${encodeURIComponent(href)}`} postHref={href} />
       ) : null}
     </article>

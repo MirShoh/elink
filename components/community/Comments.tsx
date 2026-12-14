@@ -8,8 +8,10 @@ import { ago, ct } from '@/lib/community/texts';
 import { PREFIX, type Lang } from '@/lib/i18n/core';
 import type { Comment } from '@/lib/server/community';
 import Avatar from './Avatar';
+import ReportButton from './ReportButton';
+import ModButtons from './ModButtons';
 
-type Me = { id: number; name: string; avatar: string | null } | null;
+type Me = { id: number; name: string; avatar: string | null; mod?: boolean } | null;
 
 function Form({ lang, postId, parentId, me, onDone, autoFocus }: { lang: Lang; postId: number; parentId?: number; me: NonNullable<Me>; onDone?: () => void; autoFocus?: boolean }) {
   const [body, setBody] = useState('');
@@ -64,7 +66,9 @@ function Item({ c, lang, me, postId, replies, onReply, replyTo }: { c: Comment; 
         <div className="cm-acts">
           {me && !c.parent_id ? <button type="button" onClick={() => onReply(replyTo === c.id ? null : c.id)}>{ct(lang, 'reply')}</button> : null}
           {me && me.id === c.user.id ? <button type="button" onClick={del}>{ct(lang, 'del')}</button> : null}
+          {me && me.id !== c.user.id ? <ReportButton lang={lang} target={{ comment: c.id }} signedIn loginHref="" variant="text" /> : null}
         </div>
+        {me?.mod && me.id !== c.user.id ? <div style={{ marginTop: 6 }}><ModButtons lang={lang} kind="comment" id={c.id} acts={['hide']} /></div> : null}
         {replies?.length || replyTo === c.id ? (
           <div className="cm-replies">
             {replies?.map(r => <Item key={r.id} c={r} lang={lang} me={me} postId={postId} onReply={onReply} replyTo={replyTo} />)}
