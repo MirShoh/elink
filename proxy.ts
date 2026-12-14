@@ -6,6 +6,7 @@
 //   /share-<id>               → ulashilgan ro'yxat (katalog ilovasi)
 //   /pentester.html           → admin panel
 //   /taqdimot/                → loyiha taqdimoti (public/taqdimot/index.html)
+//   community.elink.uz/*      → Elink Community (ichkarida /cm/<til>/...)
 import { NextResponse, type NextRequest } from 'next/server';
 
 const CANONICAL_HOST = process.env.CANONICAL_HOST || 'elink.uz';
@@ -30,6 +31,19 @@ export function proxy(req: NextRequest) {
   if (reqHost === 'www.' + CANONICAL_HOST) {
     return NextResponse.redirect(`https://${CANONICAL_HOST}${p}${req.nextUrl.search}`, { status: 301, headers: { 'Cache-Control': 'public, max-age=86400' } });
   }
+
+  // Elink Community (community.elink.uz, test-community.elink.uz): o'z sahifalari ichkarida /cm/<til>/...;
+  // kirish sahifasi (/kirish/) umumiy — pastdagi oddiy qoida bilan. Boshqa hostlarda /cm/ yopiq.
+  if (/^(test-)?community\./.test(reqHost)) {
+    if (/\.[a-zA-Z0-9]+$/.test(p)) return NextResponse.next();
+    const m = /^\/(ru|en)(\/.*)?$/.exec(p);
+    const lang = m ? m[1] : 'uz';
+    const rest = m ? (m[2] || '/') : p;
+    if (!/^\/kirish(\/|$)/.test(rest)) {
+      if (!p.endsWith('/')) return redirect(req, p + '/');
+      return rewrite(req, `/cm/${lang}${rest}`, lang);
+    }
+  } else if (/^\/cm(\/|$)/.test(p)) return new NextResponse('Not found', { status: 404 });
 
   // /taqdimot → loyiha taqdimoti: public/taqdimot/ dagi mustaqil sahifa (animatsiyali slaydlar).
   // "/" bilan tugashi shart, aks holda ichidagi img/... havolalari /img/ ga ketib qoladi.

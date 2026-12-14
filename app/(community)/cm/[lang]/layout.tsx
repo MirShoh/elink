@@ -1,0 +1,78 @@
+// Elink Community — alohida root layout (o'z dizayni: styles/community.css). Faqat community.elink.uz /
+// test-community.elink.uz hostlarida ochiladi (proxy.ts). Sahifalar har so'rovda serverda chiziladi (kirgan odamga qarab),
+// Cloudflare HTML keshi faqat elink.uz uchun — bu hostlarga tegmaydi.
+import type { Metadata, Viewport } from 'next';
+import { notFound } from 'next/navigation';
+import '@fortawesome/fontawesome-free/css/fontawesome.min.css';
+import '@fortawesome/fontawesome-free/css/solid.min.css';
+import '@fortawesome/fontawesome-free/css/regular.min.css';
+import '@/styles/community.css';
+import { jakarta } from '@/lib/fonts';
+import { isLang, LANGS, PREFIX, type Lang } from '@/lib/i18n/core';
+import { currentUser } from '@/lib/server/auth';
+import { siteInfo } from '@/lib/server/community';
+import { ct } from '@/lib/community/texts';
+import Avatar from '@/components/community/Avatar';
+import ThemeToggle from '@/components/community/ThemeToggle';
+import { SideNav, TabBar, type NavItem } from '@/components/community/Nav';
+
+export const dynamic = 'force-dynamic';
+
+export const metadata: Metadata = {
+  icons: { icon: [{ url: '/favicon.ico', sizes: 'any' }], apple: '/images/apple-touch-icon.png' },
+};
+export const viewport: Viewport = { width: 'device-width', initialScale: 1, themeColor: '#5b3df5' };
+
+const THEME_HEAD = `(function(){try{var t=localStorage.getItem('cm_theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark');}catch(e){}})();`;
+
+export default async function CommunityLayout({ children, params }: { children: React.ReactNode; params: Promise<{ lang: string }> }) {
+  const { lang: l } = await params;
+  if (!isLang(l)) notFound();
+  const lang: Lang = l;
+  const [me, site] = await Promise.all([currentUser(), siteInfo()]);
+  const P = PREFIX[lang];
+  const nav: NavItem[] = [
+    { href: P + '/', label: ct(lang, 'navFeed'), icon: 'fa-house', match: '/' },
+    { href: P + '/kashf/', label: ct(lang, 'navExplore'), icon: 'fa-compass', match: '/kashf/' },
+    { href: P + '/yangi/', label: ct(lang, 'navNew'), icon: 'fa-plus', match: '/yangi/', cls: 'tb-new' },
+    me ? { href: `${P}/u/${me.username}/`, label: ct(lang, 'navProfile'), icon: 'fa-user', match: '/u/' }
+      : { href: `${P}/kirish/?qaytish=${encodeURIComponent(P + '/')}`, label: ct(lang, 'signIn'), icon: 'fa-right-to-bracket', match: '/kirish/' },
+  ];
+  return (
+    <html lang={lang} className={jakarta.variable} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_HEAD }} />
+        <meta name="robots" content={site.test ? 'noindex, nofollow' : 'index, follow'} />
+      </head>
+      <body>
+        <a className="skip" href="#main">{lang === 'uz' ? "Asosiy qismga o'tish" : lang === 'ru' ? 'К основному содержимому' : 'Skip to content'}</a>
+        <header className="hdr">
+          <div className="hdr-in">
+            <a className="logo" href={P + '/'} aria-label={ct(lang, 'brand')}>
+              <span className="logo-mark" aria-hidden="true">e</span>
+              <span>elink<small>community</small></span>
+            </a>
+            <span className="hdr-sp" />
+            <nav className="langs" aria-label={ct(lang, 'lang')}>
+              {LANGS.map(x => <a key={x} href={PREFIX[x] + '/'} hrefLang={x} lang={x} aria-current={x === lang ? 'true' : undefined}>{x.toUpperCase()}</a>)}
+            </nav>
+            <ThemeToggle label={ct(lang, 'theme')} />
+            <a className="btn btn-acc hide-m" href={P + '/yangi/'}><i className="fa-solid fa-plus" aria-hidden="true" />{ct(lang, 'navNew')}</a>
+            {me ? (
+              <a className="me" href={`${P}/u/${me.username}/`} aria-label={ct(lang, 'navProfile')}>
+                <Avatar name={me.display_name} src={me.avatar_url} size={32} /><span className="hide-m">{me.display_name.split(' ')[0]}</span>
+              </a>
+            ) : (
+              <a className="btn btn-ink" href={`${P}/kirish/?qaytish=${encodeURIComponent(P + '/')}`}>{ct(lang, 'signIn')}</a>
+            )}
+          </div>
+        </header>
+        <div className="wrap">
+          <SideNav items={nav} extra={{ href: site.catalog + P + '/', label: ct(lang, 'navCatalog') }} />
+          {children}
+        </div>
+        <TabBar items={nav} />
+      </body>
+    </html>
+  );
+}
