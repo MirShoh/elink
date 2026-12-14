@@ -3,6 +3,7 @@
 import 'server-only';
 import { headers } from 'next/headers';
 import { dbGet, dbRequest } from './db';
+import { cleanQuery, feedScore } from '@/lib/community/pure';
 import { getCatalog, descFor } from './catalog';
 import { catName, type Lang } from '@/lib/i18n/core';
 import { resourceKey } from '@/lib/community/url';
@@ -102,13 +103,7 @@ export async function forYouPosts(me: SessionUser | null) {
   const fset = new Set(follow);
   const cset = new Set((mine || []).map(x => x.category_id).filter(Boolean));
   const now = Date.now();
-  const score = (p: Post) => {
-    const h = Math.max(0, (now - Date.parse(p.published_at || p.created_at)) / 3600_000);
-    let s = (1 + 2 * p.like_count + 3 * p.comment_count) / Math.pow(h + 2, 1.3);
-    if (fset.has(p.user_id)) s *= 1.6;
-    if (p.category_id && cset.has(p.category_id)) s *= 1.3;
-    return s;
-  };
+  const score = (p: Post) => feedScore(p, now, fset.has(p.user_id), !!p.category_id && cset.has(p.category_id));
   const out = posts.filter(p => !me || p.user_id !== me.id || posts.length < 10);
   return out.map(p => [score(p), p] as const).sort((a, b) => b[0] - a[0]).slice(0, 40).map(x => x[1]);
 }
@@ -285,9 +280,7 @@ export async function unreadCount(userId: number) {
 }
 
 /** Qidiruv: postlar (sarlavha/matn), a'zolar, katalog resurslari. So'z PostgREST filtriga xavfsiz qilib tozalanadi. */
-export function cleanQuery(q: unknown) {
-  return String(q || '').replace(/[%*,()."'\\:]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 60);
-}
+export { cleanQuery };
 export async function search(qRaw: string, lang: Lang) {
   const q = cleanQuery(qRaw);
   if (q.length < 2) return { q, posts: [] as Post[], users: [] as Author[], resources: [] as CatalogHit[] };

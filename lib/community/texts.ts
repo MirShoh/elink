@@ -1,7 +1,7 @@
 // Elink Community matnlari (uz / ru / en). Yangi matn qo'shilsa — uchala tilda.
 import type { Lang } from '@/lib/i18n/core';
 
-const T = {
+export const T = {
   brand: ['Elink Community', 'Elink Community', 'Elink Community'],
   tagline: ["Foydali saytlarni topamiz, baham ko'ramiz, muhokama qilamiz", 'Находим, делимся и обсуждаем полезные сайты', 'Discover, share and discuss useful websites'],
   navFeed: ['Lenta', 'Лента', 'Feed'],
@@ -205,7 +205,7 @@ const T = {
 
 export type CmKey = keyof typeof T;
 const IDX: Record<Lang, number> = { uz: 0, ru: 1, en: 2 };
-export const ct = (lang: Lang, k: CmKey): string => T[k][IDX[lang]];
+export const ct = (lang: Lang, k: CmKey): string => T[k][IDX[lang] ?? 0];
 
 /** "5 daq. oldin" ko'rinishidagi nisbiy vaqt */
 export function ago(lang: Lang, iso: string | null | undefined, now = Date.now()): string {

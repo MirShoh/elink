@@ -6,6 +6,7 @@ import { dbGet, dbRequest } from '@/lib/server/db';
 import { catalogHit } from '@/lib/server/community';
 import { addSuggestedResource } from '@/lib/server/catalog-add';
 import type { CmKey } from '@/lib/community/texts';
+import { cleanNote, okId } from '@/lib/community/pure';
 
 export type ModResult = { ok: boolean; error?: CmKey; note?: string };
 
@@ -20,8 +21,6 @@ async function patch(path: string, body: Record<string, unknown>) {
   const r = await dbRequest(path, { method: 'PATCH', prefer: 'return=representation', body: JSON.stringify(body) });
   return r.status < 300 ? (JSON.parse(r.body || '[]') as unknown[]).length : -1;
 }
-const okId = (n: unknown) => Number.isInteger(n) && (n as number) > 0;
-const cleanNote = (s: unknown) => String(s || '').replace(/\s+/g, ' ').trim().slice(0, 500);
 
 type PostRow = { id: number; user_id: number; status: string; url: string; url_key: string; title: string; body: string; meta: { site_title?: string; site_desc?: string } | null };
 

@@ -6,6 +6,7 @@ import { dbGet, dbRequest } from '@/lib/server/db';
 import { catalogCategories, catalogHit, type CatalogHit } from '@/lib/server/community';
 import { checkOne } from '@/lib/server/site-check';
 import { cleanUrl, resourceKey } from '@/lib/community/url';
+import { cleanText, parseTags } from '@/lib/community/pure';
 import { isLang, norm, type Lang } from '@/lib/i18n/core';
 import type { CmKey } from '@/lib/community/texts';
 
@@ -42,15 +43,6 @@ export async function cmCheckUrl(raw: string, lang: string): Promise<UrlCheck> {
 export type NewPost = { url: string; title: string; body?: string; category?: string; tags?: string; lang?: string };
 export type PostResult = { ok: boolean; error?: CmKey; id?: number; status?: string; key?: string };
 
-function parseTags(s: unknown): string[] {
-  const out: string[] = [];
-  for (const t of String(s || '').split(/[,\n]/)) {
-    const x = t.trim().replace(/^#+/, '').toLowerCase().replace(/\s+/g, '-').slice(0, 24);
-    if (x && /^[\p{L}\p{N}_-]+$/u.test(x) && !out.includes(x)) out.push(x);
-    if (out.length >= 8) break;
-  }
-  return out;
-}
 
 /** 2-qadam: postni saqlash */
 export async function cmCreatePost(input: NewPost): Promise<PostResult> {
@@ -61,7 +53,7 @@ export async function cmCreatePost(input: NewPost): Promise<PostResult> {
   const key = resourceKey(url);
   if (!url || !key) return { ok: false, error: 'eBadUrl' };
   const title = norm(input.title);
-  const body = String(input.body || '').replace(/\r\n/g, '\n').replace(/\n{3,}/g, '\n\n').trim();
+  const body = cleanText(input.body);
   if (title.length < 2 || title.length > 140) return { ok: false, error: 'eTitle' };
   if (body.length > 2000) return { ok: false, error: 'eBody' };
   if (!(await hit(`cm_post:${me.id}`, 3600, 10))) return { ok: false, error: 'eLimit' };
@@ -181,7 +173,7 @@ export type CommentResult = { ok: boolean; error?: CmKey; id?: number };
 export async function cmAddComment(postId: number, bodyRaw: string, parentId?: number | null): Promise<CommentResult> {
   const me = await currentUser();
   if (!me) return { ok: false, error: 'eAuth' };
-  const body = String(bodyRaw || '').replace(/\r\n/g, '\n').replace(/\n{3,}/g, '\n\n').trim();
+  const body = cleanText(bodyRaw);
   if (body.length < 1 || body.length > 1000) return { ok: false, error: 'eComment' };
   if (!(await hit(`cm_comment:${me.id}`, 600, 20))) return { ok: false, error: 'eLimit' };
   const p = await publishedPost(postId);

@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "tsc --noEmit",
-    "check:guides": "node scripts/qanday-check.js"
+    "check:guides": "node scripts/qanday-check.js",
+    "test": "node --test tests/community/*.test.mjs"
   },
   "dependencies": {
     "@fortawesome/fontawesome-free": "6.5.1",
