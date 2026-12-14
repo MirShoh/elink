@@ -2,7 +2,7 @@
 // Katalog (data.js + site_resources) yagona manba: resurs kaliti (lib/community/url.ts) bo'yicha topiladi, nusxalanmaydi.
 import 'server-only';
 import { headers } from 'next/headers';
-import { dbGet } from './db';
+import { dbGet, dbRequest } from './db';
 import { getCatalog, descFor } from './catalog';
 import { catName, type Lang } from '@/lib/i18n/core';
 import { resourceKey } from '@/lib/community/url';
@@ -19,7 +19,7 @@ export type Post = {
 export type CatalogHit = { key: string; name: string; url: string; desc: string; catId: string; catName: string; logo: string };
 export type Profile = Author & { bio: string; role: string; created_at: string; status: string };
 
-const POST_SEL = 'id,user_id,url_key,url,title,body,category_id,tags,status,like_count,comment_count,created_at,published_at,meta,user:cm_users(id,username,display_name,avatar_url)';
+const POST_SEL = 'id,user_id,url_key,url,title,body,category_id,tags,status,like_count,comment_count,created_at,published_at,meta,user:cm_users!cm_posts_user_id_fkey(id,username,display_name,avatar_url)';
 const enc = encodeURIComponent;
 export const PAGE = 20;
 
@@ -59,7 +59,13 @@ export async function catalogCategories(lang: Lang) {
 }
 
 // ── Postlar ──
-const list = (q: string) => dbGet<Post[]>('/rest/v1/cm_posts?select=' + POST_SEL + '&' + q).then(r => r || []);
+async function list(q: string): Promise<Post[]> {
+  try {
+    const r = await dbRequest('/rest/v1/cm_posts?select=' + POST_SEL + '&' + q);
+    if (r.status >= 300) { console.warn('[cm] posts', r.status, r.body.slice(0, 200)); return []; }
+    return JSON.parse(r.body) as Post[];
+  } catch (e) { console.warn('[cm] posts:', (e as Error).message); return []; }
+}
 
 /** Eng yangi (ixtiyoriy: bo'lim, kursor = oldingi sahifaning oxirgi published_at) */
 export function latestPosts(opts: { before?: string; category?: string; limit?: number } = {}) {
