@@ -49,14 +49,14 @@ export function Toast() {
   );
 }
 
-// ── Tasdiqlash oynasi: confirm2(sarlavha, matn, cb, safe)
-let confirmFn: ((t: string, m: string, cb: () => void, safe: boolean) => void) | null = null;
-export function confirm2(title: string, msg: string, cb: () => void, safe = true) { confirmFn?.(title, msg, cb, safe); }
+// ── Tasdiqlash oynasi: confirm2(sarlavha, matn, cb, safe, okLabel) — safe=false: qizil "Ha, o'chirish"; okLabel tugma matnini almashtiradi
+let confirmFn: ((t: string, m: string, cb: () => void, safe: boolean, ok?: string) => void) | null = null;
+export function confirm2(title: string, msg: string, cb: () => void, safe = true, okLabel?: string) { confirmFn?.(title, msg, cb, safe, okLabel); }
 
 export function ConfirmDialog() {
-  const [s, setS] = useState<{ show: boolean; title: string; msg: string; safe: boolean; cb: (() => void) | null }>({ show: false, title: 'Ishonchingiz komilmi?', msg: '', safe: true, cb: null });
+  const [s, setS] = useState<{ show: boolean; title: string; msg: string; safe: boolean; ok?: string; cb: (() => void) | null }>({ show: false, title: 'Ishonchingiz komilmi?', msg: '', safe: true, cb: null });
   useEffect(() => {
-    confirmFn = (title, msg, cb, safe) => setS({ show: true, title, msg, cb, safe });
+    confirmFn = (title, msg, cb, safe, ok) => setS({ show: true, title, msg, cb, safe, ok });
     return () => { confirmFn = null; };
   }, []);
   const hide = () => setS(x => ({ ...x, show: false, cb: null }));
@@ -67,7 +67,7 @@ export function ConfirmDialog() {
         <p id="confirmMsg">{s.msg}</p>
         <div className="confirm-btns">
           <button className="confirm-cancel" onClick={hide}>Bekor qilish</button>
-          <button className={'confirm-ok' + (s.safe ? ' safe' : '')} id="confirmOkBtn" onClick={() => { s.cb?.(); hide(); }}>{s.safe ? 'Tasdiqlash' : "Ha, o'chirish"}</button>
+          <button className={'confirm-ok' + (s.safe ? ' safe' : '')} id="confirmOkBtn" onClick={() => { s.cb?.(); hide(); }}>{s.ok || (s.safe ? 'Tasdiqlash' : "Ha, o'chirish")}</button>
         </div>
       </div>
     </div>

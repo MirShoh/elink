@@ -63,7 +63,7 @@ export default function Suggestions(_: { visit: number }) {
         A.setSugg(list => list.map(s => set.has(String(s.id)) ? { ...s, status: 'rejected' } : s));
         toast(`${ids.length} ta taklif rad etildi`);
       } catch (e) { toast('Xato: ' + e.message, 'fa-circle-xmark', true, true); }
-    });
+    }, true, "Ha, rad etish");
   }
 
   // Rad etilganlarning hammasini bazadan butunlay o'chirish (tasdiq so'raladi; qaytarib bo'lmaydi)
@@ -118,7 +118,7 @@ export default function Suggestions(_: { visit: number }) {
       setSel(new Set());
       await A.loadSupaResources();
       toast(`${ok} ta taklif saytga qo'shildi ✅${ok < list.length ? `, ${list.length - ok} tasi qo'shilmadi` : ''}`);
-    }, false);
+    }, true, "Ha, qo'shish");
   }
   const nSelOk = sugg.filter(s => sel.has(String(s.id)) && canApprove(s)).length;
 

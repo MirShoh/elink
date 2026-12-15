@@ -20,6 +20,7 @@ import Users from './Users';
 import CustomResources from './CustomResources';
 import LinkChecks from './LinkChecks';
 import Settings from './Settings';
+import TestSiteBanner from './TestSiteBanner';
 
 const TAB_TITLES: Record<string, string> = {
   overview: '📊 Umumiy statistika',
@@ -295,6 +296,7 @@ export default function AdminApp({ data: initialData, authed: sessionOk }: { dat
 
   return (
     <AdminCtx.Provider value={ctx}>
+      <TestSiteBanner />
       <Login hidden={authed} onLogin={onLogin} />
 
       <div id="appWrap" style={{ display: authed ? 'flex' : 'none', flex: 1, overflow: 'hidden' }}>
