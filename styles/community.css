@@ -473,3 +473,76 @@ body { background:
 @media (max-width: 420px) { .langs a { padding: 5px 7px; } .xhero h1 { font-size: 24px; } }
 @media (prefers-reduced-motion: reduce) { .ctile, .hcard, .mchip, .tb-plus { transition: none; } }
 .tabbar a.tb-new .tb-plus i { width: auto; height: auto; margin: 0; background: none; border-radius: 0; font-size: 22px; color: #fff; }
+
+/* ══ Lenta, qidiruv va qolgan sahifalar — Kashf uslubida (2026-12-15) ══ */
+.xhero-act { display: flex; gap: 10px; flex-wrap: wrap; }
+.btn-white { background: #fff; color: #3b22c9; border-color: transparent; box-shadow: 0 12px 24px -12px rgba(30, 10, 90, .6); }
+.btn-white:hover { border-color: transparent; background: #f5f3ff; }
+.xhero .btn-ghost { background: rgba(255, 255, 255, .16); border-color: rgba(255, 255, 255, .35); color: #fff; backdrop-filter: blur(8px); }
+.xstats.x3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.xhero + .xstats { margin-bottom: 16px; }
+.xhero-sm { padding-bottom: 24px; }
+.xhero-sm h1 { font-size: 30px; }
+.s-note { color: var(--mute); margin: 12px 4px 0; }
+
+/* Lenta tablari: segment, faoli binafsha */
+.tabs { background: var(--glass); border: 1px solid var(--glassLine); box-shadow: var(--shadow); border-radius: 20px; padding: 6px; backdrop-filter: blur(18px); }
+.tabs a { border-radius: 14px; }
+.tabs a[aria-current] { background: linear-gradient(135deg, #7c5cff, #5b3df5); color: #fff; box-shadow: 0 10px 20px -10px rgba(91, 61, 245, .8); }
+.tabs a[aria-current] i { color: #fff; }
+.ptabs a { background: var(--glass); border: 1px solid var(--glassLine); box-shadow: var(--shadow); }
+.ptabs a[aria-current] { background: linear-gradient(135deg, #7c5cff, #5b3df5); color: #fff; border-color: transparent; }
+
+/* Post kartalari */
+.post { border-radius: 24px; padding: 20px 20px 14px; }
+.post:hover { transform: translateY(-2px); box-shadow: 0 24px 44px -26px rgba(76, 52, 180, .45); }
+.post-top .av { box-shadow: 0 0 0 2px var(--card), 0 0 0 4px color-mix(in srgb, var(--acc) 25%, transparent); }
+.res { border-radius: 18px; border-color: var(--glassLine); background: linear-gradient(100deg, color-mix(in srgb, var(--acc) 12%, var(--card)), var(--card) 70%); }
+.acts { border-top-color: var(--line); }
+
+/* Bo'sh holat, g'oyalar */
+.empty { border-radius: 26px; }
+.empty-ico { width: 72px; height: 72px; border-radius: 24px; color: #fff; font-size: 28px; background: linear-gradient(140deg, #8b6dff, #5b3df5); box-shadow: inset 0 2px 0 rgba(255, 255, 255, .35), 0 16px 28px -12px rgba(91, 61, 245, .7); }
+.ideas { border-radius: 26px; }
+.ideas-ico { color: #fff; background: linear-gradient(140deg, #fbbf24, #f97316); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .45), 0 10px 18px -8px rgba(249, 115, 22, .7); }
+.idea { background: var(--glass); border-color: var(--glassLine); box-shadow: var(--shadow); border-radius: 18px; }
+
+/* Qidiruv: bo'limlar "pill"lari, natija plitkalari */
+.pills { display: flex; flex-wrap: wrap; gap: 8px; }
+.pill { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px 6px 6px; border-radius: 999px; font-size: 13px; font-weight: 700; background: var(--glass); border: 1px solid var(--glassLine); box-shadow: var(--shadow); transition: transform .15s; }
+.pill:hover { transform: translateY(-2px); }
+.pill i { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; color: #fff; background: linear-gradient(140deg, var(--c1), var(--c2)); }
+.ctile > .ri { margin-bottom: 10px; border-radius: 16px; box-shadow: 0 10px 20px -12px rgba(60, 40, 160, .5); }
+
+/* Sahifa sarlavhasi (profil, resurs, bo'lim, bildirishnomalar, ulashish, moderatsiya) */
+.phead { border-radius: 28px; }
+.phead-cover { height: 128px; overflow: hidden; }
+.phead-cover .xo1 { right: 40px; top: 16px; width: 64px; height: 64px; }
+.phead-cover .xo2 { right: 130px; top: 64px; left: auto; bottom: auto; width: 28px; height: 28px; }
+.phead-media { border-radius: 26px; box-shadow: 0 16px 30px -16px rgba(60, 40, 160, .55); }
+.phead-ico { position: relative; overflow: hidden; box-shadow: inset 0 2px 0 rgba(255, 255, 255, .4); }
+.phead-ico::after { content: ''; position: absolute; left: 6%; right: 6%; top: 4%; height: 46%; border-radius: 16px 16px 50% 50%; background: linear-gradient(rgba(255, 255, 255, .45), rgba(255, 255, 255, 0)); }
+.phead-ico i { position: relative; z-index: 1; filter: drop-shadow(0 3px 4px rgba(0, 0, 0, .2)); }
+.phead-stats div { background: color-mix(in srgb, var(--acc) 7%, var(--card)); }
+.phead-act .btn:not(.btn-acc) { background: rgba(255, 255, 255, .85); color: #17142b; border-color: transparent; }
+
+/* Bildirishnomalar, izohlar, ulashish qadamlari, forma */
+.note-i .note-ico { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .4), 0 8px 16px -8px rgba(0, 0, 0, .35); }
+.note-i.unread { background: color-mix(in srgb, var(--acc) 9%, transparent); }
+.cms, .form { border-radius: 26px; }
+.step { background: var(--glass); border-color: var(--glassLine); box-shadow: var(--shadow); border-radius: 18px; }
+.step.on { border-color: transparent; outline: 2px solid var(--acc); }
+.step.on b { background: linear-gradient(140deg, #8b6dff, #5b3df5); color: #fff; }
+.inp { background: var(--card); border-color: var(--line); border-radius: 16px; }
+
+@media (max-width: 860px) {
+  .xhero-sm h1 { font-size: 26px; }
+  .xstats.x3 { gap: 8px; }
+  .xstats.x3 .xstat { display: block; padding: 12px; text-align: left; }
+  .xstats.x3 .xstat-ico { margin-bottom: 8px; width: 32px; height: 32px; font-size: 13px; }
+  .xstats.x3 .xstat b { font-size: 18px; }
+  .xstats.x3 .xstat > span:last-child { font-size: 11px; }
+  .post { padding: 16px 16px 12px; border-radius: 22px; }
+  .phead-cover { height: 110px; }
+}
+@media (max-width: 860px) { .xhero-sm .xhero-lead { max-width: calc(100% - 120px); } .xhero-sm .xhero-art { transform: scale(.62); } }

@@ -2,7 +2,8 @@
 import type { Metadata } from 'next';
 import { isLang, PREFIX, type Lang } from '@/lib/i18n/core';
 import { currentUser } from '@/lib/server/auth';
-import { cardViewer, hitsFor, search } from '@/lib/server/community';
+import { cardViewer, catalogCategories, hitsFor, search } from '@/lib/server/community';
+import { paletteFor } from '@/lib/catalog/util';
 import { ct } from '@/lib/community/texts';
 import { domainOf } from '@/lib/community/url';
 import PostCard, { resHref, userHref } from '@/components/community/PostCard';
@@ -23,29 +24,50 @@ export default async function SearchPage({ params, searchParams }: Props) {
   const lang: Lang = isLang(l) ? l : 'uz';
   const raw = String((await searchParams).q || '');
   const P = PREFIX[lang];
-  const [r, me] = await Promise.all([search(raw, lang), currentUser()]);
+  const [r, me, cats] = await Promise.all([search(raw, lang), currentUser(), catalogCategories(lang)]);
   const [hits, v] = await Promise.all([hitsFor(r.posts, lang), cardViewer(me, r.posts)]);
   const none = r.q.length >= 2 && !r.posts.length && !r.users.length && !r.resources.length;
   return (
     <>
       <main id="main" className="main">
-        <div className="page-h"><div><h1>{ct(lang, 'searchTitle')}</h1></div></div>
-        <form className="sbox" action={P + '/qidiruv/'} role="search">
-          <label className="sr" htmlFor="q">{ct(lang, 'searchTitle')}</label>
-          <input id="q" name="q" className="inp" type="search" defaultValue={raw} placeholder={ct(lang, 'searchPh')} maxLength={60} autoFocus={!raw} />
-          <button className="btn btn-acc" style={{ height: 48 }}><i className="fa-solid fa-magnifying-glass" aria-hidden="true" /><span className="hide-m">{ct(lang, 'searchTitle')}</span></button>
-        </form>
-        {raw && r.q.length < 2 ? <p style={{ color: 'var(--mute)' }}>{ct(lang, 'searchShort')}</p> : null}
+        <section className="xhero xhero-sm fade" aria-labelledby="sh">
+          <div className="xhero-art" aria-hidden="true">
+            <span className="xo xo1" /><span className="xo xo2" />
+            <span className="xhero-badge"><i className="fa-solid fa-magnifying-glass" /></span>
+          </div>
+          <h1 id="sh">{ct(lang, 'searchTitle')}</h1>
+          <p className="xhero-lead">{ct(lang, 'searchLead')}</p>
+          <form className="xhero-s" action={P + '/qidiruv/'} role="search">
+            <i className="fa-solid fa-magnifying-glass" aria-hidden="true" />
+            <label className="sr" htmlFor="q">{ct(lang, 'searchTitle')}</label>
+            <input id="q" name="q" type="search" defaultValue={raw} placeholder={ct(lang, 'searchPh')} maxLength={60} autoFocus={!raw} />
+            <button type="submit" aria-label={ct(lang, 'searchTitle')}><i className="fa-solid fa-arrow-right" aria-hidden="true" /></button>
+          </form>
+        </section>
+        {raw && r.q.length < 2 ? <p className="s-note">{ct(lang, 'searchShort')}</p> : null}
+        {!raw ? (
+          <section aria-labelledby="sb">
+            <h2 id="sb" className="sec">{ct(lang, 'searchBrowse')}</h2>
+            <div className="pills">
+              {cats.map(c => {
+                const [c1, c2] = paletteFor(c.id);
+                return <a key={c.id} className="pill" href={`${P}/kashf/?b=${c.id}`} style={{ ['--c1' as string]: c1, ['--c2' as string]: c2 }}><i className={'fa-solid ' + c.icon} aria-hidden="true" />{c.title}</a>;
+              })}
+            </div>
+          </section>
+        ) : null}
         {none ? <div className="card empty"><span className="empty-ico" aria-hidden="true"><i className="fa-solid fa-magnifying-glass" /></span><p>{ct(lang, 'searchNone')}</p></div> : null}
 
         {r.resources.length ? (
           <section aria-labelledby="sr-r">
             <h2 id="sr-r" className="sec">{ct(lang, 'catalogSites')}</h2>
-            <div className="cats">
+            <div className="ctiles">
               {r.resources.map(h => (
-                <a key={h.key} className="card cat" href={resHref(lang, h.key)}>
-                  <ResIcon name={h.name} domain={domainOf(h.url)} logo={h.logo} size={38} />
-                  <span><b>{h.name}</b><span className="n">{h.catName}</span></span>
+                <a key={h.key} className="ctile" href={resHref(lang, h.key)}>
+                  <ResIcon name={h.name} domain={domainOf(h.url)} logo={h.logo} size={48} />
+                  <i className="fa-solid fa-arrow-right ctile-go" aria-hidden="true" />
+                  <b>{h.name}</b>
+                  <span className="n">{h.catName}</span>
                 </a>
               ))}
             </div>
@@ -54,11 +76,12 @@ export default async function SearchPage({ params, searchParams }: Props) {
         {r.users.length ? (
           <section aria-labelledby="sr-u">
             <h2 id="sr-u" className="sec">{ct(lang, 'people')}</h2>
-            <div className="cats">
+            <div className="hscroll mrow">
               {r.users.map(u => (
-                <a key={u.id} className="card cat" href={userHref(lang, u.username)}>
-                  <Avatar name={u.display_name} src={u.avatar_url} size={38} />
-                  <span><b>{u.display_name}</b><span className="n">@{u.username}</span></span>
+                <a key={u.id} className="mchip" href={userHref(lang, u.username)}>
+                  <Avatar name={u.display_name} src={u.avatar_url} size={56} />
+                  <b>{u.display_name.split(' ')[0]}</b>
+                  <span>@{u.username}</span>
                 </a>
               ))}
             </div>

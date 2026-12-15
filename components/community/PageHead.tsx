@@ -9,7 +9,7 @@ export default function PageHead({ id, title, sub, lead, icon, media, colors, st
 }) {
   return (
     <section className="card phead fade" aria-labelledby={id}>
-      <div className="phead-cover" aria-hidden="true" style={{ background: `linear-gradient(120deg, ${colors[0]}, ${colors[1]})` }} />
+      <div className="phead-cover" aria-hidden="true" style={{ background: `linear-gradient(120deg, ${colors[0]}, ${colors[1]})` }}><span className="xo xo1" /><span className="xo xo2" /></div>
       <div className="phead-in">
         <div className="phead-media">
           {media || <span className="phead-ico" style={{ background: `linear-gradient(135deg, ${colors[0]}, ${colors[1]})` }}><i className={'fa-solid ' + (icon || 'fa-compass')} aria-hidden="true" /></span>}
