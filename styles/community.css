@@ -546,3 +546,44 @@ body { background:
   .phead-cover { height: 110px; }
 }
 @media (max-width: 860px) { .xhero-sm .xhero-lead { max-width: calc(100% - 120px); } .xhero-sm .xhero-art { transform: scale(.62); } }
+
+/* ══ Ulashish: havola qatori eng tepada (2026-12-15) ══ */
+.share-hero { padding-bottom: 24px; }
+.share-hero h1 { font-size: 30px; max-width: 16ch; }
+.share-s { height: 60px; max-width: none; padding-left: 20px; }
+.share-s input { font-size: 17px; font-weight: 600; }
+.share-paste { flex-shrink: 0; display: inline-flex; align-items: center; gap: 6px; height: 40px; padding: 0 14px; border-radius: 999px; border: 0; cursor: pointer; font-weight: 700; font-size: 13px; color: #5b3df5; background: #efeaff; }
+.xhero-s .share-go { width: auto; min-width: 48px; height: 48px; padding: 0 16px; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; font-weight: 800; font-size: 15px; flex-shrink: 0; }
+.xhero-s .share-go[disabled] { opacity: .45; cursor: default; }
+.share-wait { margin: 10px 4px 0; font-size: 13px; opacity: .85; }
+.share-err { margin-top: 12px; display: flex; gap: 8px; align-items: flex-start; padding: 10px 14px; border-radius: 14px; font-size: 14px; font-weight: 600; background: rgba(255, 255, 255, .95); color: #be123c; }
+.mstep { list-style: none; padding: 0; margin: 4px 0 0; display: flex; gap: 6px; align-items: center; }
+.mstep li { flex: 1; display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; color: var(--mute); min-width: 0; }
+.mstep li span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mstep li:not(:last-child)::after { content: ''; flex: 1; min-width: 10px; height: 2px; border-radius: 2px; background: var(--line2); }
+.mstep li.done::after { background: var(--acc); }
+.mstep b { width: 26px; height: 26px; flex-shrink: 0; border-radius: 50%; display: grid; place-items: center; font-size: 12px; background: var(--glass); border: 1px solid var(--line2); color: var(--mute); }
+.mstep li.on { color: var(--ink); }
+.mstep li.on b { background: linear-gradient(140deg, #8b6dff, #5b3df5); color: #fff; border-color: transparent; box-shadow: 0 6px 14px -6px rgba(91, 61, 245, .8); }
+.mstep li.done b { background: var(--lime); color: var(--limeInk); border-color: transparent; }
+.share .hcard { font: inherit; color: inherit; text-align: left; cursor: pointer; }
+.share-found { display: flex; align-items: center; gap: 14px; padding: 16px; border-radius: 24px; }
+.share-found .res-t { display: flex; flex-direction: column; gap: 2px; }
+.share-found .res-t b { font-size: 17px; }
+.share-found .chip { margin-top: 6px; align-self: flex-start; white-space: normal; line-height: 1.35; padding: 5px 10px; }
+.chip-ok { background: var(--okSoft); color: var(--ok); }
+.form-h { margin: 0; font-size: 18px; letter-spacing: -.01em; }
+.share-pub { height: 50px; width: 100%; font-size: 16px; }
+@media (max-width: 860px) {
+  .share-hero h1 { font-size: 25px; max-width: 12ch; }
+  .share-hero .xhero-lead { max-width: calc(100% - 90px); }
+  .share-s { height: 58px; padding-left: 16px; gap: 8px; }
+  .share-s input { font-size: 16px; }
+  .xhero-s .share-go { padding: 0; width: 46px; min-width: 46px; height: 46px; }
+  .share-paste { padding: 0 11px; height: 38px; }
+  .mstep li { font-size: 11.5px; gap: 6px; }
+  .mstep li:not(.on) span { display: none; }
+  .share-found { align-items: flex-start; }
+}
+.xhero-s .share-paste { width: auto; height: 38px; padding: 0 12px; border-radius: 999px; color: #5b3df5; background: #efeaff; box-shadow: none; font-weight: 700; font-size: 13px; display: inline-flex; align-items: center; gap: 6px; }
+@media (max-width: 860px) { .mstep li.on { flex: 0 0 auto; } .mstep li.on::after { width: 18px; flex: 0 0 18px; } }
