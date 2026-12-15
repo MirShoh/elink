@@ -5,11 +5,11 @@ import type { Lang } from '@/lib/i18n/core';
 import { errText, t } from './texts';
 import s from './login.module.css';
 
-type User = { id: number; username: string; display_name: string; avatar_url: string | null; providers: string[] };
-type Me = { user: User | null; providers: { telegram: boolean; google: boolean }; tgBot: string };
+export type User = { id: number; username: string; display_name: string; avatar_url: string | null; providers: string[] };
+export type Me = { user: User | null; providers: { telegram: boolean; google: boolean }; tgBot: string };
 
 /** Qaytish manzili: faqat shu saytdagi yo'l yoki https://*.elink.uz (server ham qayta tekshiradi) */
-function safeBack(raw: string | null): string {
+export function safeBack(raw: string | null): string {
   const v = (raw || '').trim();
   if (v.startsWith('/') && !v.startsWith('//') && !v.startsWith('/\\')) return v;
   try { const u = new URL(v); if (u.protocol === 'https:' && !u.username && (u.hostname === 'elink.uz' || u.hostname.endsWith('.elink.uz'))) return u.toString(); } catch { /* noto'g'ri */ }
@@ -17,7 +17,7 @@ function safeBack(raw: string | null): string {
 }
 
 /** Telegram'ning rasmiy kirish tugmasi (iframe telegram.org'dan). Bosilganda Telegram bizning /api/auth/telegram ga qaytaradi. */
-function TelegramButton({ bot, back, lang }: { bot: string; back: string; lang: Lang }) {
+export function TelegramButton({ bot, back, lang, cls }: { bot: string; back: string; lang: Lang; cls?: string }) {
   const box = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const el = box.current; if (!el || !bot) return;
@@ -32,7 +32,7 @@ function TelegramButton({ bot, back, lang }: { bot: string; back: string; lang: 
     sc.setAttribute('data-auth-url', '/api/auth/telegram?qaytish=' + encodeURIComponent(back));
     el.appendChild(sc);
   }, [bot, back, lang]);
-  return <div ref={box} className={s.tgBox} />;
+  return <div ref={box} className={cls ?? s.tgBox} />;
 }
 
 export default function LoginPanel({ lang }: { lang: Lang }) {

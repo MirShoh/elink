@@ -33,16 +33,14 @@ export function proxy(req: NextRequest) {
   }
 
   // Elink Community (community.elink.uz, test-community.elink.uz): o'z sahifalari ichkarida /cm/<til>/...;
-  // kirish sahifasi (/kirish/) umumiy — pastdagi oddiy qoida bilan. Boshqa hostlarda /cm/ yopiq.
+  // kirish sahifasi ham o'zida: /kirish/ → /cm/<til>/kirish/ (community dizayni). Boshqa hostlarda /cm/ yopiq.
   if (/^(test-)?community\./.test(reqHost)) {
     if (/\.[a-zA-Z0-9]+$/.test(p)) return NextResponse.next();
     const m = /^\/(ru|en)(\/.*)?$/.exec(p);
     const lang = m ? m[1] : 'uz';
     const rest = m ? (m[2] || '/') : p;
-    if (!/^\/kirish(\/|$)/.test(rest)) {
-      if (!p.endsWith('/')) return redirect(req, p + '/');
-      return rewrite(req, `/cm/${lang}${rest}`, lang);
-    }
+    if (!p.endsWith('/')) return redirect(req, p + '/');
+    return rewrite(req, `/cm/${lang}${rest}`, lang);
   } else if (/^\/cm(\/|$)/.test(p)) return new NextResponse('Not found', { status: 404 });
 
   // /taqdimot → loyiha taqdimoti: public/taqdimot/ dagi mustaqil sahifa (animatsiyali slaydlar).
