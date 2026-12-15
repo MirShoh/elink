@@ -40,7 +40,10 @@ export function TabBar({ items }: { items: NavItem[] }) {
   return (
     <nav className="tabbar" aria-label="Community">
       {items.map(it => (
-        <a key={it.href} href={it.href} className={it.cls} aria-current={on(it) ? 'page' : undefined}><i className={'fa-solid ' + it.icon} aria-hidden="true" />{it.label}</a>
+        <a key={it.href} href={it.href} className={it.cls} aria-current={on(it) ? 'page' : undefined}>
+          {it.cls === 'tb-new' ? <><span className="tb-plus" aria-hidden="true"><i className={'fa-solid ' + it.icon} /></span><span className="sr">{it.label}</span></>
+            : <><i className={'fa-solid ' + it.icon} aria-hidden="true" /><span>{it.label}</span></>}
+        </a>
       ))}
     </nav>
   );

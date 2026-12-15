@@ -58,7 +58,7 @@ export default async function CommunityLayout({ children, params }: { children: 
             <nav className="langs" aria-label={ct(lang, 'lang')}>
               {LANGS.map(x => <a key={x} href={PREFIX[x] + '/'} hrefLang={x} lang={x} aria-current={x === lang ? 'true' : undefined}>{x.toUpperCase()}</a>)}
             </nav>
-            <a className="btn btn-ico" href={P + '/qidiruv/'} aria-label={ct(lang, 'searchTitle')} title={ct(lang, 'searchTitle')}><i className="fa-solid fa-magnifying-glass" aria-hidden="true" /></a>
+            <a className="btn btn-ico hide-m" href={P + '/qidiruv/'} aria-label={ct(lang, 'searchTitle')} title={ct(lang, 'searchTitle')}><i className="fa-solid fa-magnifying-glass" aria-hidden="true" /></a>
             {me ? (
               <a className="btn btn-ico bell" href={P + '/bildirishnomalar/'} aria-label={ct(lang, 'notifTitle') + (unread ? ` (${unread})` : '')} title={ct(lang, 'notifTitle')}>
                 <i className={(unread ? 'fa-solid' : 'fa-regular') + ' fa-bell'} aria-hidden="true" />{unread ? <span className="badge" aria-hidden="true">{unread > 99 ? '99+' : unread}</span> : null}
@@ -80,7 +80,7 @@ export default async function CommunityLayout({ children, params }: { children: 
             extra={{ href: site.catalog + P + '/', label: ct(lang, 'navCatalog'), sub: ct(lang, 'catalogSub').replace('{n}', size.toLocaleString(lang === 'en' ? 'en-US' : 'ru-RU')) }} />
           {children}
         </div>
-        <TabBar items={nav} />
+        <TabBar items={[...nav.slice(0, 3), { href: P + '/qidiruv/', label: ct(lang, 'searchTitle'), icon: 'fa-magnifying-glass', match: '/qidiruv/' }, nav[3]]} />
       </body>
     </html>
   );

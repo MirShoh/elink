@@ -30,29 +30,38 @@ export default async function ExplorePage({ params, searchParams }: Props) {
   const lang: Lang = isLang(l) ? l : 'uz';
   const sp = await searchParams;
   const P = PREFIX[lang];
-  const [cats, perCat, hot, members, stats, size] = await Promise.all([
-    catalogCategories(lang), postsPerCategory(), hotResources(lang, 8), newMembers(8), communityStats(), catalogSize(),
+  const [cats, perCat, hot, members, stats, size, me] = await Promise.all([
+    catalogCategories(lang), postsPerCategory(), hotResources(lang, 8), newMembers(12), communityStats(), catalogSize(), currentUser(),
   ]);
   const cat = cats.find(c => c.id === sp.b);
   const before = sp.oldin && !isNaN(Date.parse(sp.oldin)) ? sp.oldin : undefined;
   let posts = cat ? await latestPosts({ category: cat.id, before }) : [];
   let next = '';
   if (posts.length > PAGE) { posts = posts.slice(0, PAGE); next = posts[posts.length - 1].published_at || ''; }
-  const [hits, top, v] = await Promise.all([hitsFor(posts, lang), cat ? categoryResources(cat.id, lang, 8) : Promise.resolve([]), currentUser().then(me => cardViewer(me, posts))]);
+  const [hits, top, v] = await Promise.all([hitsFor(posts, lang), cat ? categoryResources(cat.id, lang, 8) : Promise.resolve([]), cardViewer(me, posts)]);
 
   const grid = (
-    <div className="cats">
+    <div className="ctiles">
       {cats.map(c => {
-        const [c1] = paletteFor(c.id);
+        const [c1, c2] = paletteFor(c.id);
         return (
-          <a key={c.id} className="card cat" href={`${P}/kashf/?b=${c.id}`} aria-current={c.id === cat?.id ? 'page' : undefined} style={{ ['--c1' as string]: c1 }}>
-            <i className={'fa-solid ' + c.icon} aria-hidden="true" />
-            <span><b>{c.title}</b><span className="n">{c.count} {ct(lang, 'resources')}{perCat[c.id] ? <span className="pc">· {perCat[c.id]} {ct(lang, 'posts')}</span> : null}</span></span>
+          <a key={c.id} className="ctile" href={`${P}/kashf/?b=${c.id}`} aria-current={c.id === cat?.id ? 'page' : undefined} style={{ ['--c1' as string]: c1, ['--c2' as string]: c2 }}>
+            <span className="ctile-ico" aria-hidden="true"><i className={'fa-solid ' + c.icon} /></span>
+            <i className="fa-solid fa-arrow-right ctile-go" aria-hidden="true" />
+            <b>{c.title}</b>
+            <span className="n">{c.count} {ct(lang, 'resources')}{perCat[c.id] ? <span className="pc">{perCat[c.id]} {ct(lang, 'posts')}</span> : null}</span>
           </a>
         );
       })}
     </div>
   );
+  const nf = (n: number) => n.toLocaleString(lang === 'en' ? 'en-US' : 'ru-RU');
+  const xstats: { icon: string; n: number; label: string; c: [string, string] }[] = [
+    { icon: 'fa-layer-group', n: cats.length, label: ct(lang, 'statCats'), c: ['#8b5cf6', '#6366f1'] },
+    { icon: 'fa-globe', n: size, label: ct(lang, 'statResources'), c: ['#06b6d4', '#3b82f6'] },
+    { icon: 'fa-pen-nib', n: stats.posts, label: ct(lang, 'statPosts'), c: ['#ec4899', '#f97316'] },
+    { icon: 'fa-user-group', n: stats.members, label: ct(lang, 'statMembers'), c: ['#10b981', '#84cc16'] },
+  ];
 
   return (
     <>
@@ -88,16 +97,37 @@ export default async function ExplorePage({ params, searchParams }: Props) {
           </>
         ) : (
           <>
-            <PageHead id="ph" title={ct(lang, 'exploreTitle')} icon="fa-compass" colors={['#5b3df5', '#c026d3']} lead={ct(lang, 'exploreLead')}
-              stats={[{ n: cats.length, label: ct(lang, 'statCats') }, { n: size, label: ct(lang, 'statResources') }, { n: stats.posts, label: ct(lang, 'statPosts') }, { n: stats.members, label: ct(lang, 'statMembers') }]} />
+            <section className="xhero fade" aria-labelledby="ph">
+              <div className="xhero-art" aria-hidden="true">
+                <span className="xo xo1" /><span className="xo xo2" />
+                <span className="xhero-badge"><i className="fa-solid fa-compass" /></span>
+              </div>
+              <p className="xhero-hi">{me ? <>{ct(lang, 'hello')}, {me.display_name.split(' ')[0]} <span aria-hidden="true">👋</span></> : ct(lang, 'exploreGuest')}</p>
+              <h1 id="ph">{ct(lang, 'exploreBig')}</h1>
+              <p className="xhero-lead">{ct(lang, 'exploreLead')}</p>
+              <form className="xhero-s" action={P + '/qidiruv/'} role="search">
+                <i className="fa-solid fa-magnifying-glass" aria-hidden="true" />
+                <input name="q" type="search" placeholder={ct(lang, 'searchPh')} aria-label={ct(lang, 'searchTitle')} maxLength={60} />
+                <button type="submit" aria-label={ct(lang, 'searchTitle')}><i className="fa-solid fa-arrow-right" aria-hidden="true" /></button>
+              </form>
+            </section>
+            <div className="xstats">
+              {xstats.map(x => (
+                <div key={x.label} className="xstat">
+                  <span className="xstat-ico" style={{ background: `linear-gradient(135deg, ${x.c[0]}, ${x.c[1]})` }} aria-hidden="true"><i className={'fa-solid ' + x.icon} /></span>
+                  <b>{nf(x.n)}</b><span>{x.label}</span>
+                </div>
+              ))}
+            </div>
             {hot.length ? (
               <section aria-labelledby="hot">
                 <h2 id="hot" className="sec"><i className="fa-solid fa-fire" style={{ color: '#f97316' }} aria-hidden="true" /> {ct(lang, 'hot')}</h2>
-                <div className="cats">
+                <div className="hscroll">
                   {hot.map(r => (
-                    <a key={r.key} className="card cat" href={resHref(lang, r.key)}>
-                      <ResIcon name={r.name} domain={domainOf(r.url)} logo={r.logo} size={38} />
-                      <span><b>{r.name}</b><span className="n">{r.posts} {ct(lang, 'posts')}</span></span>
+                    <a key={r.key} className="hcard" href={resHref(lang, r.key)}>
+                      <ResIcon name={r.name} domain={domainOf(r.url)} logo={r.logo} size={44} />
+                      <b>{r.name}</b>
+                      <span><i className="fa-regular fa-comment" aria-hidden="true" /> {r.posts} {ct(lang, 'posts')}</span>
                     </a>
                   ))}
                 </div>
@@ -110,11 +140,12 @@ export default async function ExplorePage({ params, searchParams }: Props) {
             {members.length ? (
               <section aria-labelledby="mem">
                 <h2 id="mem" className="sec">{ct(lang, 'newMembers')}</h2>
-                <div className="cats">
+                <div className="hscroll mrow">
                   {members.map(m => (
-                    <a key={m.id} className="card cat" href={userHref(lang, m.username)}>
-                      <Avatar name={m.display_name} src={m.avatar_url} size={38} />
-                      <span><b>{m.display_name}</b><span className="n">@{m.username}</span></span>
+                    <a key={m.id} className="mchip" href={userHref(lang, m.username)}>
+                      <Avatar name={m.display_name} src={m.avatar_url} size={56} />
+                      <b>{m.display_name.split(' ')[0]}</b>
+                      <span>@{m.username}</span>
                     </a>
                   ))}
                 </div>

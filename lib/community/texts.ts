@@ -143,6 +143,9 @@ export const T = {
   catalogPage: ["Katalogdagi sahifasi", 'Страница в каталоге', 'Catalog page'],
 
   exploreTitle: ['Kashf qilish', 'Обзор', 'Explore'],
+  exploreBig: ['Bugun nimani kashf qilamiz?', 'Что откроем сегодня?', 'What will you discover today?'],
+  exploreGuest: ["Elink hamjamiyati", 'Сообщество Elink', 'Elink community'],
+  seeAll: ["Hammasi", 'Все', 'See all'],
   exploreLead: ["Bo'limlar, ko'p muhokama qilinayotgan resurslar va yangi a'zolar", 'Разделы, обсуждаемые ресурсы и новые участники', 'Categories, most discussed resources and new members'],
   categories: ["Bo'limlar", 'Разделы', 'Categories'],
   resources: ['resurs', 'ресурсов', 'resources'],
