@@ -15,7 +15,6 @@ export default function TestSiteBanner() {
     if (PROD_HOSTS.includes(h)) return;
     setHost(h);
     document.documentElement.classList.add('adm-test');
-    if (!document.title.startsWith('[TEST]')) document.title = `[TEST] ${document.title}`;
     return () => document.documentElement.classList.remove('adm-test');
   }, []);
 
