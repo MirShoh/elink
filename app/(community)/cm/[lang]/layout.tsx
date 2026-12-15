@@ -8,11 +8,11 @@ import '@fortawesome/fontawesome-free/css/solid.min.css';
 import '@fortawesome/fontawesome-free/css/regular.min.css';
 import '@/styles/community.css';
 import { jakarta } from '@/lib/fonts';
-import { isLang, LANGS, PREFIX, type Lang } from '@/lib/i18n/core';
+import { isLang, PREFIX, type Lang } from '@/lib/i18n/core';
 import { currentUser } from '@/lib/server/auth';
 import { catalogSize, isMod, modCounts, siteInfo, unreadCount } from '@/lib/server/community';
 import { ct } from '@/lib/community/texts';
-import Avatar from '@/components/community/Avatar';
+import UserMenu from '@/components/community/UserMenu';
 import ThemeToggle from '@/components/community/ThemeToggle';
 import { SideNav, TabBar, type NavItem } from '@/components/community/Nav';
 
@@ -55,24 +55,11 @@ export default async function CommunityLayout({ children, params }: { children: 
               <span>elink<small>community</small></span>
             </a>
             <span className="hdr-sp" />
-            <nav className="langs" aria-label={ct(lang, 'lang')}>
-              {LANGS.map(x => <a key={x} href={PREFIX[x] + '/'} hrefLang={x} lang={x} aria-current={x === lang ? 'true' : undefined}>{x.toUpperCase()}</a>)}
-            </nav>
-            <a className="btn btn-ico hide-m" href={P + '/qidiruv/'} aria-label={ct(lang, 'searchTitle')} title={ct(lang, 'searchTitle')}><i className="fa-solid fa-magnifying-glass" aria-hidden="true" /></a>
-            {me ? (
-              <a className="btn btn-ico bell" href={P + '/bildirishnomalar/'} aria-label={ct(lang, 'notifTitle') + (unread ? ` (${unread})` : '')} title={ct(lang, 'notifTitle')}>
-                <i className={(unread ? 'fa-solid' : 'fa-regular') + ' fa-bell'} aria-hidden="true" />{unread ? <span className="badge" aria-hidden="true">{unread > 99 ? '99+' : unread}</span> : null}
-              </a>
-            ) : null}
             <ThemeToggle label={ct(lang, 'theme')} />
             <a className="btn btn-acc hide-m" href={P + '/yangi/'}><i className="fa-solid fa-plus" aria-hidden="true" />{ct(lang, 'navNew')}</a>
-            {me ? (
-              <a className="me" href={`${P}/u/${me.username}/`} aria-label={ct(lang, 'navProfile')}>
-                <Avatar name={me.display_name} src={me.avatar_url} size={32} /><span className="hide-m">{me.display_name.split(' ')[0]}</span>
-              </a>
-            ) : (
-              <a className="btn btn-ink" href={`${P}/kirish/?qaytish=${encodeURIComponent(P + '/')}`}>{ct(lang, 'signIn')}</a>
-            )}
+            {me ? null : <a className="btn btn-ink" href={`${P}/kirish/?qaytish=${encodeURIComponent(P + '/')}`}>{ct(lang, 'signIn')}</a>}
+            <UserMenu lang={lang} user={me ? { name: me.display_name, username: me.username, avatar: me.avatar_url } : null} unread={unread} modN={modN} isMod={!!mc}
+              labels={{ profile: ct(lang, 'navProfile'), saved: ct(lang, 'savedTab'), notif: ct(lang, 'notifTitle'), settings: ct(lang, 'settings'), mod: ct(lang, 'modTitle'), lang: ct(lang, 'langLabel'), logout: ct(lang, 'logout'), signIn: ct(lang, 'signIn'), menu: ct(lang, 'menu') }} />
           </div>
         </header>
         <div className="wrap">

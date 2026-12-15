@@ -23,9 +23,11 @@ export const authCfg = () => {
     tgToken: env('TG_LOGIN_BOT_TOKEN'),
     gId: env('GOOGLE_CLIENT_ID'),
     gSecret: env('GOOGLE_CLIENT_SECRET'),
+    mailKey: env('RESEND_API_KEY'),
+    mailFrom: env('MAIL_FROM'),
   };
 };
-export const providersOn = () => { const c = authCfg(); return { telegram: !!(c.tgBot && c.tgToken), google: !!(c.gId && c.gSecret) }; };
+export const providersOn = () => { const c = authCfg(); return { telegram: !!(c.tgBot && c.tgToken), google: !!(c.gId && c.gSecret), email: !!(c.mailKey && c.mailFrom) }; };
 
 export type SessionUser = {
   id: number; username: string; display_name: string; avatar_url: string | null;
@@ -39,13 +41,13 @@ export async function currentUser(): Promise<SessionUser | null> {
   return rpc<SessionUser | null>('cm_session_user', { p_token_hash: sha256hex(t), p_ttl_days: SESSION_DAYS });
 }
 
-export type LoginInfo = { provider: 'telegram' | 'google'; subject: string; email?: string; name: string; avatar?: string; usernameHint?: string };
+export type LoginInfo = { provider: 'telegram' | 'google' | 'email'; subject: string; email?: string; name: string; avatar?: string; usernameHint?: string };
 
 /**
  * Tekshirilgan login → akkaunt (yangi bo'lsa yaratiladi) + yangi sessiya cookie'si.
  * Allaqachon kirgan odam boshqa usul bilan kirsa — o'sha usul shu akkauntga ulanadi.
  */
-export async function loginWith(info: LoginInfo, meta: { ua: string; ip: string }): Promise<{ ok: boolean; linked?: boolean; error?: string }> {
+export async function loginWith(info: LoginInfo, meta: { ua: string; ip: string }): Promise<{ ok: boolean; linked?: boolean; error?: string; userId?: number }> {
   const cfg = authCfg();
   const jar = await cookies();
   const cur = await currentUser();
@@ -62,7 +64,7 @@ export async function loginWith(info: LoginInfo, meta: { ua: string; ip: string 
     httpOnly: true, secure: process.env.NODE_ENV === 'production', sameSite: 'lax', path: '/',
     domain: cfg.domain, maxAge: SESSION_DAYS * 86400,
   });
-  return { ok: true, linked: !!r.linked };
+  return { ok: true, linked: !!r.linked, userId: r.user_id };
 }
 
 /** Chiqish: bazadagi sessiya o'chadi (barcha *.elink.uz saytlarida birdan), cookie tozalanadi */

@@ -6,7 +6,7 @@ import { errText, t } from './texts';
 import s from './login.module.css';
 
 export type User = { id: number; username: string; display_name: string; avatar_url: string | null; providers: string[] };
-export type Me = { user: User | null; providers: { telegram: boolean; google: boolean }; tgBot: string };
+export type Me = { user: User | null; providers: { telegram: boolean; google: boolean; email?: boolean }; tgBot: string };
 
 /** Qaytish manzili: faqat shu saytdagi yo'l yoki https://*.elink.uz (server ham qayta tekshiradi) */
 export function safeBack(raw: string | null): string {

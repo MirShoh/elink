@@ -49,7 +49,11 @@ export default async function ProfilePage({ params, searchParams }: Props) {
           chips={<span className="chip"><i className="fa-regular fa-calendar" aria-hidden="true" />{ct(lang, 'joined')} {joined}</span>}
           stats={[{ n: pub, label: ct(lang, 'posts') }, { n: fc.followers, label: ct(lang, 'followers'), id: 'followers-n' }, { n: fc.following, label: ct(lang, 'followingN') }]}
           actions={own
-            ? <a className="btn btn-sm" href={`${P}/kirish/?qaytish=${encodeURIComponent(base)}`}><i className="fa-solid fa-gear" aria-hidden="true" />{ct(lang, 'account')}</a>
+            ? <>
+                <a className="btn btn-sm" href={P + '/sozlamalar/'}><i className="fa-solid fa-pen" aria-hidden="true" />{ct(lang, 'editProfile')}</a>
+                <form method="post" action="/api/auth/logout"><input type="hidden" name="qaytish" value={P + '/'} />
+                  <button className="btn btn-sm" type="submit" aria-label={ct(lang, 'logout')} title={ct(lang, 'logout')}><i className="fa-solid fa-arrow-right-from-bracket" aria-hidden="true" /><span className="hide-m">{ct(lang, 'logout')}</span></button></form>
+              </>
             : <>
                 <FollowButton lang={lang} userId={u.id} following={following} signedIn={!!me} loginHref={`${P}/kirish/?qaytish=${encodeURIComponent(base)}`} />
                 <ReportButton lang={lang} target={{ user: u.id }} signedIn={!!me} loginHref={`${P}/kirish/?qaytish=${encodeURIComponent(base)}`} variant="btn" />

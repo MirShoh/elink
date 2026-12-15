@@ -57,6 +57,18 @@ export function readGoogleIdToken(idToken: string, clientId: string, nowSec = Ma
   };
 }
 
+// ── Pochta bilan kirish ──
+/** Yangi pochta akkauntining vaqtinchalik ismi (foydalanuvchi sozlamalarda o'zgartiradi; pochtadan ism olinmaydi) */
+export const EMAIL_NEW_NAME = "Elink a'zosi";
+/** Pochta manzilini tekshirib kichik harfga keltiradi. Yaroqsiz bo'lsa '' */
+export function normEmail(raw: unknown): string {
+  const s = String(raw || '').trim().toLowerCase();
+  if (s.length < 6 || s.length > 254) return '';
+  return /^[a-z0-9._%+-]{1,64}@[a-z0-9-]+(\.[a-z0-9-]+)*\.[a-z]{2,24}$/.test(s) ? s : '';
+}
+/** Kodning bazadagi xeshi (server sirini qo'shib — baza o'g'irlansa ham kodni tiklab bo'lmaydi) */
+export const emailCodeHash = (email: string, code: string, pepper: string) => sha256hex(`${pepper}\u0000${email}\u0000${code}`);
+
 // ── Qaytish manzili (open redirect yo'q) ──
 /** Faqat ruxsat etilgan https host'lar yoki shu saytdagi "/..." yo'l; qolgani → fallback */
 export function safeReturn(raw: unknown, allowedHosts: string[], fallback = '/'): string {

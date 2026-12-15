@@ -622,3 +622,59 @@ body { background:
   .lg-perks .xstat-ico { width: 32px; height: 32px; font-size: 13px; }
   .lg-perks .xstat > span:last-child { font-size: 12px; }
 }
+
+/* ══ Tepadagi profil menyusi (2026-12-15) ══ */
+.um { position: relative; }
+.um-btn { position: relative; cursor: pointer; font: inherit; color: inherit; }
+.me.um-btn { font-weight: 700; font-size: 14px; }
+.um-chev { font-size: 10px; color: var(--mute); margin-left: -2px; }
+.um-dot { position: absolute; top: -4px; right: -4px; min-width: 19px; height: 19px; padding: 0 5px; border-radius: 999px; background: #e11d48; color: #fff; font-size: 11px; font-weight: 800; display: grid; place-items: center; border: 2px solid var(--bg); }
+.um-panel { position: absolute; right: 0; top: calc(100% + 10px); z-index: 60; width: 290px; padding: 8px; border-radius: 22px; background: var(--card); border: 1px solid var(--line); box-shadow: 0 24px 50px -18px rgba(40, 20, 120, .45); display: flex; flex-direction: column; gap: 2px; }
+.um-panel > a, .um-out { display: flex; align-items: center; gap: 12px; padding: 11px 12px; border-radius: 14px; font-weight: 700; font-size: 14px; color: var(--ink2); }
+.um-panel > a:hover, .um-out:hover { background: var(--bg2); color: var(--ink); }
+.um-panel > a > i, .um-out i { width: 18px; text-align: center; color: var(--mute); }
+.um-head { padding: 10px 12px 12px !important; margin-bottom: 4px; border-bottom: 1px solid var(--line); border-radius: 14px 14px 0 0 !important; }
+.um-head span { min-width: 0; }
+.um-head b { display: block; color: var(--ink); font-size: 15px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.um-head small { color: var(--mute); font-weight: 600; font-size: 12px; }
+.um-n { margin-left: auto; min-width: 22px; height: 22px; padding: 0 7px; border-radius: 999px; display: grid; place-items: center; font-size: 11px; font-weight: 800; color: #fff; background: #e11d48; }
+.um-lang { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 8px 8px 12px; margin: 4px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.um-lang > span { display: flex; gap: 12px; align-items: center; font-weight: 700; font-size: 14px; color: var(--ink2); }
+.um-lang > span i { width: 18px; text-align: center; color: var(--mute); }
+.um-lang nav { display: flex; gap: 2px; padding: 3px; border-radius: 999px; background: var(--bg2); }
+.um-lang nav a { font-size: 12px; font-weight: 800; padding: 5px 10px; border-radius: 999px; color: var(--mute); }
+.um-lang nav a[aria-current] { background: linear-gradient(135deg, #7c5cff, #5b3df5); color: #fff; }
+.um-out { width: 100%; border: 0; background: none; cursor: pointer; font: inherit; font-weight: 700; color: #e11d48; }
+.um-out i { color: #e11d48 !important; }
+.um-login { margin: 4px; height: 46px; }
+@media (max-width: 860px) { .um-panel { position: fixed; left: 12px; right: 12px; top: 66px; width: auto; } }
+
+/* ══ Sozlamalar (2026-12-15) ══ */
+.st { max-width: 720px; display: flex; flex-direction: column; gap: 14px; }
+.st .phead { margin-bottom: 0; }
+.form-h i { color: var(--acc); margin-right: 4px; }
+.st-hint { margin: -6px 0 0; font-size: 13px; color: var(--mute); }
+.st-list { display: flex; flex-direction: column; gap: 8px; }
+.st-row { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 16px; background: var(--bg); }
+.st-row b { flex: 1; font-size: 15px; }
+.st-ico { width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center; color: #fff; font-size: 17px; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35); }
+.st-off { color: var(--mute); padding: 0 8px; }
+.st-langs { display: flex; gap: 8px; flex-wrap: wrap; }
+.st-langs a { padding: 10px 16px; border-radius: 14px; font-weight: 700; background: var(--bg); border: 1px solid var(--line); }
+.st-langs a[aria-current] { background: linear-gradient(135deg, #7c5cff, #5b3df5); color: #fff; border-color: transparent; }
+.st-out { display: flex; gap: 10px; flex-wrap: wrap; }
+.inp-at { display: flex; align-items: center; position: relative; }
+.inp-at span { position: absolute; left: 14px; color: var(--mute); font-weight: 700; }
+.inp-at .inp { padding-left: 32px; }
+.phead-act form { display: inline-flex; }
+
+/* ══ Pochta bilan kirish ══ */
+.lg-mail { display: flex; flex-direction: column; gap: 8px; }
+.lg-mail > label { font-weight: 700; font-size: 14px; opacity: .92; }
+.lg-mail-row { height: 56px; max-width: none; padding-left: 16px; gap: 8px; }
+.lg-mail-row input { font-size: 16px; }
+.lg-code { letter-spacing: .4em; font-weight: 800; font-variant-numeric: tabular-nums; }
+.lg-sent { margin: 0; display: flex; gap: 10px; align-items: flex-start; padding: 10px 14px; border-radius: 14px; font-size: 14px; background: rgba(255, 255, 255, .16); }
+.lg-mail-act { display: flex; gap: 8px; flex-wrap: wrap; }
+.lg-mail-act button { border: 0; cursor: pointer; font: inherit; font-size: 13px; font-weight: 700; color: #fff; padding: 7px 12px; border-radius: 999px; background: rgba(255, 255, 255, .16); }
+.lg-mail-act button[disabled] { opacity: .6; cursor: default; }
