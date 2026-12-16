@@ -8,6 +8,7 @@ const COMMUNITY: Record<string, string> = {
   'elink.uz': 'https://community.elink.uz/',
   'www.elink.uz': 'https://community.elink.uz/',
   'test.elink.uz': 'https://test-community.elink.uz/',
+  localhost: 'http://localhost:4000/',   // lokal dev (elink-community-dev)
 };
 
 export function useCommunityUrl() {
