@@ -1,11 +1,13 @@
 'use client';
-// "Community'ga kirish" havolasi. Faqat community sayti bor hostlarda ko'rinadi (hozircha faqat test.elink.uz).
+// "Community'ga kirish" havolasi. Faqat community sayti bor hostlarda ko'rinadi: elink.uz -> community.elink.uz, test.elink.uz -> test-community.
 // Bir xil image production'ga ham chiqadi, shuning uchun manzil build'da emas, brauzerdagi hostdan aniqlanadi.
 import { useEffect, useState } from 'react';
 import { useCatalog } from '@/lib/catalog/store';
 
 const COMMUNITY: Record<string, string> = {
-  'test.elink.uz': 'https://test-community.elink.uz/kirish/',
+  'elink.uz': 'https://community.elink.uz/',
+  'www.elink.uz': 'https://community.elink.uz/',
+  'test.elink.uz': 'https://test-community.elink.uz/',
 };
 
 export function useCommunityUrl() {
