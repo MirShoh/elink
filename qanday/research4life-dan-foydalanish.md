@@ -1,5 +1,5 @@
 ---
-title: Research4Life'dan foydalanish — universitet logini bilan ilmiy maqola va kitoblarni yuklab olish
+title: Research4Life'dan foydalanish
 description: Research4Life nima, ichida nimalar bor va universitet bergan login-parol bilan qanday kirib, ilmiy jurnal maqolalari va kitoblarni qidirib PDF yuklab olish mumkin.
 cluster: Ta'lim
 short: Research4Life — BMT tashkilotlari (WHO, FAO, UNEP, WIPO, ILO) va 150 dan ortiq nashriyotning platformasi. Unda pullik ilmiy jurnallar, kitoblar va bazalar bor. Universitet kutubxonasi bergan login-parol bilan research4life.org saytining yuqori menyusidagi ACCESS CONTENT orqali kirasiz. Keyin qidiruvdan maqolani topib, "Full Text Online" orqali PDF olasiz. Talaba va xodim uchun bepul.

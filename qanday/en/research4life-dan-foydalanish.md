@@ -1,5 +1,5 @@
 ---
-title: How to use Research4Life — journal articles and books with your university login
+title: How to use Research4Life
 description: What Research4Life is, what it contains, and how to sign in with your university's username and password, find journal articles and books and download PDFs.
 cluster: Ta'lim
 short: Research4Life is a platform of UN agencies (WHO, FAO, UNEP, WIPO, ILO) and over 150 publishers offering paywalled journals, books and databases. Sign in through the ACCESS CONTENT menu at the top of research4life.org with the username and password from your university library, find an article in the search and open the PDF via "Full Text Online". Free for students and staff.
