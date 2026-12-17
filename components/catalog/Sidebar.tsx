@@ -2,7 +2,8 @@
 // Chap menyu (kompyuter) va telefon sarlavhasidagi bo'limlar qatori (asl render.js → renderNav)
 import SbToggle from '@/components/SbToggle';
 import { PINNED, PINNED_CATS } from '@/lib/nav-menu';
-import { useMemo } from 'react';
+import { useEffect, useMemo } from 'react';
+import { create } from 'zustand';
 import { guidesHref, useCatalog, useCatalogApi, type CatalogState } from '@/lib/catalog/store';
 import { localHref } from '@/lib/i18n/spa';
 import { totalOf } from '@/lib/catalog/util';
@@ -10,6 +11,9 @@ import { matchItem } from './Content';
 import SearchBox from './SearchBox';
 import CommunityLink from './CommunityLink';
 import { DEFAULT_COLLECTIONS_COUNT } from './collections/count';
+
+/** Telefonda chap menyu — ☰ tugmasi bilan ochiladigan yon panel (qo'llanma sahifalaridagidek) */
+export const useMobMenu = create<{ open: boolean; setOpen: (v: boolean) => void }>(set => ({ open: false, setOpen: v => set({ open: v }) }));
 
 const IDLE = 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/50';
 
@@ -65,9 +69,21 @@ export function Sidebar() {
   const setCat = (id: string) => () => api.getState().setCat(id);
 
   const allActive = activeCat === 'all';
+  const mob = useMobMenu(s => s.open);
+  const closeMob = () => useMobMenu.getState().setOpen(false);
+  // Bo'lim tanlanganda telefondagi menyu yopiladi; Escape ham yopadi
+  useEffect(() => { closeMob(); }, [activeCat]);
+  useEffect(() => {
+    if (!mob) return;
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') closeMob(); };
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, [mob]);
 
   return (
-    <aside id="mainSidebar" role="navigation" aria-label={t('Asosiy menyu')} className="w-[17rem] hidden md:flex flex-col border-r border-slate-200/60 dark:border-slate-800/60 glass z-20 shrink-0 h-screen">
+    <>
+    {mob ? <div className="md:hidden fixed inset-0 z-[85] bg-slate-900/45" aria-hidden="true" onClick={closeMob} /> : null}
+    <aside id="mainSidebar" role="navigation" aria-label={t('Asosiy menyu')} className={`w-[17rem] ${mob ? 'flex fixed inset-y-0 left-0 z-[90] shadow-2xl max-w-[85vw] md:static md:z-20 md:shadow-none' : 'hidden'} md:flex flex-col border-r border-slate-200/60 dark:border-slate-800/60 glass z-20 shrink-0 h-screen`}>
       <div className="p-4 pb-1.5 shrink-0">
         <div className="sb-brand flex items-center gap-3 mb-4">
           <a href={localHref(prefix, 'https://elink.uz')} title={t('Bosh sahifa')} className="w-9 h-9 rounded-xl shrink-0 hover:scale-105 transition-transform active:scale-95 overflow-hidden">
@@ -77,7 +93,8 @@ export function Sidebar() {
             <h1 onClick={() => location.reload()} title={t('Sahifani yangilash')} className="text-[17px] font-black text-slate-900 dark:text-white leading-tight tracking-tight cursor-pointer hover:text-violet-600 dark:hover:text-violet-400 transition-colors select-none">e<span className="text-violet-500">Link</span> <span className="sr-only">{t("— O'zbekiston onlayn resurslar katalogi")}</span></h1>
             <p className="text-[9px] font-bold text-slate-400 uppercase tracking-widest" id="sidebarCount">{t(`${total} ta resurs`)}</p>
           </div>
-          <SbToggle label={t("Menyuni yig'ish / ochish")} />
+          <span className="hidden md:contents"><SbToggle label={t("Menyuni yig'ish / ochish")} /></span>
+          <button type="button" onClick={closeMob} aria-label={t('Yopish')} className="md:hidden w-8 h-8 rounded-xl flex items-center justify-center text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 shrink-0"><i className="fa-solid fa-xmark" aria-hidden="true" /></button>
         </div>
         <SearchBox />
         <SortSelect id="sSort" labels={['Standart tartib', '🔥 Eng mashhur', 'A → Z', 'Z → A']} />
@@ -150,6 +167,7 @@ export function Sidebar() {
       {/* shareBtn hidden — faqat setupShare() uchun kerak, ko'rinmaydi */}
       <button id="shareBtn" aria-label={t('Ulashish')} className="hidden" />
     </aside>
+    </>
   );
 }
 

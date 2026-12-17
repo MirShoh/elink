@@ -8,7 +8,7 @@ import { localHref } from '@/lib/i18n/spa';
 import { FILTERS, totalOf } from '@/lib/catalog/util';
 import { LangSwitch } from './bits';
 import SearchBox from './SearchBox';
-import { MobileNav, SortSelect } from './Sidebar';
+import { MobileNav, SortSelect, useMobMenu } from './Sidebar';
 
 /** html.dark holati (bosh skript qo'ygan) — o'zgarishini kuzatadi */
 function useDark() {
@@ -38,6 +38,10 @@ export function MobileHeader() {
     <header className="md:hidden glass border-b border-slate-200/60 dark:border-slate-800/60 z-40 shrink-0 pt-safe" role="banner" aria-label={t('Mobil sarlavha')}>
       <div className="flex items-center justify-between px-4 pt-3 pb-2">
         <div className="flex items-center gap-2.5">
+          <button type="button" onClick={() => useMobMenu.getState().setOpen(true)} aria-label={t('Menyuni ochish')} aria-controls="mainSidebar"
+            className="w-8 h-8 rounded-xl border border-slate-200 dark:border-slate-700 bg-white/70 dark:bg-slate-800/70 flex items-center justify-center text-slate-600 dark:text-slate-300 shrink-0 active:scale-95 transition-transform">
+            <i className="fa-solid fa-bars text-sm" aria-hidden="true" />
+          </button>
           <a href={localHref(prefix, 'https://elink.uz')} aria-label={t('eLink - Bosh sahifa')} className="ny-hat relative w-8 h-8 rounded-xl shrink-0 shadow-md">
             <img src="/images/eLink_Logo-128.png" width={128} height={128} alt={t('eLink logotipi')} className="w-full h-full object-cover rounded-xl" />
           </a>
