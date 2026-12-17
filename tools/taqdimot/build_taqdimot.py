@@ -14,8 +14,13 @@ BLOBS = {
     '1ed543c0af2bed3fb4c3bb8702c77f25': 'community.jpg',
     '1ed296ea9967a2747903aaa42d7bfb8c': 'community-telefon.jpg',
     'adde8a0c0b79a27c74881f712a108ba8': 'asoschi.jpg',
+    # light-mode screenshots (2026-12-17)
+    'c2aa5c385241e7cfe5d4e7a309dad284': 'telefon.jpg',
+    'ad26e5abebf844e6139494d162eac917': 'sayt.jpg',
+    'ab120e2d80868e4218499d481b68b55d': 'community.jpg',
+    'abd48b0cbbc731abfce60d54de157bf8': 'community-telefon.jpg',
 }
-for bid, name in BLOBS.items():
+for name in sorted(set(BLOBS.values())):
     if not os.path.exists(os.path.join(assets, name)): sys.exit('missing asset: ' + name)
     shutil.copyfile(os.path.join(assets, name), os.path.join(out, 'img', name))
 
