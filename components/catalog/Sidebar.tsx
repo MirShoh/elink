@@ -83,7 +83,7 @@ export function Sidebar() {
   return (
     <>
     {mob ? <div className="md:hidden fixed inset-0 z-[85] bg-slate-900/45" aria-hidden="true" onClick={closeMob} /> : null}
-    <aside id="mainSidebar" role="navigation" aria-label={t('Asosiy menyu')} className={`w-[17rem] ${mob ? 'flex fixed inset-y-0 left-0 z-[90] shadow-2xl max-w-[85vw] md:static md:z-20 md:shadow-none' : 'hidden'} md:flex flex-col border-r border-slate-200/60 dark:border-slate-800/60 glass z-20 shrink-0 h-screen`}>
+    <aside id="mainSidebar" role="navigation" aria-label={t('Asosiy menyu')} className={`w-[17rem] ${mob ? 'mob-open flex fixed inset-y-0 left-0 z-[90] shadow-2xl max-w-[85vw] md:static md:z-20 md:shadow-none' : 'hidden'} md:flex flex-col border-r border-slate-200/60 dark:border-slate-800/60 glass z-20 shrink-0 h-screen`}>
       <div className="p-4 pb-1.5 shrink-0">
         <div className="sb-brand flex items-center gap-3 mb-4">
           <a href={localHref(prefix, 'https://elink.uz')} title={t('Bosh sahifa')} className="w-9 h-9 rounded-xl shrink-0 hover:scale-105 transition-transform active:scale-95 overflow-hidden">
