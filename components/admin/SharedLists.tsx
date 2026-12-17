@@ -5,6 +5,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { useAdmin } from './ctx';
 import { csvQ, downloadCsv, fmtDate, getDomain } from './lib';
 import { ChartCanvas, Empty, Loading } from './ui';
+import SharedListEditor from './SharedListEditor';
 
 const LS_COLORS = { link: '#8b5cf6', saved: '#10b981', old: '#94a3b8', one: '#8b5cf6' };
 const lsDay = (d: Date) => d.toISOString().slice(0, 10);
@@ -89,6 +90,7 @@ export default function SharedLists({ visit }: { visit: number }) {
   const [sel, setSel] = useState<string | null>(null);
   const [q0, setQ] = useState('');
   const [sort, setSort] = useState('opens');
+  const [edit, setEdit] = useState<string | null>(null);
   const detailRef = useRef<HTMLDivElement>(null);
   const scrollTo = useRef(false);
 
@@ -188,6 +190,7 @@ export default function SharedLists({ visit }: { visit: number }) {
         {detail && <>
           <div className="panel-head"><div className="panel-title"><i className="fa-solid fa-magnifying-glass-chart" /> {detail.l.title} {detail.l.author ? <span style={{ color: 'var(--muted)', fontWeight: 600 }}>· @{detail.l.author}</span> : null}</div>
             <div style={{ display: 'flex', gap: 6 }}><a className="act-btn view" href={`https://elink.uz/share-${detail.l.id}`} target="_blank"><i className="fa-solid fa-arrow-up-right-from-square" /> Ochish</a>
+              <button className="act-btn edit" onClick={() => setEdit(detail.l.id)}><i className="fa-solid fa-pen" /> Tahrirlash</button>
               <button className="act-btn" onClick={() => exportLsCsv(detail.l)}><i className="fa-solid fa-file-csv" /> CSV</button>
               <button className="act-btn" onClick={() => setSel(null)}><i className="fa-solid fa-xmark" /></button></div></div>
           <div className="panel-body">
@@ -226,7 +229,7 @@ export default function SharedLists({ visit }: { visit: number }) {
             : !ready ? <Loading />
             : !table.length ? <Empty ico="fa-share-nodes" text="Ro'yxat topilmadi" />
             : (
-              <div style={{ overflowX: 'auto' }}><table className="tbl"><thead><tr><th>Ro&apos;yxat</th><th>Sana</th><th>Resurs</th><th><i className="fa-solid fa-eye ls-ico" />Ko&apos;rildi</th><th><i className="fa-solid fa-arrow-pointer ls-ico" />Ochildi</th><th><i className="fa-solid fa-floppy-disk ls-ico" />Saqlandi</th><th>Konversiya</th></tr></thead><tbody>
+              <div style={{ overflowX: 'auto' }}><table className="tbl"><thead><tr><th>Ro&apos;yxat</th><th>Sana</th><th>Resurs</th><th><i className="fa-solid fa-eye ls-ico" />Ko&apos;rildi</th><th><i className="fa-solid fa-arrow-pointer ls-ico" />Ochildi</th><th><i className="fa-solid fa-floppy-disk ls-ico" />Saqlandi</th><th>Konversiya</th><th /></tr></thead><tbody>
                 {table.map(l => (
                   <tr key={l.id} style={{ cursor: 'pointer', background: sel === l.id ? 'rgba(139,92,246,.12)' : undefined }} onClick={() => openLsDetail(l.id)}>
                     <td><div style={{ fontWeight: 800, color: 'var(--text)' }}>{l.folder ? <i className="fa-solid fa-folder" style={{ color: 'var(--amber)', marginRight: 5 }} /> : null}{l.title}</div>
@@ -237,12 +240,14 @@ export default function SharedLists({ visit }: { visit: number }) {
                     <td><b style={{ color: 'var(--emerald)' }}>{l.opens.toLocaleString()}</b></td>
                     <td><b style={{ color: 'var(--amber)' }}>{l.saves.toLocaleString()}</b></td>
                     <td>{l.views ? Math.round(l.conv * 100) + '%' : '—'}</td>
+                    <td><button className="act-btn edit" title="Tahrirlash (havola o'zgarmaydi)" onClick={e => { e.stopPropagation(); setEdit(l.id); }}><i className="fa-solid fa-pen" /></button></td>
                   </tr>
                 ))}
               </tbody></table></div>
             )}
         </div>
       </div>
+      {edit ? <SharedListEditor key={edit} id={edit} onClose={() => setEdit(null)} /> : null}
     </>
   );
 }

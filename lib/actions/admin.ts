@@ -5,6 +5,7 @@ import { updateTag } from 'next/cache';
 import { ipFromHeaders, makeLimiter, safeEqual } from '@/lib/server/http';
 import { endAdminSession, isAdminSession, requireAdmin, startAdminSession } from '@/lib/server/admin-session';
 import { dbGet, dbRequest } from '@/lib/server/db';
+import { hashEditKey, newEditKey, writeSharedList } from '@/lib/server/shared-list';
 import { CATALOG_TAG, getCatalog } from '@/lib/server/catalog';
 import { norm } from '@/lib/i18n/core';
 import { lookup } from 'dns/promises';
@@ -221,3 +222,32 @@ export async function adminApproveSuggestion(id: string | number): Promise<SuggA
   updateTag(CATALOG_TAG);
   return { ok: true, name, d };
 }
+
+// ─── Ulashilgan ro'yxatni tahrirlash (2026-12-17) ───
+const LIST_ID = /^[A-Za-z0-9_-]{4,32}$/;
+
+/** Admin: ro'yxat tarkibini o'sha havolada yangilash (statistika resurs bo'yicha ko'chadi) */
+export async function adminUpdateSharedList(id: string, data: string): Promise<{ ok: boolean; error?: string }> {
+  await requireAdmin();
+  if (!LIST_ID.test(String(id))) return { ok: false, error: 'bad' };
+  const rows = await dbGet<{ data: string }[]>('/rest/v1/shared_lists?id=eq.' + id + '&select=data');
+  const row = Array.isArray(rows) ? rows[0] : null;
+  if (!row) return { ok: false, error: 'missing' };
+  return writeSharedList(id, row.data, data);
+}
+
+/** Admin: shu brauzerga tahrir kaliti (yangi kalit eskisini bekor qiladi). Kalit faqat javobda qaytadi */
+export async function adminGrantSharedEdit(id: string): Promise<{ ok: boolean; key?: string; error?: string }> {
+  await requireAdmin();
+  if (!LIST_ID.test(String(id))) return { ok: false, error: 'bad' };
+  const key = newEditKey();
+  try {
+    const r = await dbRequest('/rest/v1/shared_lists?id=eq.' + id, {
+      method: 'PATCH', body: JSON.stringify({ edit_hash: hashEditKey(key) }), prefer: 'return=representation',
+    });
+    if (r.status >= 300) return { ok: false, error: 'upstream' };
+    const out = JSON.parse(r.body || '[]');
+    return Array.isArray(out) && out.length ? { ok: true, key } : { ok: false, error: 'missing' };
+  } catch { return { ok: false, error: 'upstream' }; }
+}
+

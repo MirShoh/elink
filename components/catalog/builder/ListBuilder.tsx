@@ -10,7 +10,7 @@ import { copyText, getDomain } from '@/lib/catalog/util';
 import { logMiss } from '@/lib/catalog/miss';
 import { listsUi, nextN, useLists } from '@/lib/catalog/lists';
 import ItemIcon from '../ItemIcon';
-import { addShareToHistory, encodeShareList, enrichFromCatalog, genShortCode, getAllCatalogItems, insertSharedList } from '../share/lib';
+import { addShareToHistory, editableShares, encodeShareList, enrichFromCatalog, fetchSharedList, genShortCode, getAllCatalogItems, insertSharedList, updateSharedListLink, type ShareHist } from '../share/lib';
 
 const MAX = 60;
 const setSel = (sel: Map<string, Item>) => listsUi.setState(s => ({ sel, selVer: s.selVer + 1 }));
@@ -359,6 +359,26 @@ function ShareStep({ onGone }: { onGone: () => void }) {
   const [busy, setBusy] = useState(false);
   const [link, setLink] = useState<{ url: string; title: string; short: boolean } | null>(null);
   const linkRef = useRef<{ url: string; title: string } | null>(null);
+  // Avval ulashilgan havolani o'sha manzilda yangilash (2026-12-17): faqat shu brauzerda tahrir kaliti bor havolalar.
+  // Odatiy tanlov: shu papkadan ulashilgani, bo'lmasa nomi bir xili, bo'lmasa — yangi havola.
+  const [editable] = useState<ShareHist[]>(() => editableShares());
+  const [target, setTarget] = useState<string>(() => {
+    const e = editableShares();
+    const hit = (bsFolder && e.find(h => h.folder === bsFolder)) || (bsTitle && e.find(h => (h.title || '').trim() === bsTitle.trim()));
+    return hit && hit.code ? hit.code : '';
+  });
+  const [updated, setUpdated] = useState(false);
+  useEffect(() => {
+    if (!target) return;
+    let live = true;
+    fetchSharedList(target).then(r => {
+      if (!live || !r) return;
+      const d = r.data as { title?: string; a?: string };
+      if (d.title) setTitle(String(d.title).slice(0, 40));
+      setAuthor(d.a ? String(d.a).slice(0, 30) : '');
+    }).catch(() => {});
+    return () => { live = false; };
+  }, [target]);
   const [copied, setCopied] = useState(false);
   const [qr, setQr] = useState(false);
   const mob = typeof navigator !== 'undefined' && !!navigator.share;
@@ -388,11 +408,27 @@ function ShareStep({ onGone }: { onGone: () => void }) {
       };
     });
     const payload = { v: 3, title: tt, ...(a ? { a } : {}), ...(bsFolder ? { k: 'folder' } : {}), items, ts: Date.now() };
+    const ex = target ? editable.find(h => h.code === target) : null;
+    if (ex && ex.code && ex.key) {
+      let res: { ok: boolean; error?: string } = { ok: false };
+      try { res = await updateSharedListLink(ex.code, ex.key, payload); } catch (e) { console.warn('[share]', (e as Error).message); }
+      if (!res.ok) {
+        s.showToast(t(res.error === 'denied' ? "Bu havolani tahrirlash huquqi yo'q" : 'Havola yangilanmadi, qayta urining'), 'fa-circle-xmark text-red-500');
+        setBusy(false); return;
+      }
+      linkRef.current = { url: ex.url, title: tt };
+      addShareToHistory({ url: ex.url, title: tt, code: ex.code, ts: Date.now(), count: items.length, ...(bsFolder ? { folder: bsFolder } : {}) });
+      setLink({ url: ex.url, title: tt, short: true });
+      setUpdated(true);
+      s.showToast(t("Havola yangilandi — manzili o'zgarmadi"), 'fa-check text-emerald-500');
+      setBusy(false); return;
+    }
     let shortCode: string | null = null;
+    let editKey: string | undefined;
     try {
       const code = genShortCode(8);
       const res = await insertSharedList(code, payload);
-      if (res.ok) shortCode = code;
+      if (res.ok) { shortCode = code; editKey = res.key; }
     } catch (e) { console.warn('[share]', (e as Error).message); }
     let url: string;
     if (shortCode) url = 'https://elink.uz/share-' + shortCode;
@@ -403,7 +439,7 @@ function ShareStep({ onGone }: { onGone: () => void }) {
     }
     linkRef.current = { url, title: tt };
     // Tarixga saqlash
-    addShareToHistory({ url, title: tt, code: shortCode || null, ts: Date.now(), count: items.length });
+    addShareToHistory({ url, title: tt, code: shortCode || null, ts: Date.now(), count: items.length, ...(editKey ? { key: editKey } : {}), ...(bsFolder ? { folder: bsFolder } : {}) });
     setLink({ url, title: tt, short: !!shortCode });
     setBusy(false);
   };
@@ -462,6 +498,21 @@ function ShareStep({ onGone }: { onGone: () => void }) {
           {sel.size > 7 ? <span className="text-[11px] font-bold text-slate-400 ml-1">+{sel.size - 7}</span> : null}
         </div>
 
+        {/* Avval ulashilgan havolani yangilash */}
+        {editable.length && !link ? (
+          <div className="mb-3">
+            <label className="block text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-1">{t('Havola')}</label>
+            <select id="bsTarget" value={target} onChange={e => setTarget(e.target.value)}
+              className="w-full bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-violet-500/30 text-slate-800 dark:text-slate-200">
+              <option value="">{t('Yangi havola yaratish')}</option>
+              {editable.map(h => <option key={h.code!} value={h.code!}>{'↻ ' + (h.title || h.code) + ' · share-' + h.code}</option>)}
+            </select>
+            {target ? <p className="mt-1.5 text-[11px] text-emerald-600 dark:text-emerald-400 font-semibold">
+              <i className="fa-solid fa-link mr-1" />{t("Havola manzili o'zgarmaydi — uni ochganlar yangi ro'yxatni ko'radi")}
+            </p> : null}
+          </div>
+        ) : null}
+
         {/* Form */}
         <div className="space-y-3 mb-4">
           <div>
@@ -480,7 +531,7 @@ function ShareStep({ onGone }: { onGone: () => void }) {
         <div id="bsLinkWrap" className={link ? 'mb-4' : 'hidden mb-4'}>
           <div className="flex items-center justify-between mb-1">
             <label className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">{t('Tayyor havola')}</label>
-            <span id="bsLinkBadge" className="text-[10px] font-bold text-emerald-500">{link ? (link.short ? t(`✓ ${link.url.length} belgi`) : '(offline)') : ''}</span>
+            <span id="bsLinkBadge" className="text-[10px] font-bold text-emerald-500">{link ? (updated ? t('✓ yangilandi') : link.short ? t(`✓ ${link.url.length} belgi`) : '(offline)') : ''}</span>
           </div>
           <div className="flex gap-2 mb-2.5">
             <div className="flex-1 bg-violet-50 dark:bg-violet-500/10 border border-violet-200 dark:border-violet-500/30 rounded-xl px-3 py-2.5 text-[11px] font-mono text-violet-700 dark:text-violet-300 truncate cursor-default select-text" id="bsLinkText">{link?.url}</div>
@@ -521,7 +572,9 @@ function ShareStep({ onGone }: { onGone: () => void }) {
             <>
               <button onClick={generate} id="bsGenBtn" disabled={busy}
                 className="flex-1 flex items-center justify-center gap-2 bg-gradient-to-r from-violet-500 to-fuchsia-500 hover:opacity-90 text-white font-bold rounded-xl py-3 text-sm transition-all shadow-lg shadow-violet-500/25 active:scale-[0.98]">
-                {busy ? <><i className="fa-solid fa-spinner fa-spin mr-1" />{t(' Saqlanmoqda...')}</> : <><i className="fa-solid fa-wand-magic-sparkles" />{t(' Havola yaratish')}</>}
+                {busy ? <><i className="fa-solid fa-spinner fa-spin mr-1" />{t(' Saqlanmoqda...')}</> : target
+                  ? <><i className="fa-solid fa-rotate" />{t(' Havolani yangilash')}</>
+                  : <><i className="fa-solid fa-wand-magic-sparkles" />{t(' Havola yaratish')}</>}
               </button>
               <button id="bsNativeBtn" onClick={nativeShare} className={`${nativeOk ? 'flex' : 'hidden'} shrink-0 w-12 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-violet-100 dark:hover:bg-violet-500/20 hover:text-violet-600 transition-all items-center justify-center`}>
                 <i className="fa-solid fa-share-nodes text-sm" />

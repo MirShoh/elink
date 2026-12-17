@@ -2,7 +2,7 @@
 import LZString from 'lz-string';
 import type { Category, Item } from '@/lib/types';
 import { track } from '@/lib/catalog/api';
-import { createSharedList, getSharedList, getShareViews } from '@/lib/actions/public';
+import { createSharedList, getSharedList, getShareViews, updateSharedList } from '@/lib/actions/public';
 import { listsUi, type SharedData } from '@/lib/catalog/lists';
 
 
@@ -49,7 +49,8 @@ export function enrichFromCatalog(data: Category[], item: Item): Item {
   return { ...item, _enriched: true };
 }
 
-export type ShareHist = { url: string; title?: string; code?: string | null; ts: number; count?: number };
+// key — tahrir kaliti (faqat shu brauzerda; havolani o'sha manzilda yangilash uchun), folder — qaysi papkadan ulashilgan
+export type ShareHist = { url: string; title?: string; code?: string | null; ts: number; count?: number; key?: string; folder?: string };
 export const SHARE_HIST_KEY = 'lh_my_shares_v2';
 export function getShareHistory(): ShareHist[] {
   try { return JSON.parse(localStorage.getItem(SHARE_HIST_KEY) || '[]'); } catch (e) { return []; }
@@ -59,10 +60,15 @@ export function saveShareHistory(entries: ShareHist[]) {
   listsUi.setState(s => ({ histVer: s.histVer + 1 }));
 }
 export function addShareToHistory(entry: ShareHist) {
-  const hist = getShareHistory().filter(h => h.url !== entry.url);
-  hist.unshift(entry);
+  const all = getShareHistory();
+  const old = all.find(h => h.url === entry.url);
+  const hist = all.filter(h => h.url !== entry.url);
+  // Yangilashda eski yozuvdagi kalit/papka yo'qolmasin
+  hist.unshift({ ...(old?.key ? { key: old.key } : {}), ...(old?.folder ? { folder: old.folder } : {}), ...entry });
   saveShareHistory(hist);
 }
+/** Shu brauzer tahrirlay oladigan (kaliti bor) ulashilgan havolalar */
+export const editableShares = () => getShareHistory().filter(h => h.code && h.key);
 
 export function genShortCode(len = 8) {
   const ch = 'abcdefghijklmnopqrstuvwxyz0123456789';
@@ -110,6 +116,7 @@ export async function fetchSharedList(code: string): Promise<{ data: SharedData;
 }
 export const incrementListViews = (code: string) => track({ e: 'list_view', id: code }).catch(() => {});
 export const insertSharedList = (code: string, data: unknown) => createSharedList(code, JSON.stringify(data));
+export const updateSharedListLink = (code: string, key: string, data: unknown) => updateSharedList(code, key, JSON.stringify(data));
 export const fetchShareViews = (ids: string[]) => getShareViews(ids);
 /** Papka manbasi (src: share-<kod>) bo'yicha nom → ro'yxatdagi o'rni (asl _slIndex) */
 const _slIdxCache: Record<string, Promise<Record<string, number>>> = {};

@@ -1996,6 +1996,38 @@
   "Qayta ochish": [
    "Открыть снова",
    "Open again"
+  ],
+  "Havola": [
+   "Ссылка",
+   "Link"
+  ],
+  "Yangi havola yaratish": [
+   "Создать новую ссылку",
+   "Create a new link"
+  ],
+  "Havolani yangilash": [
+   "Обновить ссылку",
+   "Update link"
+  ],
+  "✓ yangilandi": [
+   "✓ обновлено",
+   "✓ updated"
+  ],
+  "Havola manzili o'zgarmaydi — uni ochganlar yangi ro'yxatni ko'radi": [
+   "Адрес ссылки не изменится — открывшие её увидят новый список",
+   "The link stays the same — people who open it will see the new list"
+  ],
+  "Havola yangilandi — manzili o'zgarmadi": [
+   "Ссылка обновлена — адрес не изменился",
+   "Link updated — the address stayed the same"
+  ],
+  "Havola yangilanmadi, qayta urining": [
+   "Ссылка не обновлена, попробуйте ещё раз",
+   "The link was not updated, please try again"
+  ],
+  "Bu havolani tahrirlash huquqi yo'q": [
+   "Нет прав на изменение этой ссылки",
+   "You can't edit this link"
   ]
  },
  "cats": {

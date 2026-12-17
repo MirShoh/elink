@@ -7,6 +7,7 @@ import { headers } from 'next/headers';
 import { ipFromHeaders, makeLimiter } from '@/lib/server/http';
 import { insertRow, dbConfigured, dbGet, dbRequest } from '@/lib/server/db';
 import { reportText, sendTelegram, suggestText } from '@/lib/server/telegram';
+import { hashEditKey, newEditKey, sameHash, writeSharedList } from '@/lib/server/shared-list';
 
 const str = (v: unknown, max: number) => (v == null ? '' : String(v)).trim().slice(0, max);
 const USER_ID = /^[\w-]{3,64}$/;
@@ -72,10 +73,26 @@ export async function saveUserData(userId: string, customApps: unknown[], favori
 }
 
 // ─── Ulashilgan ro'yxatlar ───
-export async function createSharedList(id: string, data: string): Promise<ActionResult> {
+// Tahrir kaliti (2026-12-17): ro'yxat yaratilganda server tasodifiy kalit beradi, bazada faqat uning sha256 izi turadi.
+// Kalit faqat yaratgan brauzerda (lh_my_shares_v2) saqlanadi — havola kodi ochiq bo'lgani uchun u tahrirga yetmaydi.
+export async function createSharedList(id: string, data: string): Promise<ActionResult & { key?: string }> {
   if (!LIST_ID.test(String(id)) || typeof data !== 'string' || data.length > 400_000) return { ok: false, error: 'bad' };
   if (!(await allowed(formRate))) return { ok: false, error: 'rate' };
+  const key = newEditKey();
+  if (await insertRow('shared_lists', { id, data, views: 0, edit_hash: hashEditKey(key) })) return { ok: true, key };
+  // Baza hali edit_hash ustunisiz bo'lsa (migratsiyadan oldin) — havola baribir yaratiladi, faqat tahrirlab bo'lmaydi
   return { ok: await insertRow('shared_lists', { id, data, views: 0 }) };
+}
+
+/** Ulashilgan ro'yxatni o'sha havolada yangilash: faqat tahrir kaliti bor brauzerdan */
+export async function updateSharedList(id: string, key: string, data: string): Promise<ActionResult> {
+  if (!LIST_ID.test(String(id)) || typeof key !== 'string' || key.length < 20 || key.length > 100) return { ok: false, error: 'bad' };
+  if (!(await allowed(formRate))) return { ok: false, error: 'rate' };
+  const rows = await dbGet<{ data: string; edit_hash: string | null }[]>('/rest/v1/shared_lists?id=eq.' + id + '&select=data,edit_hash');
+  const row = Array.isArray(rows) ? rows[0] : null;
+  if (!row) return { ok: false, error: 'missing' };
+  if (!row.edit_hash || !sameHash(row.edit_hash, hashEditKey(key))) return { ok: false, error: 'denied' };
+  return writeSharedList(id, row.data, data);
 }
 
 export type SharedListRow = { id: string; data?: string; views?: number; item_clicks?: Record<string, number> };
