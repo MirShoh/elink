@@ -9,11 +9,14 @@ css = io.open(os.path.join(proj, 'deck.css'), encoding='utf-8').read()
 os.makedirs(os.path.join(out, 'img'), exist_ok=True)
 BLOBS = {
     'cf376b0a60c208abb394f486afd18d16': 'logo.png',
-    '240c4e1a4b853d5263b53035fba42d81': 'telefon.png',
-    'c3f33c6e7cce659158e0229c242dfcc1': 'sayt.png',
+    'b8fb68a42c2f9450bdf530988f3dd297': 'telefon.jpg',
+    'ff6c5b1d737942185798bc50334a56a6': 'sayt.jpg',
+    '1ed543c0af2bed3fb4c3bb8702c77f25': 'community.jpg',
+    '1ed296ea9967a2747903aaa42d7bfb8c': 'community-telefon.jpg',
     'adde8a0c0b79a27c74881f712a108ba8': 'asoschi.jpg',
 }
 for bid, name in BLOBS.items():
+    if not os.path.exists(os.path.join(assets, name)): sys.exit('missing asset: ' + name)
     shutil.copyfile(os.path.join(assets, name), os.path.join(out, 'img', name))
 
 def convert(s):
