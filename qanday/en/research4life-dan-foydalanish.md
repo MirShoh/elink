@@ -2,7 +2,7 @@
 title: How to use Research4Life — journal articles and books with your university login
 description: What Research4Life is, what it contains, and how to sign in with your university's username and password, find journal articles and books and download PDFs.
 cluster: Ta'lim
-short: Research4Life is a platform of UN agencies (WHO, FAO, UNEP, WIPO, ILO) and over 150 publishers offering paywalled journals, books and databases. Sign in through the Login button on research4life.org with the username and password from your university library, find an article in the search and open the PDF via "Full Text Online". Free for students and staff.
+short: Research4Life is a platform of UN agencies (WHO, FAO, UNEP, WIPO, ILO) and over 150 publishers offering paywalled journals, books and databases. Sign in through the ACCESS CONTENT menu at the top of research4life.org with the username and password from your university library, find an article in the search and open the PDF via "Full Text Online". Free for students and staff.
 price: Free for students and staff (the university arranges access)
 duration: 2–3 minutes to sign in
 where: Online — research4life.org
@@ -19,7 +19,7 @@ sources:
 ---
 ## What Research4Life is
 
-Research4Life is an international platform that gives universities and research institutions in developing countries free or low-cost access to **paywalled journals, e-books and databases**. It has run since 2002 and is managed by the World Health Organization (WHO), FAO, UNEP, WIPO, ILO, Cornell and Yale universities and more than 150 publishers, including Elsevier, Springer Nature, Taylor & Francis, Wiley, Oxford and Cambridge University Press.
+Research4Life is an international platform that gives universities and research institutions in developing countries free or low-cost access to **paywalled journals, e-books and databases**. It has run since 2002, serves over 11,500 institutions and is managed by the World Health Organization (WHO), FAO, UNEP, WIPO, ILO, Cornell and Yale universities and more than 150 publishers, including Elsevier, Springer Nature, Taylor & Francis, Wiley, Oxford and Cambridge University Press.
 
 One login opens all five collections:
 
@@ -46,7 +46,7 @@ The username and password belong to the **institution**, not to a person. They a
 
 ## Step by step
 
-1. Open the Research4Life website and click **Login** in the top right corner, or open the login page directly. Buttons: [[Research4Life|https://www.research4life.org/]] [[Login page|https://login.research4life.org/]]
+1. Open the Research4Life website. In the grey menu at the top, click **ACCESS CONTENT** (the last item on the right) and choose sign-in (or the collection for your field) from the list, or open the login page directly. Buttons: [[Research4Life|https://www.research4life.org/]] [[Login page|https://login.research4life.org/]]
 2. Enter the university **username** and **password** and click **Login**. Upper and lower case matter and there must be no spaces. On the university network you may not be asked for a password at all, because the network is recognised automatically.
 3. After signing in you see a page with the **five collections** (Hinari, AGORA, OARE, ARDI, GOALI). Pick the one for your field: Hinari for medicine, ARDI for engineering and so on. If unsure, open any of them: the search covers all collections anyway.
 4. Type a topic, article title or author **in English** into the **large search box** at the top of the portal (for example *machine learning in agriculture*). This search (Summon) covers all five collections at once.

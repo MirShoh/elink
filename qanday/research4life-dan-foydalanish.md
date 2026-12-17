@@ -2,7 +2,7 @@
 title: Research4Life'dan foydalanish — universitet logini bilan ilmiy maqola va kitoblarni yuklab olish
 description: Research4Life nima, ichida nimalar bor va universitet bergan login-parol bilan qanday kirib, ilmiy jurnal maqolalari va kitoblarni qidirib PDF yuklab olish mumkin.
 cluster: Ta'lim
-short: Research4Life — BMT tashkilotlari (WHO, FAO, UNEP, WIPO, ILO) va 150 dan ortiq nashriyotning platformasi. Unda pullik ilmiy jurnallar, kitoblar va bazalar bor. Universitet kutubxonasi bergan login-parol bilan research4life.org saytining Login tugmasi orqali kirasiz. Keyin qidiruvdan maqolani topib, "Full Text Online" orqali PDF olasiz. Talaba va xodim uchun bepul.
+short: Research4Life — BMT tashkilotlari (WHO, FAO, UNEP, WIPO, ILO) va 150 dan ortiq nashriyotning platformasi. Unda pullik ilmiy jurnallar, kitoblar va bazalar bor. Universitet kutubxonasi bergan login-parol bilan research4life.org saytining yuqori menyusidagi ACCESS CONTENT orqali kirasiz. Keyin qidiruvdan maqolani topib, "Full Text Online" orqali PDF olasiz. Talaba va xodim uchun bepul.
 price: Talaba va xodim uchun bepul (obunani universitet rasmiylashtiradi)
 duration: Kirish 2–3 daqiqa
 where: Onlayn — research4life.org
@@ -19,7 +19,7 @@ sources:
 ---
 ## Research4Life nima
 
-Research4Life — rivojlanayotgan mamlakatlardagi universitet va ilmiy muassasalarga **pullik ilmiy jurnallar, elektron kitoblar va ma'lumotlar bazalarini** bepul yoki arzon ochib beradigan xalqaro platforma. U 2002 yildan ishlaydi. Uni Jahon sog'liqni saqlash tashkiloti (WHO), FAO, UNEP, WIPO, ILO, Cornell va Yale universitetlari hamda 150 dan ortiq nashriyot birgalikda yuritadi. Nashriyotlar orasida Elsevier, Springer Nature, Taylor & Francis, Wiley, Oxford va Cambridge University Press bor.
+Research4Life — rivojlanayotgan mamlakatlardagi universitet va ilmiy muassasalarga **pullik ilmiy jurnallar, elektron kitoblar va ma'lumotlar bazalarini** bepul yoki arzon ochib beradigan xalqaro platforma. U 2002 yildan ishlaydi va 11 500 dan ortiq muassasaga xizmat qiladi. Uni Jahon sog'liqni saqlash tashkiloti (WHO), FAO, UNEP, WIPO, ILO, Cornell va Yale universitetlari hamda 150 dan ortiq nashriyot birgalikda yuritadi. Nashriyotlar orasida Elsevier, Springer Nature, Taylor & Francis, Wiley, Oxford va Cambridge University Press bor.
 
 Bitta login bilan beshta to'plamning hammasiga kirasiz:
 
@@ -46,7 +46,7 @@ Login-parolni shaxs emas, **muassasa** oladi. Uni odatda universitet kutubxonasi
 
 ## Qadamma-qadam
 
-1. Research4Life saytini oching va yuqori o'ng burchakdagi **Login** tugmasini bosing. Kirish sahifasini to'g'ridan-to'g'ri ham ochsa bo'ladi. Tugmalar: [[Research4Life|https://www.research4life.org/]] [[Kirish sahifasi|https://login.research4life.org/]]
+1. Research4Life saytini oching. Yuqoridagi kulrang menyuning o'ng chetidagi **ACCESS CONTENT** bandini bosing va ochilgan ro'yxatdan kirish (yoki o'z sohangizga mos to'plam) bandini tanlang. Kirish sahifasini to'g'ridan-to'g'ri ham ochsa bo'ladi. Tugmalar: [[Research4Life|https://www.research4life.org/]] [[Kirish sahifasi|https://login.research4life.org/]]
 2. Ochilgan oynaga universitet bergan **username** va **parol**ni kiriting va **Login**ni bosing. Katta-kichik harflar farq qiladi, bo'sh joy (probel) bo'lmasligi kerak. Agar universitet binosidagi internetdan kirsangiz, parol so'ralmasligi mumkin, chunki universitet tarmog'i avtomatik taniladi.
 3. Kirgandan keyin **beshta to'plam** (Hinari, AGORA, OARE, ARDI, GOALI) tanlanadigan sahifa chiqadi. O'z sohangizga mosini bosing: tibbiyot uchun Hinari, texnika uchun ARDI va hokazo. Qaysini tanlashni bilmasangiz, istalganini oching: qidiruv baribir hamma to'plam bo'yicha ishlaydi.
 4. Portal bosh sahifasining tepasidagi **katta qidiruv qatoriga** mavzu, maqola nomi yoki muallifni **inglizcha** yozing (masalan: *machine learning in agriculture*). Bu qidiruv (Summon) beshala to'plam bo'yicha bir vaqtda ishlaydi.
