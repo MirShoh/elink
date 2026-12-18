@@ -43,7 +43,13 @@ const SYN = [
   'oyin igra game games', 'kurs kursy course courses', 'test testy exam imtihon ekzamen', 'davlat gos government', 'xizmat usluga service',
   'ariza zayavlenie application', 'hujjat dokument document', 'elektron imzo eri ecp signature', 'yordam pomosh help', 'bepul besplatno free',
   'telefon phone mobil', 'internet', 'vpn', 'chat', 'prezentatsiya prezentatsii presentation slides slayd', 'jadval tablitsa spreadsheet excel',
-  'rezyume rezume resume cv', 'frilans freelance', 'savdo torgovlya shop magazin dokon store', 'kiyim odezhda clothes'
+  'rezyume rezume resume cv', 'frilans freelance', 'savdo torgovlya shop magazin dokon store', 'kiyim odezhda clothes',
+  // Ruscha so'rovlar (topilmagan qidiruvlardan): "как восстановить взлом телеграм", "штраф", "справка", "скачать"
+  'tiklash tiklanish vosstanov restore recover recovery', 'buzish buzilgan vzlom vzlomal xak xaker hack hacked',
+  'jarima shtraf fine fines', 'parol password', 'yuklab skachat skachivan download', 'malumotnoma spravka certificate',
+  'pensiya pension', 'nafaqa posobie allowance benefit', 'guvohnoma prava udostoveren license licence',
+  'nikoh brak marriage', 'ajrashish ajralish razvod divorce', 'meros nasledstvo inheritance', 'akkaunt akkount account profil profile',
+  'maqola statya stati article paper', 'royxat registratsiya registration', 'navbat ochered queue', 'bogcha detsad sadik kindergarten', 'kontrakt kontrakta tuition'
 ].map(g => g.split(' ').map(stem));
 // Sinonim so'z boshi sifatida faqat 4+ harfli bo'lsa ("nalog" → "nalogovaya"); qisqasi faqat aynan yoki ko'plikda
 // ("tax" → "taxi" EMAS: aks holda "soliq" qidirsa taksi ilovalari chiqib qolardi; "car" → "career" ham)
@@ -52,6 +58,14 @@ const SYN_OF = new Map<string, Set<string>>();
 SYN.forEach(g => g.forEach(w => { const s = SYN_OF.get(w) || new Set<string>(); g.forEach(x => s.add(x)); SYN_OF.set(w, s); }));
 
 const words = (s: unknown) => norm(s).split(' ').filter(w => w && !STOP.has(w));
+// Ko'p uchraydigan ruscha / translit imlo xatolari — savol so'zi to'g'ri shaklga keltiriladi ("востаг", "востановить" → "vosstanov...")
+const FIX: [RegExp, string][] = [
+  [/^vosta[ngk]\w*/, 'vosstanovit'], [/^vozstan\w*/, 'vosstanovit'], [/^vslom\w*/, 'vzlom'], [/^shtraph\w*/, 'shtraf'],
+  [/^vat+s?ap+\w*/, 'whatsapp'], [/^vots?ap+\w*/, 'whatsapp'], [/^wats?ap+$/, 'whatsapp'], [/^insta(gram+)?$/, 'instagram'],
+  [/^(yu|u)tu[bp]e?$/, 'youtube'], [/^telegra?m+a?$/, 'telegram'], [/^tele?gram+$/, 'telegram'], [/^paspa?rt\w*/, 'pasport'],
+  [/^spravk\w*/, 'spravka'], [/^skac?hat\w*/, 'skachat'], [/^maqala\w*/, 'maqola'],
+];
+const fix = (w: string) => { for (const [re, to] of FIX) if (re.test(w)) return to; return w; };
 const host = (u: unknown) => { try { return new URL(String(u)).hostname.replace(/^www\./, ''); } catch (e) { return ''; } };
 const docs = new WeakMap<object, Doc>();
 function docOf(item: SItem, cat: SCat): Doc {
@@ -98,10 +112,20 @@ function tokScore(t: string, w: string) {
 }
 type QTok = { t: string; raw: string; syn: string[] };
 let lastQ: string | null = null, qTokens: QTok[] = [], qNorm = '', cache = new WeakMap<object, number>();
+// Havola bilan qidirsa ("https://prisamor.com/ru/photo/...") — faqat domen bo'yicha ("prisamor com")
+const urlQuery = (q: string) => {
+  const m = /^\s*(?:https?:\/\/)?(?:www\.)?([a-z0-9-]+(?:\.[a-z0-9-]+)+)(?:[\/?#:]\S*)?\s*$/i.exec(q);
+  return m && (/^\s*https?:\/\//i.test(q) || /[\/?#]/.test(q)) ? m[1] : q;
+};
 function prepare(q: string) {
   if (q === lastQ) return;
-  lastQ = q; cache = new WeakMap(); qNorm = norm(q);
-  qTokens = words(q).map(raw => { const t = stem(raw); return { t, raw, syn: [...(SYN_OF.get(t) || [])].filter(x => x !== t) }; });
+  lastQ = q; cache = new WeakMap();
+  const q2 = urlQuery(q);
+  qNorm = norm(q2);
+  let ws = words(q2).map(fix);
+  // Oxirgi so'z hali yozilyapti va bitta harf ("Arxiv o") — uni hisobga olmaymiz
+  if (ws.length > 1 && ws[ws.length - 1].length === 1) { ws = ws.slice(0, -1); qNorm = ws.join(' '); }
+  qTokens = ws.map(raw => { const t = stem(raw); return { t, raw, syn: [...(SYN_OF.get(t) || [])].filter(x => x !== t) }; });
 }
 /** Moslik bali (0 — mos emas). cat — bo'lim (nomi ham qidiriladi) */
 export function score(item: SItem, cat: SCat, q: string): number {

@@ -310,17 +310,59 @@ export default function Content() {
       <div id="appsContainer" className={`space-y-4${hidden ? ' hidden' : ''}`}>{body}</div>
 
       {/* No results */}
-      <div id="noResults" className={`${hidden ? 'flex' : 'hidden'} flex-col items-center justify-center py-28 text-center`}>
-        <div className="w-20 h-20 mb-5 rounded-2xl bg-slate-100 dark:bg-slate-800/80 flex items-center justify-center text-slate-300 dark:text-slate-600">
-          <i className="fa-solid fa-magnifying-glass text-4xl" />
+      {hidden ? <NoResults q={cq} /> : <div id="noResults" className="hidden" />}
+    </>
+  );
+}
+
+// "Hech narsa topilmadi": nima qidirilgani, qisman mos resurslar (bir nechta so'zli savolda — har bir so'z alohida),
+// maslahat va "Resurs taklif qilish" (savol oldindan yozilgan holda)
+function NoResults({ q }: { q: string }) {
+  const api = useCatalogApi();
+  const t = useCatalog(s => s.t);
+  const data = useCatalog(s => s.data);
+  const near = useMemo(() => {
+    const toks = SEARCH.norm(q).split(' ').filter(w => w.length >= 3);
+    if (toks.length < 2) return [];
+    const best = new Map<string, { i: Item; sc: number }>();
+    const all = api.getState().allData();
+    for (const w of toks) all.forEach(c => c.items.forEach(i => {
+      const sc = SEARCH.score(i, c, w);
+      if (sc < 2) return;
+      const k = i.n.toLowerCase(), o = best.get(k);
+      if (!o || o.sc < sc) best.set(k, { i, sc });
+    }));
+    return [...best.values()].sort((a, b) => b.sc - a.sc).slice(0, 6).map(x => x.i);
+  }, [q, data, api]);
+  const pick = (name: string) => { const s = api.getState(); s.setQuery(name); s.renderNow(); api.setState({ dropOpen: false }); };
+  const shortQ = q.trim().slice(0, 60);
+  return (
+    <div id="noResults" className="flex flex-col items-center justify-center py-20 text-center px-4">
+      <div className="w-20 h-20 mb-5 rounded-2xl bg-slate-100 dark:bg-slate-800/80 flex items-center justify-center text-slate-300 dark:text-slate-600">
+        <i className="fa-solid fa-magnifying-glass text-4xl" />
+      </div>
+      <h3 className="text-xl font-black text-slate-800 dark:text-white mb-2">{shortQ ? `«${shortQ}» — ${t('hech narsa topilmadi')}` : t('Hech narsa topilmadi')}</h3>
+      <p className="text-sm text-slate-400 mb-5 max-w-sm leading-relaxed">{t("Boshqacha yozib ko'ring: qisqaroq, ruscha yoki inglizcha (masalan, sayt nomi yoki domeni)")}</p>
+      {near.length ? (
+        <div className="mb-6 max-w-lg">
+          <p className="text-xs font-bold uppercase tracking-wide text-slate-400 mb-2">{t('Qisman mos')}</p>
+          <div className="flex flex-wrap justify-center gap-2">
+            {near.map(i => (
+              <button key={i.n} onClick={() => pick(i.n)} className="px-3 py-1.5 rounded-xl text-sm font-bold bg-violet-50 text-violet-700 hover:bg-violet-100 dark:bg-violet-500/10 dark:text-violet-300 dark:hover:bg-violet-500/20 transition-colors">{i.n}</button>
+            ))}
+          </div>
         </div>
-        <h3 className="text-xl font-black text-slate-800 dark:text-white mb-2">{t('Hech narsa topilmadi')}</h3>
-        <p className="text-sm text-slate-400 mb-4 max-w-xs leading-relaxed">{t("Qidiruv so'zini o'zgartiring yoki barcha resurslarni ko'ring")}</p>
-        <button onClick={() => api.getState().setCat('all')} className="flex items-center gap-2 bg-gradient-to-r from-violet-500 to-fuchsia-500 text-white font-bold rounded-xl px-5 py-2.5 text-sm hover:opacity-90 transition-opacity shadow-lg shadow-violet-500/25">
+      ) : null}
+      <div className="flex flex-wrap justify-center gap-2">
+        <button onClick={() => api.getState().openSuggestModal(q.trim())} className="flex items-center gap-2 bg-gradient-to-r from-emerald-500 to-teal-500 text-white font-bold rounded-xl px-5 py-2.5 text-sm hover:opacity-90 transition-opacity shadow-lg shadow-emerald-500/25">
+          <i className="fa-solid fa-lightbulb text-sm" aria-hidden="true" />{t('Resurs taklif qilish')}
+        </button>
+        <button onClick={() => api.getState().setCat('all')} className="flex items-center gap-2 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 font-bold rounded-xl px-5 py-2.5 text-sm hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors">
           <i className="fa-solid fa-border-all text-sm" aria-hidden="true" />{t(' Barcha resurslar')}
         </button>
       </div>
-    </>
+      <p className="text-xs text-slate-400 mt-4 max-w-xs">{t("Bu so'rov bizga yuborildi — tez orada katalogga qo'shishga harakat qilamiz")}</p>
+    </div>
   );
 }
 

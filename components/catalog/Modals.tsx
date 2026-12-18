@@ -232,10 +232,13 @@ export function SuggestModal() {
   const nameRef = useRef<HTMLInputElement>(null);
   useEffect(() => {
     if (!open) return;
-    setF({ name: '', url: '', desc: '', contact: '' });
+    // "Topilmadi" sahifasidan: qidirilgan so'z — havola/domen bo'lsa URL maydoniga, aks holda nomga
+    const pre = (api.getState().suggestPrefill || '').trim();
+    const isUrl = /^(https?:\/\/)?[a-z0-9-]+(\.[a-z0-9-]+)+(\/\S*)?$/i.test(pre);
+    setF({ name: isUrl ? '' : pre, url: isUrl ? (/^https?:\/\//i.test(pre) ? pre : 'https://' + pre) : '', desc: '', contact: '' });
     const tm = setTimeout(() => nameRef.current?.focus(), 150);
     return () => clearTimeout(tm);
-  }, [open]);
+  }, [open, api]);
   const close = () => api.getState().closeSuggestModal();
   const submit = async () => {
     const s = api.getState();

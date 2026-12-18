@@ -2032,6 +2032,22 @@
   "Menyuni ochish": [
    "Открыть меню",
    "Open menu"
+  ],
+  "hech narsa topilmadi": [
+   "ничего не найдено",
+   "nothing found"
+  ],
+  "Boshqacha yozib ko'ring: qisqaroq, ruscha yoki inglizcha (masalan, sayt nomi yoki domeni)": [
+   "Попробуйте написать иначе: короче, по-русски или по-английски (например, название сайта или домен)",
+   "Try different wording: shorter, in Russian or English (e.g. the site name or domain)"
+  ],
+  "Qisman mos": [
+   "Частично подходит",
+   "Partial matches"
+  ],
+  "Bu so'rov bizga yuborildi — tez orada katalogga qo'shishga harakat qilamiz": [
+   "Этот запрос отправлен нам — постараемся скоро добавить его в каталог",
+   "This search was sent to us — we will try to add it to the catalog soon"
   ]
  },
  "cats": {

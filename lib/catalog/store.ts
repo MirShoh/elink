@@ -90,6 +90,7 @@ export type CatalogState = {
   report: { name: string; url: string } | null;
   reportOpen: boolean;
   suggestOpen: boolean;
+  suggestPrefill: string;
   guidesModal: { name: string; host: string } | null;
   /** O'z klikidan keyin ko'rishlar soni "sakraydi" (do-pop) */
   pop: { name: string; n: number } | null;
@@ -124,7 +125,7 @@ export type CatalogState = {
   closePlatformModal: () => void;
   openReportModal: (name: string, url: string) => void;
   closeReportModal: () => void;
-  openSuggestModal: () => void;
+  openSuggestModal: (prefill?: string) => void;
   closeSuggestModal: () => void;
   openGuides: (name: string, host: string) => void;
   closeGuides: () => void;
@@ -236,6 +237,7 @@ export function createCatalogStore(init: CatalogInit): StoreApi<CatalogState> {
       report: null,
       reportOpen: false,
       suggestOpen: false,
+      suggestPrefill: '',
       guidesModal: null,
       pop: null,
 
@@ -386,7 +388,7 @@ export function createCatalogStore(init: CatalogInit): StoreApi<CatalogState> {
       closePlatformModal: () => set({ platOpen: false }),
       openReportModal: (name, url) => set({ report: { name, url }, reportOpen: true }),
       closeReportModal: () => set({ reportOpen: false }),
-      openSuggestModal: () => set({ suggestOpen: true }),
+      openSuggestModal: (prefill) => set({ suggestOpen: true, suggestPrefill: typeof prefill === 'string' ? prefill.slice(0, 120) : '' }),
       closeSuggestModal: () => set({ suggestOpen: false }),
       // Kartadagi belgi bosilganda: 1 ta qo'llanma bo'lsa — to'g'ri unga, bir nechta bo'lsa — ro'yxat oynasi
       openGuides: (name, host) => {
