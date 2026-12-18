@@ -16,16 +16,20 @@ const GUIDE_CAT_CLUSTERS: Record<string, string[] | null> = {
   otm_uz: ["Ta'lim"],
 };
 
-const _gDocs = new WeakMap<GuideListItem, { n: string; u: string; d: string; t: string[] }>();   // qo'llanma → qidiruv uchun "resurs" ko'rinishi (bir marta tuziladi)
+type GDoc = { n: string; u: string; d: string; _d0: string; t: string[] };
+const _gDocs = new WeakMap<GuideListItem, GDoc>();   // qo'llanma → qidiruv uchun "resurs" ko'rinishi (bir marta tuziladi)
 export function guideDoc(g: GuideListItem) {
   let d = _gDocs.get(g);
-  if (!d) { d = { n: g.title, u: '', d: '', t: [] }; _gDocs.set(g, d); }   // faqat sarlavha bo'yicha (guruh nomi bo'yicha emas)
+  // sarlavha (eng kuchli), kalit so'zlar ("zagranpasport", "загранпаспорт"), tavsif; guruh nomi bo'yicha emas
+  if (!d) { d = { n: g.title, u: '', d: g.kw || '', _d0: g.ds || '', t: [] }; _gDocs.set(g, d); }
   return d;
 }
+// Faqat tavsifdagi bitta umumiy so'z ("onlayn", "ariza") bilan mos kelsa — qo'llanma chiqmaydi
+const GUIDE_MIN = 2;
 
-/** Sarlavhasi so'rovga mos qo'llanmalar ("pasport" → "Biometrik pasport olish") */
+/** So'rovga mos qo'llanmalar: sarlavha, kalit so'zlar va tavsif bo'yicha ("pasport" → "Biometrik pasport olish") */
 export function matchGuides(guides: GuideListItem[], q: string, max: number) {
-  return guides.map(g => ({ g, sc: SEARCH.score(guideDoc(g), null, q) })).filter(x => x.sc > 0)
+  return guides.map(g => ({ g, sc: SEARCH.score(guideDoc(g), null, q) })).filter(x => x.sc >= GUIDE_MIN)
     .sort((a, b) => b.sc - a.sc).slice(0, max);
 }
 

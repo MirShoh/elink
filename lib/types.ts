@@ -75,4 +75,8 @@ export type GuideListItem = {
   checked: string;
   /** "Yangi" — shu sanagacha (YYYY-MM-DD) qo'llanmalar ro'yxatida eng oldinda va belgisi bilan (md: new_until) */
   nw?: string;
+  /** Qidiruv uchun: kalit so'zlar (md: keywords) */
+  kw?: string;
+  /** Qidiruv uchun: qisqa tavsif (md: description) */
+  ds?: string;
 };

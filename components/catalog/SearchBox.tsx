@@ -2,15 +2,16 @@
 // Qidiruv maydonlari (kompyuter — chap menyuda, telefon — sarlavhada) va ostidagi takliflar ro'yxati
 // (asl render.js → setupSearch, buildDropHTML, updateDrops, hideDrop, applySearch, applyGlobalSearch, removeHist)
 import { useMemo, useRef } from 'react';
-import type { Category, Item } from '@/lib/types';
-import { useCatalog, useCatalogApi } from '@/lib/catalog/store';
+import type { Category, GuideListItem, Item } from '@/lib/types';
+import { guidesHref, useCatalog, useCatalogApi } from '@/lib/catalog/store';
 import { SEARCH } from '@/lib/catalog/search';
+import { GUIDE_ICONS, matchGuides } from '@/lib/catalog/guides';
 import ItemIcon from './ItemIcon';
 import { Verified, hl } from './bits';
 
 type Sugg = Item & { _c: Category; _score: number };
 
-type DropData = { histFiltered: string[]; isGlobal: boolean; catSugg: Sugg[]; otherSugg: Sugg[] };
+type DropData = { histFiltered: string[]; isGlobal: boolean; catSugg: Sugg[]; otherSugg: Sugg[]; guideSugg: GuideListItem[] };
 
 /** Takliflar ma'lumoti (asl buildDropHTML hisob qismi) — faqat ro'yxat ochiq bo'lsa hisoblanadi */
 function useDrop(): DropData | null {
@@ -19,12 +20,15 @@ function useDrop(): DropData | null {
   const activeCat = useCatalog(s => s.activeCat);
   const srchHist = useCatalog(s => s.srchHist);
   const data = useCatalog(s => s.data);
+  const guides = useCatalog(s => s.guides);
   return useMemo(() => {
     if (!dropOpen) return null;
     const histFiltered = q ? srchHist.filter(h => h.toLowerCase().includes(q.toLowerCase())) : srchHist;
     const isGlobal = activeCat === 'all' || activeCat === 'home' || activeCat === 'favorites';
     let catSugg: Sugg[] = [];
     const otherSugg: Sugg[] = [];
+    // "Qanday qilinadi?" qo'llanmalari ham ("pasport", "jarima", "загранпаспорт") — natijalar tepasida
+    const guideSugg = q.trim().length >= 2 && activeCat !== 'my_apps' ? matchGuides(guides, q, 3).map(x => x.g) : [];
     if (q.length >= 1) {
       data.forEach(c => {
         if (c.id === 'my_apps') return;
@@ -38,9 +42,9 @@ function useDrop(): DropData | null {
       catSugg.sort((a, b) => (b._score || 0) - (a._score || 0));
       catSugg = catSugg.slice(0, 8);
     }
-    if (!(catSugg.length || otherSugg.length || histFiltered.length)) return null;
-    return { histFiltered, isGlobal, catSugg, otherSugg };
-  }, [dropOpen, q, activeCat, srchHist, data]);
+    if (!(catSugg.length || otherSugg.length || histFiltered.length || guideSugg.length)) return null;
+    return { histFiltered, isGlobal, catSugg, otherSugg, guideSugg };
+  }, [dropOpen, q, activeCat, srchHist, data, guides]);
 }
 
 function DropContent({ r }: { r: DropData }) {
@@ -50,8 +54,10 @@ function DropContent({ r }: { r: DropData }) {
   const activeCat = useCatalog(s => s.activeCat);
   const data = useCatalog(s => s.data);
   const globalClicks = useCatalog(s => s.globalClicks);
+  const prefix = useCatalog(s => s.prefix);
+  const guideDrafts = useCatalog(s => s.guideDrafts);
 
-  const { histFiltered, isGlobal, catSugg, otherSugg } = r;
+  const { histFiltered, isGlobal, catSugg, otherSugg, guideSugg } = r;
   const cat = data.find(c => c.id === activeCat);
   const s = () => api.getState();
 
@@ -62,6 +68,31 @@ function DropContent({ r }: { r: DropData }) {
           <i className={`fa-solid ${cat?.icon || 'fa-filter'} text-[9px] text-violet-400`} />
           <span className="text-[10px] font-black text-violet-500 uppercase tracking-wider flex-1">{t(`${cat?.title || ''} ichida`)}</span>
         </div>
+      ) : null}
+
+      {guideSugg.length ? (
+        <>
+          <div className="flex items-center gap-1.5 px-3 pt-2 pb-1">
+            <i className="fa-solid fa-book-open text-[9px] text-violet-400" />
+            <span className="text-[10px] font-black text-violet-500 uppercase tracking-wider">{t('Qanday qilinadi?')}</span>
+            <span className="ml-auto text-[10px] font-bold text-slate-300 dark:text-slate-600">{t(`${guideSugg.length} ta`)}</span>
+          </div>
+          {guideSugg.map(g => (
+            <a key={'g' + g.slug} href={guidesHref({ prefix, guideDrafts }, g.slug)}
+              onMouseDown={() => s().commitHist(q)}
+              className="s-row w-full text-left flex items-center gap-3 px-3 py-2.5 group">
+              <div className="shrink-0 w-9 h-9 rounded-xl bg-gradient-to-br from-violet-500 to-fuchsia-500 text-white flex items-center justify-center shadow-sm">
+                <i className={`fa-solid ${GUIDE_ICONS[g.cluster] || 'fa-book-open'} text-[14px]`} aria-hidden="true" />
+              </div>
+              <div className="flex-1 min-w-0">
+                <p className="text-[13px] font-bold text-slate-800 dark:text-slate-100 leading-snug group-hover:text-violet-700 dark:group-hover:text-violet-300 transition-colors">{hl(g.title, q)}</p>
+                <p className="text-[11px] text-slate-400 dark:text-slate-500 mt-0.5 leading-snug truncate"><i className="fa-regular fa-clock text-[9px] mr-1" aria-hidden="true" />{g.duration || t("Qanday qilinadi? · qadamma-qadam qo'llanma")}</p>
+              </div>
+              <i className="fa-solid fa-arrow-right text-[10px] text-slate-300 group-hover:text-violet-500 transition-colors" aria-hidden="true" />
+            </a>
+          ))}
+          {catSugg.length ? <div className="mx-2 my-1.5 border-t border-slate-100 dark:border-slate-700/50" /> : null}
+        </>
       ) : null}
 
       {catSugg.length ? (

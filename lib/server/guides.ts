@@ -207,6 +207,8 @@ const listItem = (lang: Lang, t: Guide): GuideListItem => ({
   slug: t.slug, title: t.meta.title, cluster: t.meta.cluster || '', duration: t.meta.duration || '', href: P(lang, `/qanday/${t.slug}/`),
   hosts: t.hosts, draft: !!t.meta.draft, checked: t.meta.checked || '',
   ...(t.meta.new_until ? { nw: String(t.meta.new_until).slice(0, 10) } : {}),
+  ...(Array.isArray(t.meta.keywords) && t.meta.keywords.length ? { kw: t.meta.keywords.map(String).join(', ') } : {}),
+  ...(t.meta.description ? { ds: String(t.meta.description) } : {}),
 });
 
 /** Chop etilgan qo'llanmalar ro'yxati (drafts=true — qoralamalar bilan). Asl /qanday.json bilan bir xil. */
