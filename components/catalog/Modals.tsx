@@ -8,7 +8,9 @@ import { useAnimOpen } from '@/lib/catalog/hooks';
 import { getDomain } from '@/lib/catalog/util';
 import { postReport, postSuggestion } from '@/lib/catalog/api';
 import { PLAN_TEXT, type ListingPlan } from '@/lib/listing-plans';
-import { PlanNext, PlanPicker, PlanSteps, PlanSubmit, PlanSummary } from '@/components/shared/PlanPicker';
+import { PlanNext, PlanPicker, PlanSteps, PlanSubmit, PlanSummary, SubmitDone, UrlHint } from '@/components/shared/PlanPicker';
+import { checkUrl } from '@/lib/url-check';
+import { checkContact } from '@/lib/contact-check';
 import { findInCatalog } from '@/lib/catalog-match';
 import ItemIcon from './ItemIcon';
 import { openUrl } from './bits';
@@ -238,16 +240,33 @@ export function SuggestModal() {
   // Homiylik rejimi: katalogda bor resurs (karta tugmasidan — direct, yoki 1-qadamda topilgan — found)
   const [sp, setSp] = useState<{ name: string; url: string; found: boolean } | null>(null);
   const [busy, setBusy] = useState(false);
+  // Yuborilgandan keyin — tasdiqlash oynasi (forma o'rnida)
+  const [done, setDone] = useState<{ plan: ListingPlan; sponsor: boolean; name: string; url: string; contact: string } | null>(null);
+  // URL maydonidan chiqilganda (yoki "Davom etish"da) noto'g'ri havola xabari ko'rsatiladi
+  const [urlTouched, setUrlTouched] = useState(false);
+  const [contactBad, setContactBad] = useState<'need' | 'bad' | null>(null);
   const nameRef = useRef<HTMLInputElement>(null);
   const urlRef = useRef<HTMLInputElement>(null);
   const boxRef = useRef<HTMLDivElement>(null);
   const pt = PLAN_TEXT[lang] || PLAN_TEXT.uz;
+  const data = useCatalog(s => s.data);
+  const prefix = useCatalog(s => s.prefix);
+  const uc = checkUrl(f.url);
+  const urlBad = urlTouched && f.url.trim() && !uc.ok && 'reason' in uc ? (uc.reason === 'local' ? 'local' as const : 'format' as const) : null;
+  // Darhol: nom yoki havola katalogdagi resursga mos kelsa — shu yerning o'zida aytiladi
+  const live = step === 1 && !sp && (f.name.trim().length >= 2 || uc.ok) ? findInCatalog(data, f.name, uc.ok ? uc.url : '') : null;
+  const liveHref = live ? (() => { const c = data.find(x => x.items.includes(live)); return `${prefix || '/'}?${c ? 'url=' + encodeURIComponent(api.getState().catSlug(c.id)) + '&' : ''}q=${encodeURIComponent(live.n)}`; })() : undefined;
+  const promote = (hit: { n: string; u: string }) => {
+    setSp({ name: hit.n, url: hit.u, found: true }); setPlan('featured'); setStep(2);
+    setTimeout(() => { boxRef.current?.scrollTo({ top: 0 }); boxRef.current?.querySelector<HTMLInputElement>('input[name=plan]:checked')?.focus(); }, 30);
+  };
   useEffect(() => {
     if (!open) return;
     // "Topilmadi" sahifasidan: qidirilgan so'z — havola/domen bo'lsa URL maydoniga, aks holda nomga
     const pre = (api.getState().suggestPrefill || '').trim();
     const isUrl = /^(https?:\/\/)?[a-z0-9-]+(\.[a-z0-9-]+)+(\/\S*)?$/i.test(pre);
     setF({ name: isUrl ? '' : pre, url: isUrl ? (/^https?:\/\//i.test(pre) ? pre : 'https://' + pre) : '', desc: '', contact: '' });
+    setDone(null); setUrlTouched(false); setContactBad(null);
     const direct = api.getState().suggestSponsor;
     if (direct) {
       setF({ name: direct.name, url: direct.url, desc: '', contact: '' });
@@ -268,8 +287,10 @@ export function SuggestModal() {
       (f.name.trim() ? urlRef : nameRef).current?.focus();
       return;
     }
+    if (!uc.ok) { setUrlTouched(true); urlRef.current?.focus(); return; }
+    if (uc.url !== f.url.trim()) setF(x => ({ ...x, url: uc.url }));
     // Sayt katalogda bor bo'lsa — qayta taklif o'rniga "homiy qilasizmi?" (faqat pullik tariflar)
-    const hit = findInCatalog(api.getState().data, f.name, f.url);
+    const hit = findInCatalog(api.getState().data, f.name, uc.url);
     if (hit) { setSp({ name: hit.n, url: hit.u, found: true }); setPlan('featured'); }
     else setSp(null);
     setStep(2);
@@ -282,15 +303,19 @@ export function SuggestModal() {
     const name = f.name.trim();
     let url = f.url.trim();
     const desc = f.desc.trim();
-    const contact = f.contact.trim();
     if (!name || !url) return s.showToast('Nomi va URL kiritilishi shart!', 'fa-circle-xmark text-red-400');
-    if (paid && contact.length < 3) return s.showToast(PLAN_TEXT[lang].needContact, 'fa-circle-xmark text-red-400');
-    if (!url.startsWith('http')) url = 'https://' + url;
+    const cc = checkContact(f.contact);
+    if (!cc.ok && (!cc.empty || paid)) { setContactBad(cc.empty ? 'need' : 'bad'); document.getElementById('suggestContact')?.focus(); return; }
+    const contact = cc.ok ? cc.value : '';
+    setContactBad(null);
+    const c = checkUrl(url);
+    if (!sp && !c.ok) { setStep(1); setUrlTouched(true); return; }
+    if (c.ok) url = c.url;
     setBusy(true);
     try {
       if (!(await postSuggestion(sp ? { name: sp.name, url: sp.url, desc, contact, plan, existing: true } : { name, url, desc, contact, plan })).ok) throw new Error('suggest');
-      s.closeSuggestModal();
-      s.showToast(sp ? pt.okSponsor + ' 🙏' : paid ? PLAN_TEXT[lang].okPaid + ' 🙏' : "Taklifingiz qabul qilindi! Tez orada ko'rib chiqamiz 🙏", 'fa-circle-check text-emerald-400');
+      setDone({ plan, sponsor: !!sp, name: sp ? sp.name : name, url: sp ? sp.url : url, contact });
+      boxRef.current?.scrollTo({ top: 0 });
     } catch (e) {
       s.showToast('Xato yuz berdi, qayta urining', 'fa-circle-xmark text-red-400');
     } finally {
@@ -301,10 +326,12 @@ export function SuggestModal() {
   return (
     <div id="suggestModal" role="dialog" aria-modal="true" aria-labelledby="suggestModalTitle" className={`fixed inset-0 z-[500] ${vis ? 'flex' : 'hidden'} items-center justify-center px-4`}>
       <div className="absolute inset-0 bg-slate-900/60 backdrop-blur-sm" onClick={close} />
-      <div id="suggestModalContent" ref={boxRef} className={`relative bg-white dark:bg-slate-800 rounded-3xl shadow-2xl w-full max-w-sm ${step === 1 ? 'md:max-w-[560px]' : 'md:max-w-[700px]'} p-6 transform transition-all duration-200 border border-slate-200 dark:border-slate-700 max-h-[90vh] overflow-y-auto ${shown ? 'scale-100 opacity-100' : 'scale-95 opacity-0'}`}>
+      <div id="suggestModalContent" ref={boxRef} className={`relative bg-white dark:bg-slate-800 rounded-3xl shadow-2xl w-full max-w-sm ${step === 1 || done ? 'md:max-w-[520px]' : 'md:max-w-[700px]'} p-6 transform transition-all duration-200 border border-slate-200 dark:border-slate-700 max-h-[90vh] overflow-y-auto ${shown ? 'scale-100 opacity-100' : 'scale-95 opacity-0'}`}>
         <button onClick={close} aria-label={t('Modalni yopish')} className={`${CLOSE_BTN} text-slate-400 shrink-0`}>
           <i className="fa-solid fa-xmark text-sm" aria-hidden="true" />
         </button>
+        {done ? <SubmitDone lang={lang} plan={done.plan} sponsor={done.sponsor} name={done.name} url={done.url} contact={done.contact} onClose={close}
+          onAgain={done.sponsor ? undefined : () => { setDone(null); setSp(null); setPlan('free'); setStep(1); setUrlTouched(false); setF({ name: '', url: '', desc: '', contact: f.contact }); setTimeout(() => nameRef.current?.focus(), 30); }} /> : <>
         <div className="flex items-center gap-3 mb-5">
           <div className={`w-10 h-10 rounded-xl bg-gradient-to-br ${sp ? 'from-amber-400 to-orange-500 shadow-amber-400/30' : 'from-emerald-400 to-teal-500 shadow-emerald-400/30'} flex items-center justify-center text-white shadow-lg shrink-0`} aria-hidden="true">
             <i className={`fa-solid ${sp ? 'fa-rocket' : 'fa-lightbulb'} text-base`} aria-hidden="true" />
@@ -323,9 +350,10 @@ export function SuggestModal() {
           </div>
           <div>
             <label htmlFor="suggestUrl" className={LABEL}>{t('URL manzil ')}<span className="text-red-400" aria-label={t('majburiy')}>*</span></label>
-            <input ref={urlRef} type="url" id="suggestUrl" aria-required="true" value={f.url} onChange={set('url')} className={INPUT} placeholder="https://..." />
+            <input ref={urlRef} type="url" id="suggestUrl" aria-required="true" aria-invalid={!!urlBad} value={f.url} onChange={set('url')} onBlur={() => setUrlTouched(true)} className={INPUT} placeholder="https://..." />
           </div>
           </div>
+          <UrlHint lang={lang} bad={urlBad} found={live ? { name: live.n } : null} viewHref={liveHref} onPromote={live ? () => promote(live) : undefined} />
           <div>
             <label htmlFor="suggestDesc" className={LABEL}>{t('Qisqacha tavsif')}</label>
             <input type="text" id="suggestDesc" value={f.desc} onChange={set('desc')} className={INPUT} placeholder={t('Bu sayt nima uchun foydali?')} />
@@ -337,14 +365,18 @@ export function SuggestModal() {
           {sp?.found ? <p className="pp-ask">{pt.existsAsk}</p> : null}
           <PlanPicker lang={lang} plan={plan} onChange={setPlan} paidOnly={!!sp} />
           <div>
-            <label htmlFor="suggestContact" className={LABEL}>{paid ? <>{PLAN_TEXT[lang].contactReq} <span className="text-red-400" aria-label={t('majburiy')}>*</span></> : t('Telegram / Telefon (ixtiyoriy)')}</label>
-            <input type="text" id="suggestContact" value={f.contact} onChange={set('contact')} className={INPUT} placeholder={t('@username yoki +998...')} />
+            <label htmlFor="suggestContact" className={LABEL}>{paid ? <>{pt.contactReq} <span className="text-red-400" aria-label={t('majburiy')}>*</span></> : pt.contactOpt}</label>
+            <input type="text" id="suggestContact" inputMode="email" autoComplete="email" aria-invalid={!!contactBad} value={f.contact}
+              onChange={e => { setF({ ...f, contact: e.target.value }); if (contactBad && checkContact(e.target.value).ok) setContactBad(null); }}
+              onBlur={() => { const c = checkContact(f.contact); setContactBad(!c.ok && !c.empty ? 'bad' : null); }} className={INPUT} placeholder={pt.contactPh} />
+            {contactBad ? <p className="pp-url-bad" role="alert"><i className="fa-solid fa-circle-exclamation" aria-hidden="true" /><span>{contactBad === 'need' ? pt.needContact : pt.contactBad}</span></p> : null}
           </div>
           <PlanSubmit lang={lang} plan={plan} busy={busy} sending={t(' Yuborilmoqda...').trim()} onClick={submit} />
           {sp ? (sp.found ? <button type="button" className="pp-back" onClick={close}>{pt.noThanks}</button> : null)
             : <button type="button" className="pp-back" onClick={back}><i className="fa-solid fa-arrow-left" aria-hidden="true" />{PLAN_TEXT[lang].back}</button>}
           {sp ? null : <p className="text-[10px] text-slate-400 text-center leading-relaxed">{t("Taklifingiz ko'rib chiqilgach, ma'qullansa katalogga qo'shiladi")}</p>}
         </div>
+        </>}
       </div>
     </div>
   );

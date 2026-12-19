@@ -11,6 +11,9 @@ import { hashEditKey, newEditKey, sameHash, writeSharedList } from '@/lib/server
 import { isPlan, type ListingPlan } from '@/lib/listing-plans';
 import { getCatalog } from '@/lib/server/catalog';
 import { findInCatalog } from '@/lib/catalog-match';
+import { checkUrl } from '@/lib/url-check';
+import { checkContact } from '@/lib/contact-check';
+import { getSeo } from '@/lib/server/seo-data';
 
 const str = (v: unknown, max: number) => (v == null ? '' : String(v)).trim().slice(0, max);
 const USER_ID = /^[\w-]{3,64}$/;
@@ -48,10 +51,17 @@ export async function submitGuideFeedback(input: { name: string; url: string; re
 export async function submitSuggestion(input: { name: string; url: string; desc?: string; contact?: string; plan?: string; existing?: boolean }): Promise<ActionResult> {
   if (!(await allowed(formRate))) return { ok: false, error: 'rate' };
   let name = str(input?.name, 200), url = str(input?.url, 500);
-  const desc = str(input?.desc, 1000), contact = str(input?.contact, 200);
+  const uc = checkUrl(url);
+  if (!uc.ok && !input?.existing) return { ok: false, error: 'url' };
+  if (uc.ok) url = uc.url;
+  const desc = str(input?.desc, 1000);
+  // Kontakt: email / Telegram / telefon — tekshirilib, bir xil ko'rinishga keltiriladi (+998..., @username, kichik harfli email)
+  const cc = checkContact(str(input?.contact, 200));
+  if (!cc.ok && !cc.empty) return { ok: false, error: 'contact' };
+  const contact = cc.ok ? cc.value : '';
   const plan: ListingPlan = isPlan(input?.plan) ? input.plan : 'free';
   if (!name || !url) return { ok: false, error: 'bad' };
-  if (plan !== 'free' && contact.length < 3) return { ok: false, error: 'contact' };
+  if (plan !== 'free' && !contact) return { ok: false, error: 'contact' };
   // Katalogda bor resursni homiy qilish: nom va manzil katalogdagidek yoziladi (admin bir bosishda homiy qiladi)
   let existing = false;
   if (input?.existing) {
@@ -61,17 +71,27 @@ export async function submitSuggestion(input: { name: string; url: string; desc?
     name = hit.n; url = hit.u; existing = true;
   }
   const row = { name, url, description: desc, contact, created_at: new Date().toISOString(), status: 'pending' };
+  // Lokal ishlab chiqishda baza yo'q — tasdiqlash oynasini ko'rish uchun "yuborildi" deb javob beradi (hech narsa yozilmaydi)
+  if (process.env.NODE_ENV === 'development' && !dbConfigured()) return { ok: true };
   let ok = await insertRow('suggestions', plan === 'free' ? row : { ...row, plan });
   if (!ok && plan !== 'free') ok = await insertRow('suggestions', row);
-  if (ok) await sendTelegram(suggestText({ name, url, desc, contact, plan, existing }));
+  // Admin panel havolasi shu sayt manzili bilan (test.elink.uz dan kelsa — [TEST] belgisi)
+  const host = String((await headers()).get('x-forwarded-host') || (await headers()).get('host') || 'elink.uz').split(',')[0].trim().toLowerCase();
+  const safeHost = /^[a-z0-9.-]+(:\d+)?$/.test(host) ? host : 'elink.uz';
+  const admin = `${safeHost.startsWith('localhost') ? 'http' : 'https'}://${safeHost}/pentester#${plan === 'free' ? 'suggestions' : 'sponsors'}`;
+  if (ok) await sendTelegram((safeHost.startsWith('test.') ? '🧪 [TEST] ' : '') + suggestText({ name, url, desc, contact, plan, existing, admin }));
   return { ok };
 }
 
 /** Taklif formasi (statik sahifalar): sayt katalogda bormi — bor bo'lsa "homiy qilasizmi?" taklif qilinadi */
-export async function checkInCatalog(input: { name: string; url: string }): Promise<{ name: string; url: string } | null> {
+export async function checkInCatalog(input: { name: string; url: string }): Promise<{ name: string; url: string; slug?: string } | null> {
   if (!(await allowed(dataRate))) return null;
-  const hit = findInCatalog((await getCatalog()).data, str(input?.name, 200), str(input?.url, 500));
-  return hit ? { name: hit.n, url: hit.u } : null;
+  const uc = checkUrl(str(input?.url, 500));
+  const hit = findInCatalog((await getCatalog()).data, str(input?.name, 200), uc.ok ? uc.url : '');
+  if (!hit) return null;
+  const seo = await getSeo();
+  const si = seo.catalogByName.get(hit.n.toLowerCase());
+  return { name: hit.n, url: hit.u, slug: si ? seo.slugOf.get(si) : undefined };
 }
 
 // ─── Shaxsiy ro'yxat va saqlanganlar (boshqa qurilmada tiklash uchun) ───

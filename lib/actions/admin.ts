@@ -262,6 +262,28 @@ export async function adminSponsorSuggestion(id: string | number): Promise<{ ok:
   return { ok: true, name: hit.n, until, home };
 }
 
+/** Admin: faol homiylikni uzaytirish (+kun, hozirgi muddat tugamagan bo'lsa — uning ustiga) yoki to'xtatish (days = 0) */
+export async function adminSponsorSet(name: string, days: number): Promise<{ ok: boolean; until?: string | null; error?: string }> {
+  await requireAdmin();
+  const hit = findInCatalog((await getCatalog()).data, String(name || ''), '');
+  if (!hit) return { ok: false, error: 'Resurs katalogda topilmadi' };
+  const rows = await dbGet<{ sponsored_until: string | null }[]>(`/rest/v1/site_resources?name=eq.${encodeURIComponent(hit.n)}&select=sponsored_until`, 8000);
+  const row = Array.isArray(rows) ? rows[0] : null;
+  if (!row) return { ok: false, error: "Bu resurs homiy emas (bazada qator yo'q)" };
+  const today = tashkentToday();
+  let until: string | null = null;
+  if (days > 0) {
+    const base = row.sponsored_until && row.sponsored_until >= today ? row.sponsored_until : today;
+    const d = new Date(String(base).slice(0, 10) + 'T00:00:00Z'); d.setUTCDate(d.getUTCDate() + Math.min(365, Math.round(days)));
+    until = d.toISOString().slice(0, 10);
+  }
+  const body = days > 0 ? { sponsored_until: until, updated_at: new Date().toISOString() } : { sponsored_until: null, sponsored_home: false, updated_at: new Date().toISOString() };
+  const r = await dbRequest(`/rest/v1/site_resources?name=eq.${encodeURIComponent(hit.n)}`, { method: 'PATCH', body: JSON.stringify(body), prefer: 'return=minimal' });
+  if (r.status >= 300) return { ok: false, error: 'Baza xatosi: ' + r.body.slice(0, 160) };
+  updateTag(CATALOG_TAG);
+  return { ok: true, until };
+}
+
 /** Admin: homiy uchun hisobot havolasi (maxfiy kalit bilan; homiyga Telegram orqali yuboriladi) */
 export async function adminSponsorReportLink(name: string): Promise<{ ok: boolean; url?: string; error?: string }> {
   await requireAdmin();

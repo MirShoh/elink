@@ -13,6 +13,7 @@ import Clicks from './Clicks';
 import SharedLists from './SharedLists';
 import Sections from './Sections';
 import Suggestions from './Suggestions';
+import Sponsors from './Sponsors';
 import Reports from './Reports';
 import Searches from './Searches';
 import Guides from './Guides';
@@ -28,6 +29,7 @@ const TAB_TITLES: Record<string, string> = {
   clicks: '🖱️ Kliklar statistikasi',
   sections: "📑 Bo'limlar hisoboti",
   suggestions: '💡 Resurs takliflari',
+  sponsors: '💰 Homiylar (pullik joylashuv)',
   reports: '⚠️ Muammo bildirish',
   guides: "📘 Qo'llanmalar",
   searches: '🔍 Topilmagan qidiruvlar',
@@ -41,9 +43,9 @@ const TAB_TITLES: Record<string, string> = {
 // Bo'lim komponentlari (visit — shu bo'limga har o'tishda oshadi: asl switchTab qayta chizardi)
 const PANELS: Record<string, React.ComponentType<{ visit: number }>> = {
   overview: Overview, resources: Resources, clicks: Clicks, lists: SharedLists, sections: Sections,
-  suggestions: Suggestions, reports: Reports, searches: Searches, guides: Guides, users: Users, custom: CustomResources, links: LinkChecks, settings: Settings,
+  suggestions: Suggestions, sponsors: Sponsors, reports: Reports, searches: Searches, guides: Guides, users: Users, custom: CustomResources, links: LinkChecks, settings: Settings,
 };
-const ORDER = ['overview', 'resources', 'clicks', 'lists', 'links', 'sections', 'suggestions', 'reports', 'searches', 'guides', 'users', 'custom', 'settings'];
+const ORDER = ['overview', 'resources', 'clicks', 'lists', 'links', 'sections', 'suggestions', 'sponsors', 'reports', 'searches', 'guides', 'users', 'custom', 'settings'];
 
 const NAV: (string | [string, string, string, string?])[] = [
   'Asosiy',
@@ -56,6 +58,7 @@ const NAV: (string | [string, string, string, string?])[] = [
   ['links', 'fa-link-slash', 'Havolalar tekshiruvi'],
   'Murojaat',
   ['suggestions', 'fa-lightbulb', 'Takliflar', 'sugBadge'],
+  ['sponsors', 'fa-sack-dollar', 'Homiylar', 'spBadge'],
   ['searches', 'fa-magnifying-glass-minus', 'Topilmagan qidiruvlar', 'srBadge'],
   ['reports', 'fa-triangle-exclamation', 'Muammolar', 'repBadge'],
   'Foydalanuvchilar',
@@ -229,8 +232,17 @@ export default function AdminApp({ data: initialData, authed: sessionOk }: { dat
 
   const onLogin = useCallback(() => { setAuthed(true); initApp(); }, [initApp]);
 
+  // Bot xabaridagi havola: /pentester#sponsors yoki #suggestions — kirgandan keyin shu bo'lim ochiladi
+  useEffect(() => {
+    if (!authed) return;
+    const go = () => { const h = location.hash.slice(1); if (h && PANELS[h]) { setTab(h); setVisits(v => ({ ...v, [h]: (v[h] || 0) + 1 })); } };
+    go(); window.addEventListener('hashchange', go);
+    return () => window.removeEventListener('hashchange', go);
+  }, [authed]);
+
   const switchTab = useCallback((id: string) => {
     setTab(id);
+    if (location.hash) history.replaceState(null, '', location.pathname + location.search);
     setVisits(v => ({ ...v, [id]: (v[id] || 0) + 1 }));
     setSbOpen(false);
   }, []);
@@ -288,6 +300,7 @@ export default function AdminApp({ data: initialData, authed: sessionOk }: { dat
     const week = Date.now() - 7 * 864e5;
     return {
       sugBadge: ready ? sugg.filter(s => !s.status || s.status === 'pending').length : 0,
+      spBadge: ready ? sugg.filter(s => (s.plan === 'fast' || s.plan === 'featured') && (!s.status || s.status === 'pending')).length : 0,
       repBadge: ready ? reports.filter(repOpen).length : 0,
       srBadge: new Set(missRows.filter(x => new Date(x.created_at).getTime() > week).map(x => missKey(missText(x)))).size,
       gdBadge: guideFb.filter(r => /yo'q|eskirgan/i.test(r.reason || '') && Date.now() - new Date(r.created_at).getTime() < 7 * 864e5).length,

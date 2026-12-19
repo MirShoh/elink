@@ -411,3 +411,6 @@ main img[src^="/images/qanday/"]{display:block;max-width:100%;height:auto;margin
 .ad-end{margin-top:18px;padding:18px;text-align:center}.ad-end .ad-btns{justify-content:center;margin-top:0}.ad-end p{margin:10px 0 0;font-size:13px}
 @media (max-width:900px){.ad-how{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:560px){.ad-plans,.ad-how{grid-template-columns:1fr}.ad-btn{flex:1;justify-content:center}}
+
+.sg-x.sg-x-done{position:absolute;top:14px;right:14px}
+.sg-box{position:relative}

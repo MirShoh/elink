@@ -12,11 +12,12 @@ export const reportText = (p: { name: string; url: string; reason: string }) =>
   `⚠️ <b>Muammo bildirish</b>\n\n🌐 Sayt: <b>${f(p.name, 200)}</b>\n🔗 ${f(p.url, 500)}\n❗ Sabab: ${f(p.reason, 1000)}\n⏰ ${now()}`;
 
 const PLAN_LINE: Record<string, string> = { fast: '⬆️ <b>Bo\'lim tepasi 30 kun</b> — $3.99, 24 soatda ko\'rib chiqing (to\'lov uchun bog\'laning)', featured: '🏠 <b>Bosh sahifa 30 kun + ✓ belgi</b> — $9.99, 12 soatda ko\'rib chiqing (to\'lov uchun bog\'laning)' };
-export const suggestText = (p: { name: string; url: string; desc?: string; contact?: string; plan?: string; existing?: boolean }) =>
+export const suggestText = (p: { name: string; url: string; desc?: string; contact?: string; plan?: string; existing?: boolean; admin?: string }) =>
   (p.plan && PLAN_LINE[p.plan] ? `💰 ${PLAN_LINE[p.plan]}\n` : '') +
   (p.existing ? `♻️ <b>Katalogda bor resurs — homiylik so'rovi</b> (admin → Takliflar → "Homiy qilish")` : `💡 <b>Yangi resurs taklifi</b>`) +
   `\n\n📌 Nomi: <b>${f(p.name, 200)}</b>\n🔗 ${f(p.url, 500)}` +
-  (p.desc ? `\n📝 ${f(p.desc, 1000)}` : '') + (p.contact ? `\n👤 ${f(p.contact, 200)}` : '') + `\n⏰ ${now()}`;
+  (p.desc ? `\n📝 ${f(p.desc, 1000)}` : '') + (p.contact ? `\n${/@.+\./.test(p.contact) && !p.contact.startsWith('@') ? '✉️ Email' : p.contact.startsWith('@') ? '✈️ Telegram' : '📞 Telefon'}: ${f(p.contact, 200)}` : '') + `\n⏰ ${now()}` +
+  (p.admin ? `\n\n🛠 <a href="${f(p.admin, 300)}">Admin panelda ko'rib chiqish →</a>` : '');
 
 /** Xato bo'lsa jim o'tadi (asosiy amal — bazaga yozish — allaqachon bajarilgan) */
 export async function sendTelegram(text: string) {

@@ -2,7 +2,7 @@
 // Resurs taklifi: joylashuv tanlovi (Featured / Tez / Bepul) + tanlovga qarab o'zgaradigan yuborish tugmasi.
 // Katalog oynasi (components/catalog/Modals.tsx) va statik sahifalar oynasi (components/seo/SuggestDialog.tsx) ikkalasi ishlatadi.
 import '@/styles/plan-picker.css';
-import { PLAN_ORDER, PLAN_TEXT, priceLabel, type ListingPlan } from '@/lib/listing-plans';
+import { DONE_TEXT, PLAN_ORDER, PLAN_TEXT, priceLabel, type ListingPlan } from '@/lib/listing-plans';
 import type { Lang } from '@/lib/i18n/core';
 
 const ICON: Record<ListingPlan, string> = { featured: 'fa-house', fast: 'fa-arrow-up', free: 'fa-list' };
@@ -108,6 +108,57 @@ export function OwnerCta({ lang, onClick }: { lang: Lang; onClick: () => void })
       <i className="fa-solid fa-rocket pp-owner-ic" aria-hidden="true" />
       <span className="pp-owner-t"><b>{pt.owner}</b><small>{pt.ownerSub}</small></span>
       <button type="button" onClick={onClick}>{pt.spBtn}<i className="fa-solid fa-arrow-up" aria-hidden="true" /></button>
+    </div>
+  );
+}
+
+/** Yuborilgandan keyingi tasdiqlash: katta belgi, nima yuborilgani va "keyin nima bo'ladi" qadamlari */
+export function SubmitDone({ lang, plan, sponsor = false, name, url, contact, onClose, onAgain }: {
+  lang: Lang; plan: ListingPlan; sponsor?: boolean; name: string; url: string; contact: string; onClose: () => void; onAgain?: () => void;
+}) {
+  const d = DONE_TEXT[lang] || DONE_TEXT.uz;
+  const kind = sponsor ? 'sponsor' : plan === 'free' ? 'free' : 'paid';
+  const host = (() => { try { return new URL(/^https?:/i.test(url) ? url : 'https://' + url).hostname.replace(/^www\./, ''); } catch { return url; } })();
+  const c = contact.trim() || 'Telegram';
+  return (
+    <div className={`pp-done pp-done-${kind}`} role="status" aria-live="polite">
+      <div className="pp-done-ic" aria-hidden="true"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24" /><path d="M15 27l7 7 15-16" /></svg></div>
+      <h3 className="pp-done-t">{d.title[kind]}</h3>
+      <p className="pp-done-s">{d.sub[kind]}</p>
+      <div className="pp-done-sum">
+        <span className="pp-done-n"><b>{name}</b>{host ? <small>{host}</small> : null}</span>
+        <span className={`pp-done-tier pp-done-tier-${plan}`}><i className={`fa-solid ${ICON[plan]}`} aria-hidden="true" />{d.tier[plan]}</span>
+      </div>
+      <p className="pp-done-h">{d.next}</p>
+      <ol className="pp-done-steps">
+        {d.steps(kind, plan).map(([ic, t, p], i) => (
+          <li key={i} className={i === 0 ? 'ok' : ''}><span className="pp-done-dot"><i className={`fa-solid ${ic}`} aria-hidden="true" /></span>
+            <span><b>{t}</b><small>{p.replace('{c}', c)}</small></span></li>
+        ))}
+      </ol>
+      <button type="button" className="pp-done-btn" onClick={onClose}>{d.close}</button>
+      {onAgain ? <button type="button" className="pp-back" onClick={onAgain}>{d.again}</button> : null}
+    </div>
+  );
+}
+
+/** URL maydoni ostidagi darhol javob: noto'g'ri havola (qizil) yoki "katalogda bor" (sariq, ko'rish / tepaga chiqarish) */
+export function UrlHint({ lang, bad, found, checking, viewHref, onPromote }: {
+  lang: Lang; bad?: 'format' | 'local' | null; found?: { name: string } | null; checking?: boolean; viewHref?: string; onPromote?: () => void;
+}) {
+  const pt = PLAN_TEXT[lang] || PLAN_TEXT.uz;
+  if (bad) return <p className="pp-url-bad" role="alert"><i className="fa-solid fa-circle-exclamation" aria-hidden="true" />
+    <span>{bad === 'local' ? pt.urlLocal : pt.urlBad} <small>{pt.urlEx}</small></span></p>;
+  if (checking) return <p className="pp-url-chk"><i className="fa-solid fa-spinner fa-spin" aria-hidden="true" />{pt.checking}</p>;
+  if (!found) return null;
+  return (
+    <div className="pp-url-found" role="status">
+      <p><i className="fa-solid fa-circle-check" aria-hidden="true" /><b>{pt.foundT(found.name)}</b></p>
+      <small>{pt.foundP}</small>
+      <span className="pp-url-acts">
+        {viewHref ? <a href={viewHref} target="_blank" rel="noopener">{pt.foundView}</a> : null}
+        {onPromote ? <button type="button" className="pp-url-up" onClick={onPromote}><i className="fa-solid fa-rocket" aria-hidden="true" />{pt.foundPromote}</button> : null}
+      </span>
     </div>
   );
 }
