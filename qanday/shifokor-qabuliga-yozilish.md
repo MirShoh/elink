@@ -34,7 +34,7 @@ Oilaviy shifokor yoki tor mutaxassis qabuliga navbatda kutmasdan, oldindan vaqt 
 
 ## Ko'p uchraydigan xatolar
 
-- **Poliklinikaga biriktirilmaganlik** — avval biriktirilish kerak: [poliklinikaga biriktirish](/qanday/poliklinikaga-biriktirish/).
+- **Poliklinikaga biriktirilmaganlik** — avval biriktirilish kerak: [poliklinikaga biriktirish](/how-to/poliklinikaga-biriktirish/).
 - **Yozuvni bekor qilmaslik** — bormasangiz, boshqalar uchun vaqt band bo'lib qoladi.
 - **Shoshilinch holatda navbat kutish** — og'ir holatda 103 tez yordamga qo'ng'iroq qiling.
 

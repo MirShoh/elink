@@ -1,0 +1,105 @@
+// /sponsor/?k=<maxfiy kalit> — homiy uchun hisobot: necha marta ko'rsatildi, necha marta bosildi, kunlik grafik, "Uzaytirish".
+// Havolani admin beradi (Takliflar → "Hisobot havolasi"). Qidiruvga chiqmaydi (noindex), har ochilishda yangi raqamlar.
+import { notFound } from 'next/navigation';
+import { isLang, P, PREFIX, type Lang } from '@/lib/i18n/core';
+import { SITE, favicon } from '@/lib/catalog-meta';
+import { getSeo } from '@/lib/server/seo-data';
+import { altOf, navOf, pageMeta } from '@/lib/server/seo-page';
+import { nameFromKey, sponsorReport } from '@/lib/server/sponsor-report';
+import Shell from '@/components/seo/Shell';
+import SponsorRenew from '@/components/seo/SponsorRenew';
+
+export const dynamic = 'force-dynamic';
+type Props = { params: Promise<{ lang: string }>; searchParams: Promise<{ k?: string }> };
+
+const T = {
+  uz: {
+    title: 'Homiylik hisoboti', crumb: 'Hisobot', bad: "Hisobot havolasi noto'g'ri yoki eskirgan. eLink jamoasidan yangi havola so'rang.",
+    home: 'Bosh sahifa + bo\'lim tepasi', cat: "Bo'lim tepasi", active: (n: number, d: string) => `Faol — ${d} gacha (${n} kun qoldi)`,
+    ended: (d: string) => `Muddati tugagan (${d})`, none: 'Hozir homiylik yo\'q — oxirgi 30 kun ko\'rsatilgan',
+    views: "Ko'rsatildi", clicks: 'Bosildi', ctr: 'Bosish ulushi', noViews: "ko'rishlar hali sanalmayapti",
+    chart: 'Kunma-kun', legendV: "ko'rsatildi", legendC: 'bosildi', period: (a: string, b: string) => `${a} — ${b}`,
+    renewH: "Natija yoqdimi?", renewP: "Muddat tugashidan oldin uzaytirsangiz, resurs tepadan tushmaydi.", renew: 'Uzaytirish',
+    open: "Resurs sahifasi", demo: "Namuna ma'lumot (lokal ko'rinish) — haqiqiy raqamlar serverda chiqadi.",
+    note: "Ko'rsatildi — resurs kartasi sahifada chiqqan, bir brauzer kuniga bir marta sanaladi. Bosildi — sayt havolasi ochilgan. Robotlar sanalmaydi.",
+  },
+  ru: {
+    title: 'Отчёт о спонсорстве', crumb: 'Отчёт', bad: 'Ссылка на отчёт неверна или устарела. Запросите новую у команды eLink.',
+    home: 'Главная + верх раздела', cat: 'Верх раздела', active: (n: number, d: string) => `Активно — до ${d} (осталось ${n} дн.)`,
+    ended: (d: string) => `Срок истёк (${d})`, none: 'Сейчас спонсорства нет — показаны последние 30 дней',
+    views: 'Показы', clicks: 'Переходы', ctr: 'CTR', noViews: 'показы пока не считаются',
+    chart: 'По дням', legendV: 'показы', legendC: 'переходы', period: (a: string, b: string) => `${a} — ${b}`,
+    renewH: 'Понравился результат?', renewP: 'Продлите до окончания срока — ресурс останется наверху без перерыва.', renew: 'Продлить',
+    open: 'Страница ресурса', demo: 'Пример данных (локальный просмотр) — реальные цифры будут на сервере.',
+    note: 'Показы — карточка ресурса появилась на странице, один браузер считается раз в день. Переходы — открыта ссылка на сайт. Роботы не учитываются.',
+  },
+  en: {
+    title: 'Sponsorship report', crumb: 'Report', bad: 'This report link is invalid or outdated. Ask the eLink team for a new one.',
+    home: 'Homepage + top of category', cat: 'Top of category', active: (n: number, d: string) => `Active — until ${d} (${n} days left)`,
+    ended: (d: string) => `Ended (${d})`, none: 'No active sponsorship — showing the last 30 days',
+    views: 'Impressions', clicks: 'Clicks', ctr: 'Click-through rate', noViews: 'impressions not counted yet',
+    chart: 'Day by day', legendV: 'impressions', legendC: 'clicks', period: (a: string, b: string) => `${a} — ${b}`,
+    renewH: 'Happy with the results?', renewP: 'Renew before it ends and your resource stays on top without a break.', renew: 'Renew',
+    open: 'Resource page', demo: 'Sample data (local preview) — real numbers appear on the server.',
+    note: 'Impressions — the resource card was shown on a page; one browser counts once a day. Clicks — the site link was opened. Bots are not counted.',
+  },
+} satisfies Record<Lang, unknown>;
+
+const fmtDate = (d: string, lang: Lang) => new Date(d + 'T00:00:00Z').toLocaleDateString(lang === 'uz' ? 'uz-Latn-UZ' : lang === 'ru' ? 'ru-RU' : 'en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' });
+const num = (n: number) => n.toLocaleString('ru-RU').replace(/\u00a0/g, ' ');
+
+export async function generateMetadata({ params }: Props) {
+  const { lang } = await params;
+  if (!isLang(lang)) return {};
+  return pageMeta({ title: `${T[lang].title} | eLink.uz`, description: T[lang].title, canonical: SITE + PREFIX[lang] + '/sponsor/', alt: altOf('/sponsor/'), robots: 'noindex, nofollow', lang });
+}
+
+export default async function SponsorPage({ params, searchParams }: Props) {
+  const { lang } = await params;
+  if (!isLang(lang)) notFound();
+  const { k = '' } = await searchParams;
+  const t = T[lang];
+  const seo = await getSeo();
+  const name = nameFromKey(k);
+  const r = name ? await sponsorReport(name) : null;
+  const shell = (body: React.ReactNode) => (
+    <Shell lang={lang} active="" alt={altOf('/sponsor/')} nav={navOf(seo)} crumbs={[{ label: 'eLink', href: P(lang, '/') }, { label: t.crumb }]}>{body}</Shell>);
+  if (!r) return shell(<><h1>{t.title}</h1><p className="note"><i className="fa-solid fa-circle-info" aria-hidden="true" /><span>{t.bad}</span></p></>);
+
+  const h = (() => { try { return new URL(r.item.u).hostname.replace(/^www\./, ''); } catch { return ''; } })();
+  const max = Math.max(1, ...r.rows.map(x => Math.max(x.views, x.clicks)));
+  const status = r.active ? t.active(r.daysLeft, fmtDate(r.until!, lang)) : r.until ? t.ended(fmtDate(r.until, lang)) : t.none;
+  const ctr = r.views ? (r.clicks / r.views * 100) : null;
+  return shell(<>
+    <div className="spr-head card">
+      <img src={favicon(h, 128)} alt="" width={56} height={56} className="spr-logo" />
+      <div className="spr-ht">
+        <p className="spr-kicker">{t.title}</p>
+        <h1>{r.item.n}</h1>
+        <p className="spr-meta"><span className={'spr-st' + (r.active ? ' on' : '')}><i className={'fa-solid ' + (r.active ? 'fa-circle-check' : 'fa-clock')} aria-hidden="true" />{status}</span>
+          {r.until ? <span className="spr-tier"><i className={'fa-solid ' + (r.home ? 'fa-house' : 'fa-arrow-up')} aria-hidden="true" />{r.home ? t.home : t.cat}</span> : null}
+          {r.catName ? <span className="spr-cat">{r.catName}</span> : null}</p>
+      </div>
+    </div>
+    {r.demo ? <p className="note"><i className="fa-solid fa-flask" aria-hidden="true" /><span>{t.demo}</span></p> : null}
+    <div className="spr-stats">
+      <div className="spr-stat card"><span>{t.views}</span><b>{r.views == null ? '—' : num(r.views)}</b>{r.views == null ? <small>{t.noViews}</small> : <small>{t.period(fmtDate(r.from, lang), fmtDate(r.rows[r.rows.length - 1].day, lang))}</small>}</div>
+      <div className="spr-stat card"><span>{t.clicks}</span><b>{num(r.clicks)}</b><small>{t.period(fmtDate(r.from, lang), fmtDate(r.rows[r.rows.length - 1].day, lang))}</small></div>
+      <div className="spr-stat card"><span>{t.ctr}</span><b>{ctr == null ? '—' : ctr.toFixed(1) + '%'}</b><small>{t.clicks} / {t.views}</small></div>
+    </div>
+    <section className="spr-chart card" aria-label={t.chart}>
+      <div className="spr-ch-h"><h2>{t.chart}</h2><span className="spr-leg"><i className="v" />{t.legendV}<i className="c" />{t.legendC}</span></div>
+      <div className="spr-bars">{r.rows.map(x => (
+        <div key={x.day} className="spr-bar" title={`${fmtDate(x.day, lang)}: ${x.views} ${t.legendV}, ${x.clicks} ${t.legendC}`}>
+          <i className="v" style={{ height: `${x.views / max * 100}%` }} /><i className="c" style={{ height: `${x.clicks / max * 100}%` }} />
+        </div>))}</div>
+      <div className="spr-axis"><span>{fmtDate(r.rows[0].day, lang)}</span><span>{fmtDate(r.rows[r.rows.length - 1].day, lang)}</span></div>
+    </section>
+    <div className="spr-cta card">
+      <div><b>{t.renewH}</b><p>{t.renewP}</p></div>
+      <div className="spr-btns"><SponsorRenew name={r.item.n} url={r.item.u} label={t.renew} />
+        {r.slug ? <a className="g-act" href={P(lang, `/r/${r.slug}/`)}>{t.open}</a> : null}</div>
+    </div>
+    <p className="spr-note">{t.note}</p>
+  </>);
+}

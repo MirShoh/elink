@@ -58,7 +58,7 @@ export default function Yordam(props: { lang: Lang; bottom?: number; bottomMobil
   const PFX = LANG === 'uz' ? '' : '/' + LANG;
   const KEY = 'elink_yordam_chat' + (LANG === 'uz' ? '' : '_' + LANG);
   const t = (x: string) => (TR[LANG] && TR[LANG][x]) || x;
-  const guideHref = (slug: string) => PFX + '/qanday/' + encodeURIComponent(slug) + '/';
+  const guideHref = (slug: string) => PFX + '/how-to/' + encodeURIComponent(slug) + '/';
 
   const [mounted, setMounted] = useState(false);
   const [built, setBuilt] = useState(false);   // panel birinchi ochilishda quriladi
@@ -190,7 +190,7 @@ export default function Yordam(props: { lang: Lang; bottom?: number; bottomMobil
         <p>{t('Boshqa so\'z bilan yozib ko\'ring yoki katalogdan qidiring:')}</p>
         <div className="ey-chips">
           <a className="ey-chip" href={PFX + '/?q=' + encodeURIComponent(q)}><i className="fa-solid fa-grip" aria-hidden="true" />{t('Katalogda qidirish')}</a>
-          <a className="ey-chip" href={PFX + '/qanday/'}><i className="fa-solid fa-book-open" aria-hidden="true" />{t('Barcha qo\'llanmalar')}</a>
+          <a className="ey-chip" href={PFX + '/how-to/'}><i className="fa-solid fa-book-open" aria-hidden="true" />{t('Barcha qo\'llanmalar')}</a>
         </div>
       </>;
     }
@@ -219,7 +219,7 @@ export default function Yordam(props: { lang: Lang; bottom?: number; bottomMobil
         <div className="ey-sec">{t('Bo\'limlar')}</div>
         <div className="ey-chips">
           {c.map((x, i) => (
-            <a key={'c' + i} className="ey-chip" href={PFX + '/kategoriya/' + encodeURIComponent(x.slug) + '/'}>
+            <a key={'c' + i} className="ey-chip" href={PFX + '/category/' + encodeURIComponent(x.slug) + '/'}>
               <i className={'fa-solid ' + (x.icon || 'fa-folder')} aria-hidden="true" />{x.name + ' · ' + (+x.count || 0)}
             </a>
           ))}

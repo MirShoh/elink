@@ -33,12 +33,12 @@ export default function SeoHomeBlock({ lang, data, guides }: { lang: Lang; data:
           {published.length ? <>
             <h2>{ui.guides}</h2>
             <ul style={{ marginBottom: 24 }}>
-              {published.map(t => <li key={t.slug}><a href={P(lang, `/qanday/${t.slug}/`)}>{t.title}</a></li>)}
-              <li><a href={P(lang, '/qanday/')}>{ui.allGuides} →</a></li>
+              {published.map(t => <li key={t.slug}><a href={P(lang, `/how-to/${t.slug}/`)}>{t.title}</a></li>)}
+              <li><a href={P(lang, '/how-to/')}>{ui.allGuides} →</a></li>
             </ul>
           </> : null}
           <h2 id="seoCatsTitle">{ui.allCats}</h2>
-          <ul>{cats.map(c => <li key={c.id}><a href={P(lang, `/kategoriya/${c.slug}/`)}>{catName(c.id, c.name, lang)} ({c.count})</a></li>)}</ul>
+          <ul>{cats.map(c => <li key={c.id}><a href={P(lang, `/category/${c.slug}/`)}>{catName(c.id, c.name, lang)} ({c.count})</a></li>)}</ul>
         </details>
       </section>
     </>

@@ -20,7 +20,7 @@ sources:
 ---
 ## Who needs it
 
-Anyone getting a license for the first time, or adding a new category (for example C on top of B). To replace an expired license, see the [separate guide](/qanday/haydovchilik-guvohnomasini-almashtirish/).
+Anyone getting a license for the first time, or adding a new category (for example C on top of B). To replace an expired license, see the [separate guide](/how-to/haydovchilik-guvohnomasini-almashtirish/).
 
 ## What you need
 

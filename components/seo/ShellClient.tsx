@@ -29,10 +29,10 @@ export function ShellEffects() {
   return null;
 }
 
-/** /qanday/ havolasi — tekshiruv rejimida /qanday/?qoralama=1 */
+/** /how-to/ havolasi — tekshiruv rejimida /how-to/?qoralama=1 */
 export function QandayLink({ className, children, ...rest }: { className?: string; children: ReactNode; 'aria-current'?: 'page'; title?: string }) {
   const q = useShell(s => s.qoralama);
-  return <a className={className} href={q ? '/qanday/?qoralama=1' : '/qanday/'} {...rest}>{children}</a>;
+  return <a className={className} href={q ? '/how-to/?qoralama=1' : '/how-to/'} {...rest}>{children}</a>;
 }
 
 export function MenuButton({ label }: { label: string }) {

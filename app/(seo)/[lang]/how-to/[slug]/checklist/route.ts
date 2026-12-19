@@ -1,4 +1,4 @@
-// Bir varaqli chop etiladigan ro'yxat: /qanday/<slug>/royxat/ (A4, oq-qora, QR bilan; "PDF sifatida saqlash" ham shu).
+// Bir varaqli chop etiladigan ro'yxat: /how-to/<slug>/checklist/ (A4, oq-qora, QR bilan; "PDF sifatida saqlash" ham shu).
 // Alohida, sayt qobig'isiz HTML hujjat (asl qanday.js → printSheet), ruscha/inglizchasi localizeGuide bilan.
 import { isLang, type Lang } from '@/lib/i18n/core';
 import { getGuideSet, extractLists, bhmToSom, esc, som, uzDate } from '@/lib/server/guides';
@@ -37,7 +37,7 @@ footer{margin-top:12px;font-size:10.5px;color:#475569;display:flex;justify-conte
 @media (max-width:820px){.sheet{width:auto;min-height:0;margin:0 10px 20px;padding:20px}}
 @media print{@page{size:A4;margin:0}body{background:#fff}.bar{display:none}.sheet{margin:0;box-shadow:none;width:210mm;min-height:297mm}}
 </style></head><body>
-<div class="bar"><button type="button" class="pri" onclick="window.print()">Chop etish / PDF saqlash</button><a href="/qanday/${t.slug}/">Qo'llanmaga qaytish</a></div>
+<div class="bar"><button type="button" class="pri" onclick="window.print()">Chop etish / PDF saqlash</button><a href="/how-to/${t.slug}/">Qo'llanmaga qaytish</a></div>
 <main class="sheet">
 <header><div><div class="brand">ELINK.UZ · QANDAY QILINADI?</div><h1>${esc(m.title)}</h1></div>
 <div class="qr"><img src="/qr.svg?u=${encodeURIComponent(url)}" alt="QR kod"><small>Batafsil — skanerlang</small></div></header>

@@ -36,7 +36,7 @@ O'zbekiston fuqarolari va O'zbekistonda yashovchi chet elliklar uchun. OneID bit
 
 Ayrim xizmatlar "tasdiqlangan foydalanuvchi" maqomini talab qiladi. Buni ikki yo'l bilan qilish mumkin:
 
-- **Elektron raqamli imzo (ERI)** bilan — OneID kabinetida tasdiqlash bo'limida kalitingizni tanlab, parolini kiritasiz. ERI yo'q bo'lsa: [ERI qanday olinadi](/qanday/eri-olish/)
+- **Elektron raqamli imzo (ERI)** bilan — OneID kabinetida tasdiqlash bo'limida kalitingizni tanlab, parolini kiritasiz. ERI yo'q bo'lsa: [ERI qanday olinadi](/how-to/eri-olish/)
 - **Mobile-ID / MyID** orqali — yuzni tekshirish (biometrik tasdiqlash) bilan.
 
 ## Ko'p uchraydigan xatolar

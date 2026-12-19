@@ -33,7 +33,7 @@ O'zbekiston rezidenti bo'lgan chet ellik jismoniy shaxslar ham topshiradi. Ish h
 
 ## Kerakli narsalar
 
-- ERI kaliti (jismoniy shaxslarga Davlat xizmatlari markazida bepul beriladi): [ERI olish qo'llanmasi](/qanday/eri-olish/)
+- ERI kaliti (jismoniy shaxslarga Davlat xizmatlari markazida bepul beriladi): [ERI olish qo'llanmasi](/how-to/eri-olish/)
 - Daromad olingan hujjatlar: shartnomalar, to'lov hujjatlari, soliq ushlangan bo'lsa shu haqida ma'lumotnoma
 - My3.soliq.uz shaxsiy kabinetiga kirish imkoni
 

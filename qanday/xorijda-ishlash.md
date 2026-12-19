@@ -22,7 +22,7 @@ Janubiy Koreya, Yevropa, Rossiya, Fors ko'rfazi davlatlari va boshqa mamlakatlar
 
 ## Kerakli narsalar
 
-- Biometrik (xorijga chiqish) pasporti — yo'q bo'lsa, [biometrik pasport olish](/qanday/biometrik-pasport-olish/)
+- Biometrik (xorijga chiqish) pasporti — yo'q bo'lsa, [biometrik pasport olish](/how-to/biometrik-pasport-olish/)
 - Sudlanmaganlik haqida ma'lumotnoma — ko'p davlatlar talab qiladi
 - Diplom yoki kasbni tasdiqlovchi hujjat (agar vakansiya talab qilsa)
 - Til sertifikati (masalan, Koreya uchun TOPIK yoki EPS-TOPIK, Germaniya uchun nemis tili)

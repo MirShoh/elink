@@ -30,7 +30,7 @@ People who are looking for a job, want to change profession, or have become unem
 2. Log in with OneID and fill in your resume.
 3. Filter vacancies by region, profession and salary, and send an application to suitable ones.
 4. Also search on the private job sites in the catalog — you will have more opportunities.
-5. If you do not find a job, register as unemployed at the employment center: [unemployment benefit](/qanday/ishsizlik-nafaqasi/).
+5. If you do not find a job, register as unemployed at the employment center: [unemployment benefit](/how-to/ishsizlik-nafaqasi/).
 
 ## Common mistakes
 
@@ -50,4 +50,4 @@ Employment centers have vocational training programs for unemployed people. Find
 
 ### Where do I go to work abroad?
 
-To work through official channels, read the guide: [working abroad](/qanday/xorijda-ishlash/).
+To work through official channels, read the guide: [working abroad](/how-to/xorijda-ishlash/).

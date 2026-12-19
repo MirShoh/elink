@@ -16,7 +16,7 @@ sources:
 ---
 ## Who needs it
 
-Citizens of Uzbekistan who travel abroad to visit, study or work. The domestic identity document is the ID card (a separate topic: [Getting an ID card](/qanday/id-karta-olish/)).
+Citizens of Uzbekistan who travel abroad to visit, study or work. The domestic identity document is the ID card (a separate topic: [Getting an ID card](/how-to/id-karta-olish/)).
 
 ## What you need
 

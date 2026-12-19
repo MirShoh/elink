@@ -21,7 +21,7 @@ O'zini o'zi band qilganlar ro'yxatiga kirmaydigan faoliyat bilan shug'ullanadiga
 
 ## Kerakli narsalar
 
-- Jismoniy shaxsning amaldagi ERI kaliti (yo'q bo'lsa — avval [ERI olish](/qanday/eri-olish/))
+- Jismoniy shaxsning amaldagi ERI kaliti (yo'q bo'lsa — avval [ERI olish](/how-to/eri-olish/))
 - Pasport yoki ID karta, JShShIR
 - O'z nomingizdagi telefon raqami
 - Faoliyat turi va manzil (faoliyat yuritiladigan joy)

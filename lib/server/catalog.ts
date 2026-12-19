@@ -63,6 +63,9 @@ export function applySiteResources(data: Category[], rows: SiteResourceRow[] | n
       if (sr.news_ru && sr.news_ru.trim()) item.nw.ru = sr.news_ru.trim();
       if (sr.news_en && sr.news_en.trim()) item.nw.en = sr.news_en.trim();
     } else delete item.nw;
+    // "Homiy" (Featured): muddati ko'rsatishda tekshiriladi (lib/sponsored.ts)
+    if (sr.sponsored_until) item.sp = String(sr.sponsored_until).slice(0, 10); else delete item.sp;
+    if (sr.sponsored_until && sr.sponsored_home) item.spH = true; else delete item.spH;
     if (sr.android) item.androidUrl = sr.android;
     if (sr.ios) item.iosUrl = sr.ios;
     const target = sr.category_id ? data.find(c => c.id === sr.category_id) : null;

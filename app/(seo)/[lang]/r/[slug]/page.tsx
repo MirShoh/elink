@@ -1,4 +1,5 @@
 // /r/<slug>/ — har bir resurs uchun alohida sahifa (asl seo.js → renderResource). So'ralganda chiziladi va keshlanadi.
+import OwnerCtaClient from '@/components/seo/OwnerCtaClient';
 import type { ReactNode } from 'react';
 import { notFound } from 'next/navigation';
 import { isLang, P, TAGS, UI, catName, type Lang } from '@/lib/i18n/core';
@@ -66,7 +67,7 @@ export default async function ResourcePage({ params }: Props) {
     if (c.items[k + s]) near.push(c.items[k + s]);
     if (near.length < 12 && c.items[k - s]) near.push(c.items[k - s]);
   }
-  const catHref = P(lang, `/kategoriya/${c.slug}/`);
+  const catHref = P(lang, `/category/${c.slug}/`);
   const fact = (icon: string, label: string, val: ReactNode, show: unknown) => show
     ? <div className="fact card"><i className={'fa-solid ' + icon} aria-hidden="true" /><div><small>{label}</small><span>{val}</span></div></div> : null;
   const jsonld = { '@context': 'https://schema.org', '@graph': [
@@ -96,10 +97,11 @@ export default async function ResourcePage({ params }: Props) {
         {fact('fa-tag', ui.price, price, price)}
         {fact('fa-mobile-screen-button', ui.type, type, type)}
       </div>
+      <OwnerCtaClient lang={lang} name={i.n} url={u} />
       {g.length ? <>
         <h2><i className="fa-solid fa-book-open" style={{ color: 'var(--brand)', fontSize: 18, marginRight: 8 }} aria-hidden="true" />{ui.guidesFor(i.n)}{ui.guideNote}</h2>
         <ul className="rel">{g.map(t0 => { const t = gTitle(t0); return (
-          <li key={t.slug}><A className="card" href={P(lang, `/qanday/${t.slug}/`)}><span>{t.meta.title}{t.meta.duration ? <small>{t.meta.duration}</small> : null}</span><i className="fa-solid fa-arrow-right ar" aria-hidden="true" /></A></li>
+          <li key={t.slug}><A className="card" href={P(lang, `/how-to/${t.slug}/`)}><span>{t.meta.title}{t.meta.duration ? <small>{t.meta.duration}</small> : null}</span><i className="fa-solid fa-arrow-right ar" aria-hidden="true" /></A></li>
         ); })}</ul>
       </> : null}
       {near.length ? <>

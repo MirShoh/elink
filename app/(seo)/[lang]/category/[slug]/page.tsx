@@ -1,4 +1,4 @@
-// /kategoriya/<slug>/ — kategoriya sahifasi (asl seo.js)
+// /category/<slug>/ — kategoriya sahifasi (asl seo.js)
 import { notFound } from 'next/navigation';
 import { isLang, LANGS, P, UI, catName, catIntro, type Lang } from '@/lib/i18n/core';
 import { SITE, catSlug } from '@/lib/catalog-meta';
@@ -21,7 +21,7 @@ async function data(lang: Lang, slug: string) {
   const c = seo.catBySlug.get(slug);
   if (!c) return null;
   const ui = UI[lang];
-  const p = `/kategoriya/${c.slug}/`;
+  const p = `/category/${c.slug}/`;
   const name = catName(c.id, c.name, lang), intro = catIntro(c.id, c.intro, lang);
   const top = c.items.slice(0, 4).map(i => i.n).join(', ');
   return {
@@ -57,17 +57,17 @@ export default async function CategoryPage({ params }: Props) {
       isPartOf: { '@id': `${SITE}/#website` },
       mainEntity: { '@type': 'ItemList', numberOfItems: c.items.length,
         itemListElement: c.items.slice(0, 100).map((i, k) => ({ '@type': 'ListItem', position: k + 1, name: i.n, url: SITE + P(lang, `/r/${seo.slugOf.get(i)}/`) })) } },
-    breadcrumbLd([['eLink', SITE + P(lang, '/')], [ui.crumbCats, SITE + P(lang, '/kategoriya/')], [name, url]]),
+    breadcrumbLd([['eLink', SITE + P(lang, '/')], [ui.crumbCats, SITE + P(lang, '/category/')], [name, url]]),
   ] };
   return (
     <><JsonLd data={jsonld} />
     <Shell lang={lang} active={'cat:' + c.id} alt={altOf(p)} nav={navOf(seo)}
-      crumbs={[{ label: 'eLink', href: P(lang, '/') }, { label: ui.crumbCats, href: P(lang, '/kategoriya/') }, { label: name }]}>
+      crumbs={[{ label: 'eLink', href: P(lang, '/') }, { label: ui.crumbCats, href: P(lang, '/category/') }, { label: name }]}>
       <span className="chip"><i className={'fa-solid ' + c.icon} aria-hidden="true" />{ui.catChip(c.items.length)}</span>
       <h1>{ui.catH1(name, c.items.length)}</h1>
       <p className="lead">{intro || ui.catLead(name)}<CatOpen html={ui.catOpen(catSlug(c.id))} /></p>
       <ul className="res">
-        <ResourceCards lang={lang} cards={c.items.map(i => cardOf(seo, gmap, lang, i))} />
+        <ResourceCards lang={lang} sponsor cards={c.items.map(i => cardOf(seo, gmap, lang, i))} />
       </ul>
       <h2>{ui.otherCats}</h2>
       <CatLinks lang={lang} cats={catLinksOf(seo)} />

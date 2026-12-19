@@ -78,11 +78,11 @@ for (const f of files) {
   }
   if (h2.some(t => t.startsWith('qadamma-qadam')) && steps < 3) err.push(`qadamlar soni ${steps} — raqamli ro'yxat kamida 3 band bo'lsin`);
 
-  // [[Nom|https://...]] tugmalari va ichki /qanday/... havolalari
+  // [[Nom|https://...]] tugmalari va ichki /how-to/... havolalari
   for (const [, name, link] of body.matchAll(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g)) {
     if (link && !/^https?:\/\//.test(link.trim())) err.push(`tugma havolasi noto'g'ri: [[${name}|${link}]]`);
   }
-  for (const [, s] of body.matchAll(/\]\(\/qanday\/([a-z0-9-]+)\/?\)/g)) if (!slugs.has(s)) err.push(`ichki havola: /qanday/${s}/ yo'q`);
+  for (const [, s] of body.matchAll(/\]\(\/how-to\/([a-z0-9-]+)\/?\)/g)) if (!slugs.has(s)) err.push(`ichki havola: /how-to/${s}/ yo'q`);
 
   if (err.length || warn.length) {
     console.log(`\n${slug}`);

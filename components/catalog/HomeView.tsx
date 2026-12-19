@@ -11,6 +11,53 @@ import { logMiss } from '@/lib/catalog/miss';
 import type { Category, GuideListItem, Item } from '@/lib/types';
 import ItemIcon from './ItemIcon';
 import { hl } from './bits';
+import { isHomeSponsored, isSponsored, splitSponsored } from '@/lib/sponsored';
+import { countSponsorViews } from '@/lib/sponsor-views';
+
+/** Bosh sahifada ko'pi bilan nechta homiy ("Bosh sahifa" tarifi; ko'p bo'lsa — har kirishda tasodifiy 4 tasi) */
+const HOME_SPONSORS = 4;
+
+/** "Homiy" qatori: barcha bo'limlardagi faol homiy resurslar. Ro'yxat brauzerda tuziladi (tasodifiy tartib server
+ *  bilan to'qnashmasin), shuning uchun birinchi chizishda bo'sh — qidiruv qismi ostida, sahifa sakramaydi */
+function HomeSponsors() {
+  const api = useCatalogApi();
+  const t = useCatalog(s => s.t);
+  const data = useCatalog(s => s.data);
+  const [list, setList] = useState<{ i: Item; c: Category }[]>([]);
+  useEffect(() => {
+    const seen = new Set<string>(), all: { i: Item; c: Category }[] = [];
+    data.forEach(c => { if (c.id !== 'my_apps') (c.items || []).forEach(i => {
+      const k = (i.n || '').toLowerCase();
+      if (!seen.has(k) && isHomeSponsored(i)) { seen.add(k); all.push({ i, c }); }
+    }); });
+    for (let k = all.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [all[k], all[j]] = [all[j], all[k]]; }
+    const shown = all.slice(0, HOME_SPONSORS);
+    setList(shown);
+    countSponsorViews(shown.map(x => x.i.n));
+  }, [data]);
+  if (!list.length) return null;
+  return (
+    <section className="hm-spb" aria-label={t('Homiylar')}>
+      <div className="hm-sub"><span>{t('Homiylar')}</span><small className="hm-sp-note">{t('Pullik joylashuv')}</small></div>
+      <div className="hm-sp">
+        {list.map(({ i, c }) => {
+          const u = /^https?:\/\//i.test(i.u || '') ? i.u : '';
+          return (
+            <a key={i.n} className="hm-spc" href={u || '#'} target="_blank" rel="sponsored noopener"
+              onClick={e => { if (!u) e.preventDefault(); try { api.getState().addClick(i.n); } catch (_) { /* */ } }}>
+              <span className="hm-spc-ic"><ItemIcon item={i} cls="w-full h-full object-contain" /></span>
+              <span className="hm-spc-b">
+                <span className="hm-spc-n"><b>{i.n}</b><span className="badge-sp"><i className="fa-solid fa-star" aria-hidden="true" />{t('Homiy')}</span></span>
+                <small>{i.d ? String(i.d).slice(0, 80) : c.title}</small>
+              </span>
+              <i className="fa-solid fa-arrow-up-right-from-square hm-spc-go" aria-hidden="true" />
+            </a>
+          );
+        })}
+      </div>
+    </section>
+  );
+}
 
 /** Yangi yil taymeri (bezak davrida, html.ny): 1-yanvar 00:00 Toshkent vaqtigacha (= 31-dekabr 19:00 UTC); yanvarda — tabrik */
 function NyCountdown() {
@@ -92,6 +139,8 @@ export default function HomeView() {
       });
     });
     res.sort((a, b) => b.sc - a.sc || s.getClicks(b.i.n) - s.getClicks(a.i.n));
+    // "Homiy" resurslar (mos kelsa) — ro'yxat boshida
+    { const [sp, rest] = splitSponsored(res.map(r => Object.assign(r, { n: r.i.n, sp: r.i.sp, spH: r.i.spH }))); res.splice(0, res.length, ...sp, ...rest); }
     // Mos "Qanday qilinadi?" qo'llanmalari ham (masalan: jarima, pasport, haydovchilik guvohnomasi) — ro'yxat boshida
     const gd = matchGuides(s.guides, q, 2).map(x => x.g);
     const top = res.slice(0, gd.length ? 5 : 6);
@@ -158,7 +207,7 @@ export default function HomeView() {
                           try { s.addClick(i.n); } catch (_) { /* */ }
                         }}>
                         <span className="hm-li-ic"><ItemIcon item={i} cls="w-full h-full object-contain" /></span>
-                        <span className="hm-li-b"><b>{hl(i.n, live.q)}</b><small>{c.title}{i.d ? ' · ' + String(i.d).slice(0, 70) : ''}</small></span>
+                        <span className="hm-li-b"><b>{hl(i.n, live.q)}{isSponsored(i) ? <span className="badge-sp ml-1.5 align-middle"><i className="fa-solid fa-star" aria-hidden="true" />{t('Homiy')}</span> : null}</b><small>{c.title}{i.d ? ' · ' + String(i.d).slice(0, 70) : ''}</small></span>
                         <i className="fa-solid fa-arrow-up-right-from-square hm-li-go" aria-hidden="true" />
                       </a>
                     );
@@ -177,6 +226,8 @@ export default function HomeView() {
           <li><span className="hm-n">3</span><span><i className="fa-regular fa-heart" aria-hidden="true" /> <b>{t('Saqlang')}</b>{t(' — "Shaxsiy ro\'yxat"da papkalarga ajrating')}</span></li>
         </ol>
       </div>
+
+      <HomeSponsors />
 
       <div className="hm-sub"><span>{t("Mashhur bo'limlar")}</span><button type="button" onClick={() => api.getState().setCat('all')}>{t(`Barcha ${fmt} ta resurs `)}<i className="fa-solid fa-arrow-right" aria-hidden="true" /></button></div>
       <div className="hm-cats">

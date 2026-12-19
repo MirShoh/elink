@@ -3,6 +3,8 @@
 // Tugagach sahifa yumshoq yorug'lik to'lqini bilan "ochiladi" (enterAtmosphere).
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useCatalog } from '@/lib/catalog/store';
+import { totalOf } from '@/lib/catalog/util';
+import { withTotal } from '@/lib/round-total';
 
 const STEPS = [
   {
@@ -53,7 +55,9 @@ function enterAtmosphere() {
 }
 
 export default function Onboard() {
-  const t = useCatalog(s => s.t);
+  const t0 = useCatalog(s => s.t);
+  const tot = useCatalog(s => totalOf(s.data));
+  const t = (x: string) => withTotal(t0(x), tot);
   const [vis, setVis] = useState(false);
   const [boxIn, setBoxIn] = useState(false);
   const [closing, setClosing] = useState(false);

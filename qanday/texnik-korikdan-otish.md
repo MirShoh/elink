@@ -34,7 +34,7 @@ Ro'yxatdan o'tgan avtomobil egalariga. Texnik ko'rikdan o'tmagan avtomobilni bos
 
 ## Ko'p uchraydigan xatolar
 
-- **OSAGO muddati o'tgan** — avval sug'urtani yangilang: [OSAGO onlayn olish](/qanday/avtosugurta-osgo/).
+- **OSAGO muddati o'tgan** — avval sug'urtani yangilang: [OSAGO onlayn olish](/how-to/avtosugurta-osgo/).
 - **Kichik nosozliklar** — yonmaydigan chiroq yoki eskirgan shina sababli qayta kelishga to'g'ri keladi. Oldindan tekshiring.
 - **Rasmiy bo'lmagan "tez o'tkazib beruvchilar"** — natija bazaga kirmasa, ko'rik haqiqiy hisoblanmaydi.
 

@@ -22,7 +22,7 @@ Citizens who want to work legally, on a work visa, in South Korea, Europe, Russi
 
 ## What you need
 
-- A biometric (international travel) passport — if you do not have one, see [how to get a biometric passport](/qanday/biometrik-pasport-olish/)
+- A biometric (international travel) passport — if you do not have one, see [how to get a biometric passport](/how-to/biometrik-pasport-olish/)
 - A certificate of no criminal record — many countries require it
 - A diploma or a document confirming your profession (if the vacancy requires it)
 - A language certificate (for example, TOPIK or EPS-TOPIK for Korea, German for Germany)

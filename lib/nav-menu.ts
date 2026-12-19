@@ -13,7 +13,7 @@ export type Pin = {
   label: string;
   /** Statik sahifalarda nom: UI[lang] kaliti; yo'q bo'lsa — kategoriya nomi (catName) */
   ui?: 'home' | 'myList' | 'saved' | 'picks' | 'guides';
-  /** Katalogda ochiladigan bo'lim (?url=<slug>); guides — alohida sahifa /qanday/ */
+  /** Katalogda ochiladigan bo'lim (?url=<slug>); guides — alohida sahifa /how-to/ */
   cat?: string;
   count?: PinCount;
   /** Rang: oddiy (violet), rose (saqlanganlar), amber (takliflar) */

@@ -4,10 +4,12 @@
 import { useMemo, useRef } from 'react';
 import type { Category, GuideListItem, Item } from '@/lib/types';
 import { guidesHref, useCatalog, useCatalogApi } from '@/lib/catalog/store';
+import { isSponsored, splitSponsored } from '@/lib/sponsored';
 import { SEARCH } from '@/lib/catalog/search';
 import { GUIDE_ICONS, matchGuides } from '@/lib/catalog/guides';
 import ItemIcon from './ItemIcon';
 import { Verified, hl } from './bits';
+import { showVerified } from '@/lib/verified';
 
 type Sugg = Item & { _c: Category; _score: number };
 
@@ -40,7 +42,9 @@ function useDrop(): DropData | null {
         });
       });
       catSugg.sort((a, b) => (b._score || 0) - (a._score || 0));
-      catSugg = catSugg.slice(0, 8);
+      // "Homiy" resurslar (mos kelsa, ko'pi bilan 3 ta) — natijalar tepasida, katalogdagi ro'yxat bilan bir xil
+      const [spSugg, restSugg] = splitSponsored(catSugg);
+      catSugg = [...spSugg, ...restSugg].slice(0, 8);
     }
     if (!(catSugg.length || otherSugg.length || histFiltered.length || guideSugg.length)) return null;
     return { histFiltered, isGlobal, catSugg, otherSugg, guideSugg };
@@ -119,10 +123,11 @@ function DropContent({ r }: { r: DropData }) {
                   {catLabel ? <div className="text-[9px] font-black text-slate-400 dark:text-slate-500 uppercase tracking-wide mb-0.5">{catLabel}</div> : null}
                   <div className="flex items-center gap-1.5 flex-wrap">
                     <p className="text-[13px] font-bold text-slate-800 dark:text-slate-100 leading-snug group-hover:text-violet-700 dark:group-hover:text-violet-300 transition-colors">{hl(i.n, q)}</p>
-                    {i.v ? <Verified title={t('Rasmiy platforma')} /> : null}
+                    {showVerified(api.getState().data, i) ? <Verified title={t('Rasmiy platforma')} /> : null}
                   </div>
                   {i.d ? <p className="text-[11px] text-slate-400 dark:text-slate-500 mt-0.5 leading-snug">{hl(i.d, q)}</p> : null}
                   <div className="flex items-center gap-1.5 mt-1 flex-wrap">
+                    {isSponsored(i) ? <span className="badge-sp"><i className="fa-solid fa-star" aria-hidden="true" />{t('Homiy')}</span> : null}
                     {isBep ? <span className="badge-bepul">{t('✓ Bepul')}</span> : null}
                     {isPul ? <span className="badge-pullik">{t('💎 Pullik')}</span> : null}
                     {hasW && isMob ? <span className="badge-web" title={t('Veb-sayt')}><i className="fa-solid fa-globe text-[9px]" /></span> : null}

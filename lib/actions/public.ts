@@ -9,6 +9,8 @@ import { insertRow, dbConfigured, dbGet, dbRequest } from '@/lib/server/db';
 import { reportText, sendTelegram, suggestText } from '@/lib/server/telegram';
 import { hashEditKey, newEditKey, sameHash, writeSharedList } from '@/lib/server/shared-list';
 import { isPlan, type ListingPlan } from '@/lib/listing-plans';
+import { getCatalog } from '@/lib/server/catalog';
+import { findInCatalog } from '@/lib/catalog-match';
 
 const str = (v: unknown, max: number) => (v == null ? '' : String(v)).trim().slice(0, max);
 const USER_ID = /^[\w-]{3,64}$/;
@@ -43,17 +45,33 @@ export async function submitGuideFeedback(input: { name: string; url: string; re
 /** "Resurs taklif qilish" — bazaga va admin Telegram chatiga. plan: free | fast | featured (pullik tanlovda kontakt majburiy,
  *  chunki onlayn to'lov hali yo'q — admin o'zi bog'lanadi). Bazada `plan` ustuni bo'lmasa (eski baza) — taklif rejasiz saqlanadi,
  *  reja Telegram xabarida baribir ko'rinadi. */
-export async function submitSuggestion(input: { name: string; url: string; desc?: string; contact?: string; plan?: string }): Promise<ActionResult> {
+export async function submitSuggestion(input: { name: string; url: string; desc?: string; contact?: string; plan?: string; existing?: boolean }): Promise<ActionResult> {
   if (!(await allowed(formRate))) return { ok: false, error: 'rate' };
-  const name = str(input?.name, 200), url = str(input?.url, 500), desc = str(input?.desc, 1000), contact = str(input?.contact, 200);
+  let name = str(input?.name, 200), url = str(input?.url, 500);
+  const desc = str(input?.desc, 1000), contact = str(input?.contact, 200);
   const plan: ListingPlan = isPlan(input?.plan) ? input.plan : 'free';
   if (!name || !url) return { ok: false, error: 'bad' };
   if (plan !== 'free' && contact.length < 3) return { ok: false, error: 'contact' };
+  // Katalogda bor resursni homiy qilish: nom va manzil katalogdagidek yoziladi (admin bir bosishda homiy qiladi)
+  let existing = false;
+  if (input?.existing) {
+    if (plan === 'free') return { ok: false, error: 'bad' };
+    const hit = findInCatalog((await getCatalog()).data, name, url);
+    if (!hit) return { ok: false, error: 'missing' };
+    name = hit.n; url = hit.u; existing = true;
+  }
   const row = { name, url, description: desc, contact, created_at: new Date().toISOString(), status: 'pending' };
   let ok = await insertRow('suggestions', plan === 'free' ? row : { ...row, plan });
   if (!ok && plan !== 'free') ok = await insertRow('suggestions', row);
-  if (ok) await sendTelegram(suggestText({ name, url, desc, contact, plan }));
+  if (ok) await sendTelegram(suggestText({ name, url, desc, contact, plan, existing }));
   return { ok };
+}
+
+/** Taklif formasi (statik sahifalar): sayt katalogda bormi — bor bo'lsa "homiy qilasizmi?" taklif qilinadi */
+export async function checkInCatalog(input: { name: string; url: string }): Promise<{ name: string; url: string } | null> {
+  if (!(await allowed(dataRate))) return null;
+  const hit = findInCatalog((await getCatalog()).data, str(input?.name, 200), str(input?.url, 500));
+  return hit ? { name: hit.n, url: hit.u } : null;
 }
 
 // ─── Shaxsiy ro'yxat va saqlanganlar (boshqa qurilmada tiklash uchun) ───

@@ -7,7 +7,9 @@ import { guidesHref, useCatalog, useCatalogApi } from '@/lib/catalog/store';
 import { useAnimOpen } from '@/lib/catalog/hooks';
 import { getDomain } from '@/lib/catalog/util';
 import { postReport, postSuggestion } from '@/lib/catalog/api';
-import { FEATURED_DAYS, priceLabel, type ListingPlan } from '@/lib/listing-plans';
+import { PLAN_TEXT, type ListingPlan } from '@/lib/listing-plans';
+import { PlanNext, PlanPicker, PlanSteps, PlanSubmit, PlanSummary } from '@/components/shared/PlanPicker';
+import { findInCatalog } from '@/lib/catalog-match';
 import ItemIcon from './ItemIcon';
 import { openUrl } from './bits';
 
@@ -232,19 +234,49 @@ export function SuggestModal() {
   const [f, setF] = useState({ name: '', url: '', desc: '', contact: '' });
   const [plan, setPlan] = useState<ListingPlan>('free');
   const paid = plan !== 'free';
+  const [step, setStep] = useState<1 | 2>(1);
+  // Homiylik rejimi: katalogda bor resurs (karta tugmasidan — direct, yoki 1-qadamda topilgan — found)
+  const [sp, setSp] = useState<{ name: string; url: string; found: boolean } | null>(null);
   const [busy, setBusy] = useState(false);
   const nameRef = useRef<HTMLInputElement>(null);
+  const urlRef = useRef<HTMLInputElement>(null);
+  const boxRef = useRef<HTMLDivElement>(null);
+  const pt = PLAN_TEXT[lang] || PLAN_TEXT.uz;
   useEffect(() => {
     if (!open) return;
     // "Topilmadi" sahifasidan: qidirilgan so'z — havola/domen bo'lsa URL maydoniga, aks holda nomga
     const pre = (api.getState().suggestPrefill || '').trim();
     const isUrl = /^(https?:\/\/)?[a-z0-9-]+(\.[a-z0-9-]+)+(\/\S*)?$/i.test(pre);
     setF({ name: isUrl ? '' : pre, url: isUrl ? (/^https?:\/\//i.test(pre) ? pre : 'https://' + pre) : '', desc: '', contact: '' });
+    const direct = api.getState().suggestSponsor;
+    if (direct) {
+      setF({ name: direct.name, url: direct.url, desc: '', contact: '' });
+      setSp({ ...direct, found: false }); setPlan('featured'); setStep(2);
+      return;
+    }
+    setSp(null);
     setPlan('free');
+    setStep(1);
     const tm = setTimeout(() => nameRef.current?.focus(), 150);
     return () => clearTimeout(tm);
   }, [open, api]);
   const close = () => api.getState().closeSuggestModal();
+  // 1-qadam → 2-qadam: avval nom va URL tekshiriladi
+  const next = () => {
+    if (!f.name.trim() || !f.url.trim()) {
+      api.getState().showToast('Nomi va URL kiritilishi shart!', 'fa-circle-xmark text-red-400');
+      (f.name.trim() ? urlRef : nameRef).current?.focus();
+      return;
+    }
+    // Sayt katalogda bor bo'lsa — qayta taklif o'rniga "homiy qilasizmi?" (faqat pullik tariflar)
+    const hit = findInCatalog(api.getState().data, f.name, f.url);
+    if (hit) { setSp({ name: hit.n, url: hit.u, found: true }); setPlan('featured'); }
+    else setSp(null);
+    setStep(2);
+    setTimeout(() => { boxRef.current?.scrollTo({ top: 0 }); boxRef.current?.querySelector<HTMLInputElement>('input[name=plan]:checked')?.focus(); }, 30);
+  };
+  const back = () => { setSp(null); setPlan('free'); setStep(1); setTimeout(() => nameRef.current?.focus(), 30); };
+  const onKey1 = (e: React.KeyboardEvent) => { if (e.key === 'Enter') { e.preventDefault(); next(); } };
   const submit = async () => {
     const s = api.getState();
     const name = f.name.trim();
@@ -252,13 +284,13 @@ export function SuggestModal() {
     const desc = f.desc.trim();
     const contact = f.contact.trim();
     if (!name || !url) return s.showToast('Nomi va URL kiritilishi shart!', 'fa-circle-xmark text-red-400');
-    if (paid && contact.length < 3) return s.showToast("Pullik tanlov uchun Telegram yoki telefon kiriting", 'fa-circle-xmark text-red-400');
+    if (paid && contact.length < 3) return s.showToast(PLAN_TEXT[lang].needContact, 'fa-circle-xmark text-red-400');
     if (!url.startsWith('http')) url = 'https://' + url;
     setBusy(true);
     try {
-      if (!(await postSuggestion({ name, url, desc, contact, plan })).ok) throw new Error('suggest');
+      if (!(await postSuggestion(sp ? { name: sp.name, url: sp.url, desc, contact, plan, existing: true } : { name, url, desc, contact, plan })).ok) throw new Error('suggest');
       s.closeSuggestModal();
-      s.showToast(paid ? "Taklifingiz qabul qilindi! To'lov bo'yicha siz bilan bog'lanamiz 🙏" : "Taklifingiz qabul qilindi! Tez orada ko'rib chiqamiz 🙏", 'fa-circle-check text-emerald-400');
+      s.showToast(sp ? pt.okSponsor + ' 🙏' : paid ? PLAN_TEXT[lang].okPaid + ' 🙏' : "Taklifingiz qabul qilindi! Tez orada ko'rib chiqamiz 🙏", 'fa-circle-check text-emerald-400');
     } catch (e) {
       s.showToast('Xato yuz berdi, qayta urining', 'fa-circle-xmark text-red-400');
     } finally {
@@ -269,67 +301,49 @@ export function SuggestModal() {
   return (
     <div id="suggestModal" role="dialog" aria-modal="true" aria-labelledby="suggestModalTitle" className={`fixed inset-0 z-[500] ${vis ? 'flex' : 'hidden'} items-center justify-center px-4`}>
       <div className="absolute inset-0 bg-slate-900/60 backdrop-blur-sm" onClick={close} />
-      <div id="suggestModalContent" className={`relative bg-white dark:bg-slate-800 rounded-3xl shadow-2xl w-full max-w-sm p-6 transform transition-all duration-200 border border-slate-200 dark:border-slate-700 max-h-[90vh] overflow-y-auto ${shown ? 'scale-100 opacity-100' : 'scale-95 opacity-0'}`}>
+      <div id="suggestModalContent" ref={boxRef} className={`relative bg-white dark:bg-slate-800 rounded-3xl shadow-2xl w-full max-w-sm ${step === 1 ? 'md:max-w-[560px]' : 'md:max-w-[700px]'} p-6 transform transition-all duration-200 border border-slate-200 dark:border-slate-700 max-h-[90vh] overflow-y-auto ${shown ? 'scale-100 opacity-100' : 'scale-95 opacity-0'}`}>
         <button onClick={close} aria-label={t('Modalni yopish')} className={`${CLOSE_BTN} text-slate-400 shrink-0`}>
           <i className="fa-solid fa-xmark text-sm" aria-hidden="true" />
         </button>
         <div className="flex items-center gap-3 mb-5">
-          <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-400 to-teal-500 flex items-center justify-center text-white shadow-lg shadow-emerald-400/30 shrink-0" aria-hidden="true">
-            <i className="fa-solid fa-lightbulb text-base" aria-hidden="true" />
+          <div className={`w-10 h-10 rounded-xl bg-gradient-to-br ${sp ? 'from-amber-400 to-orange-500 shadow-amber-400/30' : 'from-emerald-400 to-teal-500 shadow-emerald-400/30'} flex items-center justify-center text-white shadow-lg shrink-0`} aria-hidden="true">
+            <i className={`fa-solid ${sp ? 'fa-rocket' : 'fa-lightbulb'} text-base`} aria-hidden="true" />
           </div>
           <div>
-            <h3 id="suggestModalTitle" className="text-base font-black text-slate-900 dark:text-white">{t('Resurs taklif qilish')}</h3>
-            <p className="text-[11px] text-slate-400 mt-0.5">{t("Foydali saytni hamjamiyatga qo'shing")}</p>
+            <h3 id="suggestModalTitle" className="text-base font-black text-slate-900 dark:text-white">{sp ? pt.spTitle : t('Resurs taklif qilish')}</h3>
+            <p className="text-[11px] text-slate-400 mt-0.5">{sp ? pt.spSub : t("Foydali saytni hamjamiyatga qo'shing")}</p>
           </div>
         </div>
-        <div className="space-y-3.5">
+        {sp && !sp.found ? null : <div className="mb-4"><PlanSteps lang={lang} step={step} onBack={back} /></div>}
+        <div className="space-y-3.5" hidden={step !== 1} onKeyDown={onKey1}>
+          <div className="grid gap-3.5 md:grid-cols-2">
           <div>
             <label htmlFor="suggestName" className={LABEL}>{t('Sayt / Ilova nomi ')}<span className="text-red-400" aria-label={t('majburiy')}>*</span></label>
             <input ref={nameRef} type="text" id="suggestName" aria-required="true" value={f.name} onChange={set('name')} className={INPUT} placeholder={t('Masalan: Zoodpay')} />
           </div>
           <div>
             <label htmlFor="suggestUrl" className={LABEL}>{t('URL manzil ')}<span className="text-red-400" aria-label={t('majburiy')}>*</span></label>
-            <input type="url" id="suggestUrl" aria-required="true" value={f.url} onChange={set('url')} className={INPUT} placeholder="https://..." />
+            <input ref={urlRef} type="url" id="suggestUrl" aria-required="true" value={f.url} onChange={set('url')} className={INPUT} placeholder="https://..." />
+          </div>
           </div>
           <div>
             <label htmlFor="suggestDesc" className={LABEL}>{t('Qisqacha tavsif')}</label>
             <input type="text" id="suggestDesc" value={f.desc} onChange={set('desc')} className={INPUT} placeholder={t('Bu sayt nima uchun foydali?')} />
           </div>
-          <fieldset>
-            <legend className={LABEL}>{t('Joylashuv')}</legend>
-            <div className="grid gap-2">
-              {([
-                ['free', 'fa-list', 'Bepul', "Umumiy navbat, katalogning umumiy ro'yxatiga"],
-                ['fast', 'fa-bolt', "Tez ko'rib chiqish", '24 soat ichida javob'],
-                ['featured', 'fa-star', 'Featured', `Bo'lim tepasida ${FEATURED_DAYS} kun, "Homiy" belgisi bilan`],
-              ] as const).map(([id, ic, title, sub]) => (
-                <label key={id} className={`flex items-center gap-3 rounded-xl border px-3 py-2.5 cursor-pointer transition-all ${plan === id ? 'border-emerald-500 bg-emerald-50 dark:bg-emerald-500/10 ring-2 ring-emerald-500/20' : 'border-slate-200 dark:border-slate-700/60 hover:border-slate-300 dark:hover:border-slate-600'}`}>
-                  <input type="radio" name="suggestPlan" value={id} checked={plan === id} onChange={() => setPlan(id)} className="sr-only" />
-                  <i className={`fa-solid ${ic} w-4 text-center ${id === 'featured' ? 'text-amber-500' : id === 'fast' ? 'text-sky-500' : 'text-slate-400'}`} aria-hidden="true" />
-                  <span className="flex-1 min-w-0">
-                    <b className="block text-[13px] text-slate-800 dark:text-slate-100">{t(title)}</b>
-                    <span className="block text-[11px] text-slate-500 dark:text-slate-400 leading-snug">{t(sub)}</span>
-                  </span>
-                  <b className={`text-[13px] whitespace-nowrap ${id === 'free' ? 'text-slate-400' : 'text-emerald-600 dark:text-emerald-400'}`}>{id === 'free' ? t('Bepul') : priceLabel(id, lang)}</b>
-                </label>
-              ))}
-            </div>
-            {paid ? (
-              <p className="mt-2 text-[11px] leading-relaxed text-slate-500 dark:text-slate-400">
-                <i className="fa-solid fa-circle-info text-sky-500 mr-1" aria-hidden="true" />
-                {t("Onlayn to'lov tez orada qo'shiladi. Hozircha tanlovingiz saqlanadi va to'lov bo'yicha siz bilan bog'lanamiz. Taklif moderatsiyadan o'tmasa, to'lov olinmaydi yoki qaytariladi.")}{' '}
-                <a href={(lang === 'uz' ? '' : '/' + lang) + '/shartlar/'} target="_blank" rel="noopener" className="underline text-emerald-600 dark:text-emerald-400">{t('Shartlar')}</a>
-              </p>
-            ) : null}
-          </fieldset>
+          <PlanNext lang={lang} onClick={next} />
+        </div>
+        <div className="space-y-3.5" hidden={step !== 2}>
+          <PlanSummary lang={lang} name={sp ? sp.name : f.name.trim()} url={sp ? sp.url : f.url.trim()} onEdit={sp && !sp.found ? undefined : back} found={!!sp} />
+          {sp?.found ? <p className="pp-ask">{pt.existsAsk}</p> : null}
+          <PlanPicker lang={lang} plan={plan} onChange={setPlan} paidOnly={!!sp} />
           <div>
-            <label htmlFor="suggestContact" className={LABEL}>{paid ? <>{t('Telegram / Telefon ')}<span className="text-red-400" aria-label={t('majburiy')}>*</span></> : t('Telegram / Telefon (ixtiyoriy)')}</label>
+            <label htmlFor="suggestContact" className={LABEL}>{paid ? <>{PLAN_TEXT[lang].contactReq} <span className="text-red-400" aria-label={t('majburiy')}>*</span></> : t('Telegram / Telefon (ixtiyoriy)')}</label>
             <input type="text" id="suggestContact" value={f.contact} onChange={set('contact')} className={INPUT} placeholder={t('@username yoki +998...')} />
           </div>
-          <button id="suggestSubmitBtn" onClick={submit} disabled={busy} className="w-full bg-gradient-to-r from-emerald-500 to-teal-500 hover:opacity-90 text-white font-bold rounded-xl py-4 md:py-3.5 transition-all shadow-lg shadow-emerald-500/25 active:scale-[0.98] text-sm">
-            {busy ? <><i className="fa-solid fa-spinner animate-spin mr-1.5" />{t(' Yuborilmoqda...')}</> : <><i className="fa-solid fa-paper-plane mr-1.5" aria-hidden="true" />{t(' Taklif qilish')}</>}
-          </button>
-          <p className="text-[10px] text-slate-400 text-center leading-relaxed">{t("Taklifingiz ko'rib chiqilgach, ma'qullansa katalogga qo'shiladi")}</p>
+          <PlanSubmit lang={lang} plan={plan} busy={busy} sending={t(' Yuborilmoqda...').trim()} onClick={submit} />
+          {sp ? (sp.found ? <button type="button" className="pp-back" onClick={close}>{pt.noThanks}</button> : null)
+            : <button type="button" className="pp-back" onClick={back}><i className="fa-solid fa-arrow-left" aria-hidden="true" />{PLAN_TEXT[lang].back}</button>}
+          {sp ? null : <p className="text-[10px] text-slate-400 text-center leading-relaxed">{t("Taklifingiz ko'rib chiqilgach, ma'qullansa katalogga qo'shiladi")}</p>}
         </div>
       </div>
     </div>

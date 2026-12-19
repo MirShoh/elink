@@ -38,7 +38,7 @@ Subsidiya faqat birlamchi bozordan (yangi qurilgan) uy-joy sotib olishga berilad
 
 ## Qadamma-qadam
 
-1. Avval bankka murojaat qilib, kredit tarixingiz, qarz yukingiz, daromadingiz va olishingiz mumkin bo'lgan kredit summasini oldindan baholating: [Kredit tarixini tekshirish](/qanday/kredit-tarixini-tekshirish/)
+1. Avval bankka murojaat qilib, kredit tarixingiz, qarz yukingiz, daromadingiz va olishingiz mumkin bo'lgan kredit summasini oldindan baholating: [Kredit tarixini tekshirish](/how-to/kredit-tarixini-tekshirish/)
 2. Iqtisodiyot va moliya vazirligi ariza qabul qilish bosqichini e'lon qilishini kuting. Arizalar shu kuni belgilangan soatdan qabul qilinadi, kvotalar cheklangan.
 3. My.gov.uz, myGov ilovasi yoki Davlat xizmatlari markazi orqali ipoteka subsidiyasi uchun ariza bering: [[My.gov.uz|https://my.gov.uz/uz/service/325]]
 4. Ijtimoiy mezonlar davlat axborot tizimi orqali avtomatik tekshiriladi. 30 va undan ko'p ball to'plasangiz, subsidiya xabarnomasini olasiz.

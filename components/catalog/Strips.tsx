@@ -6,24 +6,30 @@ import type { Category, Item } from '@/lib/types';
 import { useCatalog, useCatalogApi } from '@/lib/catalog/store';
 import ItemIcon from './ItemIcon';
 import { openUrl } from './bits';
+import { isHomeSponsored } from '@/lib/sponsored';
+import { countSponsorViews } from '@/lib/sponsor-views';
 
+/** Tepadagi yopishqoq qator. 2026-12-19 gacha "Ommabop" (eng ko'p klik) edi — endi "Homiylar": "Bosh sahifa" tarifini
+ *  sotib olganlar (bo'limdan qat'i nazar). Homiy yo'q bo'lsa qator ko'rinmaydi. Tartib har kirishda tasodifiy */
 export function Trending() {
   const api = useCatalogApi();
   const t = useCatalog(s => s.t);
   const cq = useCatalog(s => s.cq);
   const data = useCatalog(s => s.data);
-  const globalClicks = useCatalog(s => s.globalClicks);
   const gridRef = useRef<HTMLDivElement>(null);
   const raf = useRef(0);
 
-  const top = useMemo(() => {
+  const [top, setTop] = useState<(Item & { _cat: Category })[]>([]);
+  useEffect(() => {
     const all: (Item & { _cat: Category })[] = [];
+    const seen = new Set<string>();
     data.forEach(c => {
-      if (c.id !== 'my_apps') c.items.forEach(i => { if ((globalClicks[i.n] || 0) > 0) all.push({ ...i, _cat: c }); });
+      if (c.id !== 'my_apps') c.items.forEach(i => { if (!seen.has(i.n) && isHomeSponsored(i)) { seen.add(i.n); all.push({ ...i, _cat: c }); } });
     });
-    all.sort((a, b) => (globalClicks[b.n] || 0) - (globalClicks[a.n] || 0));
-    return all.slice(0, 7);
-  }, [data, globalClicks]);
+    for (let k = all.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [all[k], all[j]] = [all[j], all[k]]; }
+    setTop(all.slice(0, 7));
+    if (window.matchMedia('(min-width: 768px)').matches) countSponsorViews(all.slice(0, 7).map(i => i.n));
+  }, [data]);
   const hidden = !!(cq && cq.trim()) || !top.length;
 
   // Sichqoncha chetga yaqinlashsa — qator o'zi suriladi
@@ -49,10 +55,10 @@ export function Trending() {
       <div className="max-w-screen-2xl mx-auto px-4 md:px-6 py-2.5">
         <div className="flex items-center gap-3" onMouseMove={onMove} onMouseLeave={() => cancelAnimationFrame(raf.current)}>
           <div className="flex items-center gap-2 shrink-0">
-            <div className="w-6 h-6 rounded-lg bg-gradient-to-br from-orange-400 to-red-500 flex items-center justify-center shadow-sm">
-              <i className="fa-solid fa-fire text-white text-[10px]" />
+            <div className="w-6 h-6 rounded-lg bg-gradient-to-br from-amber-400 to-orange-500 flex items-center justify-center shadow-sm" title={t('Pullik joylashuv — resurs egasi homiylik qilgan')}>
+              <i className="fa-solid fa-star text-white text-[10px]" />
             </div>
-            <span className="text-[11px] font-black text-slate-700 dark:text-slate-200 uppercase tracking-wider hidden sm:inline">{t('Ommabop')}</span>
+            <span className="text-[11px] font-black text-slate-700 dark:text-slate-200 uppercase tracking-wider hidden sm:inline">{t('Homiylar')}</span>
           </div>
           <div className="flex flex-nowrap overflow-x-auto gap-2.5 pb-0.5 no-sc flex-1" id="trendingGrid" ref={gridRef}>
             {top.map((item, idx) => {
@@ -65,13 +71,11 @@ export function Trending() {
                 if (isMob || item.androidUrl) { s.openPlatformModal(item.n, safeRawUrl, hasWeb, true); return; }
                 s.addClick(item.n); setTimeout(() => api.getState().rerenderClickFor(item.n), 50); openUrl(safeRawUrl);
               };
-              const rankCls = idx === 0 ? 'text-amber-500' : idx === 1 ? 'text-slate-400' : idx === 2 ? 'text-orange-500' : 'text-violet-400';
               return (
-                <div key={idx} onClick={click} className="trend-card group">
-                  <span className={`text-[9px] font-black ${rankCls} w-5 text-center`}>#{idx + 1}</span>
+                <div key={item.n} onClick={click} className="trend-card trend-sp group" title={item.d}>
                   <div className="shrink-0"><ItemIcon item={item} cls="w-7 h-7 rounded-lg shadow-sm object-contain" /></div>
                   <span className="text-[11px] font-bold text-slate-800 dark:text-white">{item.n}</span>
-                  <span className="flex items-center gap-0.5 text-[10px] font-black text-orange-500"><i className="fa-solid fa-fire text-[8px]" />{globalClicks[item.n] || 0}</span>
+                  <span className="badge-sp">★ {t('Homiy')}</span>
                 </div>
               );
             })}

@@ -71,7 +71,7 @@ export default function Guides(_: { visit: number }) {
                 const ageCol = g.age === null ? 'var(--muted)' : g.age > 180 ? 'var(--rose)' : g.age > 120 ? 'var(--amber)' : 'var(--text)';
                 return (
                   <tr key={g.slug}>
-                    <td><a href={`/qanday/${encodeURIComponent(g.slug)}/${g.draft ? '?qoralama=1' : ''}`} target="_blank" rel="noopener" style={{ color: 'inherit', fontWeight: 700 }}>{g.title}</a>
+                    <td><a href={`/how-to/${encodeURIComponent(g.slug)}/${g.draft ? '?qoralama=1' : ''}`} target="_blank" rel="noopener" style={{ color: 'inherit', fontWeight: 700 }}>{g.title}</a>
                       {g.draft ? <> <span className="tag-mini">qoralama</span></> : g.missing ? <> <span className="tag-mini">o&apos;chirilgan</span></> : null}
                       <div style={{ fontSize: 10, color: 'var(--muted)' }}>{g.cluster || ''}</div></td>
                     <td style={{ fontWeight: 800 }}>{g.views.toLocaleString()}</td><td>{g.ha}</td><td>{g.yoq}</td><td style={g.old ? { color: 'var(--rose)', fontWeight: 800 } : undefined}>{g.old}</td>

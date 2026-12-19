@@ -1,4 +1,4 @@
-// /shartlar/ — resurs joylashtirish shartlari (bepul / tez ko'rib chiqish / featured), uch tilda.
+// /terms/ — resurs joylashtirish shartlari (bepul / tez ko'rib chiqish / featured), uch tilda.
 // 0-bosqich: onlayn to'lov hali yo'q — matn yurist/buxgalter ko'rib chiqquncha noindex.
 import { notFound } from 'next/navigation';
 import { isLang, PREFIX, type Lang } from '@/lib/i18n/core';
@@ -18,8 +18,8 @@ function text(lang: Lang) {
     sections: [
       ['Варианты', [
         '<b>Бесплатно.</b> Предложение попадает в общую очередь. После проверки модератором ресурс добавляется в общий список каталога.',
-        `<b>Быстрая проверка — ${fast}.</b> Решение по предложению в течение 24 часов.`,
-        `<b>Featured — ${feat}.</b> Быстрая проверка, а после одобрения ресурс ${FEATURED_DAYS} дней показывается вверху своего раздела с пометкой «Спонсор». Затем он остаётся в обычном списке.`,
+        `<b>Вверху раздела — ${fast}.</b> Проверка в течение 24 часов, а после одобрения ресурс ${FEATURED_DAYS} дней показывается вверху своего раздела с пометкой «Спонсор». Затем он остаётся в обычном списке.`,
+        `<b>Главная страница — ${feat}.</b> Проверка в течение 12 часов, а после одобрения ресурс ${FEATURED_DAYS} дней показывается на главной странице и вверху своего раздела с пометкой «Спонсор» и значком «Проверено» ✓ (на время спонсорства).`,
       ]],
       ['Модерация', [
         'Оплата не обходит модерацию. Мы не размещаем мошеннические, вредоносные, незаконные ресурсы и сайты, которые не открываются.',
@@ -27,11 +27,11 @@ function text(lang: Lang) {
       ]],
       ['Оплата', [
         'Онлайн-оплата скоро появится. Сейчас, если вы выбрали платный вариант, мы свяжемся с вами по указанному Telegram или телефону и сообщим, как оплатить.',
-        'Срок Featured начинается с момента, когда ресурс появился вверху раздела.',
+        'Срок размещения начинается с момента, когда ресурс появился на своём месте.',
       ]],
       ['Пометка рекламы', [
         'Платные места всегда отмечены как «Спонсор», а ссылки на них имеют атрибут rel="sponsored". Мы не обещаем позиции в поиске Google или Яндекс.',
-        'В каждом разделе ограниченное число мест Featured. Если места заняты, мы предложим ближайшую свободную дату.',
+        'Мест ограничено: до 3 в каждом разделе и до 4 на главной странице. Если места заняты, мы предложим ближайшую свободную дату.',
       ]],
     ],
   };
@@ -41,8 +41,8 @@ function text(lang: Lang) {
     sections: [
       ['Options', [
         '<b>Free.</b> Your submission joins the regular queue. After a moderator reviews it, the resource is added to the catalog\'s main list.',
-        `<b>Fast review — ${fast}.</b> A decision on your submission within 24 hours.`,
-        `<b>Featured — ${feat}.</b> Fast review, and once approved the resource is shown at the top of its category for ${FEATURED_DAYS} days, marked "Sponsored". After that it stays in the regular list.`,
+        `<b>Top of category — ${fast}.</b> Reviewed within 24 hours; once approved, the resource is shown at the top of its category for ${FEATURED_DAYS} days, marked "Sponsored". After that it stays in the regular list.`,
+        `<b>Homepage — ${feat}.</b> Reviewed within 12 hours; once approved, the resource is shown on the homepage and at the top of its category for ${FEATURED_DAYS} days, marked "Sponsored" and with the ✓ "Verified" badge (for the sponsorship period).`,
       ]],
       ['Moderation', [
         'Payment does not bypass moderation. We do not list fraudulent, harmful or illegal resources, or sites that do not open.',
@@ -50,11 +50,11 @@ function text(lang: Lang) {
       ]],
       ['Payment', [
         'Online payment is coming soon. For now, if you choose a paid option, we will contact you via the Telegram or phone you gave and explain how to pay.',
-        'The Featured period starts when the resource appears at the top of its category.',
+        'The placement period starts when the resource appears in its spot.',
       ]],
       ['Advertising label', [
         'Paid placements are always marked "Sponsored", and their links carry rel="sponsored". We do not promise any position in Google or other search engines.',
-        'Each category has a limited number of Featured slots. If they are taken, we will offer the nearest free date.',
+        'Slots are limited: up to 3 per category and up to 4 on the homepage. If they are taken, we will offer the nearest free date.',
       ]],
     ],
   };
@@ -64,8 +64,8 @@ function text(lang: Lang) {
     sections: [
       ['Tanlovlar', [
         "<b>Bepul.</b> Taklif umumiy navbatga tushadi. Moderator ko'rib chiqqach, resurs katalogning umumiy ro'yxatiga qo'shiladi.",
-        `<b>Tez ko'rib chiqish — ${fast}.</b> Taklif bo'yicha 24 soat ichida qaror qilinadi.`,
-        `<b>Featured — ${feat}.</b> Tez ko'rib chiqish, ma'qullangach esa resurs ${FEATURED_DAYS} kun o'z bo'limining tepasida "Homiy" belgisi bilan ko'rsatiladi. Keyin oddiy ro'yxatda qoladi.`,
+        `<b>Bo'lim tepasi — ${fast}.</b> 24 soat ichida ko'rib chiqiladi, ma'qullangach resurs ${FEATURED_DAYS} kun o'z bo'limining tepasida "Homiy" belgisi bilan ko'rsatiladi. Keyin oddiy ro'yxatda qoladi.`,
+        `<b>Bosh sahifa — ${feat}.</b> 12 soat ichida ko'rib chiqiladi, ma'qullangach resurs ${FEATURED_DAYS} kun bosh sahifada va o'z bo'limining tepasida "Homiy" va ✓ "Tasdiqlangan" belgisi bilan ko'rsatiladi (homiylik davrida).`,
       ]],
       ['Moderatsiya', [
         "To'lov moderatsiyani chetlab o'tmaydi. Firibgar, zararli, qonunga zid yoki ochilmaydigan saytlar joylashtirilmaydi.",
@@ -73,11 +73,11 @@ function text(lang: Lang) {
       ]],
       ["To'lov", [
         "Onlayn to'lov tez orada qo'shiladi. Hozircha pullik tanlovni tanlasangiz, siz ko'rsatgan Telegram yoki telefon orqali bog'lanib, qanday to'lashni aytamiz.",
-        "Featured muddati resurs bo'lim tepasida paydo bo'lgan kundan boshlanadi.",
+        "Joylashuv muddati resurs o'z joyida paydo bo'lgan kundan boshlanadi.",
       ]],
       ['Reklama belgisi', [
         "Pullik joylar doim \"Homiy\" deb belgilanadi, ularning havolalarida rel=\"sponsored\" bo'ladi. Google yoki Yandex qidiruvida biror o'rin va'da qilinmaydi.",
-        "Har bo'limda Featured joylar soni cheklangan. Joy band bo'lsa, eng yaqin bo'sh sanani taklif qilamiz.",
+        "Joylar soni cheklangan: har bo'limda 3 tagacha, bosh sahifada 4 tagacha. Joy band bo'lsa, eng yaqin bo'sh sanani taklif qilamiz.",
       ]],
     ],
   };
@@ -87,7 +87,7 @@ export async function generateMetadata({ params }: Props) {
   const { lang } = await params;
   if (!isLang(lang)) return {};
   const t = text(lang);
-  return pageMeta({ title: `${t.title} | eLink.uz`, description: t.lead, canonical: SITE + PREFIX[lang] + '/shartlar/', alt: altOf('/shartlar/'), robots: 'noindex, follow', lang });
+  return pageMeta({ title: `${t.title} | eLink.uz`, description: t.lead, canonical: SITE + PREFIX[lang] + '/terms/', alt: altOf('/terms/'), robots: 'noindex, follow', lang });
 }
 
 export default async function TermsPage({ params }: Props) {
@@ -96,7 +96,7 @@ export default async function TermsPage({ params }: Props) {
   const seo = await getSeo();
   const t = text(lang);
   return (
-    <Shell lang={lang} active="" alt={altOf('/shartlar/')} nav={navOf(seo)} crumbs={[{ label: 'eLink', href: '/' }, { label: t.crumb }]}>
+    <Shell lang={lang} active="" alt={altOf('/terms/')} nav={navOf(seo)} crumbs={[{ label: 'eLink', href: '/' }, { label: t.crumb }]}>
       <h1>{t.title}</h1>
       <p className="lead">{t.lead}</p>
       {t.sections.map(([h, ps]) => (

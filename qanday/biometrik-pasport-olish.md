@@ -16,7 +16,7 @@ sources:
 ---
 ## Kimga kerak
 
-Xorijga sayohat, o'qish yoki ishlash uchun chiqadigan O'zbekiston fuqarolariga. Ichki shaxsni tasdiqlovchi hujjat — ID karta (u alohida: [ID karta olish](/qanday/id-karta-olish/)).
+Xorijga sayohat, o'qish yoki ishlash uchun chiqadigan O'zbekiston fuqarolariga. Ichki shaxsni tasdiqlovchi hujjat — ID karta (u alohida: [ID karta olish](/how-to/id-karta-olish/)).
 
 ## Kerakli narsalar
 

@@ -1,6 +1,7 @@
 // Katalog ilovasining holati (asl core.js + render.js dagi global o'zgaruvchilar va funksiyalar).
 // Har sahifa uchun alohida zustand store (CatalogProvider) — serverda so'rovlar orasida aralashmaydi.
 // Komponentlar: useCatalog(s => s.x), imperativ: useCatalogApi().getState().addClick(...)
+import { LEGACY_SLUG, SPECIAL_SLUG } from '@/lib/catalog-meta';
 import { createContext, createElement, useContext, useState, type ReactNode } from 'react';
 import { createStore, type StoreApi } from 'zustand/vanilla';
 import { useStore } from 'zustand';
@@ -91,6 +92,8 @@ export type CatalogState = {
   reportOpen: boolean;
   suggestOpen: boolean;
   suggestPrefill: string;
+  /** Katalogda bor resursni homiy qilish (karta tugmasi) — oyna darrov tarif tanlovidan ochiladi */
+  suggestSponsor: { name: string; url: string } | null;
   guidesModal: { name: string; host: string } | null;
   /** O'z klikidan keyin ko'rishlar soni "sakraydi" (do-pop) */
   pop: { name: string; n: number } | null;
@@ -126,6 +129,7 @@ export type CatalogState = {
   openReportModal: (name: string, url: string) => void;
   closeReportModal: () => void;
   openSuggestModal: (prefill?: string) => void;
+  openSponsorModal: (name: string, url: string) => void;
   closeSuggestModal: () => void;
   openGuides: (name: string, host: string) => void;
   closeGuides: () => void;
@@ -149,7 +153,8 @@ export type CatalogState = {
 };
 
 const CLICK_THROTTLE_MS = 2 * 60 * 60 * 1000;
-const CAT_SPECIAL_SLUG: Record<string, string> = { all: 'barchasi', my_apps: 'shaxsiy', favorites: 'saqlanganlar', collections: 'tavsiyalar' };
+// Maxsus bo'limlar manzili (?url=...) — lib/catalog-meta.ts bilan bir xil; eski o'zbekcha so'zlar LEGACY_SLUG orqali
+const CAT_SPECIAL_SLUG = SPECIAL_SLUG;
 const ckKey = (name: string) => 'lh_ct_' + name.replace(/[^a-zA-Z0-9]/g, '_');
 
 function byHost(list: GuideListItem[]) {
@@ -238,6 +243,7 @@ export function createCatalogStore(init: CatalogInit): StoreApi<CatalogState> {
       reportOpen: false,
       suggestOpen: false,
       suggestPrefill: '',
+      suggestSponsor: null,
       guidesModal: null,
       pop: null,
 
@@ -249,6 +255,7 @@ export function createCatalogStore(init: CatalogInit): StoreApi<CatalogState> {
       catSlug: id => CAT_SPECIAL_SLUG[id] || ((get().data.find(c => c.id === id) || {} as Category).sl) || id,
       catFromSlug: s => {
         if (!s) return null;
+        s = LEGACY_SLUG[s] || s;   // eski havola: ?url=ai-chatbotlar → ai-chatbots (manzil satri keyin yangisiga almashadi)
         const sp = Object.keys(CAT_SPECIAL_SLUG).find(k => CAT_SPECIAL_SLUG[k] === s);
         if (sp) return sp;
         const c = get().data.find(x => x.sl === s || x.id === s);
@@ -388,7 +395,8 @@ export function createCatalogStore(init: CatalogInit): StoreApi<CatalogState> {
       closePlatformModal: () => set({ platOpen: false }),
       openReportModal: (name, url) => set({ report: { name, url }, reportOpen: true }),
       closeReportModal: () => set({ reportOpen: false }),
-      openSuggestModal: (prefill) => set({ suggestOpen: true, suggestPrefill: typeof prefill === 'string' ? prefill.slice(0, 120) : '' }),
+      openSuggestModal: (prefill) => set({ suggestOpen: true, suggestSponsor: null, suggestPrefill: typeof prefill === 'string' ? prefill.slice(0, 120) : '' }),
+      openSponsorModal: (name, url) => set({ suggestOpen: true, suggestSponsor: { name, url }, suggestPrefill: '' }),
       closeSuggestModal: () => set({ suggestOpen: false }),
       // Kartadagi belgi bosilganda: 1 ta qo'llanma bo'lsa — to'g'ri unga, bir nechta bo'lsa — ro'yxat oynasi
       openGuides: (name, host) => {
@@ -472,7 +480,7 @@ export function createCatalogStore(init: CatalogInit): StoreApi<CatalogState> {
 
 /** "Qanday qilinadi?" manzili: /ru/, /en/ katalogida qo'llanmalar ham shu tilda */
 export function guidesHref(s: Pick<CatalogState, 'prefix' | 'guideDrafts'>, slug?: string) {
-  return s.prefix + '/qanday/' + (slug ? slug + '/' : (s.guideDrafts ? '?qoralama=1' : ''));
+  return s.prefix + '/how-to/' + (slug ? slug + '/' : (s.guideDrafts ? '?qoralama=1' : ''));
 }
 
 // ── Shaxsiy ma'lumotlarni bazadan sinxronlash (asl _syncUserData). true — nimadir o'zgardi

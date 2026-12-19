@@ -22,7 +22,7 @@ export default async function NotFound() {
       <title>{`${TEXT[lang][0]} | eLink.uz`}</title>
       <h1>{TEXT[lang][0]}</h1>
       <p className="lead">{TEXT[lang][1]}</p>
-      <p><a className="g-act" href={P(lang, '/')}><i className="fa-solid fa-house" aria-hidden="true" />{ui.home}</a> <a className="g-act" href={P(lang, '/kategoriya/')}><i className="fa-solid fa-border-all" aria-hidden="true" />{ui.allCats}</a></p>
+      <p><a className="g-act" href={P(lang, '/')}><i className="fa-solid fa-house" aria-hidden="true" />{ui.home}</a> <a className="g-act" href={P(lang, '/category/')}><i className="fa-solid fa-border-all" aria-hidden="true" />{ui.allCats}</a></p>
     </Shell>
   );
 }

@@ -21,7 +21,7 @@ Citizens who carry out activity that is not on the self-employed list, who trade
 
 ## What you need
 
-- An individual's valid e-signature (ERI) key (if you do not have one, first [get an e-signature (ERI)](/qanday/eri-olish/))
+- An individual's valid e-signature (ERI) key (if you do not have one, first [get an e-signature (ERI)](/how-to/eri-olish/))
 - Passport or ID card, PINFL (JShShIR)
 - A phone number registered in your name
 - Type of activity and address (where the activity is carried out)

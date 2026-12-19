@@ -71,7 +71,7 @@ const hostOf = (u: string) => { try { return new URL(u).hostname.replace(/^www\.
 // Tezkor javoblar fayli: qanday/_savollar.md
 //   ### Savol matni?
 //   kalit: qo'shimcha so'zlar, ruscha variantlar          ← ixtiyoriy
-//   havola: /qanday/slug/                                 ← ixtiyoriy
+//   havola: /how-to/slug/                                 ← ixtiyoriy
 //   Javob matni (1–3 gap).
 function loadQuickFaq() {
   let src = '';
@@ -108,7 +108,7 @@ function buildIndex({ cats, tasks, lang = 'uz', prefix = '' }: { cats: SeoCat[];
   for (const t of tasks) {
     if (t.meta.draft) continue;
     for (const f of extractStructured(t.body).faq) {
-      answers.push({ q: f.q, a: plain(f.a), link: `${prefix}/qanday/${t.slug}/`, title: t.meta.title,
+      answers.push({ q: f.q, a: plain(f.a), link: `${prefix}/how-to/${t.slug}/`, title: t.meta.title,
         doc: makeDoc([[f.q, 6], [t.meta.title, 2], [(t.meta.keywords || []).join(' '), 2], [f.a, 1]]) });
     }
   }

@@ -28,7 +28,7 @@ Ish haqi, to'lovlar va onlayn xaridlar uchun karta kerak bo'lganlarga — bankka
 
 1. Tanlagan bankingizning rasmiy ilovasini App Store yoki Google Play'dan o'rnating.
 2. Telefon raqamingiz bilan ro'yxatdan o'ting va SMS kodni kiriting.
-3. MyID orqali shaxsingizni tasdiqlang: [MyID orqali tasdiqlash](/qanday/myid-orqali-tasdiqlash/).
+3. MyID orqali shaxsingizni tasdiqlang: [MyID orqali tasdiqlash](/how-to/myid-orqali-tasdiqlash/).
 4. "Karta ochish" bo'limida Uzcard yoki Humo ni tanlang — virtual karta darhol ochiladi.
 5. Plastik karta kerak bo'lsa, ilovada yetkazib berish yoki filialdan olishni tanlang.
 

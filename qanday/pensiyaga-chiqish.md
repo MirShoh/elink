@@ -27,7 +27,7 @@ Pensiya yoshiga yaqinlashgan har bir kishiga (ayniqsa 2–3 yil qolganlarga) va 
 
 ## Qadamma-qadam
 
-1. Pensiyaga 2–3 yil qolganda ish stajingizni tekshiring: [Ish stajini onlayn tekshirish](/qanday/ish-stajini-tekshirish/)
+1. Pensiyaga 2–3 yil qolganda ish stajingizni tekshiring: [Ish stajini onlayn tekshirish](/how-to/ish-stajini-tekshirish/)
 2. Elektron mehnat daftarchasida yetishmayotgan davrlar bo'lsa — ish beruvchi yoki arxiv ma'lumotnomasi orqali tuzating.
 3. Pensiya yoshiga yetganingizda pensiya ma'lumotlar asosida avtomatik tayinlanadi — my.gov.uz kabinetiga bildirishnoma keladi: [[My.gov.uz|https://my.gov.uz/uz/service/1354]]
 4. Bildirishnomadagi pensiya miqdori va hisobga olingan stajni tekshiring. Xato bo'lsa — Pensiya jamg'armasining tuman bo'limiga murojaat qiling.

@@ -1,0 +1,88 @@
+// Homiylar hisoboti (/sponsor/?k=...) va "Reklama beruvchilar uchun" sahifasi uchun ma'lumot.
+// Hisobot havolasi maxfiy: k = base64url(nom) + "." + HMAC izi — kalitni bilmagan odam boshqa resurs hisobotini ocholmaydi.
+// Lokal ishlab chiqishda (baza ulanmagan) — sahifa ko'rinishi uchun "namuna" raqamlar (demo: true).
+import 'server-only';
+import { createHash, createHmac, timingSafeEqual } from 'crypto';
+import { dbConfigured, dbGet, rpc } from './db';
+import { getSeo } from './seo-data';
+import { tashkentToday } from '@/lib/news';
+import type { Item } from '@/lib/types';
+
+const SPONSOR_DAYS = 30;
+const secret = () => createHash('sha256').update('elink-sponsor-report:' + (process.env.SPONSOR_REPORT_SECRET || process.env.CATALOG_API_KEY || process.env.DB_REST_KEY || process.env.SUPABASE_SERVICE_KEY || 'local-dev')).digest();
+const sig = (name: string) => createHmac('sha256', secret()).update(name).digest('base64url').slice(0, 22);
+
+export const reportKey = (name: string) => Buffer.from(name, 'utf8').toString('base64url') + '.' + sig(name);
+
+export function nameFromKey(k: string): string | null {
+  const m = /^([A-Za-z0-9_-]{1,400})\.([A-Za-z0-9_-]{22})$/.exec(String(k || ''));
+  if (!m) return null;
+  const name = Buffer.from(m[1], 'base64url').toString('utf8');
+  const a = Buffer.from(sig(name)), b = Buffer.from(m[2]);
+  return a.length === b.length && timingSafeEqual(a, b) ? name : null;
+}
+
+const addDays = (d: string, n: number) => { const x = new Date(d + 'T00:00:00Z'); x.setUTCDate(x.getUTCDate() + n); return x.toISOString().slice(0, 10); };
+const days = (from: string, to: string) => { const out: string[] = []; for (let d = from; d <= to; d = addDays(d, 1)) out.push(d); return out; };
+// Namuna raqamlar: nom va sanadan barqaror (har yangilashda o'zgarmasin)
+const fake = (seed: string, max: number) => { const h = createHash('md5').update(seed).digest(); return h[0] % max; };
+
+export type SponsorReport = {
+  item: Item; slug: string; catName: string; home: boolean; active: boolean;
+  from: string; until: string | null; daysLeft: number;
+  rows: { day: string; views: number; clicks: number }[];
+  views: number | null; clicks: number; demo: boolean;
+};
+
+export async function sponsorReport(name: string): Promise<SponsorReport | null> {
+  const seo = await getSeo();
+  const item = seo.catalogByName.get(name.toLowerCase());
+  if (!item) return null;
+  const cat = seo.cats.find(c => c.items.includes(item));
+  const today = tashkentToday();
+  const demo = !dbConfigured();
+  const until = item.sp && /^\d{4}-\d{2}-\d{2}$/.test(item.sp) ? item.sp : (demo ? addDays(today, 12) : null);
+  const home = demo ? true : !!item.spH;
+  const start = until ? addDays(until, -SPONSOR_DAYS) : addDays(today, -29);
+  const end = until && until < today ? until : today;
+  const from = start > end ? end : start;
+  const list = days(from, end);
+  let clicksBy = new Map<string, number>(), viewsBy: Map<string, number> | null = new Map();
+  if (demo) {
+    list.forEach(d => { const v = 40 + fake(name + d, 90); viewsBy!.set(d, v); clicksBy.set(d, Math.round(v * (0.04 + fake(d + name, 6) / 100))); });
+  } else {
+    const q = `name=eq.${encodeURIComponent(item.n)}&day=gte.${from}&day=lte.${end}&select=day,count`;
+    const [c, v] = await Promise.all([
+      dbGet<{ day: string; count: number }[]>('/rest/v1/clicks_daily?' + q, 8000),
+      dbGet<{ day: string; count: number }[]>('/rest/v1/sponsor_views?' + q, 8000),
+    ]);
+    clicksBy = new Map((c || []).map(r => [String(r.day).slice(0, 10), Number(r.count) || 0]));
+    viewsBy = Array.isArray(v) ? new Map(v.map(r => [String(r.day).slice(0, 10), Number(r.count) || 0])) : null;  // jadval yo'q (33.6 hali qo'llanmagan)
+  }
+  const rows = list.map(day => ({ day, views: viewsBy?.get(day) || 0, clicks: clicksBy.get(day) || 0 }));
+  const sum = (k: 'views' | 'clicks') => rows.reduce((n, r) => n + r[k], 0);
+  const active = !!until && until >= today;
+  const daysLeft = active ? Math.round((Date.parse(until! + 'T00:00:00Z') - Date.parse(today + 'T00:00:00Z')) / 86400_000) + 1 : 0;
+  return { item, slug: seo.slugOf.get(item) || '', catName: cat?.name || '', home, active, from, until, daysLeft, rows, views: viewsBy ? sum('views') : null, clicks: sum('clicks'), demo };
+}
+
+export type AdStats = { visitors: number | null; clicks: number | null; resources: number; cats: number; topCats: { name: string; slug: string; icon: string; clicks: number }[]; demo: boolean };
+
+/** Oxirgi 30 kun: tashrifchilar, bosishlar va eng ko'p bosilgan bo'limlar (33.6 get_ad_stats; bo'lmasa — faqat katalog soni) */
+export async function adStats(): Promise<AdStats> {
+  const seo = await getSeo();
+  const base = { resources: seo.total, cats: seo.cats.length };
+  const demo = !dbConfigured();
+  type R = { visitors: number; clicks: number; top: [string, number][] };
+  const r: R | null = demo
+    ? { visitors: 3080, clicks: 9400, top: seo.cats.flatMap(c => c.items.slice(0, 4).map(i => [i.n, 5 + fake(i.n, 60)] as [string, number])) }
+    : await rpc<R>('get_ad_stats');
+  if (!r || typeof r !== 'object') return { ...base, visitors: null, clicks: null, topCats: [], demo };
+  const byCat = new Map<string, number>();
+  const catOf = new Map<string, string>();
+  seo.cats.forEach(c => c.items.forEach(i => { const k = i.n.toLowerCase(); if (!catOf.has(k)) catOf.set(k, c.id); }));
+  for (const [n, c] of Array.isArray(r.top) ? r.top : []) { const id = catOf.get(String(n).toLowerCase()); if (id) byCat.set(id, (byCat.get(id) || 0) + (Number(c) || 0)); }
+  const topCats = seo.cats.filter(c => byCat.get(c.id)).sort((a, b) => byCat.get(b.id)! - byCat.get(a.id)!).slice(0, 6)
+    .map(c => ({ name: c.name, slug: c.slug, icon: c.icon, clicks: byCat.get(c.id)! }));
+  return { ...base, visitors: Number(r.visitors) || 0, clicks: Number(r.clicks) || 0, topCats, demo };
+}

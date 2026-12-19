@@ -1,5 +1,5 @@
 // Qo'llanma sahifalari (qanday) uchun tarjimon — asl i18n.js → localizeGuide bilan bir xil qoida:
-// i18n/guides-ui.json dagi o'zbekcha matnlar (uzunidan boshlab) satr ichida almashtiriladi, sanalar va /qanday/ manzillari
+// i18n/guides-ui.json dagi o'zbekcha matnlar (uzunidan boshlab) satr ichida almashtiriladi, sanalar va /how-to/ manzillari
 // shu tilga o'giriladi. Server va brauzer komponentlari uchun umumiy.
 import raw from '@/i18n/guides-ui.json';
 import { PREFIX, type Lang } from '@/lib/i18n/core';
@@ -42,7 +42,7 @@ export function Ls(lang: Lang, s: string): string {
     return lang === 'ru' ? `${d} ${mn} ${y}` : `${mn} ${d}, ${y}`;
   });
   const P = PREFIX[lang];
-  return out.replace(/(["'(])\/qanday\//g, `$1${P}/qanday/`).replace(/elink\.uz\/qanday\//g, `elink.uz${P}/qanday/`)
+  return out.replace(/(["'(])\/how-to\//g, `$1${P}/how-to/`).replace(/elink\.uz\/how-to\//g, `elink.uz${P}/how-to/`)
     .replace(/id="gCat" href="\/"/g, `id="gCat" href="${P}/"`).replace(/'\/\?q='/g, `'${P}/?q='`)
     .replace(/"inLanguage":"uz"/g, `"inLanguage":"${lang}"`).replace(/<html lang="uz">/, `<html lang="${lang}">`);
 }

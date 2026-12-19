@@ -38,7 +38,7 @@ The subsidy applies only to homes bought on the primary market (new builds).
 
 ## Step by step
 
-1. First talk to a bank and get an early assessment of your credit history, debt load, income and possible loan amount: [Checking your credit history](/qanday/kredit-tarixini-tekshirish/)
+1. First talk to a bank and get an early assessment of your credit history, debt load, income and possible loan amount: [Checking your credit history](/how-to/kredit-tarixini-tekshirish/)
 2. Wait for the Ministry of Economy and Finance to announce an intake round. Applications open on the announced day from a set hour, and quotas are limited.
 3. Apply for the mortgage subsidy through my.gov.uz, the myGov app or a Public Service Center: [[My.gov.uz|https://my.gov.uz/en/service/325]]
 4. The social criteria are checked automatically through a state information system. With 30 points or more you receive a subsidy notice.

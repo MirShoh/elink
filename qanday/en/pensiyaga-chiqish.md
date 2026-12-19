@@ -27,7 +27,7 @@ Anyone approaching retirement age (especially those with 2–3 years left) and t
 
 ## Step by step
 
-1. When you are 2–3 years from retirement, check your work record: [Check your work record online](/qanday/ish-stajini-tekshirish/)
+1. When you are 2–3 years from retirement, check your work record: [Check your work record online](/how-to/ish-stajini-tekshirish/)
 2. If there are missing periods in your electronic work record book, correct them through your employer or an archive certificate.
 3. When you reach retirement age, the pension is granted automatically based on the data — a notification arrives in your my.gov.uz account: [[My.gov.uz|https://my.gov.uz/en/service/1354]]
 4. Check the pension amount and the work record counted in the notification. If there is an error, contact the district office of the Pension Fund.

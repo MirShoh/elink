@@ -18,6 +18,10 @@ export type Item = {
   _fromAdmin?: boolean;
   /** "Yangi" belgisi (lib/news.ts) */
   nw?: import('./news').News;
+  /** "Homiy" (Featured) oxirgi kuni, YYYY-MM-DD (lib/sponsored.ts) */
+  sp?: string;
+  /** "Homiy" bosh sahifada ham (Bosh sahifa tarifi) */
+  spH?: boolean;
   /** /ru/, /en/ da asl o'zbekcha tavsif */
   _d0?: string;
   // Shaxsiy ro'yxat (my_apps) maydonlari
@@ -59,6 +63,8 @@ export type SiteResourceRow = {
   news_ru?: string | null;
   news_en?: string | null;
   news_until?: string | null;
+  sponsored_until?: string | null;
+  sponsored_home?: boolean | null;
   news_at?: string | null;
   [k: string]: unknown;
 };

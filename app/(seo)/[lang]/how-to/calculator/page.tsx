@@ -1,4 +1,4 @@
-// /qanday/kalkulyator/ — BHM → so'm, ish staji, kredit to'lovi (asl qanday.js → calcPage)
+// /how-to/calculator/ — BHM → so'm, ish staji, kredit to'lovi (asl qanday.js → calcPage)
 import { notFound } from 'next/navigation';
 import { isLang, LANGS, P, PREFIX, type Lang } from '@/lib/i18n/core';
 import { SITE } from '@/lib/catalog-meta';
@@ -15,7 +15,7 @@ export const revalidate = 86400; // katalog o'zgarsa — admin updateTag bilan d
 export function generateStaticParams() { return prebuildParams(() => LANGS.map(lang => ({ lang }))); }
 
 type Props = { params: Promise<{ lang: string }> };
-const PATH = '/qanday/kalkulyator/';
+const PATH = '/how-to/calculator/';
 
 export async function generateMetadata({ params }: Props) {
   const { lang } = await params;
@@ -32,13 +32,13 @@ export default async function CalcPage({ params }: Props) {
   if (!isLang(lang)) notFound();
   const seo = await getSeo();
   const L = (s: string) => Ls(lang, s);
-  const jsonld = JSON.parse(L(JSON.stringify({ '@context': 'https://schema.org', '@type': 'WebPage', name: 'Kalkulyatorlar', url: `${SITE}/qanday/kalkulyator/`, inLanguage: 'uz',
+  const jsonld = JSON.parse(L(JSON.stringify({ '@context': 'https://schema.org', '@type': 'WebPage', name: 'Kalkulyatorlar', url: `${SITE}/how-to/calculator/`, inLanguage: 'uz',
     isPartOf: { '@id': `${SITE}/#website` } })));
   return (
     <><JsonLd data={jsonld} />
     <Shell lang={lang} active="qanday" alt={altOf(PATH)} nav={navOf(seo)}
-      crumbs={[{ label: 'eLink', href: '/' }, { label: L('Qanday qilinadi?'), href: P(lang, '/qanday/') }, { label: L('Kalkulyatorlar') }]}>
-      <div className="g-head"><div className="g-top"><A className="g-back" href={P(lang, '/qanday/')}><i className="fa-solid fa-arrow-left" aria-hidden="true" />{L("Barcha qo'llanmalar")}</A></div>
+      crumbs={[{ label: 'eLink', href: '/' }, { label: L('Qanday qilinadi?'), href: P(lang, '/how-to/') }, { label: L('Kalkulyatorlar') }]}>
+      <div className="g-head"><div className="g-top"><A className="g-back" href={P(lang, '/how-to/')}><i className="fa-solid fa-arrow-left" aria-hidden="true" />{L("Barcha qo'llanmalar")}</A></div>
         <h1>{L('Kalkulyatorlar')}</h1><p className="lead">{L("Davlat to'lovlari, ish staji va kredit bo'yicha tez hisob-kitob. Natijalar taxminiy — aniq summa rasmiy portalda ko'rsatiladi.")}</p></div>
       <Calculators lang={lang} bhm={BHM.value} since={uzDate(BHM.since)} />
       <p className="note"><i className="fa-solid fa-circle-info" aria-hidden="true" /><span>{L("Hisob-kitoblar ma'lumot uchun. Aniq summa va staj rasmiy portallarda ko'rsatiladi.")}</span></p>

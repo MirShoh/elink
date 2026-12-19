@@ -1,0 +1,112 @@
+/* Resurs taklifi: joylashuv tanlovi (components/shared/PlanPicker.tsx). Ikkala qobiqda ishlaydi (html.dark — tungi rejim). */
+.pp{--pp-card:#fff;--pp-line:#e2e8f0;--pp-text:#0f172a;--pp-soft:#64748b;--pp-free:#f8fafc;
+  border:0;margin:0;padding:0;min-width:0;display:grid;gap:8px;font-family:inherit}
+.dark .pp{--pp-card:#1e293b;--pp-line:#334155;--pp-text:#f1f5f9;--pp-soft:#94a3b8;--pp-free:#0f172a}
+.pp-legend{padding:0;margin:0 0 6px;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#94a3b8}
+.pp .pp-opt{position:relative;display:block;gap:0;font-size:13px;cursor:pointer;border:1.5px solid var(--pp-line);border-radius:14px;background:var(--pp-card);
+  padding:11px 12px;color:var(--pp-text);text-transform:none;letter-spacing:0;font-weight:500;transition:border-color .15s,box-shadow .15s,background .15s}
+.pp-opt:hover{border-color:#cbd5e1}.dark .pp-opt:hover{border-color:#475569}
+.pp-opt input{position:absolute;opacity:0;pointer-events:none}
+.pp-opt:has(input:focus-visible){outline:2px solid #8b5cf6;outline-offset:2px}
+.pp-row{display:flex;align-items:center;gap:10px}
+.pp-radio{flex:none;width:18px;height:18px;border-radius:50%;border:2px solid #cbd5e1;transition:all .15s}
+.dark .pp-radio{border-color:#475569}
+.pp-opt.on .pp-radio{border:5px solid currentColor;color:#10b981}
+.pp-ic{flex:none;width:16px;text-align:center;font-size:14px;color:#94a3b8}
+.pp-t{flex:1;min-width:0}.pp-t b{display:block;font-size:14px;font-weight:800;line-height:1.25}
+.pp-t small{display:block;font-size:11.5px;color:var(--pp-soft);line-height:1.35;margin-top:1px}
+.pp-price{flex:none;text-align:right;line-height:1.15}.pp-price b{display:block;font-size:14px;font-weight:800;white-space:nowrap}
+.pp-price small{display:block;font-size:10.5px;color:var(--pp-soft);font-weight:600}
+.pp-perks{list-style:none;margin:9px 0 0;padding:9px 0 0 28px;border-top:1px dashed var(--pp-line);display:grid;gap:4px}
+.pp-perks li{display:flex;gap:7px;align-items:baseline;font-size:12px;line-height:1.4;color:var(--pp-text)}
+.pp-perks i{font-size:10px;color:#10b981}
+.pp-perks-hide{display:none}
+.pp-free .pp-perks li{color:var(--pp-soft)}.pp-free .pp-perks i{color:#94a3b8}
+
+/* Featured — ajralib turadi: oltin chegara, belgi, yengil fon */
+.pp-featured{border-color:#fcd34d;background:linear-gradient(135deg,#fffbeb,#fff 60%);margin-top:8px}
+.dark .pp-featured{border-color:rgba(251,191,36,.45);background:linear-gradient(135deg,rgba(251,191,36,.12),var(--pp-card) 60%)}
+.pp-featured .pp-ic{color:#f59e0b}.pp-featured .pp-price b{color:#b45309}.dark .pp-featured .pp-price b{color:#fbbf24}
+.pp-featured.on{border-color:#f59e0b;box-shadow:0 0 0 4px rgba(245,158,11,.16),0 8px 22px -10px rgba(245,158,11,.55)}
+.pp-featured.on .pp-radio{color:#f59e0b}.pp-featured .pp-perks i{color:#f59e0b}
+.pp-badge{position:absolute;top:-10px;right:12px;font-size:10px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:#fff;
+  background:linear-gradient(90deg,#f59e0b,#f97316);padding:3px 9px;border-radius:999px;box-shadow:0 4px 10px -3px rgba(249,115,22,.6)}
+/* Tez */
+.pp-fast .pp-ic{color:#0ea5e9}.pp-fast .pp-price b{color:#0369a1}.dark .pp-fast .pp-price b{color:#38bdf8}
+.pp-fast.on{border-color:#0ea5e9;box-shadow:0 0 0 4px rgba(14,165,233,.14)}.pp-fast.on .pp-radio{color:#0ea5e9}.pp-fast .pp-perks i{color:#0ea5e9}
+/* Bepul — oddiy, ixcham */
+.pp-free{background:var(--pp-free);padding:9px 12px}.pp-free .pp-t b{font-size:13px;font-weight:700}.pp-free .pp-price b{color:var(--pp-soft);font-size:13px}
+.pp-free.on{border-color:#10b981}
+
+/* Yuborish tugmasi */
+.pp-submit{display:grid;gap:8px}
+.pp-send{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;border:0;border-radius:14px;padding:14px;cursor:pointer;
+  font:inherit;font-size:14.5px;font-weight:800;color:#fff;background:linear-gradient(90deg,#10b981,#14b8a6);box-shadow:0 10px 24px -10px rgba(16,185,129,.7);transition:transform .1s,opacity .15s}
+.pp-send:active{transform:scale(.985)}.pp-send[disabled]{opacity:.65;cursor:wait}
+.pp-send.paid{background:linear-gradient(90deg,#f59e0b,#f97316);box-shadow:0 10px 24px -10px rgba(249,115,22,.75)}
+.pp-dot{opacity:.7;margin:0 2px}
+.pp-trust{list-style:none;margin:0;padding:0;display:grid;gap:3px}
+.pp-trust li{display:flex;gap:7px;align-items:baseline;font-size:11.5px;line-height:1.45;color:#64748b}
+.dark .pp-trust li{color:#94a3b8}
+.pp-trust i{color:#10b981;font-size:11px}
+.pp-trust a{color:inherit;text-decoration:underline}
+
+/* Boshqa qobiq uslublari (masalan .sg-box label — katta harf) ichkariga o'tmasin */
+.pp .pp-opt *{text-transform:none;letter-spacing:0}
+
+/* Keng ekran: uch tanlov yonma-yon, oyna pastroq bo'ladi */
+@media (min-width:760px){
+  .pp{grid-template-columns:repeat(3,1fr);gap:10px;padding-top:6px;align-items:stretch}
+  .pp-featured{margin-top:0}
+  .pp .pp-opt{padding:12px}
+  .pp-row{flex-wrap:wrap;row-gap:6px}
+  .pp-t{flex:1 1 calc(100% - 60px)}
+  .pp-price{flex:1 1 100%;text-align:left;padding-left:28px;display:flex;align-items:baseline;gap:6px}
+  .pp-price b{font-size:17px}
+  .pp-perks{padding-left:0}
+  .pp-perks-hide{display:grid}
+  .pp-free{padding:12px}
+}
+
+/* Ikki qadamli forma */
+.pp-steps{list-style:none;margin:0;padding:0;display:flex;align-items:center;gap:10px;font-size:12.5px;font-weight:700;color:#94a3b8}
+.pp-steps li{display:flex;align-items:center;gap:7px}
+.pp-steps li+li::before{content:"";width:28px;height:2px;border-radius:2px;background:#e2e8f0;margin-right:3px}
+.dark .pp-steps li+li::before{background:#334155}
+.pp-steps button{all:unset;cursor:pointer;display:flex;align-items:center;gap:7px}
+.pp-steps button:hover span:last-child{text-decoration:underline}
+.pp-sn{width:22px;height:22px;border-radius:999px;display:grid;place-items:center;font-size:11px;background:#f1f5f9;color:#64748b}
+.dark .pp-sn{background:#334155;color:#cbd5e1}
+.pp-steps .cur{color:#0f172a}.dark .pp-steps .cur{color:#fff}
+.pp-steps .cur .pp-sn{background:#10b981;color:#fff}
+.pp-steps .done{color:#10b981}
+.pp-steps .done .pp-sn{background:rgba(16,185,129,.15);color:#059669}
+.pp-sum{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:#f8fafc;border:1px solid #e2e8f0;font-size:13px}
+.dark .pp-sum{background:rgba(15,23,42,.5);border-color:#334155}
+.pp-sum>i{color:#8b5cf6;font-size:13px}
+.pp-sum-t{flex:1;min-width:0;display:flex;flex-wrap:wrap;align-items:baseline;column-gap:8px;row-gap:2px;overflow:hidden}
+.pp-sum-t b{font-weight:800;color:#0f172a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.dark .pp-sum-t b{color:#fff}
+.pp-sum-t small{color:#94a3b8;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pp-sum button{all:unset;cursor:pointer;display:flex;align-items:center;gap:5px;font-size:12px;font-weight:700;color:#10b981;white-space:nowrap}
+.pp-sum button:hover{text-decoration:underline}
+.pp-sum button i{font-size:10px}
+.pp-next{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;border:0;border-radius:12px;padding:12px;cursor:pointer;font:inherit;font-size:14px;font-weight:800;color:#fff;background:linear-gradient(90deg,#10b981,#14b8a6);box-shadow:0 8px 20px -8px rgba(16,185,129,.6)}
+.pp-next:hover i{transform:translateX(2px)}
+.pp-next i{transition:transform .15s}
+.pp-back{all:unset;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;font-size:12.5px;font-weight:700;color:#94a3b8;padding:2px;margin:0 auto}
+.pp-back:hover{color:#64748b}
+
+/* Katalogda bor resursni homiy qilish */
+.pp-found{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:700;color:#059669;white-space:nowrap}
+.dark .pp-found{color:#34d399}
+.pp-ask{margin:0;font-size:13px;font-weight:600;color:#475569;line-height:1.45}.dark .pp-ask{color:#cbd5e1}
+@media (min-width:760px){.pp.pp-paid{grid-template-columns:repeat(2,1fr)}}
+.pp-owner{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;border:1px dashed rgba(245,158,11,.6);background:rgba(254,243,199,.45);margin-top:14px}
+.dark .pp-owner{background:rgba(120,53,15,.2);border-color:rgba(245,158,11,.45)}
+.pp-owner-ic{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;flex:none;color:#fff;background:linear-gradient(135deg,#f59e0b,#f97316);font-size:14px}
+.pp-owner-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.pp-owner-t b{font-size:13.5px;font-weight:800;color:#0f172a}.dark .pp-owner-t b{color:#fff}
+.pp-owner-t small{font-size:12px;color:#64748b;line-height:1.4}.dark .pp-owner-t small{color:#94a3b8}
+.pp-owner button{flex:none;display:inline-flex;align-items:center;gap:6px;border:0;border-radius:10px;padding:9px 14px;cursor:pointer;font:inherit;font-size:13px;font-weight:800;color:#fff;background:linear-gradient(90deg,#f59e0b,#f97316)}
+.pp-owner button i{font-size:11px}
+@media (max-width:520px){.pp-owner{flex-wrap:wrap}.pp-owner button{width:100%;justify-content:center}}

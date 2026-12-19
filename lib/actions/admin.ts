@@ -8,6 +8,9 @@ import { dbGet, dbRequest } from '@/lib/server/db';
 import { hashEditKey, newEditKey, writeSharedList } from '@/lib/server/shared-list';
 import { CATALOG_TAG, getCatalog } from '@/lib/server/catalog';
 import { norm } from '@/lib/i18n/core';
+import { findInCatalog } from '@/lib/catalog-match';
+import { tashkentToday } from '@/lib/news';
+import { reportKey } from '@/lib/server/sponsor-report';
 import { lookup } from 'dns/promises';
 import { isIP } from 'net';
 
@@ -221,6 +224,50 @@ export async function adminApproveSuggestion(id: string | number): Promise<SuggA
   await dbRequest(`/rest/v1/suggestions?id=eq.${id}`, { method: 'PATCH', body: JSON.stringify({ status: 'approved' }), prefer: 'return=minimal' });
   updateTag(CATALOG_TAG);
   return { ok: true, name, d };
+}
+
+// ─── Homiylik (2026-12-19): pullik taklif bo'yicha katalogdagi resursni 30 kunga homiy qilish ───
+// fast = bo'lim tepasi, featured = bosh sahifa + bo'lim tepasi. Muddat site_resources.sponsored_until da, tugagach o'zi o'chadi.
+// data.js dagi resurs uchun site_resources da qator bo'lmasa — katalogdagi ma'lumoti bilan yangi qator yoziladi.
+export const SPONSOR_DAYS = 30;
+export async function adminSponsorSuggestion(id: string | number): Promise<{ ok: true; name: string; until: string; home: boolean } | { ok: false; error: string }> {
+  await requireAdmin();
+  if (!/^\d+$/.test(String(id))) return { ok: false, error: "Noto'g'ri taklif" };
+  const rows = await dbGet<{ id: number; name: string; url: string; plan?: string | null; status: string | null }[]>(`/rest/v1/suggestions?id=eq.${id}&select=*`, 8000);
+  const s = Array.isArray(rows) ? rows[0] : null;
+  if (!s) return { ok: false, error: 'Taklif topilmadi' };
+  if (s.plan !== 'fast' && s.plan !== 'featured') return { ok: false, error: 'Bu taklif pullik emas' };
+  const st = await getCatalog();
+  const hit = findInCatalog(st.data, s.name, s.url);
+  if (!hit) return { ok: false, error: 'Resurs katalogda topilmadi — avval katalogga qo\'shing' };
+  const cat = st.data.find(c => (c.items || []).includes(hit));
+  const home = s.plan === 'featured';
+  const d = new Date(tashkentToday() + 'T00:00:00Z'); d.setUTCDate(d.getUTCDate() + SPONSOR_DAYS);
+  const until = d.toISOString().slice(0, 10);
+  const now = new Date().toISOString();
+  const sp = { sponsored_until: until, sponsored_home: home, updated_at: now };
+  const have = await dbGet<{ name: string }[]>(`/rest/v1/site_resources?name=eq.${encodeURIComponent(hit.n)}&select=name`, 8000);
+  const r = Array.isArray(have) && have.length
+    ? await dbRequest(`/rest/v1/site_resources?name=eq.${encodeURIComponent(hit.n)}`, { method: 'PATCH', body: JSON.stringify(sp), prefer: 'return=minimal' })
+    : await dbRequest('/rest/v1/site_resources', { method: 'POST', prefer: 'return=minimal', body: JSON.stringify({
+        name: hit.n, url: hit.u, description: hit.d || '', tags: hit.t && hit.t.length ? hit.t : ['web'], verified: hit.v != null ? hit.v : true,
+        logo_url: hit.logoUrl || null, android: hit.androidUrl || null, ios: hit.iosUrl || null, category_id: cat?.id || null,
+        is_active: true, created_at: now, ...sp }) });
+  if (r.status >= 300) {
+    const missing = /sponsored_(until|home)/.test(r.body);
+    return { ok: false, error: missing ? "Bazada homiylik ustunlari hali yo'q (33.5 skripti)" : 'Baza xatosi: ' + r.body.slice(0, 160) };
+  }
+  await dbRequest(`/rest/v1/suggestions?id=eq.${id}`, { method: 'PATCH', body: JSON.stringify({ status: 'approved' }), prefer: 'return=minimal' });
+  updateTag(CATALOG_TAG);
+  return { ok: true, name: hit.n, until, home };
+}
+
+/** Admin: homiy uchun hisobot havolasi (maxfiy kalit bilan; homiyga Telegram orqali yuboriladi) */
+export async function adminSponsorReportLink(name: string): Promise<{ ok: boolean; url?: string; error?: string }> {
+  await requireAdmin();
+  const hit = findInCatalog((await getCatalog()).data, String(name || ''), '');
+  if (!hit) return { ok: false, error: 'Resurs katalogda topilmadi' };
+  return { ok: true, url: 'https://elink.uz/sponsor/?k=' + reportKey(hit.n) };
 }
 
 // ─── Ulashilgan ro'yxatni tahrirlash (2026-12-17) ───

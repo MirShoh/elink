@@ -1,6 +1,7 @@
 'use client';
 // Resurs kartasi (asl render.js → card()). Shaxsiy (isCustom) kartalarda papka / tahrirlash / o'chirish tugmalari —
 // ularning amallari ro'yxatlar agenti ro'yxatdan o'tkazgan ext handler'lar orqali.
+import { showVerified } from '@/lib/verified';
 import { memo, useEffect, useState } from 'react';
 import type { Item } from '@/lib/types';
 import { useCatalog, useCatalogApi } from '@/lib/catalog/store';
@@ -33,7 +34,8 @@ function ClickCount({ name, label }: { name: string; label: string }) {
 }
 
 /** catLabel — qidiruv natijalarida resurs qaysi bo'limdanligi */
-function Card({ item, isTop = false, catLabel }: { item: Item; isTop?: boolean; catLabel?: string }) {
+/** sponsored — pullik "Homiy" joy (lib/sponsored.ts): oltin ramka + ochiq "Homiy" belgisi */
+function Card({ item, sponsored = false, catLabel }: { item: Item; sponsored?: boolean; catLabel?: string }) {
   const api = useCatalogApi();
   const t = useCatalog(s => s.t);
   const q2 = useCatalog(s => s.cq.trim());
@@ -48,7 +50,8 @@ function Card({ item, isTop = false, catLabel }: { item: Item; isTop?: boolean; 
   const hasWeb = item.t?.includes('web') || item.isCustom ||
     (item.u && !item.u.includes('play.google.com') && !item.u.includes('apps.apple.com') && !item.u.includes('appgallery.huawei'));
   const isCustom = !!item.isCustom;
-  const isVerified = !!item.v;
+  const catData = useCatalog(s => s.data);
+  const isVerified = showVerified(catData, item);
   const rawUrl = (item.u || '').trim();
   // Faqat http(s) va market URL-lariga ruxsat
   const safeRawUrl = /^(https?:\/\/|market:\/\/)/i.test(rawUrl) ? rawUrl : '';
@@ -71,8 +74,7 @@ function Card({ item, isTop = false, catLabel }: { item: Item; isTop?: boolean; 
     : `fav-btn w-7 h-7 rounded-full flex items-center justify-center text-[11px] shadow-sm backdrop-blur-sm transition-colors ${isFav ? 'bg-rose-100 text-rose-500 dark:bg-rose-500/20' : isCustom ? 'bg-transparent text-slate-300 opacity-0 group-hover:opacity-100 hover:text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-500/10' : 'bg-white/80 dark:bg-slate-800/80 text-slate-300 hover:text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-500/10'}`;
 
   return (
-    <article onClick={mainClick} aria-label={name} className="card glass rounded-2xl p-4 flex flex-col h-full group relative cursor-pointer">
-      {isTop && <div className="ribbon-top" aria-label="Top resurs"><i className="fa-solid fa-fire text-[8px] mr-0.5" aria-hidden="true" />Top</div>}
+    <article onClick={mainClick} aria-label={name} className={`card glass rounded-2xl p-4 flex flex-col h-full group relative cursor-pointer${sponsored ? ' card-sp' : ''}`}>
 
       {/* TOP RIGHT: fav + drag handle for custom */}
       <div className="absolute top-3 right-3 flex items-center gap-1.5 z-20">
@@ -102,6 +104,7 @@ function Card({ item, isTop = false, catLabel }: { item: Item; isTop?: boolean; 
             {isVerified && <Verified title={t('Rasmiy va ishonchli platforma')} />}
           </div>
           <div className="flex flex-wrap gap-1 mt-1.5 items-center">
+            {sponsored && <span className="badge-sp" title={t("Pullik joylashuv — resurs egasi homiylik qilgan")}><i className="fa-solid fa-star" aria-hidden="true" />{t('Homiy')}</span>}
             {news && <span className="badge-new"><i className="fa-solid fa-bolt" aria-hidden="true" />{t('Yangi')}</span>}
             {itemGuides && (
               <button type="button" className="badge-guide" onClick={e => { e.stopPropagation(); api.getState().openGuides(item.n, hostOf(item.u)); }}
@@ -151,6 +154,12 @@ function Card({ item, isTop = false, catLabel }: { item: Item; isTop?: boolean; 
             {/* Oddiy: Ko'rishlar + Report + Share */}
             <ClickCount name={item.n} label={name} />
             <div className="flex items-center gap-1.5">
+              {/* Sayt egasi uchun: resursni homiy qilish (tepaga chiqarish). Faqat sichqoncha olib kelinganda ko'rinadi */}
+              <button onClick={e => { e.stopPropagation(); api.getState().openSponsorModal(item.n, safeRawUrl); }}
+                aria-label={t(`${name}ni homiy qilish`)} title={t('Homiy qilish — tepaga chiqarish')}
+                className="card-action-btn sp-btn text-slate-400 dark:text-slate-500 hover:text-amber-500 hover:bg-amber-50 dark:hover:bg-amber-500/10">
+                <i className="fa-solid fa-rocket text-[12px]" aria-hidden="true" />
+              </button>
               <button onClick={e => { e.stopPropagation(); api.getState().openReportModal(item.n, safeRawUrl); }}
                 aria-label={t(`${name} uchun muammo bildirish`)}
                 className="card-action-btn text-slate-400 dark:text-slate-500 hover:text-amber-500 hover:bg-amber-50 dark:hover:bg-amber-500/10">

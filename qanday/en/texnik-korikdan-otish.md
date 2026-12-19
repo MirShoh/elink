@@ -34,7 +34,7 @@ Owners of registered vehicles. Driving a vehicle that has not passed technical i
 
 ## Common mistakes
 
-- **Expired OSAGO** — renew your insurance first: [Get OSAGO online](/qanday/avtosugurta-osgo/).
+- **Expired OSAGO** — renew your insurance first: [Get OSAGO online](/how-to/avtosugurta-osgo/).
 - **Minor faults** — a broken light or a worn tire means a repeat visit. Check everything in advance.
 - **Unofficial "fast-track fixers"** — if the result does not reach the database, the inspection is not valid.
 

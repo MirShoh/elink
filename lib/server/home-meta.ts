@@ -1,6 +1,7 @@
 // Bosh sahifa (katalog) meta ma'lumotlari — asl index.html <head> va server.js → HOME_META (ru/en)
 import type { Metadata } from 'next';
 import { LOCALE, type Lang } from '@/lib/i18n/core';
+import { roundTotal, withTotal } from '@/lib/round-total';
 
 const SITE = 'https://elink.uz';
 
@@ -24,8 +25,9 @@ const META: Record<Lang, { title: string; desc: string; ogDesc: string; twTitle:
   },
 };
 
-export function homeMetadata(lang: Lang): Metadata {
-  const m = META[lang];
+/** total — katalogdagi resurslar soni: matnlardagi "3000+" 500 ga yaxlitlangan haqiqiy songa almashadi (lib/round-total) */
+export function homeMetadata(lang: Lang, total = 0): Metadata {
+  const m = JSON.parse(withTotal(JSON.stringify(META[lang]), total)) as (typeof META)[Lang];
   const url = lang === 'uz' ? SITE + '/' : `${SITE}/${lang}/`;
   // ru/en: asl server.js → langIndex() barcha description/title meta'larini shu tilga almashtirardi
   const ogTitle = lang === 'uz' ? m.title : m.title;
@@ -80,7 +82,7 @@ export function homeMetadata(lang: Lang): Metadata {
 }
 
 // JSON-LD (asl index.html dagi @graph)
-export const HOME_JSONLD = {
+const HOME_JSONLD_BASE = {
   '@context': 'https://schema.org',
   '@graph': [
     {
@@ -127,6 +129,12 @@ export const HOME_JSONLD = {
     },
   ],
 };
+
+export function homeJsonLd(total = 0) {
+  const v = JSON.parse(withTotal(JSON.stringify(HOME_JSONLD_BASE), total));
+  if (total >= 500) v['@graph'].forEach((g: { numberOfItems?: number }) => { if (g.numberOfItems) g.numberOfItems = roundTotal(total); });
+  return v;
+}
 
 /** <script type="application/ld+json"> uchun xavfsiz matn */
 export const ldJson = (v: unknown) => JSON.stringify(v).replace(/</g, '\\u003c');

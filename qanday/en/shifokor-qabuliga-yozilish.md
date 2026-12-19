@@ -34,7 +34,7 @@ People who want to see a family doctor or a specialist at a time chosen in advan
 
 ## Common mistakes
 
-- **Not being registered with a polyclinic** — you must register first: [registering with a polyclinic](/qanday/poliklinikaga-biriktirish/).
+- **Not being registered with a polyclinic** — you must register first: [registering with a polyclinic](/how-to/poliklinikaga-biriktirish/).
 - **Not cancelling the booking** — if you do not come, the slot stays blocked for others.
 - **Waiting in a queue in an emergency** — in a serious condition, call the 103 ambulance.
 

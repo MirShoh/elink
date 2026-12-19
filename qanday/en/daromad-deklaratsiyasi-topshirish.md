@@ -33,7 +33,7 @@ Foreign individuals who are residents of Uzbekistan also file. If your employer 
 
 ## What you need
 
-- An ERI (digital signature) key, issued to individuals free of charge at a Public Service Center: [guide to getting an ERI](/qanday/eri-olish/)
+- An ERI (digital signature) key, issued to individuals free of charge at a Public Service Center: [guide to getting an ERI](/how-to/eri-olish/)
 - Documents about the income received: contracts, payment records, and a certificate of withheld tax if tax was withheld
 - Access to your my3.soliq.uz personal account
 

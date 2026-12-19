@@ -3,8 +3,11 @@
 //   { e:'list_view', id }                    → ulashilgan ro'yxat ochildi
 //   { e:'list_item', id, idx, src }          → ro'yxatdagi resurs bosildi
 //   { e:'list_save', id }                    → ro'yxat saqlandi
+//   { e:'sp_view', names }                   → homiy resurslar sahifada ko'rsatildi (hisobot uchun; faqat hozir homiy bo'lganlar)
 import { clientIp, makeLimiter, readBody } from '@/lib/server/http';
 import { rpc } from '@/lib/server/db';
+import { getCatalog } from '@/lib/server/catalog';
+import { isSponsored } from '@/lib/sponsored';
 
 export const dynamic = 'force-dynamic';
 
@@ -34,6 +37,14 @@ export async function POST(req: Request) {
     case 'list_save':
       if (LIST_ID.test(id) && !bot) await rpc('increment_list_saves', { p_id: id });
       break;
+    case 'sp_view': {
+      const want = new Set((Array.isArray(b.names) ? b.names : []).slice(0, 12).map((n: unknown) => String(n || '').trim().slice(0, 200)).filter(Boolean));
+      if (!want.size || bot) break;
+      const names = new Set<string>();
+      for (const c of (await getCatalog()).data) for (const i of c.items || []) if (want.has(i.n) && isSponsored(i)) names.add(i.n);
+      if (names.size) await rpc('increment_sponsor_views', { p_names: [...names] });
+      break;
+    }
     default:
       return new Response(null, { status: 400 });
   }

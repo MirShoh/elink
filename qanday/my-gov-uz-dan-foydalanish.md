@@ -19,9 +19,9 @@ Davlat xizmatlarini (hujjatlar, ma'lumotnomalar, ro'yxatdan o'tishlar va boshqal
 
 ## Kerakli narsalar
 
-- OneID login va paroli — yo'q bo'lsa: [OneID'da ro'yxatdan o'tish](/qanday/oneid-royxatdan-otish/)
+- OneID login va paroli — yo'q bo'lsa: [OneID'da ro'yxatdan o'tish](/how-to/oneid-royxatdan-otish/)
 - Pullik xizmatlar uchun bank kartasi (Uzcard, Humo yoki portal qabul qiladigan boshqa usul)
-- Ba'zi xizmatlar uchun elektron raqamli imzo — [ERI qanday olinadi](/qanday/eri-olish/)
+- Ba'zi xizmatlar uchun elektron raqamli imzo — [ERI qanday olinadi](/how-to/eri-olish/)
 
 ## Qadamma-qadam
 

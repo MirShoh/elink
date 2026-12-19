@@ -1,7 +1,7 @@
 // Resurs takliflari (asl renderSuggestions / setSuggStatus / deleteSugg / addFromSugg)
 'use client';
 import { useMemo, useState } from 'react';
-import { adminApproveSuggestion, adminCheckSites, type SiteCheck } from '@/lib/actions/admin';
+import { adminApproveSuggestion, adminCheckSites, adminSponsorReportLink, adminSponsorSuggestion, type SiteCheck } from '@/lib/actions/admin';
 import { useAdmin } from './ctx';
 import { fmtDate, supa, staleCheck, STALE_MSG, urlKey } from './lib';
 import { confirm2, Empty, StatusBadge, toast } from './ui';
@@ -19,9 +19,9 @@ function junkReason(s: any): string | null {
 }
 const adHint = (s: any) => /[?&](utm_[a-z]+|ref|referral)=/i.test(String(s.url || ''));
 
-// Pullik tanlov (33.3): fast = tez ko'rib chiqish, featured = 30 kun bo'lim tepasida. Onlayn to'lov hali yo'q — admin kontakt orqali bog'lanadi.
+// Pullik tanlov (33.3): fast = 30 kun bo'lim tepasi (24 soat), featured = 30 kun bosh sahifa + bo'lim tepasi (12 soat). Onlayn to'lov hali yo'q — admin kontakt orqali bog'lanadi.
 const isPaid = (s: any) => s.plan === 'fast' || s.plan === 'featured';
-const PLAN_BADGE: Record<string, [string, string]> = { fast: ['⚡ Tez — $3.99', "Tez ko'rib chiqish so'raldi (24 soat). To'lov uchun kontakt orqali bog'laning"], featured: ['⭐ Featured — $9.99', "30 kun bo'lim tepasida so'raldi. To'lov uchun kontakt orqali bog'laning"] };
+const PLAN_BADGE: Record<string, [string, string]> = { fast: ["⬆️ Bo'lim tepasi — $3.99", "30 kun bo'lim tepasida so'raldi, 24 soatda ko'rib chiqing. To'lov uchun kontakt orqali bog'laning"], featured: ['🏠 Bosh sahifa — $9.99', "30 kun bosh sahifada (va bo'lim tepasida) + ✓ tasdiqlangan belgisi so'raldi, 12 soatda ko'rib chiqing. To'lov uchun kontakt orqali bog'laning"] };
 
 const PILLS: [string, string][] = [['all', 'Barchasi'], ['pending', '⏳ Kutmoqda'], ['paid', '💰 Pullik'], ['approved', '✅ Tasdiqlandi'], ['rejected', '❌ Rad etildi']];
 
@@ -113,6 +113,34 @@ export default function Suggestions(_: { visit: number }) {
     } catch (e) { toast('Xato: ' + e.message, 'fa-circle-xmark', true, true); return false; }
     finally { setBusy(b => { const n = new Set(b); n.delete(id); return n; }); }
   }
+  // Pullik taklif + resurs katalogda bor → bir bosishda 30 kunga homiy (to'lov kelgandan keyin bosiladi)
+  const canSponsor = (s: any) => isPaid(s) && exists(s) && s.status !== 'rejected' && !s._sponsored;
+  function sponsorOne(s: any) {
+    const what = s.plan === 'featured' ? "bosh sahifada va bo'lim tepasida (✓ tasdiqlangan belgisi bilan)" : "bo'lim tepasida";
+    confirm2('Homiy qilish', `"${s.name}" 30 kun ${what} "Homiy" bo'lib turadi. To'lov kelganini tekshirdingizmi?`, () => { sponsorNow(s); }, true, 'Ha, homiy qilish');
+  }
+  async function sponsorNow(s: any) {
+    const id = String(s.id);
+    setBusy(b => new Set(b).add(id));
+    try {
+      const r = await adminSponsorSuggestion(id).catch(e => { if (staleCheck(e)) throw new Error(STALE_MSG); throw e; });
+      if (!r.ok) { toast(`${s.name}: ${(r as { error: string }).error}`, 'fa-circle-xmark', true, true); return; }
+      const ok = r as { name: string; until: string; home: boolean };
+      A.setSugg(list => list.map(x => String(x.id) === id ? { ...x, status: 'approved', _sponsored: ok.until } : x));
+      toast(`${ok.name} — homiy ${ok.until} gacha ✅ (${ok.home ? 'bosh sahifa + bo\'lim' : 'bo\'lim tepasi'}, 1–2 daqiqada ko'rinadi)`);
+      await A.loadSupaResources();
+    } catch (e) { toast('Xato: ' + e.message, 'fa-circle-xmark', true, true); }
+    finally { setBusy(b => { const n = new Set(b); n.delete(id); return n; }); }
+  }
+  // Homiy uchun hisobot havolasi — nusxalanadi, homiyga yuborasiz (ko'rishlar/bosishlar, "Uzaytirish" tugmasi)
+  async function copyReport(s: any) {
+    try {
+      const r = await adminSponsorReportLink(s.name).catch(e => { if (staleCheck(e)) throw new Error(STALE_MSG); throw e; });
+      if (!r.ok || !r.url) { toast(`${s.name}: ${r.error || 'xato'}`, 'fa-circle-xmark', true, true); return; }
+      await navigator.clipboard.writeText(r.url).catch(() => {});
+      toast(`Hisobot havolasi nusxalandi — homiyga yuboring 📊`);
+    } catch (e) { toast('Xato: ' + e.message, 'fa-circle-xmark', true, true); }
+  }
   async function approveSelected() {
     const list = sugg.filter(s => sel.has(String(s.id)) && canApprove(s));
     if (!list.length) { toast("Belgilanganlar ichida tasdiqlanadigan taklif yo'q"); return; }
@@ -190,6 +218,10 @@ export default function Suggestions(_: { visit: number }) {
                   <td style={{ color: 'var(--muted)', whiteSpace: 'nowrap', fontSize: 11 }}>{fmtDate(s.created_at)}</td>
                   <td>
                     <div className="act-btns">
+                      {canSponsor(s) && <button className="act-btn approve" disabled={busy.has(String(s.id))} onClick={() => sponsorOne(s)} title="To'lov kelgach bosing: resurs 30 kun tepada turadi, keyin o'zi tushadi" style={{ background: 'linear-gradient(90deg,#f59e0b,#f97316)', color: '#fff', opacity: busy.has(String(s.id)) ? 0.6 : undefined }}>
+                        <i className={'fa-solid ' + (busy.has(String(s.id)) ? 'fa-spinner fa-spin' : 'fa-star')} /> Homiy qilish (30 kun)</button>}
+                      {s._sponsored ? <span className="badge badge-approved" title="Homiylik muddati">⭐ {s._sponsored} gacha</span> : null}
+                      {isPaid(s) && exists(s) && s.status === 'approved' && <button className="act-btn edit" onClick={() => copyReport(s)} title="Homiy uchun hisobot sahifasi havolasini nusxalaydi"><i className="fa-solid fa-chart-column" /> Hisobot havolasi</button>}
                       {canApprove(s) && <button className="act-btn approve" disabled={busy.has(String(s.id))} onClick={() => approveOne(s)} title="Takliflar bo'limiga o'zbekcha tavsif va ruscha/inglizcha tarjima bilan qo'shadi" style={{ opacity: busy.has(String(s.id)) ? 0.6 : undefined }}>
                         <i className={'fa-solid ' + (busy.has(String(s.id)) ? 'fa-spinner fa-spin' : 'fa-check')} /> {busy.has(String(s.id)) ? 'Qo\'shilmoqda...' : 'Tasdiqlash'}</button>}
                       {(!s.status || s.status === 'pending') && <button className="act-btn reject" onClick={() => A.setSuggStatus(s.id, 'rejected')}><i className="fa-solid fa-xmark" /> Rad</button>}

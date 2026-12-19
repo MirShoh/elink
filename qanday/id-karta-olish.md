@@ -50,7 +50,7 @@ O'zbekiston fuqarolariga — ID karta ichki shaxsni tasdiqlovchi asosiy hujjat. 
 
 ### ID karta bilan chet elga chiqsa bo'ladimi?
 
-Xorijga chiqish uchun alohida biometrik pasport kerak: [biometrik pasport olish](/qanday/biometrik-pasport-olish/).
+Xorijga chiqish uchun alohida biometrik pasport kerak: [biometrik pasport olish](/how-to/biometrik-pasport-olish/).
 
 ### Yotib qolgan bemor yoki nogironligi bor odam qanday oladi?
 

@@ -15,14 +15,14 @@ export async function GET() {
   const sm: string[] = [];
   for (const lang of LANGS) {
     sm.push(url(P(lang, '/'), 'daily', lang === 'uz' ? '1.0' : '0.9'));
-    sm.push(url(P(lang, '/kategoriya/'), 'weekly', '0.9'));
-    seo.cats.forEach(c => sm.push(url(P(lang, `/kategoriya/${c.slug}/`), 'weekly', '0.8')));
+    sm.push(url(P(lang, '/category/'), 'weekly', '0.9'));
+    seo.cats.forEach(c => sm.push(url(P(lang, `/category/${c.slug}/`), 'weekly', '0.8')));
   }
   for (const lang of LANGS) {
     const { published } = await getGuideIndex(lang);
     if (!published.length) continue;
-    sm.push(url(P(lang, '/qanday/'), 'weekly', '0.9'), url(P(lang, '/qanday/kalkulyator/'), 'monthly', '0.7'));
-    published.forEach(t => sm.push(url(P(lang, `/qanday/${t.slug}/`), 'monthly', '0.9', /^\d{4}-\d{2}-\d{2}$/.test(t.meta.checked || '') ? t.meta.checked : today)));
+    sm.push(url(P(lang, '/how-to/'), 'weekly', '0.9'), url(P(lang, '/how-to/calculator/'), 'monthly', '0.7'), url(P(lang, '/advertise/'), 'monthly', '0.5'));
+    published.forEach(t => sm.push(url(P(lang, `/how-to/${t.slug}/`), 'monthly', '0.9', /^\d{4}-\d{2}-\d{2}$/.test(t.meta.checked || '') ? t.meta.checked : today)));
   }
   for (const lang of LANGS) for (const [s, r] of seo.res) if (hasDescFor(seo.st, r.i.d, lang)) sm.push(url(P(lang, `/r/${s}/`), 'monthly', '0.6'));
   const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sm.join('\n')}\n</urlset>\n`;

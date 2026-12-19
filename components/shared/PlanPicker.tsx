@@ -1,0 +1,113 @@
+'use client';
+// Resurs taklifi: joylashuv tanlovi (Featured / Tez / Bepul) + tanlovga qarab o'zgaradigan yuborish tugmasi.
+// Katalog oynasi (components/catalog/Modals.tsx) va statik sahifalar oynasi (components/seo/SuggestDialog.tsx) ikkalasi ishlatadi.
+import '@/styles/plan-picker.css';
+import { PLAN_ORDER, PLAN_TEXT, priceLabel, type ListingPlan } from '@/lib/listing-plans';
+import type { Lang } from '@/lib/i18n/core';
+
+const ICON: Record<ListingPlan, string> = { featured: 'fa-house', fast: 'fa-arrow-up', free: 'fa-list' };
+
+/** paidOnly — katalogda bor resursni homiy qilish: "Bepul" tanlovi ko'rsatilmaydi */
+export function PlanPicker({ lang, plan, onChange, paidOnly = false }: { lang: Lang; plan: ListingPlan; onChange: (p: ListingPlan) => void; paidOnly?: boolean }) {
+  const pt = PLAN_TEXT[lang] || PLAN_TEXT.uz;
+  return (
+    <fieldset className={`pp${paidOnly ? ' pp-paid' : ''}`}>
+      <legend className="pp-legend">{pt.legend}</legend>
+      {PLAN_ORDER.filter(id => !paidOnly || id !== 'free').map(id => {
+        const on = plan === id;
+        const perks = pt.perks[id];
+        return (
+          <label key={id} className={`pp-opt pp-${id}${on ? ' on' : ''}`}>
+            <input type="radio" name="plan" value={id} checked={on} onChange={() => onChange(id)} />
+            {id === 'featured' ? <span className="pp-badge">{pt.badge}</span> : null}
+            <span className="pp-row">
+              <span className="pp-radio" aria-hidden="true" />
+              <i className={`fa-solid ${ICON[id]} pp-ic`} aria-hidden="true" />
+              <span className="pp-t"><b>{pt.items[id][0]}</b><small>{pt.items[id][1]}</small></span>
+              <span className="pp-price">
+                {id === 'free' ? <b>{pt.free}</b> : <><b>{priceLabel(id, lang)}</b><small>{pt.perMonth}</small></>}
+              </span>
+            </span>
+            {perks.length ? (
+              <ul className={`pp-perks${on || id === 'featured' ? '' : ' pp-perks-hide'}`}>{perks.map(p => <li key={p}><i className="fa-solid fa-check" aria-hidden="true" />{p}</li>)}</ul>
+            ) : null}
+          </label>
+        );
+      })}
+    </fieldset>
+  );
+}
+
+/** Yuborish tugmasi matni va uning ostidagi ishonch qatorlari */
+export function PlanSubmit({ lang, plan, busy, sending, onClick }: { lang: Lang; plan: ListingPlan; busy: boolean; sending: string; onClick?: () => void }) {
+  const pt = PLAN_TEXT[lang] || PLAN_TEXT.uz;
+  const paid = plan !== 'free';
+  return (
+    <div className="pp-submit">
+      <button type={onClick ? 'button' : 'submit'} onClick={onClick} className={`pp-send${paid ? ' paid' : ''}`} disabled={busy}>
+        <i className={`fa-solid ${busy ? 'fa-spinner fa-spin' : paid ? 'fa-rocket' : 'fa-paper-plane'}`} aria-hidden="true" />
+        <span>{busy ? sending : paid ? <>{pt.cta} <span className="pp-dot">·</span> {priceLabel(plan, lang)}</> : pt.ctaFree}</span>
+      </button>
+      {paid ? (
+        <ul className="pp-trust">
+          <li><i className="fa-solid fa-circle-check" aria-hidden="true" />{pt.noCharge}</li>
+          <li><i className="fa-solid fa-shield-halved" aria-hidden="true" />{pt.refund}. <a href={(lang === 'uz' ? '' : '/' + lang) + '/shartlar/'} target="_blank" rel="noopener">{pt.terms}</a></li>
+        </ul>
+      ) : null}
+    </div>
+  );
+}
+
+/** Ikki qadamli forma: tepadagi qadam ko'rsatkichi (1 Resurs haqida — 2 Joylashtirish) */
+export function PlanSteps({ lang, step, onBack }: { lang: Lang; step: 1 | 2; onBack?: () => void }) {
+  const pt = PLAN_TEXT[lang] || PLAN_TEXT.uz;
+  return (
+    <ol className="pp-steps" aria-label={`${step}/2`}>
+      {pt.steps.map((s, i) => {
+        const n = (i + 1) as 1 | 2;
+        const st = n < step ? 'done' : n === step ? 'cur' : '';
+        const inner = <><span className="pp-sn" aria-hidden="true">{n < step ? <i className="fa-solid fa-check" /> : n}</span><span>{s}</span></>;
+        return (
+          <li key={s} className={st} aria-current={n === step ? 'step' : undefined}>
+            {n < step && onBack ? <button type="button" onClick={onBack}>{inner}</button> : inner}
+          </li>
+        );
+      })}
+    </ol>
+  );
+}
+
+/** 2-qadam tepasida: kiritilgan resurs (nom · domen) + "O'zgartirish" */
+export function PlanSummary({ lang, name, url, onEdit, found }: { lang: Lang; name: string; url: string; onEdit?: () => void; found?: boolean }) {
+  const pt = PLAN_TEXT[lang] || PLAN_TEXT.uz;
+  const host = url.replace(/^https?:\/\//i, '').replace(/^www\./i, '').split(/[/?#]/)[0];
+  return (
+    <div className="pp-sum">
+      <i className="fa-solid fa-globe" aria-hidden="true" />
+      <span className="pp-sum-t"><b>{name}</b>{host ? <small>{host}</small> : null}{found ? <span className="pp-found"><i className="fa-solid fa-circle-check" aria-hidden="true" />{pt.exists}</span> : null}</span>
+      {onEdit ? <button type="button" onClick={onEdit}><i className="fa-solid fa-pen" aria-hidden="true" />{pt.edit}</button> : null}
+    </div>
+  );
+}
+
+/** 1-qadam tugmasi: "Davom etish →" */
+export function PlanNext({ lang, onClick, busy = false }: { lang: Lang; onClick?: () => void; busy?: boolean }) {
+  const pt = PLAN_TEXT[lang] || PLAN_TEXT.uz;
+  return (
+    <button type={onClick ? 'button' : 'submit'} onClick={onClick} className="pp-next" disabled={busy}>
+      <span>{pt.next}</span><i className={`fa-solid ${busy ? 'fa-spinner fa-spin' : 'fa-arrow-right'}`} aria-hidden="true" />
+    </button>
+  );
+}
+
+/** Resurs sahifasidagi qator: "Bu sizning saytingizmi? … [Homiy qilish]" */
+export function OwnerCta({ lang, onClick }: { lang: Lang; onClick: () => void }) {
+  const pt = PLAN_TEXT[lang] || PLAN_TEXT.uz;
+  return (
+    <div className="pp-owner">
+      <i className="fa-solid fa-rocket pp-owner-ic" aria-hidden="true" />
+      <span className="pp-owner-t"><b>{pt.owner}</b><small>{pt.ownerSub}</small></span>
+      <button type="button" onClick={onClick}>{pt.spBtn}<i className="fa-solid fa-arrow-up" aria-hidden="true" /></button>
+    </div>
+  );
+}

@@ -1,4 +1,4 @@
-// /kategoriya/ — kategoriyalar ro'yxati (asl seo.js)
+// /category/ — kategoriyalar ro'yxati (asl seo.js)
 import { notFound } from 'next/navigation';
 import { isLang, LANGS, P, UI, catName, catIntro, type Lang } from '@/lib/i18n/core';
 import { SITE } from '@/lib/catalog-meta';
@@ -12,7 +12,7 @@ export const revalidate = 86400; // katalog o'zgarsa — admin updateTag bilan d
 export function generateStaticParams() { return prebuildParams(() => LANGS.map(lang => ({ lang }))); }
 
 type Props = { params: Promise<{ lang: string }> };
-const PATH = '/kategoriya/';
+const PATH = '/category/';
 
 async function data(lang: Lang) {
   const seo = await getSeo();
@@ -39,7 +39,7 @@ export default async function CategoriesPage({ params }: Props) {
       <h1>{ui.listH1}</h1>
       <p className="lead">{description}</p>
       {seo.cats.map(c => [
-        <h2 key={c.id + 'h'}><i className={'fa-solid ' + c.icon} style={{ color: 'var(--brand)', fontSize: 17, marginRight: 6 }} aria-hidden="true" /><a href={P(lang, `/kategoriya/${c.slug}/`)}>{catName(c.id, c.name, lang)}</a> <span className="h">{ui.count(c.items.length)}</span></h2>,
+        <h2 key={c.id + 'h'}><i className={'fa-solid ' + c.icon} style={{ color: 'var(--brand)', fontSize: 17, marginRight: 6 }} aria-hidden="true" /><a href={P(lang, `/category/${c.slug}/`)}>{catName(c.id, c.name, lang)}</a> <span className="h">{ui.count(c.items.length)}</span></h2>,
         <p key={c.id + 'p'} className="lead">{catIntro(c.id, c.intro, lang)} {c.items.slice(0, 8).map((i, k) => [k ? ', ' : null, <a key={k} href={P(lang, `/r/${seo.slugOf.get(i)}/`)}>{i.n}</a>])}…</p>,
       ])}
     </Shell></>

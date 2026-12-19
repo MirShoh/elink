@@ -93,7 +93,7 @@ Muhit o'zgaruvchilari (`.env`): `SUPABASE_URL`, `SUPABASE_KEY`, `SUPABASE_PATH_S
 | Papka | Vazifasi |
 |-------|----------|
 | `app/(catalog)/[lang]` | Katalog ilovasi: `/`, `/ru/`, `/en/`, `/share-<id>` |
-| `app/(seo)/[lang]` | Statik sahifalar: `/kategoriya/`, `/r/<slug>/`, `/qanday/` |
+| `app/(seo)/[lang]` | Statik sahifalar: `/category/`, `/r/<slug>/`, `/how-to/` |
 | `app/(admin)/pentester` | Admin panel (`/pentester.html`) |
 | `lib/actions/*` | Server Actions: takliflar, shikoyatlar, shaxsiy ro'yxat, ulashish (`public.ts`); admin panel (`admin.ts`) |
 | `app/api/*` | Fon so'rovlari: `live` (tashrif/onlayn), `track` (hisoblagichlar), `clicks` (CDN keshida), `yordam`, `miss` |

@@ -10,7 +10,7 @@ import type { SeoData } from './seo-data';
 
 export const DEFAULT_ROBOTS = 'index, follow, max-snippet:-1, max-image-preview:large';
 
-/** Sahifaning uch tildagi manzillari: altOf('/kategoriya/x/') → { uz: '/kategoriya/x/', ru: '/ru/kategoriya/x/', ... } */
+/** Sahifaning uch tildagi manzillari: altOf('/category/x/') → { uz: '/category/x/', ru: '/ru/kategoriya/x/', ... } */
 export const altOf = (p: string): Alt => Object.fromEntries(LANGS.map(l => [l, P(l, p)])) as Alt;
 
 export function pageMeta({ title, description, canonical, alt, robots, lang }:

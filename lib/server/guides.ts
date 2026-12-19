@@ -1,4 +1,4 @@
-// "Qanday qilinadi?" — vazifa qo'llanmalari: qanday/<slug>.md  →  /qanday/<slug>/  (asl qanday.js + seo.js dagi qismlar)
+// "Qanday qilinadi?" — vazifa qo'llanmalari: qanday/<slug>.md  →  /how-to/<slug>/  (asl qanday.js + seo.js dagi qismlar)
 //
 // Fayl tuzilishi (namuna: qanday/_namuna.md):
 //   ---                                  ← sarlavha qismi (frontmatter)
@@ -204,7 +204,7 @@ export async function getGuideIndex(lang: Lang): Promise<GuideSet> {
 }
 
 const listItem = (lang: Lang, t: Guide): GuideListItem => ({
-  slug: t.slug, title: t.meta.title, cluster: t.meta.cluster || '', duration: t.meta.duration || '', href: P(lang, `/qanday/${t.slug}/`),
+  slug: t.slug, title: t.meta.title, cluster: t.meta.cluster || '', duration: t.meta.duration || '', href: P(lang, `/how-to/${t.slug}/`),
   hosts: t.hosts, draft: !!t.meta.draft, checked: t.meta.checked || '',
   ...(t.meta.new_until ? { nw: String(t.meta.new_until).slice(0, 10) } : {}),
   ...(Array.isArray(t.meta.keywords) && t.meta.keywords.length ? { kw: t.meta.keywords.map(String).join(', ') } : {}),
@@ -317,7 +317,7 @@ export async function getGuideView(lang: Lang, slug: string): Promise<GuideView 
   if (!t) return null;
   const m = t.meta;
   const site = 'https://elink.uz';
-  const url = `${site}/qanday/${t.slug}/`;
+  const url = `${site}/how-to/${t.slug}/`;
   const L = (s: string) => Ls(lang, s);
   const { sections, toc } = renderSections(set.md.get(slug), L);
   const { steps, faq } = extractStructured(t.body);
@@ -331,7 +331,7 @@ export async function getGuideView(lang: Lang, slug: string): Promise<GuideView 
       publisher: { '@id': `${site}/#organization` }, isPartOf: { '@id': `${site}/#website` } },
     { '@type': 'BreadcrumbList', itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'eLink', item: `${site}/` },
-      { '@type': 'ListItem', position: 2, name: 'Qanday qilinadi?', item: `${site}/qanday/` },
+      { '@type': 'ListItem', position: 2, name: 'Qanday qilinadi?', item: `${site}/how-to/` },
       { '@type': 'ListItem', position: 3, name: m.title, item: url } ] },
   ];
   if (steps.length) graph.push({ '@type': 'HowTo', name: m.title, inLanguage: 'uz',

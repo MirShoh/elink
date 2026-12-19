@@ -19,9 +19,9 @@ Anyone who wants to get government services (documents, certificates, registrati
 
 ## What you need
 
-- OneID login and password — if you do not have them: [Registering in OneID](/qanday/oneid-royxatdan-otish/)
+- OneID login and password — if you do not have them: [Registering in OneID](/how-to/oneid-royxatdan-otish/)
 - For paid services — a bank card (Uzcard, Humo or another method the portal accepts)
-- For some services — an electronic digital signature (e-signature, ERI): [How to get an e-signature (ERI)](/qanday/eri-olish/)
+- For some services — an electronic digital signature (e-signature, ERI): [How to get an e-signature (ERI)](/how-to/eri-olish/)
 
 ## Step by step
 

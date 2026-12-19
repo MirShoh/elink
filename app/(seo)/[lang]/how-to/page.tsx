@@ -1,4 +1,4 @@
-// /qanday/ — barcha qo'llanmalar, guruhlab (asl qanday.js → hub). /qanday/?qoralama=1 — qoralamalar bilan (tekshiruv uchun, noindex).
+// /how-to/ — barcha qo'llanmalar, guruhlab (asl qanday.js → hub). /how-to/?qoralama=1 — qoralamalar bilan (tekshiruv uchun, noindex).
 // ?qoralama=1 ni o'qigani uchun bu sahifa har so'rovda chiziladi (ma'lumot xotirada tayyor).
 import { notFound } from 'next/navigation';
 import { isLang, P, PREFIX, UI, type Lang } from '@/lib/i18n/core';
@@ -31,7 +31,7 @@ export async function generateMetadata({ params, searchParams }: Props) {
   const { withDrafts, list } = await data(lang, await searchParams);
   return pageMeta({
     title: Ls(lang, "Qanday qilinadi? — onlayn xizmatlar bo'yicha qo'llanmalar | eLink.uz"), description: Ls(lang, DESC),
-    canonical: SITE + PREFIX[lang] + '/qanday/', alt: altOf('/qanday/'), robots: (withDrafts || !list.length) ? 'noindex, follow' : undefined, lang,
+    canonical: SITE + PREFIX[lang] + '/how-to/', alt: altOf('/how-to/'), robots: (withDrafts || !list.length) ? 'noindex, follow' : undefined, lang,
   });
 }
 
@@ -56,19 +56,19 @@ export default async function GuidesHubPage({ params, searchParams }: Props) {
     items: ts.map(t => {
       const pr = t.meta.price || '';
       return {
-        slug: t.slug, href: P(lang, `/qanday/${t.slug}/`), q: L(searchText(t)), free: isFree(t), title: L(t.meta.title),
+        slug: t.slug, href: P(lang, `/how-to/${t.slug}/`), q: L(searchText(t)), free: isFree(t), title: L(t.meta.title),
         short: L(short(t.meta.short || t.meta.description)), duration: L(t.meta.duration || ''), price: L(pr.length > 28 ? pr.slice(0, 26) + '…' : pr),
         draft: !!t.meta.draft, nw: isNew(t), logos: (t.hosts || []).slice(0, 3).map(h => favicon(h)), view: 'qanday/' + t.slug,
       };
     }),
   }));
-  const jsonld = JSON.parse(L(JSON.stringify({ '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Qanday qilinadi?', url: `${SITE}/qanday/`,
+  const jsonld = JSON.parse(L(JSON.stringify({ '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Qanday qilinadi?', url: `${SITE}/how-to/`,
     inLanguage: 'uz', isPartOf: { '@id': `${SITE}/#website` } })));
   return (
     <><JsonLd data={jsonld} />
-    <Shell lang={lang} active="qanday" alt={altOf('/qanday/')} nav={navOf(seo)} crumbs={[{ label: 'eLink', href: '/' }, { label: L('Qanday qilinadi?') }]}>
+    <Shell lang={lang} active="qanday" alt={altOf('/how-to/')} nav={navOf(seo)} crumbs={[{ label: 'eLink', href: '/' }, { label: L('Qanday qilinadi?') }]}>
       {withDrafts ? <p className="draft"><i className="fa-solid fa-pen-to-square" aria-hidden="true" />{L("Qoralamalar bilan birga ko'rinish (faqat tekshiruv uchun).")}</p> : null}
-      <div className="hub-hero"><span className="chip"><i className="fa-solid fa-book-open" aria-hidden="true" />{L(`${list.length} ta qo'llanma`)}</span> <a className="chip" href={P(lang, '/qanday/kalkulyator/')}><i className="fa-solid fa-calculator" aria-hidden="true" />{X('Kalkulyatorlar')}</a>
+      <div className="hub-hero"><span className="chip"><i className="fa-solid fa-book-open" aria-hidden="true" />{L(`${list.length} ta qo'llanma`)}</span> <a className="chip" href={P(lang, '/how-to/calculator/')}><i className="fa-solid fa-calculator" aria-hidden="true" />{X('Kalkulyatorlar')}</a>
         <h1>{L('Qanday qilinadi?')}</h1>
         <p className="lead">{L(DESC)}</p></div>
       {list.length ? <GuideHub lang={lang} groups={groups} total={list.length} text={{

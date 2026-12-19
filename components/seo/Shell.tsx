@@ -15,9 +15,9 @@ export type Nav = { cats: NavCat[]; total: number };
 /** Sahifaning boshqa tillardagi manzillari: { uz: '/r/x/', ru: '/ru/r/x/', en: '/en/r/x/' } */
 export type Alt = Record<Lang, string>;
 
-/** href "/qanday/" bo'lsa — tekshiruv rejimini hisobga oluvchi havola */
+/** href "/how-to/" bo'lsa — tekshiruv rejimini hisobga oluvchi havola */
 export function A({ href, className, children, current, title }: { href: string; className?: string; children: ReactNode; current?: boolean; title?: string }) {
-  if (href === '/qanday/') return <QandayLink className={className} aria-current={current ? 'page' : undefined} title={title}>{children}</QandayLink>;
+  if (href === '/how-to/') return <QandayLink className={className} aria-current={current ? 'page' : undefined} title={title}>{children}</QandayLink>;
   return <a className={className} href={href} aria-current={current ? 'page' : undefined} title={title}>{children}</a>;
 }
 
@@ -43,7 +43,7 @@ async function Sidebar({ active, lang, nav }: { active: string; lang: Lang; nav:
           const cnt = p.count === 'cat' ? (nav.cats.find(c => c.id === p.cat)?.count || 0) : p.count === 'guides' ? guidesN : 0;
           if (p.hideEmpty && !cnt) return null;
           const label = p.ui ? u[p.ui] : catName(p.cat as string, nav.cats.find(c => c.id === p.cat)?.name || p.label, lang);
-          const href = p.id === 'guides' ? P(lang, '/qanday/') : p.id === 'home' ? home : home + '?url=' + encodeURIComponent(catSlug(p.cat as string));
+          const href = p.id === 'guides' ? P(lang, '/how-to/') : p.id === 'home' ? home : home + '?url=' + encodeURIComponent(catSlug(p.cat as string));
           const on = p.id === 'guides' ? active === 'qanday' : active === 'cat:' + p.cat;
           const extra = <>{p.count === 'my' || p.count === 'fav' || p.count === 'picks' ? <CountBadge kind={p.count} className={p.tone === 'rose' ? 'fav' : undefined} /> : null}
             {cnt ? <em className={p.tone === 'amber' ? 'sug' : undefined}>{cnt}</em> : null}{p.isNew ? <b className="new">{u.isNew}</b> : null}</>;
@@ -93,7 +93,7 @@ export default function Shell({ lang, active, crumbs, alt, nav, children }: { la
           <ThemeButton dark={u.dark} light={u.light} toDark={u.toDark} toLight={u.toLight} />
         </header>
         <main>{children}</main>
-        <footer>© eLink.uz — {u.footer} · <A href={P(lang, '/kategoriya/')}>{u.allCats}</A> · <A href={P(lang, '/qanday/')}>{u.guides}</A> · <a href="https://t.me/elink_uz" rel="noopener">Telegram</a></footer>
+        <footer>© eLink.uz — {u.footer} · <A href={P(lang, '/category/')}>{u.allCats}</A> · <A href={P(lang, '/how-to/')}>{u.guides}</A> · <A href={P(lang, '/advertise/')}>{u.advertise}</A> · <a href="https://t.me/elink_uz" rel="noopener">Telegram</a></footer>
       </div>
     </div>
   );

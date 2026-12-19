@@ -2,6 +2,7 @@
 // Asosiy kontent (asl render.js → renderContent): bosh sahifa / bo'limlar / qidiruv natijalari / saqlanganlar,
 // "Qanday qilinadi?" qatori, "hech narsa topilmadi". Bo'lim almashganda bir lahza skelet, so'ng birinchi 2 bo'lim
 // darhol, qolganlari bo'sh vaqtda (requestIdleCallback) birma-bir — 3000+ karta DOM ni birdan to'ldirmaydi.
+import { countSponsorViews } from '@/lib/sponsor-views';
 import { useEffect, useMemo, useState } from 'react';
 import dynamic from 'next/dynamic';
 import type { Category, Item } from '@/lib/types';
@@ -12,12 +13,13 @@ import { copyText } from '@/lib/catalog/util';
 import { logMiss } from '@/lib/catalog/miss';
 import Card from './Card';
 import { newsActive, newsFirst } from '@/lib/news';
+import { splitSponsored } from '@/lib/sponsored';
 import HomeView from './HomeView';
 // Tavsiyalar va shaxsiy ro'yxat — o'z bo'limi ochilganda yuklanadi (bosh sahifa JS'ini og'irlashtirmaydi)
 const CollectionsView = dynamic(() => import('./collections/CollectionsView'), { loading: () => <SkelGrid /> });
 const MyAppsView = dynamic(() => import('./myapps/MyAppsView'), { loading: () => <SkelGrid /> });
 
-// flat — qidiruv natijalari: bitta ro'yxat, faqat moslik bo'yicha tartib (Top 3 ko'tarilmaydi), kartada bo'lim nomi
+// flat — qidiruv natijalari: bitta ro'yxat, faqat moslik bo'yicha tartib (homiylar tepada), kartada bo'lim nomi
 type Sec = { heading: string | null; gr: string; catId: string | null; items: Item[]; flat?: boolean; catOf?: Map<Item, string> };
 
 const GRID = 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 gap-2.5 md:gap-3';
@@ -95,7 +97,7 @@ function GuideStrip() {
 }
 export const hasGuideStrip = (s: CatalogState) => !!guideStripList(s.guides, (s.cq || '').trim(), s.activeCat, s.data);
 
-/** Bo'lim (sarlavha + kartalar to'ri). Top 3 — kliklar bo'yicha tepaga chiqadi */
+/** Bo'lim (sarlavha + kartalar to'ri). Tepada faqat homiylar (pullik joylashuv), keyin "Yangi", keyin odatiy tartib */
 function Section({ s, deferred }: { s: Sec; deferred: boolean }) {
   const api = useCatalogApi();
   const t = useCatalog(st => st.t);
@@ -108,18 +110,18 @@ function Section({ s, deferred }: { s: Sec; deferred: boolean }) {
   }, [deferred]);
   useEffect(() => { if (!copied) return; const tm = setTimeout(() => setCopied(false), 1800); return () => clearTimeout(tm); }, [copied]);
 
-  // Top 3 ni kliklarga qarab aniqlash va tepaga chiqarish (chizish paytidagi kliklar bo'yicha)
+  // 2026-12-19: kliklar bo'yicha "Top 3" ko'tarish olib tashlandi — tepadagi joy faqat homiylarga (pullik joylashuv).
+  // "Homiy" resurslar (ko'pi bilan 3 ta) — bo'lim va qidiruv natijalarining eng tepasida, keyin "Yangi" belgililar
   const finalItems = useMemo(() => {
-    const gc = api.getState().globalClicks;
-    if (s.flat) return s.items.map(i => ({ i, top: false }));
-    const withMeta = s.items.map(i => ({ i, c: gc[i.n] || 0 }));
-    const top3 = new Set([...withMeta].sort((a, b) => b.c - a.c).slice(0, 3).filter(x => x.c > 0).map(x => x.i.n));
-    // "Yangi" belgili resurslar Top 3 dan ham oldin turadi
-    const isNew = (x: { i: Item }) => newsActive(x.i.nw);
-    return [...withMeta.filter(isNew).map(x => ({ i: x.i, top: top3.has(x.i.n) })),
-      ...withMeta.filter(x => !isNew(x) && top3.has(x.i.n)).map(x => ({ i: x.i, top: true })),
-      ...withMeta.filter(x => !isNew(x) && !top3.has(x.i.n)).map(x => ({ i: x.i, top: false }))];
-  }, [s.items, s.flat, api]);
+    const [spon, items] = splitSponsored(s.items);
+    const sp = spon.map(i => ({ i, sp: true }));
+    if (s.flat) return [...sp, ...items.map(i => ({ i, sp: false }))];
+    const isNew = (i: Item) => newsActive(i.nw);
+    return [...sp, ...items.filter(isNew).map(i => ({ i, sp: false })), ...items.filter(i => !isNew(i)).map(i => ({ i, sp: false }))];
+  }, [s.items, s.flat]);
+  // Ko'rsatilgan homiylar — hisobot uchun "ko'rildi" sanog'i
+  const spKey = finalItems.filter(x => x.sp).map(x => x.i.n).join('\n');
+  useEffect(() => { if (spKey && vis) countSponsorViews(spKey.split('\n')); }, [spKey, vis]);
 
   const shareCat = async () => {
     const st = api.getState();
@@ -150,7 +152,7 @@ function Section({ s, deferred }: { s: Sec; deferred: boolean }) {
         </div>
       )}
       <div className={GRID}>
-        {finalItems.map(({ i, top }, k) => <Card key={k} item={i} isTop={top} catLabel={s.catOf?.get(i)} />)}
+        {finalItems.map(({ i, sp }, k) => <Card key={k} item={i} sponsored={sp} catLabel={s.catOf?.get(i)} />)}
       </div>
     </div>
   );

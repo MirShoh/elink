@@ -50,7 +50,7 @@ Citizens of Uzbekistan — the ID card is the main internal identity document. I
 
 ### Can I travel abroad with an ID card?
 
-Traveling abroad requires a separate biometric passport: [getting a biometric passport](/qanday/biometrik-pasport-olish/).
+Traveling abroad requires a separate biometric passport: [getting a biometric passport](/how-to/biometrik-pasport-olish/).
 
 ### How does a bedridden patient or a person with a disability get one?
 

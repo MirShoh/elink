@@ -36,7 +36,7 @@ Citizens of Uzbekistan and foreigners living in Uzbekistan. With a single OneID 
 
 Some services require the "verified user" status. There are two ways to get it:
 
-- **With an electronic digital signature (e-signature, ERI)** — in your OneID account, go to the verification section, select your key and enter its password. If you do not have an e-signature (ERI): [How to get an e-signature (ERI)](/qanday/eri-olish/)
+- **With an electronic digital signature (e-signature, ERI)** — in your OneID account, go to the verification section, select your key and enter its password. If you do not have an e-signature (ERI): [How to get an e-signature (ERI)](/how-to/eri-olish/)
 - **Via Mobile-ID / MyID** — with a face check (biometric verification).
 
 ## Common mistakes

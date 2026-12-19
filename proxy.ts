@@ -1,12 +1,15 @@
 // Manzillar (asl server.js dagi marshrutlash bilan bir xil):
 //   www.elink.uz/*            → 301 https://elink.uz/*
-//   /, /kategoriya/..., /r/..., /qanday/...  → o'zbekcha (ichkarida /uz/... sahifalari)
+//   /, /category/..., /r/..., /how-to/...  → o'zbekcha (ichkarida /uz/... sahifalari)
 //   /ru/..., /en/...          → ruscha / inglizcha;  /ru → /ru/
-//   /kategoriya/x             → 301 /kategoriya/x/  (SEO sahifalari doim "/" bilan)
+//   /category/x             → 301 /category/x/  (SEO sahifalari doim "/" bilan)
+//   Eski o'zbekcha manzillar (2026-12-19 gacha) → 301 inglizchasiga: /kategoriya/ai-chatbotlar/ → /category/ai-chatbots/,
+//   /qanday/... → /how-to/... (kalkulyator → calculator, royxat → checklist), /shartlar/ → /terms/
 //   /share-<id>               → ulashilgan ro'yxat (katalog ilovasi)
 //   /pentester.html           → admin panel
 //   /taqdimot/                → loyiha taqdimoti (public/taqdimot/index.html)
 import { NextResponse, type NextRequest } from 'next/server';
+import { LEGACY_SLUG } from '@/lib/catalog-meta';
 
 const CANONICAL_HOST = process.env.CANONICAL_HOST || 'elink.uz';
 
@@ -20,6 +23,19 @@ function rewrite(req: NextRequest, pathname: string, lang?: string) {
 function redirect(req: NextRequest, pathname: string) {
   // NextURL ni emas, oddiy URL ni ishlatamiz: trailingSlash sozlamasi oxirgi "/" ni o'zgartirmasin
   return NextResponse.redirect(new URL(pathname + req.nextUrl.search, req.url), 301);
+}
+
+/** Eski o'zbekcha manzil → yangi inglizcha manzil (yoki null). Har doim "/" bilan tugaydi */
+export function legacyPath(p: string): string | null {
+  const m = /^(\/(?:ru|en))?\/(kategoriya|qanday|shartlar)(\/.*)?$/.exec(p);
+  if (!m) return null;
+  const pre = m[1] || '';
+  let rest = m[3] || '/';
+  if (m[2] === 'kategoriya') rest = rest.replace(/^\/([^/]+)/, (_, s: string) => '/' + (LEGACY_SLUG[s] || s));
+  if (m[2] === 'qanday') rest = rest.replace(/^\/kalkulyator(?=\/|$)/, '/calculator').replace(/\/royxat(?=\/|$)/, '/checklist');
+  const base = { kategoriya: '/category', qanday: '/how-to', shartlar: '/terms' }[m[2]];
+  const out = pre + base + rest;
+  return out.endsWith('/') ? out : out + '/';
 }
 
 export function proxy(req: NextRequest) {
@@ -53,7 +69,9 @@ export function proxy(req: NextRequest) {
     if (!lm[2]) return redirect(req, `/${lm[1]}/`);
     return rewrite(req, p, lm[1]);
   }
-  if (/^(\/(ru|en))?\/(kategoriya|r|qanday|shartlar)(\/|$)/.test(p) && !p.endsWith('/')) return redirect(req, p + '/');
+  const old = legacyPath(p);
+  if (old) return redirect(req, old);
+  if (/^(\/(ru|en))?\/(category|r|how-to|terms|sponsor|advertise)(\/|$)/.test(p) && !p.endsWith('/')) return redirect(req, p + '/');
 
   const pl = /^\/(ru|en)\//.exec(p);
   if (pl) return rewrite(req, p, pl[1]);

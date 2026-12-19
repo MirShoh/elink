@@ -1,5 +1,5 @@
 'use client';
-// /qanday/kalkulyator/ — BHM → so'm, ish staji, kredit to'lovi (hammasi brauzerda hisoblanadi; asl qanday.js → CALC_JS)
+// /how-to/calculator/ — BHM → so'm, ish staji, kredit to'lovi (hammasi brauzerda hisoblanadi; asl qanday.js → CALC_JS)
 import { useEffect, useRef, useState } from 'react';
 import { P, type Lang } from '@/lib/i18n/core';
 import { Ls, Lx } from '../guide-i18n';
@@ -75,7 +75,7 @@ export default function Calculators({ lang, bhm, since }: { lang: Lang; bhm: num
         ))}</div>
         <button type="button" className="tb-btn" id="jAdd" onClick={addRow}><i className="fa-solid fa-plus" aria-hidden="true" />{L("Yana ish joyi qo'shish")}</button>
         <p className="c-out"><small>{L('Jami staj')}</small><b id="jOut" aria-live="polite">{staj}</b></p>
-        <p className="c-note">{L('Rasmiy staj my.gov.uz dagi elektron mehnat daftarchasida: ')}<a href={P(lang, '/qanday/ish-stajini-tekshirish/')}>{X('ish stajini tekshirish')}</a>.</p></section>
+        <p className="c-note">{L('Rasmiy staj my.gov.uz dagi elektron mehnat daftarchasida: ')}<a href={P(lang, '/how-to/ish-stajini-tekshirish/')}>{X('ish stajini tekshirish')}</a>.</p></section>
       <section className="calc card" id="kredit"><h2><span className="ic-box" aria-hidden="true"><i className="fa-solid fa-building-columns" /></span>{L("Kredit bo'yicha oylik to'lov")}</h2>
         <p className="c-note">{L("Annuitet usuli — har oy teng summa to'lanadi. Bank komissiyalari va sug'urta hisobga olinmagan.")}</p>
         <label className="c-f"><span>{L("Kredit summasi (so'm)")}</span><input id="kA" type="text" inputMode="numeric" value={ka} onChange={e => setKa(e.target.value)} autoComplete="off" /></label>
@@ -83,7 +83,7 @@ export default function Calculators({ lang, bhm, since }: { lang: Lang; bhm: num
         <label className="c-f"><span>{L('Muddati (oy)')}</span><input id="kN" type="text" inputMode="numeric" value={kn} onChange={e => setKn(e.target.value)} autoComplete="off" /></label>
         <p className="c-out"><small>{X("Oylik to'lov")}</small><b id="kM" aria-live="polite">{kM}</b></p>
         <p className="c-out sm"><small>{L("Jami to'lanadi")}</small><b id="kT">{kT}</b></p><p className="c-out sm"><small>{L("Ortiqcha to'lov (foizlar)")}</small><b id="kP">{kP}</b></p>
-        <p className="c-note">{L('Kredit olishdan oldin: ')}<a href={P(lang, '/qanday/kredit-tarixini-tekshirish/')}>{X('kredit tarixini tekshirish')}</a>.</p></section>
+        <p className="c-note">{L('Kredit olishdan oldin: ')}<a href={P(lang, '/how-to/kredit-tarixini-tekshirish/')}>{X('kredit tarixini tekshirish')}</a>.</p></section>
     </div>
   );
 }

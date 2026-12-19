@@ -28,7 +28,7 @@ Anyone who needs a card for salary, payments and online purchases — without go
 
 1. Install the official app of your chosen bank from the App Store or Google Play.
 2. Register with your phone number and enter the SMS code.
-3. Verify your identity through MyID: [Verify through MyID](/qanday/myid-orqali-tasdiqlash/).
+3. Verify your identity through MyID: [Verify through MyID](/how-to/myid-orqali-tasdiqlash/).
 4. In the "Open a card" section choose Uzcard or Humo — a virtual card is opened right away.
 5. If you need a plastic card, choose delivery or branch pickup in the app.
 

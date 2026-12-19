@@ -10,7 +10,10 @@ import '@/styles/catalog.css';
 import { jakarta } from '@/lib/fonts';
 import { isLang, LANGS, UI } from '@/lib/i18n/core';
 import NewYear from '@/components/widgets/NewYear';
-import { HOME_JSONLD, homeMetadata, ldJson } from '@/lib/server/home-meta';
+import { homeJsonLd, homeMetadata, ldJson } from '@/lib/server/home-meta';
+import { getSeo } from '@/lib/server/seo-data';
+
+const catalogTotal = () => getSeo().then(s => s.total, () => 0);
 import { catalogAsset } from '@/lib/server/catalog-asset';
 import { prebuildParams } from '@/lib/server/static-params';
 
@@ -20,7 +23,7 @@ export function generateStaticParams() { return prebuildParams(() => LANGS.map(l
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }) {
   const { lang } = await params;
-  return homeMetadata(isLang(lang) ? lang : 'uz');
+  return homeMetadata(isLang(lang) ? lang : 'uz', await catalogTotal());
 }
 
 export const viewport: Viewport = {
@@ -62,13 +65,13 @@ export default async function CatalogLayout({ children, params }: { children: Re
   const { lang } = await params;
   if (!isLang(lang)) notFound();
   // Katalog alohida, bir yilga keshlanadigan faylda (asl data.js kabi) — gidratsiyadan oldin yuklanadi
-  const cat = await catalogAsset(lang);
+  const [cat, total] = await Promise.all([catalogAsset(lang), catalogTotal()]);
   return (
     <html lang={lang} prefix="og: https://ogp.me/ns#" className={jakarta.variable} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: LANG_SCRIPT }} />
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson(HOME_JSONLD) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson(homeJsonLd(total)) }} />
         <script type="speculationrules" dangerouslySetInnerHTML={{ __html: SPECULATION }} />
         <link rel="preconnect" href="https://www.google.com" crossOrigin="" />
         <link rel="dns-prefetch" href="https://www.googletagmanager.com" />

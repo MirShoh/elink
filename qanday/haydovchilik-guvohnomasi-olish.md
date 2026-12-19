@@ -20,7 +20,7 @@ sources:
 ---
 ## Kimga kerak
 
-Birinchi marta guvohnoma olmoqchi bo'lganlarga yoki yangi toifa (masalan, B ga qo'shimcha C) ochmoqchi bo'lganlarga. Muddati tugagan guvohnomani almashtirish uchun [alohida qo'llanma](/qanday/haydovchilik-guvohnomasini-almashtirish/) bor.
+Birinchi marta guvohnoma olmoqchi bo'lganlarga yoki yangi toifa (masalan, B ga qo'shimcha C) ochmoqchi bo'lganlarga. Muddati tugagan guvohnomani almashtirish uchun [alohida qo'llanma](/how-to/haydovchilik-guvohnomasini-almashtirish/) bor.
 
 ## Kerakli narsalar
 

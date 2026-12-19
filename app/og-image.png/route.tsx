@@ -3,9 +3,14 @@ import { ImageResponse } from 'next/og';
 import fs from 'fs';
 import path from 'path';
 
-export const dynamic = 'force-static';
+import { getSeo } from '@/lib/server/seo-data';
+import { withTotal } from '@/lib/round-total';
+
+// Kuniga bir marta qayta chiziladi: "3000+" o'rniga katalogdagi son (500 ga yaxlitlangan)
+export const revalidate = 86400;
 
 export async function GET() {
+  const total = await getSeo().then(s => s.total, () => 0);
   const logo = 'data:image/png;base64,' + fs.readFileSync(path.join(process.cwd(), 'public/images/eLink_Logo.png')).toString('base64');
   return new ImageResponse(
     (
@@ -22,7 +27,7 @@ export async function GET() {
           Onlayn resurslar katalogi
         </div>
         <div style={{ display: 'flex', marginTop: 20, fontSize: 30, color: '#e9d5ff', lineHeight: 1.35, maxWidth: 1000 }}>
-          3000+ sayt va ilova bitta joyda: davlat xizmatlari, banklar, ta'lim, AI vositalar va ko'proq
+          {withTotal("3000+ sayt va ilova bitta joyda: davlat xizmatlari, banklar, ta'lim, AI vositalar va ko'proq", total)}
         </div>
       </div>
     ),

@@ -30,7 +30,7 @@ Ish izlayotgan, kasbini o'zgartirmoqchi yoki ishsiz qolib davlat yordamidan foyd
 2. OneID orqali kiring va rezyumengizni to'ldiring.
 3. Hudud, kasb va maosh bo'yicha vakansiyalarni saralang, mosiga ariza yuboring.
 4. Katalogdagi xususiy ish saytlarida ham qidiring — ko'proq imkoniyat bo'ladi.
-5. Ish topilmasa, bandlik markazida ishsiz sifatida ro'yxatga turing: [ishsizlik nafaqasi](/qanday/ishsizlik-nafaqasi/).
+5. Ish topilmasa, bandlik markazida ishsiz sifatida ro'yxatga turing: [ishsizlik nafaqasi](/how-to/ishsizlik-nafaqasi/).
 
 ## Ko'p uchraydigan xatolar
 
@@ -50,4 +50,4 @@ Bandlik markazlarida ishsizlar uchun kasbga o'qitish dasturlari bor. Shartlarini
 
 ### Chet elda ishlash uchun qayerga murojaat qilaman?
 
-Rasmiy yo'llar bilan ishlash uchun: [xorijda ishlash](/qanday/xorijda-ishlash/) qo'llanmasini o'qing.
+Rasmiy yo'llar bilan ishlash uchun: [xorijda ishlash](/how-to/xorijda-ishlash/) qo'llanmasini o'qing.

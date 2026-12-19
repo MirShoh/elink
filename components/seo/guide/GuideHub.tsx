@@ -1,5 +1,5 @@
 'use client';
-// /qanday/ — qidiruv, bo'lim chiplari, "Bepul" filtri va kartalardagi ko'rishlar soni (asl qanday.js → HUB_JS)
+// /how-to/ — qidiruv, bo'lim chiplari, "Bepul" filtri va kartalardagi ko'rishlar soni (asl qanday.js → HUB_JS)
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { Lang } from '@/lib/i18n/core';
 import { Ljs } from '../guide-i18n';
