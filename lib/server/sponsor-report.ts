@@ -7,6 +7,7 @@ import { dbConfigured, dbGet, rpc } from './db';
 import { getSeo } from './seo-data';
 import { tashkentToday } from '@/lib/news';
 import type { Item } from '@/lib/types';
+import { SITE_TOTAL_BASE } from '@/lib/site-total';
 
 const SPONSOR_DAYS = 30;
 const secret = () => createHash('sha256').update('elink-sponsor-report:' + (process.env.SPONSOR_REPORT_SECRET || process.env.CATALOG_API_KEY || process.env.DB_REST_KEY || process.env.SUPABASE_SERVICE_KEY || 'local-dev')).digest();
@@ -66,23 +67,25 @@ export async function sponsorReport(name: string): Promise<SponsorReport | null>
   return { item, slug: seo.slugOf.get(item) || '', catName: cat?.name || '', home, active, from, until, daysLeft, rows, views: viewsBy ? sum('views') : null, clicks: sum('clicks'), demo };
 }
 
-export type AdStats = { visitors: number | null; clicks: number | null; resources: number; cats: number; topCats: { name: string; slug: string; icon: string; clicks: number }[]; demo: boolean };
+export type AdStats = { visitors: number | null; visitorsTotal: number | null; clicks: number | null; clicksTotal: number | null; resources: number; cats: number; topCats: { name: string; slug: string; icon: string; clicks: number }[]; demo: boolean };
 
 /** Oxirgi 30 kun: tashrifchilar, bosishlar va eng ko'p bosilgan bo'limlar (33.6 get_ad_stats; bo'lmasa — faqat katalog soni) */
 export async function adStats(): Promise<AdStats> {
   const seo = await getSeo();
   const base = { resources: seo.total, cats: seo.cats.length };
   const demo = !dbConfigured();
-  type R = { visitors: number; clicks: number; top: [string, number][] };
+  type R = { visitors: number; visitors_total?: number | null; clicks: number; clicks_total?: number | null; top: [string, number][] };
   const r: R | null = demo
-    ? { visitors: 3080, clicks: 9400, top: seo.cats.flatMap(c => c.items.slice(0, 4).map(i => [i.n, 5 + fake(i.n, 60)] as [string, number])) }
+    ? { visitors: 3080, visitors_total: 5667, clicks: 940, clicks_total: 2731, top: seo.cats.flatMap(c => c.items.slice(0, 4).map(i => [i.n, 5 + fake(i.n, 60)] as [string, number])) }
     : await rpc<R>('get_ad_stats');
-  if (!r || typeof r !== 'object') return { ...base, visitors: null, clicks: null, topCats: [], demo };
+  if (!r || typeof r !== 'object') return { ...base, visitors: null, visitorsTotal: null, clicks: null, clicksTotal: null, topCats: [], demo };
   const byCat = new Map<string, number>();
   const catOf = new Map<string, string>();
   seo.cats.forEach(c => c.items.forEach(i => { const k = i.n.toLowerCase(); if (!catOf.has(k)) catOf.set(k, c.id); }));
   for (const [n, c] of Array.isArray(r.top) ? r.top : []) { const id = catOf.get(String(n).toLowerCase()); if (id) byCat.set(id, (byCat.get(id) || 0) + (Number(c) || 0)); }
   const topCats = seo.cats.filter(c => byCat.get(c.id)).sort((a, b) => byCat.get(b.id)! - byCat.get(a.id)!).slice(0, 6)
     .map(c => ({ name: c.name, slug: c.slug, icon: c.icon, clicks: byCat.get(c.id)! }));
-  return { ...base, visitors: Number(r.visitors) || 0, clicks: Number(r.clicks) || 0, topCats, demo };
+  // Jami tashrifchilar — saytdagi vidjet bilan bir xil (+SITE_TOTAL_BASE)
+  const vt = r.visitors_total == null ? null : Number(r.visitors_total) + SITE_TOTAL_BASE;
+  return { ...base, visitors: Number(r.visitors) || 0, visitorsTotal: vt, clicks: Number(r.clicks) || 0, clicksTotal: r.clicks_total == null ? null : Number(r.clicks_total), topCats, demo };
 }

@@ -1,5 +1,6 @@
 'use client';
 // Tashriflar statistikasi pill (o'ng pastki): onlayn / bugun / jami — asl widgets.js BLOK 1
+import { SITE_TOTAL_BASE } from '@/lib/site-total';
 import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import type { Lang } from '@/lib/i18n/core';
@@ -24,7 +25,7 @@ const TTL_ONLINE = 2 * 60 * 1000;
 // endi har 30 s da bitta (Vercel funksiya chaqiruvlari ~3 marta kam). Bazadagi "onlayn" oynasi bundan uzun bo'lishi kerak.
 const LIVE_INTERVAL = 30 * 1000;
 
-const TOTAL_BASE = 3100;
+const TOTAL_BASE = SITE_TOTAL_BASE;
 
 function _uid(): string {
   // Katalogda USER_ID (lh_uid) bor bo'lsa — o'sha, aks holda alohida elink_uid

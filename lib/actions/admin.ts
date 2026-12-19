@@ -229,7 +229,7 @@ export async function adminApproveSuggestion(id: string | number): Promise<SuggA
 // ─── Homiylik (2026-12-19): pullik taklif bo'yicha katalogdagi resursni 30 kunga homiy qilish ───
 // fast = bo'lim tepasi, featured = bosh sahifa + bo'lim tepasi. Muddat site_resources.sponsored_until da, tugagach o'zi o'chadi.
 // data.js dagi resurs uchun site_resources da qator bo'lmasa — katalogdagi ma'lumoti bilan yangi qator yoziladi.
-export const SPONSOR_DAYS = 30;
+const SPONSOR_DAYS = 30;
 export async function adminSponsorSuggestion(id: string | number): Promise<{ ok: true; name: string; until: string; home: boolean } | { ok: false; error: string }> {
   await requireAdmin();
   if (!/^\d+$/.test(String(id))) return { ok: false, error: "Noto'g'ri taklif" };

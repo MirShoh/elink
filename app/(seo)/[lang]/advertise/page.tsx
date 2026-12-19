@@ -7,7 +7,6 @@ import { getSeo } from '@/lib/server/seo-data';
 import { altOf, navOf, pageMeta } from '@/lib/server/seo-page';
 import { adStats } from '@/lib/server/sponsor-report';
 import { PLAN_TEXT, PRICE, priceLabel, type ListingPlan } from '@/lib/listing-plans';
-import { roundTotal } from '@/lib/round-total';
 import Shell from '@/components/seo/Shell';
 import AdvertiseCta from '@/components/seo/AdvertiseCta';
 
@@ -20,7 +19,7 @@ const T = {
     h1: "Saytingizni kerakli odamlar ko'rsin",
     lead: "eLink — O'zbekistondagi foydali sayt va ilovalar katalogi. Odamlar bu yerga aynan nima ishlatishni tanlash uchun kiradi — resursingizni ularning ko'z o'ngiga qo'ying.",
     cta: 'Resursni tepaga chiqarish', cta2: "Yangi resurs qo'shish",
-    statsH: 'Auditoriya — oxirgi 30 kun', visitors: 'tashrifchi', clicks: 'saytga o\'tish', resources: 'resurs katalogda', cats: "bo'lim",
+    statsH: 'Auditoriya', vTotal: 'jami tashrifchi', v30: 'tashrifchi oxirgi 30 kunda', cTotal: "saytlarga o'tish (jami)", resources: 'resurs katalogda', cats: (n: number) => `${n} ta bo'limda`,
     demo: "Namuna raqamlar (lokal ko'rinish).",
     plansH: 'Tariflar', perMonth: '30 kun', usdNote: (u: string) => `xorijdan: ${u}`,
     howH: 'Qanday ishlaydi', how: [
@@ -43,7 +42,7 @@ const T = {
     h1: 'Пусть ваш сайт увидят нужные люди',
     lead: 'eLink — каталог полезных сайтов и приложений Узбекистана. Сюда приходят, чтобы выбрать, чем пользоваться, — поставьте свой ресурс прямо перед ними.',
     cta: 'Поднять ресурс наверх', cta2: 'Добавить новый ресурс',
-    statsH: 'Аудитория — последние 30 дней', visitors: 'посетителей', clicks: 'переходов на сайты', resources: 'ресурсов в каталоге', cats: 'разделов',
+    statsH: 'Аудитория', vTotal: 'посетителей всего', v30: 'посетителей за 30 дней', cTotal: 'переходов на сайты (всего)', resources: 'ресурсов в каталоге', cats: (n: number) => `в ${n} разделах`,
     demo: 'Пример цифр (локальный просмотр).',
     plansH: 'Тарифы', perMonth: '30 дней', usdNote: (u: string) => `из-за рубежа: ${u}`,
     howH: 'Как это работает', how: [
@@ -66,7 +65,7 @@ const T = {
     h1: 'Get your site in front of the right people',
     lead: 'eLink is a catalog of useful sites and apps for Uzbekistan. People come here to choose what to use — put your resource right in front of them.',
     cta: 'Promote a resource', cta2: 'Add a new resource',
-    statsH: 'Audience — last 30 days', visitors: 'visitors', clicks: 'clicks to sites', resources: 'resources in the catalog', cats: 'categories',
+    statsH: 'Audience', vTotal: 'visitors in total', v30: 'visitors in the last 30 days', cTotal: 'clicks to sites (total)', resources: 'resources in the catalog', cats: (n: number) => `in ${n} categories`,
     demo: 'Sample numbers (local preview).',
     plansH: 'Plans', perMonth: '30 days', usdNote: (u: string) => `local price: ${u}`,
     howH: 'How it works', how: [
@@ -115,10 +114,10 @@ export default async function AdvertisePage({ params }: Props) {
       <h2>{t.statsH}</h2>
       {st.demo ? <p className="note"><i className="fa-solid fa-flask" aria-hidden="true" /><span>{t.demo}</span></p> : null}
       <div className="ad-stats">
-        {st.visitors != null ? <div className="ad-stat card"><b>{num(st.visitors)}</b><span>{t.visitors}</span></div> : null}
-        {st.clicks != null ? <div className="ad-stat card"><b>{num(st.clicks)}</b><span>{t.clicks}</span></div> : null}
-        <div className="ad-stat card"><b>{num(roundTotal(st.resources))}+</b><span>{t.resources}</span></div>
-        <div className="ad-stat card"><b>{st.cats}</b><span>{t.cats}</span></div>
+        {st.visitorsTotal != null ? <div className="ad-stat card"><b>{num(st.visitorsTotal)}</b><span>{t.vTotal}</span></div> : null}
+        {st.visitors != null ? <div className="ad-stat card"><b>{num(st.visitors)}</b><span>{t.v30}</span></div> : null}
+        {st.clicksTotal != null ? <div className="ad-stat card"><b>{num(st.clicksTotal)}</b><span>{t.cTotal}</span></div> : null}
+        <div className="ad-stat card"><b>{num(st.resources)}</b><span>{t.resources}</span><small>{t.cats(st.cats)}</small></div>
       </div>
 
       <h2>{t.plansH}</h2>

@@ -2,11 +2,11 @@
 'use client';
 import { useMemo } from 'react';
 import { useAdmin } from './ctx';
+import { SITE_TOTAL_BASE } from '@/lib/site-total';
 import { repOpen, stripEmoji } from './lib';
 import { ChartCanvas, Empty, Loading, StatCard, StatusBadge } from './ui';
 
 // Saytdagi vidjet "jami" ga ataylab qo'shadigan son (components/widgets/StatsWidget.tsx → TOTAL_BASE)
-const SITE_TOTAL_BASE = 3100;
 
 const CAT_COLORS = ['#8b5cf6', '#06b6d4', '#10b981', '#f59e0b', '#f43f5e', '#d946ef',
   '#3b82f6', '#14b8a6', '#84cc16', '#fb923c', '#a855f7', '#ec4899'];
