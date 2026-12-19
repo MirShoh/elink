@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { useShell } from './shell-store';
 import { checkInCatalog, submitSuggestion } from '@/lib/actions/public';
-import { PLAN_TEXT, type ListingPlan } from '@/lib/listing-plans';
+import { DEFAULT_PLAN, PLAN_TEXT, type ListingPlan } from '@/lib/listing-plans';
 import { PlanNext, PlanPicker, PlanSteps, PlanSubmit, PlanSummary, SubmitDone, UrlHint } from '@/components/shared/PlanPicker';
 import { checkUrl } from '@/lib/url-check';
 import { checkContact } from '@/lib/contact-check';
@@ -18,7 +18,7 @@ export type SuggestText = {
 export default function SuggestDialog({ u, lang }: { u: SuggestText; lang: Lang }) {
   const open = useShell(s => s.sgOpen);
   const pt = PLAN_TEXT[lang] || PLAN_TEXT.uz;
-  const [plan, setPlan] = useState<ListingPlan>('free');
+  const [plan, setPlan] = useState<ListingPlan>(DEFAULT_PLAN);
   const paid = plan !== 'free';
   const formRef = useRef<HTMLFormElement>(null);
   const last = useRef<Element | null>(null);
@@ -48,7 +48,7 @@ export default function SuggestDialog({ u, lang }: { u: SuggestText; lang: Lang 
     setErr(null); setDone(null); setUrlBad(null); setLive(null);
     const direct = useShell.getState().sgSponsor;
     if (direct) { setSum(direct); setSp({ found: false }); setPlan('featured'); setStep(2); }
-    else { setSp(null); setPlan('free'); setStep(1); }
+    else { setSp(null); setPlan(DEFAULT_PLAN); setStep(1); }
     const t = setTimeout(() => (direct ? formRef.current?.querySelector<HTMLInputElement>('input[name=plan]:checked') : formRef.current?.elements.namedItem('name') as HTMLInputElement | null)?.focus(), 30);
     const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') close(); };
     document.addEventListener('keydown', onKey);
@@ -74,8 +74,8 @@ export default function SuggestDialog({ u, lang }: { u: SuggestText; lang: Lang 
     setSum({ name: hit.name, url: hit.url }); setSp({ found: true }); setPlan('featured'); setStep(2); setErr(null);
     setTimeout(() => { formRef.current?.scrollTo({ top: 0 }); formRef.current?.querySelector<HTMLInputElement>('input[name=plan]:checked')?.focus(); }, 30);
   };
-  const again = () => { formRef.current?.reset(); setDone(null); setSp(null); setPlan('free'); setStep(1); setLive(null); setUrlBad(null); setTimeout(() => field('name')?.focus(), 30); };
-  const back = () => { setErr(null); setSp(null); setPlan('free'); setStep(1); setTimeout(() => field('name')?.focus(), 30); };
+  const again = () => { formRef.current?.reset(); setDone(null); setSp(null); setPlan(DEFAULT_PLAN); setStep(1); setLive(null); setUrlBad(null); setTimeout(() => field('name')?.focus(), 30); };
+  const back = () => { setErr(null); setSp(null); setPlan(DEFAULT_PLAN); setStep(1); setTimeout(() => field('name')?.focus(), 30); };
   const submit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const form = e.currentTarget;

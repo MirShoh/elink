@@ -23,6 +23,28 @@ export function nameFromKey(k: string): string | null {
   return a.length === b.length && timingSafeEqual(a, b) ? name : null;
 }
 
+// Hisobot kodi ("parol"): homiyga beriladi, elink.uz/sponsor/ sahifasida kiritiladi. Nomdan HMAC bilan hosil bo'ladi —
+// bazada saqlanmaydi; 8 belgi, adashtiradigan belgilarsiz (0/O, 1/I yo'q), ko'rinishi "ABCD-EFGH".
+const CODE_ABC = '23456789ABCDEFGHJKLMNPQRSTUVWXYZ';
+export function reportCode(name: string): string {
+  const h = createHmac('sha256', secret()).update('code:' + name).digest();
+  let s = '';
+  for (let i = 0; i < 8; i++) s += CODE_ABC[h[i] % 32];
+  return s.slice(0, 4) + '-' + s.slice(4);
+}
+export const normCode = (c: string) => String(c || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 16);
+/** Kod → resurs nomi: katalogdagi barcha nomlar bo'yicha tekshiriladi (bir necha ming HMAC — millisekundlar) */
+export async function nameFromCode(code: string): Promise<string | null> {
+  const want = normCode(code);
+  if (want.length !== 8) return null;
+  const seo = await getSeo();
+  for (const it of seo.catalogByName.values()) {
+    const got = reportCode(it.n).replace('-', '');
+    if (got.length === want.length && timingSafeEqual(Buffer.from(got), Buffer.from(want))) return it.n;
+  }
+  return null;
+}
+
 const addDays = (d: string, n: number) => { const x = new Date(d + 'T00:00:00Z'); x.setUTCDate(x.getUTCDate() + n); return x.toISOString().slice(0, 10); };
 const days = (from: string, to: string) => { const out: string[] = []; for (let d = from; d <= to; d = addDays(d, 1)) out.push(d); return out; };
 // Namuna raqamlar: nom va sanadan barqaror (har yangilashda o'zgarmasin)

@@ -10,7 +10,7 @@ import { CATALOG_TAG, getCatalog } from '@/lib/server/catalog';
 import { norm } from '@/lib/i18n/core';
 import { findInCatalog } from '@/lib/catalog-match';
 import { tashkentToday } from '@/lib/news';
-import { reportKey } from '@/lib/server/sponsor-report';
+import { reportCode } from '@/lib/server/sponsor-report';
 import { lookup } from 'dns/promises';
 import { isIP } from 'net';
 
@@ -285,11 +285,27 @@ export async function adminSponsorSet(name: string, days: number): Promise<{ ok:
 }
 
 /** Admin: homiy uchun hisobot havolasi (maxfiy kalit bilan; homiyga Telegram orqali yuboriladi) */
-export async function adminSponsorReportLink(name: string): Promise<{ ok: boolean; url?: string; error?: string }> {
+/** Admin: bir nechta homiyning hisobot kodlari (panelda ko'rsatish uchun) + hisobot sahifasi manzili */
+export async function adminSponsorCodes(names: string[]): Promise<{ page: string; codes: Record<string, string> }> {
+  await requireAdmin();
+  const h = await headers();
+  const host = String(h.get('x-forwarded-host') || h.get('host') || 'elink.uz').split(',')[0].trim().toLowerCase();
+  const page = (/^[a-z0-9.-]+(:\d+)?$/.test(host) ? `${host.startsWith('localhost') ? 'http' : 'https'}://${host}` : 'https://elink.uz') + '/sponsor/';
+  const codes: Record<string, string> = {};
+  for (const n of (Array.isArray(names) ? names : []).slice(0, 200)) if (typeof n === 'string' && n) codes[n] = reportCode(n);
+  return { page, codes };
+}
+
+export async function adminSponsorReportLink(name: string): Promise<{ ok: boolean; url?: string; code?: string; page?: string; error?: string }> {
   await requireAdmin();
   const hit = findInCatalog((await getCatalog()).data, String(name || ''), '');
   if (!hit) return { ok: false, error: 'Resurs katalogda topilmadi' };
-  return { ok: true, url: 'https://elink.uz/sponsor/?k=' + reportKey(hit.n) };
+  // Havola shu sayt manzili bilan (test saytda — test.elink.uz), chunki hisobot sahifasi o'sha saytda bor
+  const h = await headers();
+  const host = String(h.get('x-forwarded-host') || h.get('host') || 'elink.uz').split(',')[0].trim().toLowerCase();
+  const origin = /^[a-z0-9.-]+(:\d+)?$/.test(host) ? `${host.startsWith('localhost') ? 'http' : 'https'}://${host}` : 'https://elink.uz';
+  const code = reportCode(hit.n);
+  return { ok: true, code, page: origin + '/sponsor/', url: origin + '/sponsor/?c=' + code };
 }
 
 // ─── Ulashilgan ro'yxatni tahrirlash (2026-12-17) ───

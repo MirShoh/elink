@@ -6,6 +6,8 @@ import type { Lang } from '@/lib/i18n/core';
 //   fast     = "Bo'lim tepasi" — 30 kun o'z bo'limi tepasida, 24 soatda ko'rib chiqiladi
 //   featured = "Bosh sahifa"   — 30 kun bosh sahifada + bo'lim tepasida, 12 soatda ko'rib chiqiladi, homiylik davrida ✓ tasdiqlangan belgisi
 export type ListingPlan = 'free' | 'fast' | 'featured';
+/** Formada oldindan tanlangan tarif — tavsiya etilgan "Bosh sahifa" (foydalanuvchi xohlasa bepulni tanlaydi) */
+export const DEFAULT_PLAN: ListingPlan = 'featured';
 export const PLANS: ListingPlan[] = ['free', 'fast', 'featured'];
 export const PAID: ListingPlan[] = ['fast', 'featured'];
 export const PRICE: Record<ListingPlan, { usd: number; uzs: number }> = {
@@ -30,7 +32,7 @@ export const PLAN_ORDER: ListingPlan[] = ['featured', 'fast', 'free'];
 /** Forma matnlari (katalog va statik sahifalardagi ikkala forma uchun) — uch tilda */
 export const PLAN_TEXT: Record<Lang, {
   legend: string; badge: string; items: Record<ListingPlan, [string, string]>; perks: Record<ListingPlan, string[]>; free: string;
-  cta: string; ctaFree: string; noCharge: string; refund: string; terms: string; contactReq: string; contactOpt: string; contactPh: string; contactBad: string; contactHint: string; needContact: string; okPaid: string; perMonth: string;
+  cta: string; ctaPlan: { fast: string; featured: string }; ctaFree: string; noCharge: string; refund: string; terms: string; contactReq: string; contactOpt: string; contactPh: string; contactBad: string; contactHint: string; needContact: string; okPaid: string; perMonth: string;
   steps: [string, string]; next: string; back: string; edit: string;
   spTitle: string; spSub: string; spBtn: string; owner: string; ownerSub: string; exists: string; existsAsk: string; noThanks: string; okSponsor: string;
   urlBad: string; urlLocal: string; urlEx: string; foundT: (n: string) => string; foundP: string; foundView: string; foundPromote: string; checking: string;
@@ -50,7 +52,7 @@ export const PLAN_TEXT: Record<Lang, {
       fast: [`${FEATURED_DAYS} kun bo'lim tepasida`, "24 soat ichida ko'rib chiqiladi", '"Homiy" belgisi bilan ajralib turadi'],
       free: ["Navbat bo'yicha ko'rib chiqiladi", "Umumiy ro'yxatga qo'shiladi"],
     },
-    cta: 'Yuborish', ctaFree: 'Bepul yuborish',
+    cta: 'Yuborish', ctaPlan: { featured: 'Bosh sahifaga chiqarish', fast: 'Tepaga chiqarish' }, ctaFree: 'Bepul yuborish',
     noCharge: "Hozir pul yechilmaydi — to'lov bo'yicha o'zimiz bog'lanamiz",
     refund: "Moderatsiyadan o'tmasa, to'lov to'liq qaytariladi",
     contactHint: "To'lov bo'yicha shu manzil orqali bog'lanamiz",
@@ -71,7 +73,7 @@ export const PLAN_TEXT: Record<Lang, {
       fast: [`${FEATURED_DAYS} дней вверху раздела`, 'Проверка в течение 24 часов', 'Выделен пометкой «Спонсор»'],
       free: ['Проверка в порядке очереди', 'Попадает в общий список'],
     },
-    cta: 'Отправить', ctaFree: 'Отправить бесплатно',
+    cta: 'Отправить', ctaPlan: { featured: 'Разместить на главной', fast: 'Поднять наверх' }, ctaFree: 'Отправить бесплатно',
     noCharge: 'Сейчас деньги не списываются — мы сами свяжемся по оплате',
     refund: 'Если ресурс не пройдёт модерацию, оплата возвращается полностью',
     contactHint: 'По этому контакту мы свяжемся с вами по оплате',
@@ -92,7 +94,7 @@ export const PLAN_TEXT: Record<Lang, {
       fast: [`${FEATURED_DAYS} days at the top of its category`, 'Reviewed within 24 hours', 'Stands out with a "Sponsored" label'],
       free: ['Reviewed in queue order', 'Added to the main list'],
     },
-    cta: 'Submit', ctaFree: 'Submit for free',
+    cta: 'Submit', ctaPlan: { featured: 'Feature on homepage', fast: 'Boost to top' }, ctaFree: 'Submit for free',
     noCharge: "You won't be charged now — we'll contact you about payment",
     refund: 'If it is not approved, you get a full refund',
     contactHint: "We'll use this to contact you about payment",

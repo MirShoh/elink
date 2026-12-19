@@ -7,7 +7,7 @@ import { guidesHref, useCatalog, useCatalogApi } from '@/lib/catalog/store';
 import { useAnimOpen } from '@/lib/catalog/hooks';
 import { getDomain } from '@/lib/catalog/util';
 import { postReport, postSuggestion } from '@/lib/catalog/api';
-import { PLAN_TEXT, type ListingPlan } from '@/lib/listing-plans';
+import { DEFAULT_PLAN, PLAN_TEXT, type ListingPlan } from '@/lib/listing-plans';
 import { PlanNext, PlanPicker, PlanSteps, PlanSubmit, PlanSummary, SubmitDone, UrlHint } from '@/components/shared/PlanPicker';
 import { checkUrl } from '@/lib/url-check';
 import { checkContact } from '@/lib/contact-check';
@@ -234,7 +234,7 @@ export function SuggestModal() {
   const lang = useCatalog(s => s.lang);
   const [vis, shown] = useAnimOpen(open);
   const [f, setF] = useState({ name: '', url: '', desc: '', contact: '' });
-  const [plan, setPlan] = useState<ListingPlan>('free');
+  const [plan, setPlan] = useState<ListingPlan>(DEFAULT_PLAN);
   const paid = plan !== 'free';
   const [step, setStep] = useState<1 | 2>(1);
   // Homiylik rejimi: katalogda bor resurs (karta tugmasidan — direct, yoki 1-qadamda topilgan — found)
@@ -274,7 +274,7 @@ export function SuggestModal() {
       return;
     }
     setSp(null);
-    setPlan('free');
+    setPlan(DEFAULT_PLAN);
     setStep(1);
     const tm = setTimeout(() => nameRef.current?.focus(), 150);
     return () => clearTimeout(tm);
@@ -296,7 +296,7 @@ export function SuggestModal() {
     setStep(2);
     setTimeout(() => { boxRef.current?.scrollTo({ top: 0 }); boxRef.current?.querySelector<HTMLInputElement>('input[name=plan]:checked')?.focus(); }, 30);
   };
-  const back = () => { setSp(null); setPlan('free'); setStep(1); setTimeout(() => nameRef.current?.focus(), 30); };
+  const back = () => { setSp(null); setPlan(DEFAULT_PLAN); setStep(1); setTimeout(() => nameRef.current?.focus(), 30); };
   const onKey1 = (e: React.KeyboardEvent) => { if (e.key === 'Enter') { e.preventDefault(); next(); } };
   const submit = async () => {
     const s = api.getState();
@@ -331,7 +331,7 @@ export function SuggestModal() {
           <i className="fa-solid fa-xmark text-sm" aria-hidden="true" />
         </button>
         {done ? <SubmitDone lang={lang} plan={done.plan} sponsor={done.sponsor} name={done.name} url={done.url} contact={done.contact} onClose={close}
-          onAgain={done.sponsor ? undefined : () => { setDone(null); setSp(null); setPlan('free'); setStep(1); setUrlTouched(false); setF({ name: '', url: '', desc: '', contact: f.contact }); setTimeout(() => nameRef.current?.focus(), 30); }} /> : <>
+          onAgain={done.sponsor ? undefined : () => { setDone(null); setSp(null); setPlan(DEFAULT_PLAN); setStep(1); setUrlTouched(false); setF({ name: '', url: '', desc: '', contact: f.contact }); setTimeout(() => nameRef.current?.focus(), 30); }} /> : <>
         <div className="flex items-center gap-3 mb-5">
           <div className={`w-10 h-10 rounded-xl bg-gradient-to-br ${sp ? 'from-amber-400 to-orange-500 shadow-amber-400/30' : 'from-emerald-400 to-teal-500 shadow-emerald-400/30'} flex items-center justify-center text-white shadow-lg shrink-0`} aria-hidden="true">
             <i className={`fa-solid ${sp ? 'fa-rocket' : 'fa-lightbulb'} text-base`} aria-hidden="true" />

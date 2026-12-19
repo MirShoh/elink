@@ -5,15 +5,17 @@ import { catName, isLang, P, PREFIX, type Lang } from '@/lib/i18n/core';
 import { SITE, favicon } from '@/lib/catalog-meta';
 import { getSeo } from '@/lib/server/seo-data';
 import { altOf, navOf, pageMeta } from '@/lib/server/seo-page';
-import { nameFromKey, sponsorReport } from '@/lib/server/sponsor-report';
+import { nameFromCode, nameFromKey, normCode, sponsorReport } from '@/lib/server/sponsor-report';
 import Shell from '@/components/seo/Shell';
 import SponsorRenew from '@/components/seo/SponsorRenew';
 
 export const dynamic = 'force-dynamic';
-type Props = { params: Promise<{ lang: string }>; searchParams: Promise<{ k?: string }> };
+type Props = { params: Promise<{ lang: string }>; searchParams: Promise<{ k?: string; c?: string }> };
 
 const T = {
   uz: {
+    loginH: 'Homiylik hisobotini ko\'rish', loginP: "eLink jamoasi bergan 8 belgili hisobot kodini kiriting — resursingiz necha marta ko'rsatilgani va bosilganini ko'rasiz.",
+    codeL: 'Hisobot kodi', codeBtn: 'Hisobotni ochish', codeBad: "Kod noto'g'ri. Tekshirib qayta kiriting — masalan: ABCD-EFGH.", codeHelp: "Kod yo'qmi? Uni homiylik to'lovidan keyin eLink jamoasi yuboradi.",
     title: 'Homiylik hisoboti', crumb: 'Hisobot', bad: "Hisobot havolasi noto'g'ri yoki eskirgan. eLink jamoasidan yangi havola so'rang.",
     home: 'Bosh sahifa + bo\'lim tepasi', cat: "Bo'lim tepasi", active: (n: number, d: string) => `Faol — ${d} gacha (${n} kun qoldi)`,
     ended: (d: string) => `Muddati tugagan (${d})`, none: 'Hozir homiylik yo\'q — oxirgi 30 kun ko\'rsatilgan',
@@ -24,6 +26,8 @@ const T = {
     note: "Ko'rsatildi — resurs kartasi sahifada chiqqan, bir brauzer kuniga bir marta sanaladi. Bosildi — sayt havolasi ochilgan. Robotlar sanalmaydi.",
   },
   ru: {
+    loginH: 'Отчёт о спонсорстве', loginP: 'Введите 8-значный код отчёта от команды eLink — увидите, сколько раз ваш ресурс показали и сколько раз по нему перешли.',
+    codeL: 'Код отчёта', codeBtn: 'Открыть отчёт', codeBad: 'Код неверный. Проверьте и введите снова — например: ABCD-EFGH.', codeHelp: 'Нет кода? Команда eLink присылает его после оплаты спонсорства.',
     title: 'Отчёт о спонсорстве', crumb: 'Отчёт', bad: 'Ссылка на отчёт неверна или устарела. Запросите новую у команды eLink.',
     home: 'Главная + верх раздела', cat: 'Верх раздела', active: (n: number, d: string) => `Активно — до ${d} (осталось ${n} дн.)`,
     ended: (d: string) => `Срок истёк (${d})`, none: 'Сейчас спонсорства нет — показаны последние 30 дней',
@@ -34,6 +38,8 @@ const T = {
     note: 'Показы — карточка ресурса появилась на странице, один браузер считается раз в день. Переходы — открыта ссылка на сайт. Роботы не учитываются.',
   },
   en: {
+    loginH: 'Sponsorship report', loginP: 'Enter the 8-character report code from the eLink team to see how many times your resource was shown and clicked.',
+    codeL: 'Report code', codeBtn: 'Open report', codeBad: 'That code is wrong. Check it and try again — e.g. ABCD-EFGH.', codeHelp: 'No code? The eLink team sends it after the sponsorship payment.',
     title: 'Sponsorship report', crumb: 'Report', bad: 'This report link is invalid or outdated. Ask the eLink team for a new one.',
     home: 'Homepage + top of category', cat: 'Top of category', active: (n: number, d: string) => `Active — until ${d} (${n} days left)`,
     ended: (d: string) => `Ended (${d})`, none: 'No active sponsorship — showing the last 30 days',
@@ -57,14 +63,26 @@ export async function generateMetadata({ params }: Props) {
 export default async function SponsorPage({ params, searchParams }: Props) {
   const { lang } = await params;
   if (!isLang(lang)) notFound();
-  const { k = '' } = await searchParams;
+  const { k = '', c = '' } = await searchParams;
   const t = T[lang];
   const seo = await getSeo();
-  const name = nameFromKey(k);
+  const name = k ? nameFromKey(k) : c ? await nameFromCode(c) : null;
   const r = name ? await sponsorReport(name) : null;
   const shell = (body: React.ReactNode) => (
     <Shell lang={lang} active="" alt={altOf('/sponsor/')} nav={navOf(seo)} crumbs={[{ label: 'eLink', href: P(lang, '/') }, { label: t.crumb }]}>{body}</Shell>);
-  if (!r) return shell(<><h1>{t.title}</h1><p className="note"><i className="fa-solid fa-circle-info" aria-hidden="true" /><span>{t.bad}</span></p></>);
+  // Kod/kalit yo'q yoki noto'g'ri — kod kiritish oynasi (GET forma: ?c=KOD)
+  if (!r) return shell(
+    <form className="spr-login card" method="get" action={P(lang, '/sponsor/')}>
+      <span className="spr-lock" aria-hidden="true"><i className="fa-solid fa-chart-column" /></span>
+      <h1>{t.loginH}</h1>
+      <p>{t.loginP}</p>
+      {k ? <p className="spr-err" role="alert"><i className="fa-solid fa-circle-exclamation" aria-hidden="true" />{t.bad}</p>
+        : c ? <p className="spr-err" role="alert"><i className="fa-solid fa-circle-exclamation" aria-hidden="true" />{t.codeBad}</p> : null}
+      <label htmlFor="sprCode">{t.codeL}</label>
+      <input id="sprCode" name="c" defaultValue={c ? normCode(c).replace(/^(.{4})(.+)$/, '$1-$2') : ''} placeholder="ABCD-EFGH" maxLength={12} autoComplete="off" autoCapitalize="characters" spellCheck={false} required autoFocus />
+      <button type="submit" className="spr-go"><i className="fa-solid fa-unlock-keyhole" aria-hidden="true" />{t.codeBtn}</button>
+      <small>{t.codeHelp}</small>
+    </form>);
 
   const h = (() => { try { return new URL(r.item.u).hostname.replace(/^www\./, ''); } catch { return ''; } })();
   const max = Math.max(1, ...r.rows.map(x => Math.max(x.views, x.clicks)));

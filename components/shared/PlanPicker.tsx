@@ -45,13 +45,14 @@ export function PlanSubmit({ lang, plan, busy, sending, onClick }: { lang: Lang;
   return (
     <div className="pp-submit">
       <button type={onClick ? 'button' : 'submit'} onClick={onClick} className={`pp-send${paid ? ' paid' : ''}`} disabled={busy}>
-        <i className={`fa-solid ${busy ? 'fa-spinner fa-spin' : paid ? 'fa-rocket' : 'fa-paper-plane'}`} aria-hidden="true" />
-        <span>{busy ? sending : paid ? <>{pt.cta} <span className="pp-dot">·</span> {priceLabel(plan, lang)}</> : pt.ctaFree}</span>
+        {/* Pullik: tarifga mos nom va ikonka (toj — bosh sahifa, yuqoriga strelka — bo'lim tepasi) */}
+        <i className={`fa-solid ${busy ? 'fa-spinner fa-spin' : plan === 'featured' ? 'fa-crown' : plan === 'fast' ? 'fa-arrow-trend-up' : 'fa-paper-plane'}`} aria-hidden="true" />
+        <span>{busy ? sending : paid ? <>{pt.ctaPlan[plan as 'fast' | 'featured'] || pt.cta} <span className="pp-dot">·</span> <span style={{ whiteSpace: 'nowrap' }}>{priceLabel(plan, lang)}</span></> : pt.ctaFree}</span>
       </button>
       {paid ? (
         <ul className="pp-trust">
           <li><i className="fa-solid fa-circle-check" aria-hidden="true" />{pt.noCharge}</li>
-          <li><i className="fa-solid fa-shield-halved" aria-hidden="true" />{pt.refund}. <a href={(lang === 'uz' ? '' : '/' + lang) + '/shartlar/'} target="_blank" rel="noopener">{pt.terms}</a></li>
+          <li><i className="fa-solid fa-shield-halved" aria-hidden="true" />{pt.refund}. <a href={(lang === 'uz' ? '' : '/' + lang) + '/terms/'} target="_blank" rel="noopener">{pt.terms}</a></li>
         </ul>
       ) : null}
     </div>
