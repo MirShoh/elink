@@ -10,6 +10,7 @@ import { fetchClicks } from '@/lib/catalog/api';
 import { whenCatalog } from '@/lib/catalog/data-source';
 import StatsWidget from '@/components/widgets/StatsWidget';
 import CommunityPromo from './CommunityPromo';
+import AdvertisePromo from './AdvertisePromo';
 import Yordam from '@/components/widgets/Yordam';
 import { Sidebar } from './Sidebar';
 import { MobileHeader, TopBar } from './Header';
@@ -185,6 +186,7 @@ export default function CatalogApp({ init, seo }: { init: CatalogInit; seo?: Rea
       </div>
       <Onboard />
       <CommunityPromo />
+      <AdvertisePromo />
       <PlatformModal />
       <ReportModal />
       <Toast />
