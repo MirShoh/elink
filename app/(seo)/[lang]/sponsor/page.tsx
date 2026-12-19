@@ -1,7 +1,7 @@
 // /sponsor/?k=<maxfiy kalit> — homiy uchun hisobot: necha marta ko'rsatildi, necha marta bosildi, kunlik grafik, "Uzaytirish".
 // Havolani admin beradi (Takliflar → "Hisobot havolasi"). Qidiruvga chiqmaydi (noindex), har ochilishda yangi raqamlar.
 import { notFound } from 'next/navigation';
-import { isLang, P, PREFIX, type Lang } from '@/lib/i18n/core';
+import { catName, isLang, P, PREFIX, type Lang } from '@/lib/i18n/core';
 import { SITE, favicon } from '@/lib/catalog-meta';
 import { getSeo } from '@/lib/server/seo-data';
 import { altOf, navOf, pageMeta } from '@/lib/server/seo-page';
@@ -78,7 +78,7 @@ export default async function SponsorPage({ params, searchParams }: Props) {
         <h1>{r.item.n}</h1>
         <p className="spr-meta"><span className={'spr-st' + (r.active ? ' on' : '')}><i className={'fa-solid ' + (r.active ? 'fa-circle-check' : 'fa-clock')} aria-hidden="true" />{status}</span>
           {r.until ? <span className="spr-tier"><i className={'fa-solid ' + (r.home ? 'fa-house' : 'fa-arrow-up')} aria-hidden="true" />{r.home ? t.home : t.cat}</span> : null}
-          {r.catName ? <span className="spr-cat">{r.catName}</span> : null}</p>
+          {r.catName ? <span className="spr-cat">{catName(r.catId, r.catName, lang)}</span> : null}</p>
       </div>
     </div>
     {r.demo ? <p className="note"><i className="fa-solid fa-flask" aria-hidden="true" /><span>{t.demo}</span></p> : null}

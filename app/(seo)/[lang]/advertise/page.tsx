@@ -1,7 +1,7 @@
 // /advertise/ — "Reklama beruvchilar uchun": auditoriya raqamlari (oxirgi 30 kun), tariflar, qanday ishlaydi, savollar.
 // Raqamlar bazadan (33.6 get_ad_stats), soatiga bir marta yangilanadi; baza javob bermasa — faqat katalog hajmi.
 import { notFound } from 'next/navigation';
-import { isLang, P, PREFIX, type Lang } from '@/lib/i18n/core';
+import { catName, isLang, P, PREFIX, type Lang } from '@/lib/i18n/core';
 import { SITE } from '@/lib/catalog-meta';
 import { getSeo } from '@/lib/server/seo-data';
 import { altOf, navOf, pageMeta } from '@/lib/server/seo-page';
@@ -140,7 +140,7 @@ export default async function AdvertisePage({ params }: Props) {
         <h2>{t.topH}</h2>
         <p className="ad-sub">{t.topNote}</p>
         <ul className="ad-top">{st.topCats.map(c => (
-          <li key={c.slug}><a href={P(lang, `/category/${c.slug}/`)}><i className={'fa-solid ' + c.icon} aria-hidden="true" /><span>{c.name}</span>
+          <li key={c.slug}><a href={P(lang, `/category/${c.slug}/`)}><i className={'fa-solid ' + c.icon} aria-hidden="true" /><span>{catName(c.id, c.name, lang)}</span>
             <em style={{ width: `${Math.max(8, c.clicks / maxTop * 100)}%` }} /><b>{num(c.clicks)}</b></a></li>))}
         </ul>
       </> : null}

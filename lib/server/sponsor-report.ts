@@ -29,7 +29,7 @@ const days = (from: string, to: string) => { const out: string[] = []; for (let 
 const fake = (seed: string, max: number) => { const h = createHash('md5').update(seed).digest(); return h[0] % max; };
 
 export type SponsorReport = {
-  item: Item; slug: string; catName: string; home: boolean; active: boolean;
+  item: Item; slug: string; catId: string; catName: string; home: boolean; active: boolean;
   from: string; until: string | null; daysLeft: number;
   rows: { day: string; views: number; clicks: number }[];
   views: number | null; clicks: number; demo: boolean;
@@ -64,10 +64,10 @@ export async function sponsorReport(name: string): Promise<SponsorReport | null>
   const sum = (k: 'views' | 'clicks') => rows.reduce((n, r) => n + r[k], 0);
   const active = !!until && until >= today;
   const daysLeft = active ? Math.round((Date.parse(until! + 'T00:00:00Z') - Date.parse(today + 'T00:00:00Z')) / 86400_000) + 1 : 0;
-  return { item, slug: seo.slugOf.get(item) || '', catName: cat?.name || '', home, active, from, until, daysLeft, rows, views: viewsBy ? sum('views') : null, clicks: sum('clicks'), demo };
+  return { item, slug: seo.slugOf.get(item) || '', catId: cat?.id || '', catName: cat?.name || '', home, active, from, until, daysLeft, rows, views: viewsBy ? sum('views') : null, clicks: sum('clicks'), demo };
 }
 
-export type AdStats = { visitors: number | null; visitorsTotal: number | null; clicks: number | null; clicksTotal: number | null; resources: number; cats: number; topCats: { name: string; slug: string; icon: string; clicks: number }[]; demo: boolean };
+export type AdStats = { visitors: number | null; visitorsTotal: number | null; clicks: number | null; clicksTotal: number | null; resources: number; cats: number; topCats: { id: string; name: string; slug: string; icon: string; clicks: number }[]; demo: boolean };
 
 /** Oxirgi 30 kun: tashrifchilar, bosishlar va eng ko'p bosilgan bo'limlar (33.6 get_ad_stats; bo'lmasa — faqat katalog soni) */
 export async function adStats(): Promise<AdStats> {
@@ -84,7 +84,7 @@ export async function adStats(): Promise<AdStats> {
   seo.cats.forEach(c => c.items.forEach(i => { const k = i.n.toLowerCase(); if (!catOf.has(k)) catOf.set(k, c.id); }));
   for (const [n, c] of Array.isArray(r.top) ? r.top : []) { const id = catOf.get(String(n).toLowerCase()); if (id) byCat.set(id, (byCat.get(id) || 0) + (Number(c) || 0)); }
   const topCats = seo.cats.filter(c => byCat.get(c.id)).sort((a, b) => byCat.get(b.id)! - byCat.get(a.id)!).slice(0, 6)
-    .map(c => ({ name: c.name, slug: c.slug, icon: c.icon, clicks: byCat.get(c.id)! }));
+    .map(c => ({ id: c.id, name: c.name, slug: c.slug, icon: c.icon, clicks: byCat.get(c.id)! }));
   // Jami tashrifchilar — saytdagi vidjet bilan bir xil (+SITE_TOTAL_BASE)
   const vt = r.visitors_total == null ? null : Number(r.visitors_total) + SITE_TOTAL_BASE;
   return { ...base, visitors: Number(r.visitors) || 0, visitorsTotal: vt, clicks: Number(r.clicks) || 0, clicksTotal: r.clicks_total == null ? null : Number(r.clicks_total), topCats, demo };
