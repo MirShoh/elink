@@ -2,6 +2,7 @@
 // Hisobot havolasi maxfiy: k = base64url(nom) + "." + HMAC izi — kalitni bilmagan odam boshqa resurs hisobotini ocholmaydi.
 // Lokal ishlab chiqishda (baza ulanmagan) — sahifa ko'rinishi uchun "namuna" raqamlar (demo: true).
 import 'server-only';
+import { unstable_cache } from 'next/cache';
 import { createHash, createHmac, timingSafeEqual } from 'crypto';
 import { dbConfigured, dbGet, rpc } from './db';
 import { getSeo } from './seo-data';
@@ -91,15 +92,23 @@ export async function sponsorReport(name: string): Promise<SponsorReport | null>
 
 export type AdStats = { visitors: number | null; visitorsTotal: number | null; clicks: number | null; clicksTotal: number | null; resources: number; cats: number; topCats: { id: string; name: string; slug: string; icon: string; clicks: number }[]; demo: boolean };
 
+type AdRow = { visitors: number; visitors_total?: number | null; clicks: number; clicks_total?: number | null; top: [string, number][] };
+// Soatlik kesh: /advertise/ statik (revalidate) sahifa, keshsiz so'rov esa uni ish vaqtida 500 xatoga tushiradi.
+// Baza javob bermasa throw — bo'sh natija keshlanib qolmasin.
+const adRow = unstable_cache(async () => {
+  const r = await rpc<AdRow>('get_ad_stats');
+  if (!r || typeof r !== 'object') throw new Error('get_ad_stats: javob yo\'q');
+  return r;
+}, ['ad-stats'], { revalidate: 3600 });
+
 /** Oxirgi 30 kun: tashrifchilar, bosishlar va eng ko'p bosilgan bo'limlar (33.6 get_ad_stats; bo'lmasa — faqat katalog soni) */
 export async function adStats(): Promise<AdStats> {
   const seo = await getSeo();
   const base = { resources: seo.total, cats: seo.cats.length };
   const demo = !dbConfigured();
-  type R = { visitors: number; visitors_total?: number | null; clicks: number; clicks_total?: number | null; top: [string, number][] };
-  const r: R | null = demo
+  const r: AdRow | null = demo
     ? { visitors: 3080, visitors_total: 5667, clicks: 940, clicks_total: 2731, top: seo.cats.flatMap(c => c.items.slice(0, 4).map(i => [i.n, 5 + fake(i.n, 60)] as [string, number])) }
-    : await rpc<R>('get_ad_stats');
+    : await adRow().catch(() => null);
   if (!r || typeof r !== 'object') return { ...base, visitors: null, visitorsTotal: null, clicks: null, clicksTotal: null, topCats: [], demo };
   const byCat = new Map<string, number>();
   const catOf = new Map<string, string>();
