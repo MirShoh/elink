@@ -49,7 +49,7 @@ export default async function SeoLayout({ children, params }: { children: React.
       <SeoBody>
         <div className="bg-app" aria-hidden="true" />
         {children}
-        <SuggestDialog u={sg} />
+        <SuggestDialog u={sg} lang={lang} />
         <Toast />
         <SbOverlay />
         <ShellEffects />

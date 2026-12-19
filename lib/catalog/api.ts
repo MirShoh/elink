@@ -47,4 +47,4 @@ export async function supaIncrement(name: string): Promise<number | null> {
 
 /** Muammo bildirish / resurs taklifi — bazaga va admin Telegram chatiga (bitta Server Action) */
 export const postReport = (b: { name: string; url: string; reason: string }) => submitReport(b);
-export const postSuggestion = (b: { name: string; url: string; desc?: string; contact?: string }) => submitSuggestion(b);
+export const postSuggestion = (b: { name: string; url: string; desc?: string; contact?: string; plan?: string }) => submitSuggestion(b);

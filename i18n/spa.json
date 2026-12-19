@@ -2048,6 +2048,50 @@
   "Bu so'rov bizga yuborildi — tez orada katalogga qo'shishga harakat qilamiz": [
    "Этот запрос отправлен нам — постараемся скоро добавить его в каталог",
    "This search was sent to us — we will try to add it to the catalog soon"
+  ],
+  "Joylashuv": [
+   "Размещение",
+   "Placement"
+  ],
+  "Umumiy navbat, katalogning umumiy ro'yxatiga": [
+   "Общая очередь, в общий список каталога",
+   "Regular queue, added to the catalog's main list"
+  ],
+  "Tez ko'rib chiqish": [
+   "Быстрая проверка",
+   "Fast review"
+  ],
+  "24 soat ichida javob": [
+   "Ответ в течение 24 часов",
+   "Decision within 24 hours"
+  ],
+  "Featured": [
+   "Featured",
+   "Featured"
+  ],
+  "Bo'lim tepasida 30 kun, \"Homiy\" belgisi bilan": [
+   "30 дней вверху раздела, с пометкой «Спонсор»",
+   "30 days at the top of its category, marked \"Sponsored\""
+  ],
+  "Onlayn to'lov tez orada qo'shiladi. Hozircha tanlovingiz saqlanadi va to'lov bo'yicha siz bilan bog'lanamiz. Taklif moderatsiyadan o'tmasa, to'lov olinmaydi yoki qaytariladi.": [
+   "Онлайн-оплата скоро появится. Пока ваш выбор сохраняется, и мы свяжемся с вами по оплате. Если ресурс не пройдёт модерацию, оплата не взимается или возвращается.",
+   "Online payment is coming soon. For now your choice is saved and we will contact you about payment. If the resource is not approved, you are not charged or you get a refund."
+  ],
+  "Shartlar": [
+   "Условия",
+   "Terms"
+  ],
+  "Telegram / Telefon ": [
+   "Telegram / Телефон ",
+   "Telegram / Phone "
+  ],
+  "Pullik tanlov uchun Telegram yoki telefon kiriting": [
+   "Для платного варианта укажите Telegram или телефон",
+   "For a paid option, enter your Telegram or phone"
+  ],
+  "Taklifingiz qabul qilindi! To'lov bo'yicha siz bilan bog'lanamiz 🙏": [
+   "Предложение принято! Мы свяжемся с вами по оплате 🙏",
+   "Submitted! We will contact you about payment 🙏"
   ]
  },
  "cats": {

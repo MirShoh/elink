@@ -19,7 +19,11 @@ function junkReason(s: any): string | null {
 }
 const adHint = (s: any) => /[?&](utm_[a-z]+|ref|referral)=/i.test(String(s.url || ''));
 
-const PILLS: [string, string][] = [['all', 'Barchasi'], ['pending', '⏳ Kutmoqda'], ['approved', '✅ Tasdiqlandi'], ['rejected', '❌ Rad etildi']];
+// Pullik tanlov (33.3): fast = tez ko'rib chiqish, featured = 30 kun bo'lim tepasida. Onlayn to'lov hali yo'q — admin kontakt orqali bog'lanadi.
+const isPaid = (s: any) => s.plan === 'fast' || s.plan === 'featured';
+const PLAN_BADGE: Record<string, [string, string]> = { fast: ['⚡ Tez — $3.99', "Tez ko'rib chiqish so'raldi (24 soat). To'lov uchun kontakt orqali bog'laning"], featured: ['⭐ Featured — $9.99', "30 kun bo'lim tepasida so'raldi. To'lov uchun kontakt orqali bog'laning"] };
+
+const PILLS: [string, string][] = [['all', 'Barchasi'], ['pending', '⏳ Kutmoqda'], ['paid', '💰 Pullik'], ['approved', '✅ Tasdiqlandi'], ['rejected', '❌ Rad etildi']];
 
 export default function Suggestions(_: { visit: number }) {
   const A = useAdmin();
@@ -38,7 +42,7 @@ export default function Suggestions(_: { visit: number }) {
   const chk = (s: any) => checks[String(s.url || '').trim()];
   // Avtomatik rad etiladiganlar: ishlatib bo'lmaydigan, katalogda bor yoki tekshiruvda ochilmagan
   const autoReason = (s: any) => junkReason(s) || (exists(s) ? 'Katalogda bor' : null) || (chk(s) && !chk(s).ok ? 'Sayt ochilmadi' : null);
-  const toReject = pending.filter(autoReason);
+  const toReject = pending.filter(s => !isPaid(s) && autoReason(s));
 
   async function checkSites() {
     const urls = pending.filter(s => !junkReason(s)).map(s => String(s.url).trim());
@@ -126,7 +130,11 @@ export default function Suggestions(_: { visit: number }) {
 
   const q = q0.toLowerCase();
   let data = sugg;
-  if (filter !== 'all') data = data.filter(s => (s.status || 'pending') === filter);
+  if (filter === 'paid') data = data.filter(isPaid);
+  else if (filter !== 'all') data = data.filter(s => (s.status || 'pending') === filter);
+  // Kutayotgan pullik takliflar doim tepada (featured, keyin fast)
+  const rank = (s: any) => (s.status || 'pending') !== 'pending' ? 0 : s.plan === 'featured' ? 2 : s.plan === 'fast' ? 1 : 0;
+  data = [...data].sort((a, b) => rank(b) - rank(a));
   if (q) data = data.filter(s => (s.name + s.url + (s.description || '')).toLowerCase().includes(q));
 
   function deleteSugg(id: any) {
@@ -154,7 +162,7 @@ export default function Suggestions(_: { visit: number }) {
           {nSelOk ? <button className="act-btn approve" onClick={approveSelected} disabled={!!busy.size}><i className="fa-solid fa-check-double" /> Belgilanganlarni tasdiqlash ({nSelOk})</button> : null}
           {sel.size ? <button className="act-btn delete" onClick={deleteSelected}><i className="fa-solid fa-trash" /> Belgilanganlarni o&apos;chirish ({sel.size})</button> : null}
           <button className="act-btn delete" onClick={deleteRejected} title="Rad etilgan takliflarning hammasini butunlay o'chiradi"><i className="fa-solid fa-trash" /> Rad etilganlarni o&apos;chirish ({rejected.length})</button>
-          <span style={{ fontSize: 11, color: 'var(--muted)' }}>Keraksiz: noto&apos;g&apos;ri havola, katalogda bor yoki sayt ochilmaydi. Yaxshisini &quot;Tasdiqlash&quot; bilan bir bosishda qo&apos;shing — &quot;Takliflar&quot; bo&apos;limiga o&apos;zbekcha tavsif va ruscha/inglizcha tarjima bilan tushadi. Boshqa bo&apos;limga kerak bo&apos;lsa — &quot;Katalogga qo&apos;shish&quot; (mos kategoriyaga) yoki &quot;Takliflarga&quot; (alohida &quot;Takliflar&quot; bo&apos;limi, xalqaro saytlar uchun) bilan qo&apos;shing — 14 kun &quot;Yangi&quot; belgisi bilan chiqadi.</span>
+          <span style={{ fontSize: 11, color: 'var(--muted)' }}>Keraksiz: noto&apos;g&apos;ri havola, katalogda bor yoki sayt ochilmaydi. Pullik (⚡/⭐) takliflar tepada turadi va avtomatik rad etilmaydi — kontakt orqali to&apos;lov bo&apos;yicha bog&apos;laning; rad etsangiz, to&apos;lov olinmaydi yoki qaytariladi. Yaxshisini &quot;Tasdiqlash&quot; bilan bir bosishda qo&apos;shing — &quot;Takliflar&quot; bo&apos;limiga o&apos;zbekcha tavsif va ruscha/inglizcha tarjima bilan tushadi. Boshqa bo&apos;limga kerak bo&apos;lsa — &quot;Katalogga qo&apos;shish&quot; (mos kategoriyaga) yoki &quot;Takliflarga&quot; (alohida &quot;Takliflar&quot; bo&apos;limi, xalqaro saytlar uchun) bilan qo&apos;shing — 14 kun &quot;Yangi&quot; belgisi bilan chiqadi.</span>
         </div> : null}
         <div id="suggTable">
           {!data.length ? <Empty ico="fa-lightbulb" text="Takliflar topilmadi" /> : (
@@ -169,7 +177,7 @@ export default function Suggestions(_: { visit: number }) {
                 <tr key={s.id ?? i}>
                   <td><input type="checkbox" aria-label={`${s.name || 'Taklif'}ni belgilash`} checked={sel.has(String(s.id))} onChange={() => toggle(s.id)} /></td>
                   <td style={{ color: 'var(--muted)' }}>{i + 1}</td>
-                  <td><span style={{ fontWeight: 700, color: 'var(--text)' }}>{s.name || '—'}</span>{exists(s) ? <> <span className="tag-mini" title="Shu manzil katalogda allaqachon bor">katalogda bor</span></> : null}
+                  <td>{PLAN_BADGE[s.plan] ? <><span className="badge badge-pending" title={PLAN_BADGE[s.plan][1]} style={{ background: 'rgba(245,158,11,.15)', color: '#d97706', fontWeight: 800 }}>{PLAN_BADGE[s.plan][0]}</span> </> : null}<span style={{ fontWeight: 700, color: 'var(--text)' }}>{s.name || '—'}</span>{exists(s) ? <> <span className="tag-mini" title="Shu manzil katalogda allaqachon bor">katalogda bor</span></> : null}
                     {s.status === 'approved' && !exists(s) ? <> <span className="badge badge-pending" title="Tasdiqlangan, lekin saytda hali yo'q — Katalogga qo'shish yoki Takliflarga tugmasini bosing">saytda yo&apos;q</span></> : null}
                     {junkReason(s) ? <> <span className="badge badge-rejected">{junkReason(s)}</span></> : null}
                     {adHint(s) ? <> <span className="badge badge-pending" title="Havolada reklama belgisi (utm/ref) bor — saytdan havola olish uchun yuborilgan bo'lishi mumkin">reklama havolasi?</span></> : null}
@@ -177,7 +185,7 @@ export default function Suggestions(_: { visit: number }) {
                     {chk(s) && chk(s).title ? <div style={{ fontSize: 11, color: 'var(--muted)', maxWidth: 260 }}>{chk(s).title.slice(0, 90)}</div> : null}</td>
                   <td>{s.url ? <a href={s.url} target="_blank" className="tbl-link">{s.url.substring(0, 35)}…</a> : '—'}</td>
                   <td style={{ color: 'var(--muted)', maxWidth: 180, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{(s.description || '').substring(0, 60)}</td>
-                  <td style={{ color: 'var(--muted)', fontSize: 11 }}>{s.contact || '—'}</td>
+                  <td style={{ color: isPaid(s) ? 'var(--text)' : 'var(--muted)', fontSize: 11, fontWeight: isPaid(s) ? 700 : undefined }}>{s.contact || '—'}</td>
                   <td><StatusBadge status={s.status || 'pending'} type="sugg" /></td>
                   <td style={{ color: 'var(--muted)', whiteSpace: 'nowrap', fontSize: 11 }}>{fmtDate(s.created_at)}</td>
                   <td>

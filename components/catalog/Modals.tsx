@@ -7,6 +7,7 @@ import { guidesHref, useCatalog, useCatalogApi } from '@/lib/catalog/store';
 import { useAnimOpen } from '@/lib/catalog/hooks';
 import { getDomain } from '@/lib/catalog/util';
 import { postReport, postSuggestion } from '@/lib/catalog/api';
+import { FEATURED_DAYS, priceLabel, type ListingPlan } from '@/lib/listing-plans';
 import ItemIcon from './ItemIcon';
 import { openUrl } from './bits';
 
@@ -226,8 +227,11 @@ export function SuggestModal() {
   const api = useCatalogApi();
   const t = useCatalog(s => s.t);
   const open = useCatalog(s => s.suggestOpen);
+  const lang = useCatalog(s => s.lang);
   const [vis, shown] = useAnimOpen(open);
   const [f, setF] = useState({ name: '', url: '', desc: '', contact: '' });
+  const [plan, setPlan] = useState<ListingPlan>('free');
+  const paid = plan !== 'free';
   const [busy, setBusy] = useState(false);
   const nameRef = useRef<HTMLInputElement>(null);
   useEffect(() => {
@@ -236,6 +240,7 @@ export function SuggestModal() {
     const pre = (api.getState().suggestPrefill || '').trim();
     const isUrl = /^(https?:\/\/)?[a-z0-9-]+(\.[a-z0-9-]+)+(\/\S*)?$/i.test(pre);
     setF({ name: isUrl ? '' : pre, url: isUrl ? (/^https?:\/\//i.test(pre) ? pre : 'https://' + pre) : '', desc: '', contact: '' });
+    setPlan('free');
     const tm = setTimeout(() => nameRef.current?.focus(), 150);
     return () => clearTimeout(tm);
   }, [open, api]);
@@ -247,12 +252,13 @@ export function SuggestModal() {
     const desc = f.desc.trim();
     const contact = f.contact.trim();
     if (!name || !url) return s.showToast('Nomi va URL kiritilishi shart!', 'fa-circle-xmark text-red-400');
+    if (paid && contact.length < 3) return s.showToast("Pullik tanlov uchun Telegram yoki telefon kiriting", 'fa-circle-xmark text-red-400');
     if (!url.startsWith('http')) url = 'https://' + url;
     setBusy(true);
     try {
-      if (!(await postSuggestion({ name, url, desc, contact })).ok) throw new Error('suggest');
+      if (!(await postSuggestion({ name, url, desc, contact, plan })).ok) throw new Error('suggest');
       s.closeSuggestModal();
-      s.showToast("Taklifingiz qabul qilindi! Tez orada ko'rib chiqamiz 🙏", 'fa-circle-check text-emerald-400');
+      s.showToast(paid ? "Taklifingiz qabul qilindi! To'lov bo'yicha siz bilan bog'lanamiz 🙏" : "Taklifingiz qabul qilindi! Tez orada ko'rib chiqamiz 🙏", 'fa-circle-check text-emerald-400');
     } catch (e) {
       s.showToast('Xato yuz berdi, qayta urining', 'fa-circle-xmark text-red-400');
     } finally {
@@ -289,8 +295,35 @@ export function SuggestModal() {
             <label htmlFor="suggestDesc" className={LABEL}>{t('Qisqacha tavsif')}</label>
             <input type="text" id="suggestDesc" value={f.desc} onChange={set('desc')} className={INPUT} placeholder={t('Bu sayt nima uchun foydali?')} />
           </div>
+          <fieldset>
+            <legend className={LABEL}>{t('Joylashuv')}</legend>
+            <div className="grid gap-2">
+              {([
+                ['free', 'fa-list', 'Bepul', "Umumiy navbat, katalogning umumiy ro'yxatiga"],
+                ['fast', 'fa-bolt', "Tez ko'rib chiqish", '24 soat ichida javob'],
+                ['featured', 'fa-star', 'Featured', `Bo'lim tepasida ${FEATURED_DAYS} kun, "Homiy" belgisi bilan`],
+              ] as const).map(([id, ic, title, sub]) => (
+                <label key={id} className={`flex items-center gap-3 rounded-xl border px-3 py-2.5 cursor-pointer transition-all ${plan === id ? 'border-emerald-500 bg-emerald-50 dark:bg-emerald-500/10 ring-2 ring-emerald-500/20' : 'border-slate-200 dark:border-slate-700/60 hover:border-slate-300 dark:hover:border-slate-600'}`}>
+                  <input type="radio" name="suggestPlan" value={id} checked={plan === id} onChange={() => setPlan(id)} className="sr-only" />
+                  <i className={`fa-solid ${ic} w-4 text-center ${id === 'featured' ? 'text-amber-500' : id === 'fast' ? 'text-sky-500' : 'text-slate-400'}`} aria-hidden="true" />
+                  <span className="flex-1 min-w-0">
+                    <b className="block text-[13px] text-slate-800 dark:text-slate-100">{t(title)}</b>
+                    <span className="block text-[11px] text-slate-500 dark:text-slate-400 leading-snug">{t(sub)}</span>
+                  </span>
+                  <b className={`text-[13px] whitespace-nowrap ${id === 'free' ? 'text-slate-400' : 'text-emerald-600 dark:text-emerald-400'}`}>{id === 'free' ? t('Bepul') : priceLabel(id, lang)}</b>
+                </label>
+              ))}
+            </div>
+            {paid ? (
+              <p className="mt-2 text-[11px] leading-relaxed text-slate-500 dark:text-slate-400">
+                <i className="fa-solid fa-circle-info text-sky-500 mr-1" aria-hidden="true" />
+                {t("Onlayn to'lov tez orada qo'shiladi. Hozircha tanlovingiz saqlanadi va to'lov bo'yicha siz bilan bog'lanamiz. Taklif moderatsiyadan o'tmasa, to'lov olinmaydi yoki qaytariladi.")}{' '}
+                <a href={(lang === 'uz' ? '' : '/' + lang) + '/shartlar/'} target="_blank" rel="noopener" className="underline text-emerald-600 dark:text-emerald-400">{t('Shartlar')}</a>
+              </p>
+            ) : null}
+          </fieldset>
           <div>
-            <label htmlFor="suggestContact" className={LABEL}>{t('Telegram / Telefon (ixtiyoriy)')}</label>
+            <label htmlFor="suggestContact" className={LABEL}>{paid ? <>{t('Telegram / Telefon ')}<span className="text-red-400" aria-label={t('majburiy')}>*</span></> : t('Telegram / Telefon (ixtiyoriy)')}</label>
             <input type="text" id="suggestContact" value={f.contact} onChange={set('contact')} className={INPUT} placeholder={t('@username yoki +998...')} />
           </div>
           <button id="suggestSubmitBtn" onClick={submit} disabled={busy} className="w-full bg-gradient-to-r from-emerald-500 to-teal-500 hover:opacity-90 text-white font-bold rounded-xl py-4 md:py-3.5 transition-all shadow-lg shadow-emerald-500/25 active:scale-[0.98] text-sm">

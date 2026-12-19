@@ -8,6 +8,7 @@ import { ipFromHeaders, makeLimiter } from '@/lib/server/http';
 import { insertRow, dbConfigured, dbGet, dbRequest } from '@/lib/server/db';
 import { reportText, sendTelegram, suggestText } from '@/lib/server/telegram';
 import { hashEditKey, newEditKey, sameHash, writeSharedList } from '@/lib/server/shared-list';
+import { isPlan, type ListingPlan } from '@/lib/listing-plans';
 
 const str = (v: unknown, max: number) => (v == null ? '' : String(v)).trim().slice(0, max);
 const USER_ID = /^[\w-]{3,64}$/;
@@ -39,13 +40,19 @@ export async function submitGuideFeedback(input: { name: string; url: string; re
   return { ok: await insertRow('reports', { site_name: name, site_url: url, reason: str(input?.reason, 1000) }) };
 }
 
-/** "Resurs taklif qilish" — bazaga va admin Telegram chatiga */
-export async function submitSuggestion(input: { name: string; url: string; desc?: string; contact?: string }): Promise<ActionResult> {
+/** "Resurs taklif qilish" — bazaga va admin Telegram chatiga. plan: free | fast | featured (pullik tanlovda kontakt majburiy,
+ *  chunki onlayn to'lov hali yo'q — admin o'zi bog'lanadi). Bazada `plan` ustuni bo'lmasa (eski baza) — taklif rejasiz saqlanadi,
+ *  reja Telegram xabarida baribir ko'rinadi. */
+export async function submitSuggestion(input: { name: string; url: string; desc?: string; contact?: string; plan?: string }): Promise<ActionResult> {
   if (!(await allowed(formRate))) return { ok: false, error: 'rate' };
   const name = str(input?.name, 200), url = str(input?.url, 500), desc = str(input?.desc, 1000), contact = str(input?.contact, 200);
+  const plan: ListingPlan = isPlan(input?.plan) ? input.plan : 'free';
   if (!name || !url) return { ok: false, error: 'bad' };
-  const ok = await insertRow('suggestions', { name, url, description: desc, contact, created_at: new Date().toISOString(), status: 'pending' });
-  if (ok) await sendTelegram(suggestText({ name, url, desc, contact }));
+  if (plan !== 'free' && contact.length < 3) return { ok: false, error: 'contact' };
+  const row = { name, url, description: desc, contact, created_at: new Date().toISOString(), status: 'pending' };
+  let ok = await insertRow('suggestions', plan === 'free' ? row : { ...row, plan });
+  if (!ok && plan !== 'free') ok = await insertRow('suggestions', row);
+  if (ok) await sendTelegram(suggestText({ name, url, desc, contact, plan }));
   return { ok };
 }
 
