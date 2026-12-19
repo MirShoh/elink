@@ -1,5 +1,6 @@
 // Admin panel yordamchilari (asl pentester.js): baza so'rovi (Server Action), sana, domen, emoji tozalash
 'use client';
+import { idQuery } from '@/lib/catalog-match';
 import { adminLogout, adminRequest } from '@/lib/actions/admin';
 
 export function logout() {
@@ -38,7 +39,7 @@ export async function supa(path: string, method = 'GET', body: unknown = null, p
 }
 
 /** Manzil kaliti: domen + yo'l (katalogda bormi tekshiruvi uchun) */
-export const urlKey = (u: string) => { try { const x = new URL(u); return x.hostname.replace(/^www\./, '') + x.pathname.replace(/\/$/, ''); } catch { return ''; } };
+export const urlKey = (u: string) => { try { const x = new URL(u); return x.hostname.replace(/^www\./, '') + x.pathname.replace(/\/$/, '') + idQuery(x.hostname, x.search); } catch { return ''; } };
 
 export function getDomain(url: string) {
   try { return new URL(url).hostname.replace('www.', ''); } catch { return ''; }

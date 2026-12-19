@@ -243,8 +243,13 @@ export default function ResourceModal({ req }: { req: { n: number; data: any } }
       catch (e) { console.warn('[admin] deleted_resources tozalanmadi:', e.message); }
 
       close();
-      // Taklifdan qo'shilgan bo'lsa — taklif avtomatik tasdiqlanadi
-      if (fromSugg.current) { const sid = fromSugg.current; fromSugg.current = null; await A.setSuggStatus(sid, 'approved'); }
+      // Taklifdan qo'shilgan bo'lsa — taklif avtomatik tasdiqlanadi. Pullik so'rov esa "kutmoqda" qoladi: to'lovdan keyin
+      // "Homiylar" bo'limida "Saytga chiqarish" bosilganda tasdiqlanadi
+      if (fromSugg.current) {
+        const sid = fromSugg.current; fromSugg.current = null;
+        const plan = A.sugg.find(x => String(x.id) === String(sid))?.plan;
+        if (plan !== 'fast' && plan !== 'featured') await A.setSuggStatus(sid, 'approved');
+      }
       await A.loadSupaResources();
     } catch (e) { toast('Xato: ' + e.message, 'fa-circle-xmark', true, true); }
   }

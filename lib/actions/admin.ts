@@ -176,12 +176,12 @@ function shortDesc(s: string) {
 }
 const CYR = /[А-Яа-яЁё]/;
 
-export type SuggApprove = { ok: true; name: string; d: string } | { ok: false; error: string };
+export type SuggApprove = { ok: true; name: string; d: string; paid: boolean } | { ok: false; error: string };
 
 export async function adminApproveSuggestion(id: string | number): Promise<SuggApprove> {
   await requireAdmin();
   if (!/^\d+$/.test(String(id))) return { ok: false, error: "Noto'g'ri taklif" };
-  const rows = await dbGet<{ id: number; name: string; url: string; description: string | null; status: string | null }[]>(`/rest/v1/suggestions?id=eq.${id}&select=id,name,url,description,status`, 8000);
+  const rows = await dbGet<{ id: number; name: string; url: string; description: string | null; status: string | null; plan?: string | null }[]>(`/rest/v1/suggestions?id=eq.${id}&select=*`, 8000);
   const s = Array.isArray(rows) ? rows[0] : null;
   if (!s) return { ok: false, error: 'Taklif topilmadi' };
   if (s.status === 'approved') return { ok: false, error: 'Allaqachon tasdiqlangan' };
@@ -221,15 +221,18 @@ export async function adminApproveSuggestion(id: string | number): Promise<SuggA
   const ins = await dbRequest('/rest/v1/site_resources', { method: 'POST', body: JSON.stringify(row), prefer: 'return=minimal' });
   if (ins.status >= 300) return { ok: false, error: 'Baza xatosi: ' + ins.body.slice(0, 160) };
   await dbRequest(`/rest/v1/deleted_resources?name=ilike.${encodeURIComponent(name.replace(/[*%_]/g, ''))}`, { method: 'DELETE', prefer: 'return=minimal' }).catch(() => null);
-  await dbRequest(`/rest/v1/suggestions?id=eq.${id}`, { method: 'PATCH', body: JSON.stringify({ status: 'approved' }), prefer: 'return=minimal' });
+  // Pullik so'rov "kutmoqda" bo'lib qoladi — to'lovdan keyin "Homiylar" bo'limida saytga chiqariladi
+  const paid = s.plan === 'fast' || s.plan === 'featured';
+  if (!paid) await dbRequest(`/rest/v1/suggestions?id=eq.${id}`, { method: 'PATCH', body: JSON.stringify({ status: 'approved' }), prefer: 'return=minimal' });
   updateTag(CATALOG_TAG);
-  return { ok: true, name, d };
+  return { ok: true, name, d, paid };
 }
 
 // ─── Homiylik (2026-12-19): pullik taklif bo'yicha katalogdagi resursni 30 kunga homiy qilish ───
 // fast = bo'lim tepasi, featured = bosh sahifa + bo'lim tepasi. Muddat site_resources.sponsored_until da, tugagach o'zi o'chadi.
 // data.js dagi resurs uchun site_resources da qator bo'lmasa — katalogdagi ma'lumoti bilan yangi qator yoziladi.
 const SPONSOR_DAYS = 30;
+// Homiylik hali tugamagan bo'lsa ("Uzaytirish" so'rovi) — 30 kun qolgan kunlar ustiga qo'shiladi, bosh sahifa joyi ham saqlanadi.
 export async function adminSponsorSuggestion(id: string | number): Promise<{ ok: true; name: string; until: string; home: boolean } | { ok: false; error: string }> {
   await requireAdmin();
   if (!/^\d+$/.test(String(id))) return { ok: false, error: "Noto'g'ri taklif" };
@@ -241,13 +244,18 @@ export async function adminSponsorSuggestion(id: string | number): Promise<{ ok:
   const hit = findInCatalog(st.data, s.name, s.url);
   if (!hit) return { ok: false, error: 'Resurs katalogda topilmadi — avval katalogga qo\'shing' };
   const cat = st.data.find(c => (c.items || []).includes(hit));
-  const home = s.plan === 'featured';
-  const d = new Date(tashkentToday() + 'T00:00:00Z'); d.setUTCDate(d.getUTCDate() + SPONSOR_DAYS);
+  const today = tashkentToday();
+  const have = await dbGet<{ name: string; sponsored_until?: string | null; sponsored_home?: boolean | null }[]>(`/rest/v1/site_resources?name=eq.${encodeURIComponent(hit.n)}&select=*`, 8000);
+  if (!Array.isArray(have)) return { ok: false, error: 'Baza javob bermadi, qayta urinib ko\'ring' };
+  const cur = have[0] && String(have[0].sponsored_until || '').slice(0, 10) >= today ? have[0] : null;
+  // Bir so'rov ikki marta hisoblanmasin (kunlar ustma-ust qo'shiladi)
+  if (cur && s.status === 'approved') return { ok: false, error: 'Bu so\'rov allaqachon bajarilgan — uzaytirish uchun "Homiylar" bo\'limidagi "30 kun uzaytirish"ni bosing' };
+  const home = s.plan === 'featured' || !!cur?.sponsored_home;
+  const d = new Date((cur ? String(cur.sponsored_until).slice(0, 10) : today) + 'T00:00:00Z'); d.setUTCDate(d.getUTCDate() + SPONSOR_DAYS);
   const until = d.toISOString().slice(0, 10);
   const now = new Date().toISOString();
   const sp = { sponsored_until: until, sponsored_home: home, updated_at: now };
-  const have = await dbGet<{ name: string }[]>(`/rest/v1/site_resources?name=eq.${encodeURIComponent(hit.n)}&select=name`, 8000);
-  const r = Array.isArray(have) && have.length
+  const r = have.length
     ? await dbRequest(`/rest/v1/site_resources?name=eq.${encodeURIComponent(hit.n)}`, { method: 'PATCH', body: JSON.stringify(sp), prefer: 'return=minimal' })
     : await dbRequest('/rest/v1/site_resources', { method: 'POST', prefer: 'return=minimal', body: JSON.stringify({
         name: hit.n, url: hit.u, description: hit.d || '', tags: hit.t && hit.t.length ? hit.t : ['web'], verified: hit.v != null ? hit.v : true,

@@ -58,6 +58,17 @@ export type SponsorReport = {
   views: number | null; clicks: number; demo: boolean;
 };
 
+/** Hisobot boshlanishi: odatda muddat tugashidan 30 kun oldin. Homiylik uzaytirilgan bo'lsa (until uzoqda) bu sana kelajakka
+ *  tushadi — unda birinchi ko'rsatilgan kundan, lekin ko'pi bilan oxirgi 30 kun; ko'rishlar bo'lmasa — oxirgi 30 kun. */
+export function reportFrom(until: string | null, today: string, firstView: string | null): string {
+  if (!until) return addDays(today, -29);
+  const start = addDays(until, -SPONSOR_DAYS);
+  if (until < today) return start;
+  const min = addDays(today, -SPONSOR_DAYS);
+  const from = firstView && firstView < start ? firstView : start;
+  return from < min || from > today ? min : from;
+}
+
 export async function sponsorReport(name: string): Promise<SponsorReport | null> {
   const seo = await getSeo();
   const item = seo.catalogByName.get(name.toLowerCase());
@@ -67,23 +78,23 @@ export async function sponsorReport(name: string): Promise<SponsorReport | null>
   const demo = !dbConfigured();
   const until = item.sp && /^\d{4}-\d{2}-\d{2}$/.test(item.sp) ? item.sp : (demo ? addDays(today, 12) : null);
   const home = demo ? true : !!item.spH;
-  const start = until ? addDays(until, -SPONSOR_DAYS) : addDays(today, -29);
   const end = until && until < today ? until : today;
-  const from = start > end ? end : start;
-  const list = days(from, end);
+  const min = addDays(end, -SPONSOR_DAYS);
+  let from = reportFrom(until, today, null);
   let clicksBy = new Map<string, number>(), viewsBy: Map<string, number> | null = new Map();
   if (demo) {
-    list.forEach(d => { const v = 40 + fake(name + d, 90); viewsBy!.set(d, v); clicksBy.set(d, Math.round(v * (0.04 + fake(d + name, 6) / 100))); });
+    days(from, end).forEach(d => { const v = 40 + fake(name + d, 90); viewsBy!.set(d, v); clicksBy.set(d, Math.round(v * (0.04 + fake(d + name, 6) / 100))); });
   } else {
-    const q = `name=eq.${encodeURIComponent(item.n)}&day=gte.${from}&day=lte.${end}&select=day,count`;
+    const q = `name=eq.${encodeURIComponent(item.n)}&day=gte.${min}&day=lte.${end}&select=day,count`;
     const [c, v] = await Promise.all([
       dbGet<{ day: string; count: number }[]>('/rest/v1/clicks_daily?' + q, 8000),
       dbGet<{ day: string; count: number }[]>('/rest/v1/sponsor_views?' + q, 8000),
     ]);
     clicksBy = new Map((c || []).map(r => [String(r.day).slice(0, 10), Number(r.count) || 0]));
     viewsBy = Array.isArray(v) ? new Map(v.map(r => [String(r.day).slice(0, 10), Number(r.count) || 0])) : null;  // jadval yo'q (33.6 hali qo'llanmagan)
+    from = reportFrom(until, today, viewsBy?.size ? [...viewsBy.keys()].sort()[0] : null);
   }
-  const rows = list.map(day => ({ day, views: viewsBy?.get(day) || 0, clicks: clicksBy.get(day) || 0 }));
+  const rows = days(from, end).map(day => ({ day, views: viewsBy?.get(day) || 0, clicks: clicksBy.get(day) || 0 }));
   const sum = (k: 'views' | 'clicks') => rows.reduce((n, r) => n + r[k], 0);
   const active = !!until && until >= today;
   const daysLeft = active ? Math.round((Date.parse(until! + 'T00:00:00Z') - Date.parse(today + 'T00:00:00Z')) / 86400_000) + 1 : 0;

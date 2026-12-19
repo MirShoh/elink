@@ -7,6 +7,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { adminSponsorCodes, adminSponsorSet, adminSponsorSuggestion } from '@/lib/actions/admin';
 import { favicon } from '@/lib/catalog-meta';
+import { SPONSOR_SLOTS } from '@/lib/sponsored';
 import { useAdmin } from './ctx';
 import { fmtDate, getDomain, staleCheck, STALE_MSG, tashkentDay, urlKey } from './lib';
 import { confirm2, Empty, toast } from './ui';
@@ -17,6 +18,7 @@ const TIER: Record<string, { label: string; short: string; ico: string; color: s
   fast: { label: "Bo'lim tepasi", short: "Bo'lim tepasi", ico: 'fa-arrow-trend-up', color: '#7c3aed' },
 };
 const HOURS: Record<string, number> = { featured: 12, fast: 24 };
+const HOME_SLOTS = 4; // components/catalog/HomeView.tsx → HOME_SPONSORS
 const isPaid = (s: any) => s.plan === 'fast' || s.plan === 'featured';
 const daysBetween = (a: string, b: string) => Math.round((Date.parse(b + 'T00:00:00Z') - Date.parse(a + 'T00:00:00Z')) / 86400_000);
 const copy = (text: string, msg: string) => navigator.clipboard.writeText(text).then(() => toast(msg), () => toast('Nusxalab bo\'lmadi', 'fa-circle-xmark', true, true));
@@ -137,7 +139,16 @@ export default function Sponsors(_: { visit: number }) {
     try { await fn(); } catch (e: any) { toast('Xato: ' + (staleCheck(e) ? STALE_MSG : e.message), 'fa-circle-xmark', true, true); }
     finally { setBusy(null); }
   };
-  const sponsor = (s: any) => confirm2("To'lov keldimi?", `"${s.name}" ${s.plan === 'featured' ? "30 kun bosh sahifada va bo'lim tepasida (✓ belgi bilan)" : "30 kun bo'lim tepasida"} "Homiy" bo'lib turadi. Keyin homiyga hisobot kodini yuboring.`, () => run('s' + s.id, async () => {
+  // Joylar cheklangan (bo'limda SPONSOR_SLOTS, bosh sahifada HOME_SLOTS) — band bo'lsa, tasdiqlashdan oldin ogohlantiradi
+  const catOf = (url: string) => { const k = urlKey(url || ''); return supaRes.find((r: any) => r.category_id && urlKey(r.url || '') === k)?.category_id || allStatic.find((r: any) => urlKey(r.u || '') === k)?._catId; };
+  const slotNote = (s: any) => {
+    const others = active.filter((r: any) => urlKey(r.url || '') !== urlKey(s.url || '')), cat = catOf(s.url), out: string[] = [];
+    const inCat = others.filter((r: any) => cat && (r.category_id || catOf(r.url)) === cat).length, home = others.filter((r: any) => r.sponsored_home).length;
+    if (inCat >= SPONSOR_SLOTS) out.push(`bu bo'limda ${inCat} ta homiy bor (joy ${SPONSOR_SLOTS} ta)`);
+    if (s.plan === 'featured' && home >= HOME_SLOTS) out.push(`bosh sahifada ${home} ta homiy bor (joy ${HOME_SLOTS} ta)`);
+    return out.length ? `⚠️ Diqqat: ${out.join(', ')} — hammasi bir vaqtda ko'rinmaydi. ` : '';
+  };
+  const sponsor = (s: any) => confirm2("To'lov keldimi?", slotNote(s) + `"${s.name}" ${s.plan === 'featured' ? "30 kun bosh sahifada va bo'lim tepasida (✓ belgi bilan)" : "30 kun bo'lim tepasida"} "Homiy" bo'lib turadi. Keyin homiyga hisobot kodini yuboring.`, () => run('s' + s.id, async () => {
     const r = await adminSponsorSuggestion(s.id);
     if (!r.ok) { toast(`${s.name}: ${(r as { error: string }).error}`, 'fa-circle-xmark', true, true); return; }
     const ok = r as { name: string; until: string };

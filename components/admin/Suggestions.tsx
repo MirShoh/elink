@@ -107,7 +107,7 @@ export default function Suggestions(_: { visit: number }) {
     try {
       const r = await adminApproveSuggestion(id).catch(e => { if (staleCheck(e)) throw new Error(STALE_MSG); throw e; });
       if (!r.ok) { toast(`${s.name}: ${(r as { error: string }).error}`, 'fa-circle-xmark', true, true); return false; }
-      A.setSugg(list => list.map(x => String(x.id) === id ? { ...x, status: 'approved' } : x));
+      if (!r.paid) A.setSugg(list => list.map(x => String(x.id) === id ? { ...x, status: 'approved' } : x));
       if (!quiet) { toast(`${r.name} saytga qo'shildi ✅ (Takliflar bo'limi, 1–2 daqiqada ko'rinadi)`); await A.loadSupaResources(); }
       return true;
     } catch (e) { toast('Xato: ' + e.message, 'fa-circle-xmark', true, true); return false; }
