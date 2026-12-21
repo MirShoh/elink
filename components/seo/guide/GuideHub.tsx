@@ -128,6 +128,6 @@ export default function GuideHub({ lang, groups, total, text }: { lang: Lang; gr
       <span className="ic-box" aria-hidden="true"><i className="fa-solid fa-magnifying-glass" /></span>
       <div><b>{text.emptyTitle}</b><p>{text.emptyText}</p>
         <a className="tb-btn" id="gCat" href={mounted ? text.catHome + '?q=' + encodeURIComponent(query.trim()) : text.catHome}><i className="fa-solid fa-grip" aria-hidden="true" />{text.catSearch}</a>
-        <a className="tb-btn" href="https://t.me/elink_uz" target="_blank" rel="noopener"><i className="fa-solid fa-paper-plane" aria-hidden="true" />{text.ask}</a></div></div>
+        <a className="tb-btn" href="mailto:support@elink.uz"><i className="fa-solid fa-envelope" aria-hidden="true" />{text.ask}</a></div></div>
   </>;
 }

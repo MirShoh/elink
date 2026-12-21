@@ -165,9 +165,9 @@ export default function Yordam(props: { lang: Lang; bottom?: number; bottomMobil
       const x = a[0];
       return <>
         <p className="ey-talk">{x.a}</p>
-        {x.link && /^https:\/\//.test(x.link) ? (
+        {x.link && /^(https:\/\/|mailto:)/.test(x.link) ? (
           <div className="ey-chips">
-            <a className="ey-chip" href={x.link} target="_blank" rel="noopener"><i className="fa-solid fa-paper-plane" aria-hidden="true" />{x.link.replace(/^https:\/\//, '')}</a>
+            <a className="ey-chip" href={x.link} {...(/^https:/.test(x.link) ? { target: '_blank', rel: 'noopener' } : {})}><i className={'fa-solid ' + (/^mailto:/.test(x.link) ? 'fa-envelope' : 'fa-paper-plane')} aria-hidden="true" />{x.link.replace(/^(https:\/\/|mailto:)/, '')}</a>
           </div>
         ) : null}
         {x.chips ? (

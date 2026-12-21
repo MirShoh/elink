@@ -82,7 +82,7 @@ export default async function CatalogLayout({ children, params }: { children: Re
             <div style={{ fontSize: '3rem', marginBottom: '1rem' }}>⚠️</div>
             <h2>JavaScript o&apos;chirilgan</h2>
             <p>eLink.uz saytidan to&apos;liq foydalanish uchun brauzerdagi JavaScript&apos;ni yoqing. Uni yoqish uchun brauzer sozlamalariga kiring yoki boshqa brauzer ishlating.</p>
-            <p><a href="https://t.me/elink_uz">Telegram kanalimiz: @elink_uz</a></p>
+            <p>Murojaat uchun: <a href="mailto:support@elink.uz">support@elink.uz</a></p>
           </div>
         </noscript>
         <Script id="elink-data" src={`/catalog-data/${lang}.js?v=${cat.hash}`} strategy="beforeInteractive" />

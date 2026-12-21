@@ -62,7 +62,7 @@ export function homeMetadata(lang: Lang, total = 0): Metadata {
       images: [{ url: SITE + '/og-image.png', secureUrl: SITE + '/og-image.png', width: 1200, height: 630, type: 'image/png', alt: 'eLink.uz — Onlayn resurslar katalogi' }],
     },
     twitter: {
-      card: 'summary_large_image', site: '@elink_uz', creator: '@elink_uz', title: twTitle, description: twDesc,
+      card: 'summary_large_image', title: twTitle, description: twDesc,
       images: [{ url: SITE + '/og-image.png', alt: 'eLink.uz katalogi' }],
     },
     icons: {
@@ -97,7 +97,8 @@ const HOME_JSONLD_BASE = {
       alternateName: ['elink.uz', 'eLink UZ', 'elink uz', 'E-Link Uzbekistan', 'eLink katalog', 'E-Link UZ'],
       url: 'https://elink.uz/',
       logo: { '@type': 'ImageObject', url: 'https://elink.uz/images/eLink_Logo.png', width: 512, height: 512 },
-      sameAs: ['https://t.me/elink_uz', 'https://elink.uz/'],
+      sameAs: ['https://elink.uz/'],
+      email: 'support@elink.uz',
       areaServed: { '@type': 'Country', name: 'Uzbekistan' },
       description: "eLink.uz — O'zbekiston aholisi uchun 3000+ onlayn resurslar katalogi. Davlat xizmatlari, ta'lim, tibbiyot, AI vositalar va ko'proq.",
       foundingLocation: { '@type': 'Place', name: "Toshkent, O'zbekiston" },

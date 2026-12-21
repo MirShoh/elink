@@ -93,7 +93,7 @@ export default function Shell({ lang, active, crumbs, alt, nav, children }: { la
           <ThemeButton dark={u.dark} light={u.light} toDark={u.toDark} toLight={u.toLight} />
         </header>
         <main>{children}</main>
-        <footer>© eLink.uz — {u.footer} · <A href={P(lang, '/category/')}>{u.allCats}</A> · <A href={P(lang, '/how-to/')}>{u.guides}</A> · <A href={P(lang, '/advertise/')}>{u.advertise}</A> · <a href="https://t.me/elink_uz" rel="noopener">Telegram</a></footer>
+        <footer>© eLink.uz — {u.footer} · <A href={P(lang, '/category/')}>{u.allCats}</A> · <A href={P(lang, '/how-to/')}>{u.guides}</A> · <A href={P(lang, '/advertise/')}>{u.advertise}</A> · <a href="mailto:support@elink.uz">support@elink.uz</a></footer>
       </div>
     </div>
   );

@@ -30,7 +30,7 @@ const L: Record<Lang, Record<string, string>> = {
     ok: 'Yaxshi! Yana biror narsa kerak bo\'lsa, yozing. 🙂',
     bye: 'Xayr, salomat bo\'ling! 👋 Kerak bo\'lsa, men shu yerdaman.',
     elink: 'eLink — O\'zbekistondagi foydali saytlar, ilovalar va davlat xizmatlari katalogi hamda ularni qadamma-qadam ishlatish bo\'yicha bepul qo\'llanmalar.',
-    contact: 'Taklif, savol yoki xatoni Telegram kanalimiz orqali yuborishingiz mumkin. Yangi sayt qo\'shish uchun menyudagi "Resurs taklif qilish" tugmasini bosing.',
+    contact: 'Taklif, savol yoki xatoni support@elink.uz manziliga yozib yuborishingiz mumkin. Yangi sayt qo\'shish uchun menyudagi "Resurs taklif qilish" tugmasini bosing.',
   },
   ru: {
     greet: 'Здравствуйте! 👋 Я помощник eLink. Что нужно сделать или какой сайт ищете? Например, напишите «получить паспорт» или «оплатить налог».',
@@ -41,7 +41,7 @@ const L: Record<Lang, Record<string, string>> = {
     ok: 'Хорошо! Если что-то понадобится — пишите. 🙂',
     bye: 'До свидания! 👋 Если понадоблюсь — я здесь.',
     elink: 'eLink — каталог полезных сайтов, приложений и госуслуг Узбекистана и бесплатные пошаговые инструкции по ним.',
-    contact: 'Предложения, вопросы и ошибки можно отправить через наш Telegram-канал. Чтобы добавить сайт, нажмите «Предложить ресурс» в меню.',
+    contact: 'Предложения, вопросы и ошибки можно отправить на почту support@elink.uz. Чтобы добавить сайт, нажмите «Предложить ресурс» в меню.',
   },
   en: {
     greet: 'Hi! 👋 I am the eLink assistant. What do you need to do, or which site are you looking for? For example, type "get a passport" or "pay taxes".',
@@ -52,10 +52,10 @@ const L: Record<Lang, Record<string, string>> = {
     ok: 'Great! Let me know if you need anything else. 🙂',
     bye: 'Bye! 👋 I am here if you need me.',
     elink: 'eLink is a catalog of useful sites, apps and government services in Uzbekistan, with free step-by-step guides.',
-    contact: 'You can send ideas, questions or bug reports via our Telegram channel. To add a site, tap "Suggest a resource" in the menu.',
+    contact: 'You can send ideas, questions or bug reports to support@elink.uz. To add a site, tap "Suggest a resource" in the menu.',
   },
 };
-const LINK: Record<string, string> = { contact: 'https://t.me/elink_uz' };
+const LINK: Record<string, string> = { contact: 'mailto:support@elink.uz' };
 const CHIPS = new Set(['greet', 'how', 'can', 'use']);   // bu javoblardan keyin namunaviy savollar ko'rsatiladi
 
 export type TalkAnswer = { talk: true; q: string; a: string; link: string; title: string; chips: boolean; intent: string };
