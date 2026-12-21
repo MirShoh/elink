@@ -4,16 +4,16 @@
 import { useEffect, useRef, useState } from 'react';
 import type { Lang } from '@/lib/i18n/core';
 
-type Stats = { days: { d: string; v: number }[]; month: number; total: number | null; at: string };
+type Stats = { days: { d: string; v: number }[]; month: number; total: number | null; at: string; online?: number | null; today?: number | null };
 
 const TX = {
-  uz: { title: 'Sayt statistikasi', close: 'Yopish', online: 'Onlayn', today: 'Bugun', month: '30 kun', total: 'Jami', avg: "o'rtacha",
-    chart: "So'nggi 30 kun", note: '1 brauzer = kuniga 1 tashrif · botlar sanalmaydi', upd: 'Yangilandi', err: "Hozir yuklab bo'lmadi", ad: 'Reklama', adLink: '/advertise/' },
-  ru: { title: 'Статистика сайта', close: 'Закрыть', online: 'Онлайн', today: 'Сегодня', month: '30 дней', total: 'Всего', avg: 'в среднем',
-    chart: 'Последние 30 дней', note: '1 браузер = 1 визит в день · без ботов', upd: 'Обновлено', err: 'Не удалось загрузить', ad: 'Реклама', adLink: '/ru/advertise/' },
-  en: { title: 'Site statistics', close: 'Close', online: 'Online', today: 'Today', month: '30 days', total: 'Total', avg: 'average',
-    chart: 'Last 30 days', note: '1 browser = 1 visit per day · no bots', upd: 'Updated', err: "Couldn't load", ad: 'Advertise', adLink: '/en/advertise/' },
-} as const;
+  uz: { title: 'Sayt statistikasi', close: 'Yopish', online: 'Hozir saytda', today: 'Bugun kirdi', month: (n: number) => `${n} kunda kirdi`, total: 'Jami tashrifchi', avg: "kuniga o'rtacha",
+    chart: 'Har kuni nechta odam kirdi', people: 'kishi', now: 'Bugun (davom etyapti)', none: "ma'lumot yo'q", note: '1 brauzer = kuniga 1 tashrif · botlar sanalmaydi', upd: 'Yangilandi', err: "Hozir yuklab bo'lmadi", ad: 'Reklama', adLink: '/advertise/' },
+  ru: { title: 'Статистика сайта', close: 'Закрыть', online: 'Сейчас на сайте', today: 'Зашли сегодня', month: (n: number) => `Зашли за ${n} дн.`, total: 'Всего посетителей', avg: 'в среднем за день',
+    chart: 'Сколько людей заходило каждый день', people: 'чел.', now: 'Сегодня (ещё идёт)', none: 'нет данных', note: '1 браузер = 1 визит в день · без ботов', upd: 'Обновлено', err: 'Не удалось загрузить', ad: 'Реклама', adLink: '/ru/advertise/' },
+  en: { title: 'Site statistics', close: 'Close', online: 'On the site now', today: 'Visited today', month: (n: number) => `Visited in ${n} days`, total: 'Total visitors', avg: 'daily average',
+    chart: 'How many people visited each day', people: 'people', now: 'Today (so far)', none: 'no data', note: '1 browser = 1 visit per day · no bots', upd: 'Updated', err: "Couldn't load", ad: 'Advertise', adLink: '/en/advertise/' },
+};
 
 const LOC = { uz: 'uz-UZ', ru: 'ru-RU', en: 'en-GB' } as const;
 // uz-UZ oy nomlarini hamma brauzer bilmaydi ("M12 21" chiqadi) — o'zbekchasi qo'lda
@@ -47,7 +47,10 @@ export default function StatsModal({ lang, online, today, onClose }: { lang: Lan
 
   const days = s?.days || [];
   const max = Math.max(1, ...days.map(d => d.v));
-  const avg = days.length ? Math.round(days.reduce((n, d) => n + d.v, 0) / days.length) : 0;
+  // yozuvi yo'q kun va hali tugamagan bugungi kun o'rtachani tushirmasin
+  const withData = days.filter((d, i) => d.v > 0 && i < days.length - 1);
+  const avg = withData.length ? Math.round(withData.reduce((n, d) => n + d.v, 0) / withData.length) : 0;
+  const ticks = days.length > 1 ? [0, Math.round((days.length - 1) / 3), Math.round((days.length - 1) * 2 / 3), days.length - 1] : [0];
   const fmtDay = (d: string) => L === 'uz' ? `${+d.slice(8, 10)}-${UZ_MON[+d.slice(5, 7) - 1]}`
     : new Date(d + 'T12:00:00Z').toLocaleDateString(LOC[L], { day: 'numeric', month: 'short', timeZone: 'UTC' });
   const fmtAt = (iso: string) => { const t = new Date(Date.parse(iso) + 5 * 3600_000).toISOString(); return fmtDay(t.slice(0, 10)) + ', ' + t.slice(11, 16); };
@@ -55,9 +58,10 @@ export default function StatsModal({ lang, online, today, onClose }: { lang: Lan
   const sel = days[cur];
   const dash = '—';
   const cards: [keyof typeof ICONS, string, string][] = [
-    ['online', x.online, online != null ? num(Math.max(1, online)) : dash],
-    ['today', x.today, today != null ? num(today) : dash],
-    ['month', x.month, s ? num(s.month) : dash],
+    // Vidjet soni bo'lsa — o'sha (har 30 s yangilanadi), bo'lmasa /api/stats dagisi
+    ['online', x.online, (online ?? s?.online) != null ? num(Math.max(1, (online ?? s?.online)!)) : dash],
+    ['today', x.today, (today ?? s?.today) != null ? num((today ?? s?.today)!) : dash],
+    ['month', x.month(days.length || 30), s ? num(s.month) : dash],
     ['total', x.total, s && s.total != null ? num(s.total) : dash],
   ];
 
@@ -70,11 +74,16 @@ export default function StatsModal({ lang, online, today, onClose }: { lang: Lan
             <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 3l8 8M11 3l-8 8" stroke="currentColor" strokeWidth="2" strokeLinecap="round" /></svg>
           </button>
         </div>
+        {/* Tepada katta "Jami" banneri, ostida 3 ta ixcham katak */}
+        <div className="sm-hero">
+          <span className="sm-hero-ic" aria-hidden="true">{ICONS.total}</span>
+          <div><span>{cards[3][1]}</span><b>{cards[3][2]}</b></div>
+        </div>
         <div className="sm-cards">
-          {cards.map(([k, label, val]) => (
+          {cards.slice(0, 3).map(([k, label, val]) => (
             <div key={k} className={'sm-card sm-' + k}>
-              <span className="sm-ic" aria-hidden="true">{ICONS[k]}</span>
-              <b>{val}</b><span>{label}</span>
+              <span className="sm-lb"><i className="sm-ic" aria-hidden="true">{ICONS[k]}</i>{label}</span>
+              <b>{val}</b>
             </div>
           ))}
         </div>
@@ -83,18 +92,19 @@ export default function StatsModal({ lang, online, today, onClose }: { lang: Lan
         {s && days.length > 0 && <>
           <div className="sm-ch-top">
             <span>{x.chart}</span>
-            {sel && <span className="sm-sel"><b>{num(sel.v)}</b> · {fmtDay(sel.d)}</span>}
+            {sel && <span className="sm-sel">{cur === days.length - 1 ? x.now : fmtDay(sel.d)}: {sel.v ? <><b>{num(sel.v)}</b> {x.people}</> : x.none}</span>}
           </div>
           <div className="sm-chart" role="img" aria-label={`${x.chart}: ${x.avg} ${avg}`} onMouseLeave={() => setPick(null)}>
-            <div className="sm-avg" style={{ bottom: `calc(6px + (100% - 12px) * ${(avg / max).toFixed(3)})` }}><span>{x.avg} {num(avg)}</span></div>
+            <div className="sm-avg" style={{ bottom: `calc(6px + (100% - 30px) * ${(avg / max).toFixed(3)})` }}><span>{x.avg} {num(avg)}</span></div>
             {days.map((d, i) => (
-              <button type="button" key={d.d} className={'sm-bar' + (i === cur ? ' on' : '')} title={`${fmtDay(d.d)}: ${d.v}`}
-                aria-label={`${fmtDay(d.d)}: ${d.v}`} onMouseEnter={() => setPick(i)} onFocus={() => setPick(i)} onClick={() => setPick(i)}>
-                <i style={{ height: Math.max(3, Math.round(d.v / max * 100)) + '%' }} />
+              <button type="button" key={d.d} className={'sm-bar' + (i === cur ? ' on' : '') + (d.v ? '' : ' nil')} title={`${fmtDay(d.d)}: ${d.v || x.none}`}
+                aria-label={`${fmtDay(d.d)}: ${d.v || x.none}`} onMouseEnter={() => setPick(i)} onFocus={() => setPick(i)} onClick={() => setPick(i)}>
+                {i === cur && d.v > 0 && <em style={{ bottom: `calc(${Math.round(d.v / max * 100)}% + 4px)` }}>{num(d.v)}</em>}
+                <i style={{ height: d.v ? Math.max(3, Math.round(d.v / max * 100)) + '%' : '100%' }} />
               </button>
             ))}
           </div>
-          <div className="sm-axis"><span>{fmtDay(days[0].d)}</span><span>{fmtDay(days[days.length - 1].d)}</span></div>
+          <div className="sm-axis">{ticks.map(i => <span key={i}>{fmtDay(days[i].d)}</span>)}</div>
         </>}
         <p className="sm-note">{x.note}</p>
         <div className="sm-foot">
