@@ -25,7 +25,7 @@ const T = {
     sum: (d: number, v: string, c: string) => <>So'nggi <b>{d} kunda</b> resursingizni <b>{v} kishi</b> ko'rdi va <b>{c} kishi</b> saytingizga o'tdi.</>,
     sumC: (d: number, c: string) => <>So'nggi <b>{d} kunda</b> <b>{c} kishi</b> saytingizga o'tdi.</>,
     prog: (a: number) => `Homiylik muddati: ${a}-kun / ${FEATURED_DAYS}`, left: (n: number) => `${n} kun qoldi`,
-    chart: "Har kuni: necha kishi ko'rdi va bosdi", legendV: "ko'rdi", legendC: 'bosdi', period: (a: string, b: string) => `${a} — ${b}`,
+    chart: "Har kuni: necha kishi ko'rdi va bosdi", total: 'jami', legendV: "ko'rdi", legendC: 'bosdi', rowV: "Ko'rdi", rowC: "saytga o'tdi", best: (d: string, n: string) => `eng ko'p: ${d} — ${n}`, tap: "Ustunga bosing yoki sichqonchani olib boring — o'sha kun soni chiqadi", period: (a: string, b: string) => `${a} — ${b}`,
     renewH: "Natija yoqdimi?", renewP: "Muddat tugashidan oldin uzaytirsangiz, resurs tepadan tushmaydi.", renew: 'Uzaytirish',
     open: "Resurs sahifasi", demo: "Namuna ma'lumot (lokal ko'rinish) — haqiqiy raqamlar serverda chiqadi.",
     note: "Ko'rdi — resurs kartasi ekranda chiqqan (1 brauzer kuniga 1 marta). O'tdi — saytingiz havolasi bosilgan. Robotlar sanalmaydi.",
@@ -41,7 +41,7 @@ const T = {
     sum: (d: number, v: string, c: string) => <>За последние <b>{d} дн.</b> ваш ресурс увидели <b>{v} чел.</b>, а <b>{c} чел.</b> перешли на ваш сайт.</>,
     sumC: (d: number, c: string) => <>За последние <b>{d} дн.</b> на ваш сайт перешли <b>{c} чел.</b></>,
     prog: (a: number) => `Срок спонсорства: день ${a} из ${FEATURED_DAYS}`, left: (n: number) => `осталось ${n} дн.`,
-    chart: 'Каждый день: сколько увидели и перешли', legendV: 'увидели', legendC: 'перешли', period: (a: string, b: string) => `${a} — ${b}`,
+    chart: 'Каждый день: сколько увидели и перешли', total: 'всего', legendV: 'увидели', legendC: 'перешли', rowV: 'Увидели', rowC: 'перешли на сайт', best: (d: string, n: string) => `максимум: ${d} — ${n}`, tap: 'Нажмите на столбец или наведите курсор — появится число за день', period: (a: string, b: string) => `${a} — ${b}`,
     renewH: 'Понравился результат?', renewP: 'Продлите до окончания срока — ресурс останется наверху без перерыва.', renew: 'Продлить',
     open: 'Страница ресурса', demo: 'Пример данных (локальный просмотр) — реальные цифры будут на сервере.',
     note: 'Увидели — карточка ресурса появилась на экране (1 браузер раз в день). Перешли — открыта ссылка на ваш сайт. Роботы не учитываются.',
@@ -57,7 +57,7 @@ const T = {
     sum: (d: number, v: string, c: string) => <>In the last <b>{d} days</b>, <b>{v} people</b> saw your resource and <b>{c} people</b> visited your site.</>,
     sumC: (d: number, c: string) => <>In the last <b>{d} days</b>, <b>{c} people</b> visited your site.</>,
     prog: (a: number) => `Sponsorship: day ${a} of ${FEATURED_DAYS}`, left: (n: number) => `${n} days left`,
-    chart: 'Each day: how many saw it and clicked', legendV: 'saw', legendC: 'clicked', period: (a: string, b: string) => `${a} — ${b}`,
+    chart: 'Each day: how many saw it and clicked', total: 'total', legendV: 'saw', legendC: 'clicked', rowV: 'Saw it', rowC: 'visited site', best: (d: string, n: string) => `best day: ${d} — ${n}`, tap: 'Tap or hover a bar to see that day\'s number', period: (a: string, b: string) => `${a} — ${b}`,
     renewH: 'Happy with the results?', renewP: 'Renew before it ends and your resource stays on top without a break.', renew: 'Renew',
     open: 'Resource page', demo: 'Sample data (local preview) — real numbers appear on the server.',
     note: 'Saw it — the resource card appeared on screen (1 browser once a day). Visited — your site link was opened. Bots are not counted.',
@@ -102,7 +102,11 @@ export default async function SponsorPage({ params, searchParams }: Props) {
   const status = r.active ? t.active(r.daysLeft, fmtDate(r.until!, lang)) : r.until ? t.ended(fmtDate(r.until, lang)) : t.none;
   const ctr = r.views ? (r.clicks / r.views * 100) : null;
   const nDays = r.rows.length;
-  const few = nDays <= 14;                                  // kam kun — har ustun ustida son va ostida sana
+  const few = nDays <= 14;
+  const step = Math.max(1, Math.ceil(nDays / 6));           // pastda ~6 ta sana
+  const topV = Math.max(1, ...r.rows.map(x => x.views));
+  const topC = Math.max(1, ...r.rows.map(x => x.clicks));
+  const cy = (n: number) => 6 + n / topC * 80;               // chiziq balandligi, % (pastdan) — ustunlar bilan bir maydonda                                  // kam kun — har ustun ustida son va ostida sana
   const dayN = Math.max(1, FEATURED_DAYS - r.daysLeft + 1); // homiylikning nechanchi kuni
   return shell(<>
     <div className="spr-head card">
@@ -128,16 +132,33 @@ export default async function SponsorPage({ params, searchParams }: Props) {
       <div className="spr-stat card"><span><i className="fa-solid fa-percent" aria-hidden="true" />{t.ctr}</span><b>{ctr == null ? '—' : ctr.toFixed(1) + '%'}</b><small>{ctr == null ? '\u00a0' : t.ctrS(String(Math.max(1, Math.round(ctr))))}</small></div>
     </div>
     <section className="spr-chart card" aria-label={t.chart}>
-      <div className="spr-ch-h"><h2>{t.chart}</h2><span className="spr-leg"><i className="v" />{t.legendV}<i className="c" />{t.legendC}</span></div>
-      <div className={'spr-bars' + (few ? ' few' : '')}>{r.rows.map(x => (
+      <div className="spr-ch-h"><h2>{t.chart}</h2>{few ? <span className="spr-leg"><i className="v" />{t.legendV}<i className="c" />{t.legendC}</span>
+        : <span className="spr-leg">{r.views != null ? <><i className="v" />{t.legendV}</> : null}<i className="c ln" />{t.rowC}</span>}</div>
+      {few ? <div className="spr-bars few">{r.rows.map(x => (
         <div key={x.day} className="spr-day" title={`${fmtDate(x.day, lang)}: ${x.views} ${t.legendV}, ${x.clicks} ${t.legendC}`}>
           <div className="spr-pair">
-            {r.views != null ? <div className="spr-col v"><em>{few ? num(x.views) : null}</em><i style={{ height: `${x.views / max * 100}%` }} /></div> : null}
-            <div className="spr-col c"><em>{few ? num(x.clicks) : null}</em><i style={{ height: `${x.clicks / max * 100}%` }} /></div>
+            {r.views != null ? <div className="spr-col v"><em>{num(x.views)}</em><i style={{ height: `${x.views / max * 100}%` }} /></div> : null}
+            <div className="spr-col c"><em>{num(x.clicks)}</em><i style={{ height: `${x.clicks / max * 100}%` }} /></div>
           </div>
-          {few ? <span className="spr-d">{fmtDate(x.day, lang)}</span> : null}
+          <span className="spr-d">{fmtDate(x.day, lang)}</span>
         </div>))}</div>
-      {few ? null : <div className="spr-axis"><span>{fmtDate(r.rows[0].day, lang)}</span><span>{fmtDate(r.rows[r.rows.length - 1].day, lang)}</span></div>}
+      : <>
+        {/* Ko'p kun — bitta grafik: ustun = ko'rganlar, to'q sariq chiziq = saytga o'tganlar (o'z o'lchamida, aks holda ko'rinmay qoladi).
+            Ustunga bosilsa/olib borilsa — o'sha kunning ikkala soni */}
+        <div className="spr-combo">
+          <div className="spr-line">{r.rows.map((x, i) => (
+            <div key={x.day} className="spr-cell" tabIndex={0} aria-label={`${fmtDate(x.day, lang)}: ${x.views} ${t.legendV}, ${x.clicks} ${t.legendC}`}>
+              {r.views != null ? <i style={{ height: `${Math.max(2, x.views / topV * 100)}%` }} /> : null}
+              <span className="spr-dot" style={{ bottom: `${cy(x.clicks)}%` }} />
+              <em><small>{fmtDate(x.day, lang)}</small>{r.views != null ? <span><i className="v" />{num(x.views)} {t.legendV}</span> : null}<span><i className="c" />{num(x.clicks)} {t.legendC}</span></em>
+            </div>))}</div>
+          <svg className="spr-curve" viewBox={`0 0 ${nDays * 10} 100`} preserveAspectRatio="none" aria-hidden="true">
+            <polyline points={r.rows.map((x, i) => `${i * 10 + 5},${100 - cy(x.clicks)}`).join(' ')} />
+          </svg>
+        </div>
+        <div className="spr-dates">{r.rows.map((x, i) => <span key={x.day}>{i % step === 0 || i === nDays - 1 ? fmtDate(x.day, lang) : ''}</span>)}</div>
+        <p className="spr-tap">{t.tap}</p>
+      </>}
     </section>
     <div className="spr-cta card">
       <div><b>{t.renewH}</b><p>{t.renewP}</p></div>

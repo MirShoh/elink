@@ -1,15 +1,13 @@
 'use client';
-// Yangi yil bezagi (10-dekabr — 14-yanvar): fonda haqiqiy qorga o'xshash, chuqurlikli yog'ayotgan qor va bir nechta iliq
-// miltillovchi chiroqlar (multfilmcha emoji va to'q chiziqli parchalar yo'q — foydalanuvchi talabi 2026-12-21).
-// Qor: oppoq, chekkasi xira (uzoqdagisi mayda va xiraroq, yaqindagisi katta va yumshoq — "bokeh"), orasida kam sonli nozik
-// kumushrang kristallar; tebranib, aylanib tushadi, vaqti-vaqti bilan yengil shamol (sichqoncha ham ta'sir qiladi).
-// Kontent ustida (z-index 35, bosishlarga xalaqit bermaydi; oynalar undan yuqorida) — oq kartalar ortida qor ko'rinmasdi. Tugma bilan o'chiriladi (localStorage "lh_ny_off"). Tejamkor: kompyuterda ~150, telefonda ~60 zarra;
-// sahifa yashirin bo'lsa to'xtaydi; "kamroq harakat" sozlamasida umuman ishlamaydi.
+// Yangi yil bezagi (10-dekabr — 14-yanvar): fonda faqat nozik qor parchalari (6 shoxli kristallar) yog'adi — yumaloq xira
+// donalar, iliq chiroqlar va multfilmcha emojilar yo'q (foydalanuvchi talabi 2026-12-21). Uzoqdagisi mayda va xiraroq,
+// yaqindagisi kattaroq; tebranib, aylanib tushadi, vaqti-vaqti bilan yengil shamol (sichqoncha ham ta'sir qiladi).
+// Kontent ustida (z-index 35, bosishlarga xalaqit bermaydi; oynalar undan yuqorida). Tugma bilan o'chiriladi (localStorage "lh_ny_off").
+// Tejamkor: kompyuterda ~70, telefonda ~28 parcha; sahifa yashirin bo'lsa to'xtaydi; "kamroq harakat" sozlamasida ishlamaydi.
 // Yoqilgan davr <html class="ny"> — <head> skripti qo'yadi (logotipdagi qalpoqcha ham shunga bog'liq).
 import { useEffect, useState } from 'react';
 
 type P = { x: number; y: number; z: number; r: number; vy: number; sw: number; ph: number; fq: number; rot: number; vr: number; kind: 0 | 1; fl: number; a: number };
-type L = { x: number; y: number; r: number; ph: number; sp: number; vx: number; vy: number; hue: number };
 
 /** Yumshoq qor donasi: markazi to'liq, chetga qarab eriydi. Tunda oppoq; kunduzi (oq fonda oq ko'rinmaydi) — muzdek och havorang */
 function softFlake(blur: number, light: boolean): HTMLCanvasElement {
@@ -51,15 +49,6 @@ function crystal(seed: number, light: boolean): HTMLCanvasElement {
   return c;
 }
 
-/** Iliq chiroq (bokeh): oltinrang yumshoq doira */
-function glow(hue: number): HTMLCanvasElement {
-  const S = 64, c = document.createElement('canvas'); c.width = c.height = S;
-  const g = c.getContext('2d'); if (!g) return c;
-  const gr = g.createRadialGradient(32, 32, 0, 32, 32, 32);
-  gr.addColorStop(0, `hsla(${hue},95%,82%,1)`); gr.addColorStop(0.25, `hsla(${hue},95%,68%,.55)`); gr.addColorStop(1, `hsla(${hue},95%,60%,0)`);
-  g.fillStyle = gr; g.fillRect(0, 0, S, S);
-  return c;
-}
 
 export default function NewYear({ label }: { label: string }) {
   const [on, setOn] = useState(false);
@@ -92,27 +81,21 @@ export default function NewYear({ label }: { label: string }) {
     const FL = 5;
     const spr = (light: boolean) => ({ soft: SOFT.map(b => softFlake(b, light)), cry: Array.from({ length: FL }, (_, i) => crystal(i + 1, light)) });
     const sp = { light: spr(true), dark: spr(false) };
-    const glows = [42, 36, 48].map(glow);
 
-    const N = W < 768 ? 60 : 150;
+    const N = W < 768 ? 28 : 70;   // faqat qor parchalari (kristall) — yumaloq xira donalar va chiroqlar yo'q (user so'rovi)
     const mk = (top: boolean): P => {
       const z = Math.pow(Math.random(), 1.6);   // ko'pi uzoqda (mayda), ozi yaqinda (katta)
-      const kind: 0 | 1 = z > 0.35 && Math.random() < 0.16 ? 1 : 0;
+      const kind: 0 | 1 = 1;
       return {
         x: Math.random() * W, y: top ? -20 - Math.random() * 60 : Math.random() * H, z, kind,
-        r: kind ? 5 + z * 9 : 1.2 + z * z * 9 + Math.random() * 1.2,
+        r: kind ? 6 + z * 11 : 1.2 + z * z * 9 + Math.random() * 1.2,
         fl: kind ? Math.floor(Math.random() * FL) : (z < 0.15 ? 1 : z > 0.85 ? 3 : z > 0.6 ? 2 : 0),
         vy: 0.22 + z * 1.15 + Math.random() * 0.15, sw: 0.25 + Math.random() * 0.9, fq: 0.006 + Math.random() * 0.014,
         ph: Math.random() * Math.PI * 2, rot: Math.random() * 6.28, vr: (Math.random() - 0.5) * 0.01,
-        a: 0.3 + z * 0.5,          // kontent ustida — matnni to'smasin
+        a: 0.55 + z * 0.4,          // kontent ustida — matnni to'smasin
       };
     };
     const ps: P[] = Array.from({ length: N }, () => mk(false)).sort((p, q) => p.z - q.z);
-    const NL = W < 768 ? 4 : 9;
-    const ls: L[] = Array.from({ length: NL }, (_, i) => ({
-      x: Math.random() * W, y: Math.random() * H, r: 14 + Math.random() * 26, ph: Math.random() * 6.28, sp: 0.008 + Math.random() * 0.012,
-      vx: (Math.random() - 0.5) * 0.12, vy: (Math.random() - 0.5) * 0.08, hue: i % glows.length,
-    }));
 
     let wind = 0, windT = 0, mouse = 0, raf = 0, last = performance.now(), t = 0;
     const onMove = (e: PointerEvent) => { mouse = ((e.clientX / W) - 0.5) * 0.8; };
@@ -128,16 +111,6 @@ export default function NewYear({ label }: { label: string }) {
       const dark = document.documentElement.classList.contains('dark');
       const S = dark ? sp.dark : sp.light;
       ctx.clearRect(0, 0, W, H);
-      // Iliq chiroqlar — faqat tungi rejimda (och fonda dog'dek ko'rinadi), sekin miltillaydi
-      if (dark) ctx.globalCompositeOperation = 'lighter';
-      if (dark) for (const l of ls) {
-        l.ph += l.sp * dt; l.x += l.vx * dt; l.y += l.vy * dt;
-        if (l.x < -60) l.x = W + 50; else if (l.x > W + 60) l.x = -50;
-        if (l.y < -60) l.y = H + 50; else if (l.y > H + 60) l.y = -50;
-        ctx.globalAlpha = 0.16 * (0.55 + 0.45 * Math.sin(l.ph));
-        ctx.drawImage(glows[l.hue], l.x - l.r, l.y - l.r, l.r * 2, l.r * 2);
-      }
-      ctx.globalCompositeOperation = 'source-over';
       for (const p of ps) {
         p.ph += p.fq * dt;
         p.y += (p.vy + Math.sin(p.ph * 1.7) * 0.08) * dt;

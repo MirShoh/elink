@@ -521,3 +521,20 @@ html.ny .ny-garland i:nth-child(odd){margin-top:9px}
 .sm-bar em{position:absolute;left:50%;transform:translateX(-50%);z-index:3;font-style:normal;font-size:10.5px;font-weight:900;color:#fff;background:#7c3aed;padding:2px 6px;border-radius:7px;white-space:nowrap;pointer-events:none;box-shadow:0 3px 8px rgba(124,58,237,.35)}
 .sm-bar:first-child em{left:0;transform:none}.sm-bar:last-child em{left:auto;right:0;transform:none}
 @media (max-width:420px){.sm-box{padding:16px}.sm-st{padding:12px 13px}.sm-st b{font-size:24px}.sm-ch-top{flex-direction:column;align-items:flex-start;gap:3px}.sm-chart{height:130px;gap:2px}}
+/* Rasmiy footer (components/SiteFooter.tsx) — seo.css va catalog.css da bir xil blok. Sahifa eni bo'ylab to'liq polosa */
+footer.ft{width:100%;max-width:none;margin:56px 0 0;box-sizing:border-box;padding:0;container-type:inline-size;font-size:13px;background:rgba(255,255,255,.72);border-top:1px solid rgba(148,163,184,.25);backdrop-filter:blur(8px)}
+.ft-in{max-width:1180px;margin:0 auto;padding:40px 32px 110px}
+.ft-top{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(3,minmax(0,1fr));gap:32px;padding-bottom:28px}
+.ft-logo{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-size:20px;font-weight:900;color:#0f172a!important}.ft-logo img{border-radius:10px}.ft-logo b span{color:#7c3aed}
+.ft-brand p{margin:10px 0 12px;line-height:1.6;color:#64748b;font-size:13.5px;max-width:340px}
+.ft-head{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.ft-count{display:inline-flex;flex-direction:column;line-height:1.15;padding-left:14px;border-left:1px solid rgba(148,163,184,.35);font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#94a3b8}.ft-count b{font-size:17px;font-weight:900;letter-spacing:0;color:#7c3aed}
+.ft-col{display:flex;flex-direction:column;gap:9px;min-width:0}.ft-col>b{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#0f172a;margin-bottom:3px}
+.ft-col a,.ft-link{display:inline-flex;align-items:center;gap:7px;width:fit-content;font:inherit;font-size:13.5px;color:#64748b!important;text-decoration:none!important;background:none;border:0;padding:0;cursor:pointer;text-align:left}
+.ft-col a:hover,.ft-link:hover{color:#7c3aed!important}.ft-col a i{font-size:12px;color:#8b5cf6;width:14px}
+.ft-bot{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px 20px;padding-top:18px;border-top:1px solid rgba(148,163,184,.25);font-size:12.5px;color:#94a3b8}
+.ft-bot .seo-cats{padding:0!important}.ft-bot .seo-cats:has(details[open]){flex-basis:100%;order:-1}
+.dark footer.ft{background:rgba(15,23,42,.6);border-top-color:rgba(148,163,184,.14)}.dark .ft-bot{border-top-color:rgba(148,163,184,.14);color:#64748b}
+.dark .ft-logo,.dark .ft-col>b{color:#f1f5f9!important}.dark .ft-brand p,.dark .ft-col a,.dark .ft-link{color:#94a3b8!important}.dark .ft-col a:hover,.dark .ft-link:hover{color:#c4b5fd!important}.dark .ft-count{border-left-color:rgba(148,163,184,.2);color:#64748b}.dark .ft-count b{color:#c4b5fd}
+@container (max-width:860px){.ft-top{grid-template-columns:repeat(3,minmax(0,1fr))}.ft-brand{grid-column:1/-1}.ft-brand p{max-width:560px}}
+@container (max-width:520px){.ft-in{padding:30px 18px 120px}.ft-top{grid-template-columns:1fr 1fr;gap:24px}.ft-col:last-child{grid-column:1/-1}}
+/* ft-end */

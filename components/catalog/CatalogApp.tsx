@@ -2,6 +2,7 @@
 // Katalog ilovasi (asl index.html <body> + core.js/render.js → init()). Server birinchi ko'rinishni (bosh sahifa)
 // tayyor HTML qilib beradi; shaxsiy ma'lumotlar (saqlanganlar, tarix, shaxsiy ro'yxat, kliklar keshi) va manzildagi
 // bo'lim/qidiruv (?url=, ?q=, ?f=) birinchi chizishdan keyin qo'llanadi.
+import StaleReload from '@/components/StaleReload';
 import { useEffect, type ReactNode } from 'react';
 import dynamic from 'next/dynamic';
 import type { StoreApi } from 'zustand/vanilla';
@@ -175,6 +176,7 @@ export default function CatalogApp({ init, seo }: { init: CatalogInit; seo?: Rea
   return (
     <CatalogProvider init={init}>
       <Boot />
+      <StaleReload />
       {/* Skip navigation link for keyboard users */}
       <SkipLink />
       <div className="bg-app" role="presentation" />

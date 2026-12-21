@@ -8,6 +8,8 @@ import { SbCats, type SbRow } from './Compact';
 import { PINNED, PINNED_CATS } from '@/lib/nav-menu';
 import SbToggle from '@/components/SbToggle';
 import { getGuideList } from '@/lib/server/guides';
+import SiteFooter from '@/components/SiteFooter';
+import StaleReload from '@/components/StaleReload';
 
 export type Crumb = { label: string; href?: string };
 export type NavCat = { id: string; name: string; icon: string; count: number };
@@ -78,6 +80,7 @@ export default function Shell({ lang, active, crumbs, alt, nav, children }: { la
   const u = UI[lang];
   return (
     <div className="shell">
+      <StaleReload />
       <Sidebar active={active} lang={lang} nav={nav} />
       <div className="col">
         <header className="topbar glass">
@@ -93,7 +96,7 @@ export default function Shell({ lang, active, crumbs, alt, nav, children }: { la
           <ThemeButton dark={u.dark} light={u.light} toDark={u.toDark} toLight={u.toLight} />
         </header>
         <main>{children}</main>
-        <footer>© eLink.uz — {u.footer} · <A href={P(lang, '/category/')}>{u.allCats}</A> · <A href={P(lang, '/how-to/')}>{u.guides}</A> · <A href={P(lang, '/advertise/')}>{u.advertise}</A> · <a href="mailto:support@elink.uz">support@elink.uz</a></footer>
+        <SiteFooter lang={lang} total={nav.total} suggest={<SuggestButton className="ft-link">{u.suggest}</SuggestButton>} guides={<A href={P(lang, '/how-to/')}>{u.guides}</A>} />
       </div>
     </div>
   );
