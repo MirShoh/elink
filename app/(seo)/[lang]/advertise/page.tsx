@@ -11,6 +11,7 @@ import VisitChart from '@/components/widgets/VisitChart';
 import { PLAN_TEXT, PRICE, priceLabel, type ListingPlan } from '@/lib/listing-plans';
 import Shell from '@/components/seo/Shell';
 import AdvertiseCta from '@/components/seo/AdvertiseCta';
+import AdvertisePlan from '@/components/seo/AdvertisePlan';
 
 export const revalidate = 3600;
 type Props = { params: Promise<{ lang: string }> };
@@ -20,17 +21,17 @@ const T = {
     title: 'Reklama beruvchilar uchun', crumb: 'Reklama', kicker: 'eLink · reklama',
     h1: "Saytingizni kerakli odamlar ko'rsin",
     lead: "eLink — O'zbekistondagi foydali sayt va ilovalar katalogi. Odamlar bu yerga aynan nima ishlatishni tanlash uchun kiradi — resursingizni ularning ko'z o'ngiga qo'ying.",
-    cta: 'Resursni tepaga chiqarish',
+    cta: 'Resursni tepaga chiqarish', pick: 'Shu tarifni tanlash',
     statsH: 'Auditoriya', vTotal: 'jami tashrifchi', v30: 'tashrifchi oxirgi 30 kunda', cTotal: "saytlarga o'tish (jami)", resources: 'resurs katalogda', cats: (n: number) => `${n} ta bo'limda`,
     demo: "Namuna raqamlar (lokal ko'rinish).",
     live: 'Jonli · har soat yangilanadi',
     perDay: (n: string) => `kuniga ~${n} kishi`, since: 'sayt ochilganidan beri', c30: (n: string) => `oxirgi 30 kunda: ${n}`,
     plansH: 'Tariflar', perMonth: '30 kun', usdNote: (u: string) => `xorijdan: ${u}`,
     howH: 'Qanday ishlaydi', how: [
-      ['fa-hand-pointer', 'Tanlang', "Formada saytingizni yozing va tarifni tanlang. Sayt katalogda bo'lsa, oyna o'zi taniydi."],
-      ['fa-credit-card', "To'lang", "Siz bilan bog'lanamiz va to'lov yo'lini aytamiz. Moderatsiyadan o'tmasa — pul to'liq qaytariladi."],
-      ['fa-arrow-up', 'Tepada', "12–24 soat ichida resurs \"Homiy\" belgisi bilan tepaga chiqadi va 30 kun turadi."],
-      ['fa-chart-column', 'Hisobot', "Shaxsiy havola orqali necha kishi ko'rgani va bosganini kunma-kun kuzatasiz."],
+      ['fa-hand-pointer', 'Tanlang', "Saytingizni yozing va tarifni tanlang."],
+      ['fa-credit-card', "To'lang", "Bog'lanib, to'lov yo'lini aytamiz. Rad etilsa — pul qaytadi."],
+      ['fa-arrow-up', 'Tepada', "12–24 soatda \"Homiy\" belgisi bilan 30 kunga tepaga chiqadi."],
+      ['fa-chart-column', 'Hisobot', "Ko'rishlar va bosishlarni kunma-kun kuzatasiz."],
     ],
     topH: "Eng ko'p bosiladigan bo'limlar", topNote: "oxirgi 30 kundagi saytga o'tishlar bo'yicha",
     faqH: 'Savollar', faq: [
@@ -45,17 +46,17 @@ const T = {
     title: 'Рекламодателям', crumb: 'Реклама', kicker: 'eLink · реклама',
     h1: 'Пусть ваш сайт увидят нужные люди',
     lead: 'eLink — каталог полезных сайтов и приложений Узбекистана. Сюда приходят, чтобы выбрать, чем пользоваться, — поставьте свой ресурс прямо перед ними.',
-    cta: 'Поднять ресурс наверх',
+    cta: 'Поднять ресурс наверх', pick: 'Выбрать этот тариф',
     statsH: 'Аудитория', vTotal: 'посетителей всего', v30: 'посетителей за 30 дней', cTotal: 'переходов на сайты (всего)', resources: 'ресурсов в каталоге', cats: (n: number) => `в ${n} разделах`,
     demo: 'Пример цифр (локальный просмотр).',
     live: 'Живые данные · обновляются каждый час',
     perDay: (n: string) => `~${n} человек в день`, since: 'с момента запуска сайта', c30: (n: string) => `за 30 дней: ${n}`,
     plansH: 'Тарифы', perMonth: '30 дней', usdNote: (u: string) => `из-за рубежа: ${u}`,
     howH: 'Как это работает', how: [
-      ['fa-hand-pointer', 'Выберите', 'Укажите сайт в форме и выберите тариф. Если сайт уже в каталоге, форма узнает его сама.'],
-      ['fa-credit-card', 'Оплатите', 'Мы свяжемся и подскажем способ оплаты. Если ресурс не пройдёт модерацию — деньги вернём полностью.'],
-      ['fa-arrow-up', 'Наверху', 'В течение 12–24 часов ресурс поднимается наверх с пометкой «Спонсор» на 30 дней.'],
-      ['fa-chart-column', 'Отчёт', 'По личной ссылке вы видите показы и переходы по дням.'],
+      ['fa-hand-pointer', 'Выберите', 'Укажите сайт и выберите тариф.'],
+      ['fa-credit-card', 'Оплатите', 'Подскажем способ оплаты. Не прошёл модерацию — вернём деньги.'],
+      ['fa-arrow-up', 'Наверху', 'За 12–24 часа — наверху с пометкой «Спонсор» на 30 дней.'],
+      ['fa-chart-column', 'Отчёт', 'Показы и переходы по дням по личной ссылке.'],
     ],
     topH: 'Самые кликабельные разделы', topNote: 'по переходам на сайты за последние 30 дней',
     faqH: 'Вопросы', faq: [
@@ -70,17 +71,17 @@ const T = {
     title: 'Advertise on eLink', crumb: 'Advertise', kicker: 'eLink · advertising',
     h1: 'Get your site in front of the right people',
     lead: 'eLink is a catalog of useful sites and apps for Uzbekistan. People come here to choose what to use — put your resource right in front of them.',
-    cta: 'Promote a resource',
+    cta: 'Promote a resource', pick: 'Choose this plan',
     statsH: 'Audience', vTotal: 'visitors in total', v30: 'visitors in the last 30 days', cTotal: 'clicks to sites (total)', resources: 'resources in the catalog', cats: (n: number) => `in ${n} categories`,
     demo: 'Sample numbers (local preview).',
     live: 'Live · updated hourly',
     perDay: (n: string) => `~${n} people a day`, since: 'since the site launched', c30: (n: string) => `last 30 days: ${n}`,
     plansH: 'Plans', perMonth: '30 days', usdNote: (u: string) => `local price: ${u}`,
     howH: 'How it works', how: [
-      ['fa-hand-pointer', 'Choose', 'Enter your site in the form and pick a plan. If it is already in the catalog, the form recognises it.'],
-      ['fa-credit-card', 'Pay', "We contact you with the payment options. If it doesn't pass moderation, you get a full refund."],
-      ['fa-arrow-up', 'On top', 'Within 12–24 hours your resource moves to the top, marked "Sponsored", for 30 days.'],
-      ['fa-chart-column', 'Report', 'A private link shows impressions and clicks day by day.'],
+      ['fa-hand-pointer', 'Choose', 'Enter your site and pick a plan.'],
+      ['fa-credit-card', 'Pay', 'We send payment options. Not approved — full refund.'],
+      ['fa-arrow-up', 'On top', 'Within 12–24 h it goes to the top, marked "Sponsored", for 30 days.'],
+      ['fa-chart-column', 'Report', 'Track impressions and clicks day by day.'],
     ],
     topH: 'Most-clicked categories', topNote: 'by clicks to sites over the last 30 days',
     faqH: 'Questions', faq: [
@@ -133,18 +134,19 @@ export default async function AdvertisePage({ params }: Props) {
 
       <h2>{t.plansH}</h2>
       <div className="ad-plans">{plans.map(p => (
-        <div key={p} className={'ad-plan card' + (p === 'featured' ? ' hot' : '')}>
+        <AdvertisePlan key={p} plan={p} pick={t.pick} className={'ad-plan card' + (p === 'featured' ? ' hot' : '')}>
           {p === 'featured' ? <span className="ad-badge">{pt.badge}</span> : null}
           <div className="ad-ph"><i className={'fa-solid ' + (p === 'featured' ? 'fa-house' : 'fa-arrow-up')} aria-hidden="true" />
             <div><b>{pt.items[p][0]}</b><small>{pt.items[p][1]}</small></div></div>
           <p className="ad-price"><b>{priceLabel(p, lang)}</b> / {t.perMonth}<small>{t.usdNote(other(p))}</small></p>
           <ul>{pt.perks[p].map(k => <li key={k}><i className="fa-solid fa-check" aria-hidden="true" />{k}</li>)}</ul>
-        </div>))}
+        </AdvertisePlan>))}
       </div>
 
       <h2>{t.howH}</h2>
-      <ol className="ad-how">{t.how.map(([ic, h, p], i) => (
-        <li key={h} className="card"><span className="ad-n">{i + 1}</span><i className={'fa-solid ' + ic} aria-hidden="true" /><b>{h}</b><p>{p}</p></li>))}
+      {/* Qadamlar chizig'i: rangli doira (belgi + raqam), orasida bog'lovchi chiziq; telefonda tik */}
+      <ol className="ad-how card">{t.how.map(([ic, h, p], i) => (
+        <li key={h}><span className="ad-hc"><i className={'fa-solid ' + ic} aria-hidden="true" /><em>{i + 1}</em></span><b>{h}</b><p>{p}</p></li>))}
       </ol>
 
       {st.topCats.length ? <>

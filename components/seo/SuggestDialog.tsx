@@ -35,6 +35,8 @@ export default function SuggestDialog({ u, lang }: { u: SuggestText; lang: Lang 
   const [checking, setChecking] = useState(false);
   const liveTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const liveSeq = useRef(0);
+  // Tarif kartasidan ochilgan bo'lsa — o'sha tarif (orqaga/qayta yuborishda ham saqlanadi)
+  const pref = useRef<ListingPlan | null>(null);
 
   const close = () => {
     useShell.getState().setSg(false);
@@ -46,9 +48,10 @@ export default function SuggestDialog({ u, lang }: { u: SuggestText; lang: Lang 
     if (!open) return;
     last.current = document.activeElement;
     setErr(null); setDone(null); setUrlBad(null); setLive(null);
-    const direct = useShell.getState().sgSponsor;
-    if (direct) { setSum(direct); setSp({ found: false }); setPlan('featured'); setStep(2); }
-    else { setSp(null); setPlan(DEFAULT_PLAN); setStep(1); }
+    const { sgSponsor: direct, sgPlan } = useShell.getState();
+    pref.current = sgPlan;
+    if (direct) { setSum(direct); setSp({ found: false }); setPlan(sgPlan || 'featured'); setStep(2); }
+    else { setSp(null); setPlan(sgPlan || DEFAULT_PLAN); setStep(1); }
     const t = setTimeout(() => (direct ? formRef.current?.querySelector<HTMLInputElement>('input[name=plan]:checked') : formRef.current?.elements.namedItem('name') as HTMLInputElement | null)?.focus(), 30);
     const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') close(); };
     document.addEventListener('keydown', onKey);
@@ -71,11 +74,11 @@ export default function SuggestDialog({ u, lang }: { u: SuggestText; lang: Lang 
   };
   const urlBlur = () => { const raw = field('url')?.value.trim() || ''; const c = checkUrl(raw); setUrlBad(raw && !c.ok && 'reason' in c ? (c.reason === 'local' ? 'local' : 'format') : null); };
   const promote = (hit: { name: string; url: string }) => {
-    setSum({ name: hit.name, url: hit.url }); setSp({ found: true }); setPlan('featured'); setStep(2); setErr(null);
+    setSum({ name: hit.name, url: hit.url }); setSp({ found: true }); setPlan(pref.current && pref.current !== 'free' ? pref.current : 'featured'); setStep(2); setErr(null);
     setTimeout(() => { formRef.current?.scrollTo({ top: 0 }); formRef.current?.querySelector<HTMLInputElement>('input[name=plan]:checked')?.focus(); }, 30);
   };
-  const again = () => { formRef.current?.reset(); setDone(null); setSp(null); setPlan(DEFAULT_PLAN); setStep(1); setLive(null); setUrlBad(null); setTimeout(() => field('name')?.focus(), 30); };
-  const back = () => { setErr(null); setSp(null); setPlan(DEFAULT_PLAN); setStep(1); setTimeout(() => field('name')?.focus(), 30); };
+  const again = () => { formRef.current?.reset(); setDone(null); setSp(null); setPlan(pref.current || DEFAULT_PLAN); setStep(1); setLive(null); setUrlBad(null); setTimeout(() => field('name')?.focus(), 30); };
+  const back = () => { setErr(null); setSp(null); setPlan(pref.current || DEFAULT_PLAN); setStep(1); setTimeout(() => field('name')?.focus(), 30); };
   const submit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const form = e.currentTarget;
