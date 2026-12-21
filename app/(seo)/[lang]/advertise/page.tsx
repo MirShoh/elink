@@ -6,6 +6,8 @@ import { SITE } from '@/lib/catalog-meta';
 import { getSeo } from '@/lib/server/seo-data';
 import { altOf, navOf, pageMeta } from '@/lib/server/seo-page';
 import { adStats } from '@/lib/server/sponsor-report';
+import { visitDays } from '@/lib/server/visit-stats';
+import VisitChart from '@/components/widgets/VisitChart';
 import { PLAN_TEXT, PRICE, priceLabel, type ListingPlan } from '@/lib/listing-plans';
 import Shell from '@/components/seo/Shell';
 import AdvertiseCta from '@/components/seo/AdvertiseCta';
@@ -18,11 +20,10 @@ const T = {
     title: 'Reklama beruvchilar uchun', crumb: 'Reklama', kicker: 'eLink · reklama',
     h1: "Saytingizni kerakli odamlar ko'rsin",
     lead: "eLink — O'zbekistondagi foydali sayt va ilovalar katalogi. Odamlar bu yerga aynan nima ishlatishni tanlash uchun kiradi — resursingizni ularning ko'z o'ngiga qo'ying.",
-    cta: 'Resursni tepaga chiqarish', cta2: "Yangi resurs qo'shish",
+    cta: 'Resursni tepaga chiqarish',
     statsH: 'Auditoriya', vTotal: 'jami tashrifchi', v30: 'tashrifchi oxirgi 30 kunda', cTotal: "saytlarga o'tish (jami)", resources: 'resurs katalogda', cats: (n: number) => `${n} ta bo'limda`,
     demo: "Namuna raqamlar (lokal ko'rinish).",
-    live: 'Jonli · har soat yangilanadi', dayH: (n: string) => `Har kuni ~${n} kishi`,
-    dayP: "kerakli sayt yoki ilovani izlab eLink'ga kiradi — resursingiz aynan shu odamlar ko'z o'ngida bo'ladi.",
+    live: 'Jonli · har soat yangilanadi',
     perDay: (n: string) => `kuniga ~${n} kishi`, since: 'sayt ochilganidan beri', c30: (n: string) => `oxirgi 30 kunda: ${n}`,
     plansH: 'Tariflar', perMonth: '30 kun', usdNote: (u: string) => `xorijdan: ${u}`,
     howH: 'Qanday ishlaydi', how: [
@@ -44,11 +45,10 @@ const T = {
     title: 'Рекламодателям', crumb: 'Реклама', kicker: 'eLink · реклама',
     h1: 'Пусть ваш сайт увидят нужные люди',
     lead: 'eLink — каталог полезных сайтов и приложений Узбекистана. Сюда приходят, чтобы выбрать, чем пользоваться, — поставьте свой ресурс прямо перед ними.',
-    cta: 'Поднять ресурс наверх', cta2: 'Добавить новый ресурс',
+    cta: 'Поднять ресурс наверх',
     statsH: 'Аудитория', vTotal: 'посетителей всего', v30: 'посетителей за 30 дней', cTotal: 'переходов на сайты (всего)', resources: 'ресурсов в каталоге', cats: (n: number) => `в ${n} разделах`,
     demo: 'Пример цифр (локальный просмотр).',
-    live: 'Живые данные · обновляются каждый час', dayH: (n: string) => `Каждый день ~${n} человек`,
-    dayP: 'приходят на eLink в поисках нужного сайта или приложения — ваш ресурс будет прямо у них перед глазами.',
+    live: 'Живые данные · обновляются каждый час',
     perDay: (n: string) => `~${n} человек в день`, since: 'с момента запуска сайта', c30: (n: string) => `за 30 дней: ${n}`,
     plansH: 'Тарифы', perMonth: '30 дней', usdNote: (u: string) => `из-за рубежа: ${u}`,
     howH: 'Как это работает', how: [
@@ -70,11 +70,10 @@ const T = {
     title: 'Advertise on eLink', crumb: 'Advertise', kicker: 'eLink · advertising',
     h1: 'Get your site in front of the right people',
     lead: 'eLink is a catalog of useful sites and apps for Uzbekistan. People come here to choose what to use — put your resource right in front of them.',
-    cta: 'Promote a resource', cta2: 'Add a new resource',
+    cta: 'Promote a resource',
     statsH: 'Audience', vTotal: 'visitors in total', v30: 'visitors in the last 30 days', cTotal: 'clicks to sites (total)', resources: 'resources in the catalog', cats: (n: number) => `in ${n} categories`,
     demo: 'Sample numbers (local preview).',
-    live: 'Live · updated hourly', dayH: (n: string) => `~${n} people every day`,
-    dayP: 'come to eLink looking for the right site or app — your resource is right in front of them.',
+    live: 'Live · updated hourly',
     perDay: (n: string) => `~${n} people a day`, since: 'since the site launched', c30: (n: string) => `last 30 days: ${n}`,
     plansH: 'Plans', perMonth: '30 days', usdNote: (u: string) => `local price: ${u}`,
     howH: 'How it works', how: [
@@ -107,7 +106,7 @@ export default async function AdvertisePage({ params }: Props) {
   const { lang } = await params;
   if (!isLang(lang)) notFound();
   const t = T[lang], pt = PLAN_TEXT[lang];
-  const [seo, st] = await Promise.all([getSeo(), adStats()]);
+  const [seo, st, vd] = await Promise.all([getSeo(), adStats(), visitDays()]);
   const plans: ListingPlan[] = ['featured', 'fast'];
   const other = (p: ListingPlan) => lang === 'uz' ? `$${PRICE[p].usd.toFixed(2)}` : `${num(PRICE[p].uzs)} so'm`;
   const maxTop = Math.max(1, ...st.topCats.map(c => c.clicks));
@@ -118,21 +117,19 @@ export default async function AdvertisePage({ params }: Props) {
         <p className="ad-kicker">{t.kicker}</p>
         <h1>{t.h1}</h1>
         <p className="lead">{t.lead}</p>
-        <div className="ad-btns"><AdvertiseCta label={t.cta} /><AdvertiseCta label={t.cta2} alt /></div>
+        <div className="ad-btns"><AdvertiseCta label={t.cta} /></div>
       </div>
 
       <div className="ad-sh"><h2>{t.statsH}</h2>{st.demo ? null : <span className="ad-live"><i aria-hidden="true" />{t.live}</span>}</div>
       {st.demo ? <p className="note"><i className="fa-solid fa-flask" aria-hidden="true" /><span>{t.demo}</span></p> : null}
-      {daily ? <div className="ad-day">
-        <span className="ad-day-ic" aria-hidden="true"><i className="fa-solid fa-people-group" /></span>
-        <div><b>{t.dayH(num(daily))}</b><p>{t.dayP}</p></div>
-      </div> : null}
       <div className="ad-stats">
         {st.visitors != null ? <div className="ad-stat card s-cyan"><i className="fa-solid fa-user-clock" aria-hidden="true" /><b>{num(st.visitors)}</b><span>{t.v30}</span><small>{t.perDay(num(daily))}</small></div> : null}
         {st.visitorsTotal != null ? <div className="ad-stat card s-violet"><i className="fa-solid fa-users" aria-hidden="true" /><b>{num(st.visitorsTotal)}</b><span>{t.vTotal}</span><small>{t.since}</small></div> : null}
         {st.clicksTotal != null ? <div className="ad-stat card s-orange"><i className="fa-solid fa-arrow-pointer" aria-hidden="true" /><b>{num(st.clicksTotal)}</b><span>{t.cTotal}</span>{st.clicks ? <small>{t.c30(num(st.clicks))}</small> : null}</div> : null}
         <div className="ad-stat card s-green"><i className="fa-solid fa-layer-group" aria-hidden="true" /><b>{num(st.resources)}</b><span>{t.resources}</span><small>{t.cats(st.cats)}</small></div>
       </div>
+      {/* Jonli kunlik grafik — sayt vidjetidagi "Statistika" oynasi bilan bir xil ma'lumot */}
+      {vd && vd.days.length ? <div className="ad-chart card"><VisitChart lang={lang} days={vd.days} /></div> : null}
 
       <h2>{t.plansH}</h2>
       <div className="ad-plans">{plans.map(p => (

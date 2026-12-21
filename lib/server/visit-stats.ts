@@ -5,8 +5,10 @@ import { unstable_cache } from 'next/cache';
 import { dbConfigured, dbGet, rpc } from '@/lib/server/db';
 import { SITE_TOTAL_BASE } from '@/lib/site-total';
 
+export type DayStat = { d: string; v: number };   // v — shu kuni kirgan alohida brauzerlar
+
 export type VisitStats = {
-  days: { d: string; v: number }[];   // eng eskisidan bugungacha, ko'pi bilan 30 ta (DATA_FROM dan oldingisi yo'q)
+  days: DayStat[];                    // eng eskisidan bugungacha, ko'pi bilan 30 ta (DATA_FROM dan oldingisi yo'q)
   month: number;                      // shu kunlarda alohida brauzerlar
   total: number | null;               // jami — vidjetdagi bilan bir xil (SITE_TOTAL_BASE qo'shilgan)
   at: string;                         // hisoblangan vaqt (ISO)
@@ -36,13 +38,20 @@ const load = unstable_cache(async (): Promise<VisitStats> => {
     days: days.map(d => ({ d, v: by.get(d) || 0 })), month: users.size,
     total: s && s.total != null ? Number(s.total) + SITE_TOTAL_BASE : null, at: new Date().toISOString(),
   };
-}, ['visit-stats-v3'], { revalidate: 600 });
+}, ['visit-stats-v5'], { revalidate: 600 });
+
+const demo = (): VisitStats => {   // lokal dev: bazasiz namuna
+  const days = dayList().map((d, i) => ({ d, v: 60 + ((i * 37) % 70) + i * 2 }));
+  return { days, month: 2900, total: 5900 + SITE_TOTAL_BASE, at: new Date().toISOString(), online: 3, today: days[days.length - 1]?.v ?? 0, demo: true };
+};
+
+/** Faqat keshlangan kunlik qism (reklama sahifasi uchun — onlayn/bugun so'rovlarisiz). */
+export async function visitDays(): Promise<VisitStats | null> {
+  return dbConfigured() ? load().catch(() => null) : demo();
+}
 
 export async function visitStats(): Promise<VisitStats | null> {
-  if (!dbConfigured()) {   // lokal dev: bazasiz namuna
-    const days = dayList().map((d, i) => ({ d, v: 60 + ((i * 37) % 70) + i * 2 }));
-    return { days, month: 2900, total: 5900 + SITE_TOTAL_BASE, at: new Date().toISOString(), online: 3, today: days[days.length - 1]?.v ?? 0, demo: true };
-  }
+  if (!dbConfigured()) return demo();
   // Grafik 10 daqiqa keshlanadi; onlayn va bugungi son esa har safar yangi (vidjet ham shu funksiyalarni chaqiradi)
   const [base, online, st] = await Promise.all([
     load().catch(() => null),
