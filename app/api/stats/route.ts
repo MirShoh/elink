@@ -1,0 +1,10 @@
+// GET /api/stats — vidjet bosilganda ochiladigan "Statistika" oynasi uchun kunlik tashriflar (10 daqiqalik kesh).
+import { visitStats } from '@/lib/server/visit-stats';
+
+export const dynamic = 'force-dynamic';
+
+export async function GET() {
+  const s = await visitStats();
+  if (!s) return Response.json({ error: 'unavailable' }, { status: 503, headers: { 'Cache-Control': 'no-store' } });
+  return Response.json(s, { headers: { 'Cache-Control': 'public, max-age=300' } });
+}

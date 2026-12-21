@@ -1,9 +1,10 @@
 'use client';
 // Tashriflar statistikasi pill (o'ng pastki): onlayn / bugun / jami — asl widgets.js BLOK 1
 import { SITE_TOTAL_BASE } from '@/lib/site-total';
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import type { Lang } from '@/lib/i18n/core';
+import StatsModal from './StatsModal';
 
 // Tashrif vidjeti matnlari sahifa tiliga qarab (uz / ru / en)
 const WT: Record<string, Record<string, string>> = {
@@ -70,6 +71,10 @@ export default function StatsWidget(props: { lang: Lang }) {
   const [online, setOnline] = useState('—');
   const [today, setToday] = useState('—');
   const [total, setTotal] = useState('—');
+  const [raw, setRaw] = useState<{ o: number | null; d: number | null }>({ o: null, d: null });
+  const [open, setOpen] = useState(false);
+  const closeModal = useCallback(() => setOpen(false), []);
+  const T = { uz: 'Sayt statistikasini ochish', ru: 'Открыть статистику сайта', en: 'Open site statistics' }[lang === 'ru' || lang === 'en' ? lang : 'uz'];
 
   useEffect(() => {
     setMounted(true);
@@ -85,6 +90,7 @@ export default function StatsWidget(props: { lang: Lang }) {
 
     const _drawAll = (o: number | null, d: number | null, t: number | null) => {
       if (o != null) setOnline(String(Math.max(1, o)));
+      setRaw(p => ({ o: o != null ? o : p.o, d: d != null ? Math.max(0, d) : p.d }));
       setToday(d != null ? _fmt(Math.max(0, d)) : '—');
       setTotal(t != null ? _fmt(Math.max(0, t) + TOTAL_BASE) : '—');
     };
@@ -179,13 +185,17 @@ export default function StatsWidget(props: { lang: Lang }) {
   if (!mounted) return null;
   // Asl kod body oxiriga qo'shardi — portal ham shunday (fixed joylashuvga ota-elementlar ta'sir qilmasin)
   return createPortal(
-    <div id="elinkStatsFloat">
+    <>
+    <div id="elinkStatsFloat" role="button" tabIndex={0} aria-label={T} title={T} onClick={() => setOpen(true)}
+      onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setOpen(true); } }}>
       <div className="esf-cell"><div className="esf-icon esf-icon-green"><svg viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="3.2" fill="currentColor" /><circle cx="8" cy="8" r="6" stroke="currentColor" strokeWidth="1.4" opacity=".35" /></svg></div><div className="esf-info"><b id="esfOnline">{online}</b><span>{_wt(lang, 'onlayn')}</span></div></div>
       <div className="esf-sep" />
       <div className="esf-cell"><div className="esf-icon esf-icon-violet"><svg viewBox="0 0 16 16" fill="none"><rect x="1.5" y="3" width="13" height="11.5" rx="2" stroke="currentColor" strokeWidth="1.4" /><path d="M1.5 6.5h13" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" /><path d="M5 1.5v2M11 1.5v2" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" /><rect x="4" y="9" width="2" height="2" rx=".5" fill="currentColor" /><rect x="7" y="9" width="2" height="2" rx=".5" fill="currentColor" /><rect x="10" y="9" width="2" height="2" rx=".5" fill="currentColor" /></svg></div><div className="esf-info"><b id="esfToday">{today}</b><span>{_wt(lang, 'bugun')}</span></div></div>
       <div className="esf-sep" />
       <div className="esf-cell"><div className="esf-icon esf-icon-blue"><svg viewBox="0 0 16 16" fill="none"><circle cx="6" cy="5.5" r="2.2" stroke="currentColor" strokeWidth="1.4" /><path d="M1.5 13.5c0-2.5 2-4 4.5-4s4.5 1.5 4.5 4" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" /><circle cx="11.5" cy="5" r="1.8" stroke="currentColor" strokeWidth="1.3" /><path d="M13.5 13c0-2-1.2-3.2-3-3.5" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" /></svg></div><div className="esf-info"><b id="esfTotal">{total}</b><span>{_wt(lang, 'jami')}</span></div></div>
-    </div>,
+    </div>
+    {open && <StatsModal lang={lang} online={raw.o} today={raw.d} onClose={closeModal} />}
+    </>,
     document.body,
   );
 }
