@@ -466,9 +466,9 @@ main img[src^="/images/qanday/"]{display:block;max-width:100%;height:auto;margin
 .sm-skel{animation:smSk 1.2s ease-in-out infinite alternate;margin-top:18px}@keyframes smSk{to{opacity:.5}}
 .sm-bar{position:relative;z-index:1;flex:1;height:100%;display:flex;align-items:flex-end;background:none;border:0;padding:0;cursor:pointer;min-width:0}.sm-bar i{display:block;width:100%;border-radius:5px 5px 2px 2px;background:linear-gradient(180deg,#c4b5fd,#a78bfa);transition:background .1s,transform .1s;transform-origin:bottom}
 .sm-bar.on i,.sm-bar:hover i{background:linear-gradient(180deg,#d946ef,#7c3aed)}
-.sm-avg{position:absolute;left:6px;right:6px;z-index:2;border-top:1.5px dashed rgba(124,58,237,.55);pointer-events:none}.sm-avg span{position:absolute;right:0;top:-17px;font-size:10px;font-weight:800;color:#7c3aed;background:rgba(255,255,255,.85);padding:0 5px;border-radius:6px}.dark .sm-avg span{background:rgba(17,24,39,.85);color:#c4b5fd}
+.sm-avg{position:absolute;left:6px;right:6px;z-index:2;border-top:1.5px dashed rgba(124,58,237,.55);pointer-events:none}.sm-leg{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:8px;font-size:11.5px;font-weight:700;color:#7c3aed}.sm-leg i{width:18px;border-top:2px dashed rgba(124,58,237,.6)}.sm-leg b{font-weight:900}.dark .sm-leg{color:#c4b5fd}
 .sm-axis{display:flex;justify-content:space-between;font-size:10.5px;color:#94a3b8;margin-top:5px}
-.sm-note{margin:12px 0 0;font-size:11.5px;color:#64748b;text-align:center}.dark .sm-note{color:#94a3b8}
+.sm-note{margin:8px 0 0;font-size:11.5px;color:#64748b;text-align:center}.dark .sm-note{color:#94a3b8}
 .sm-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px;padding-top:10px;border-top:1px solid #eef2f7;font-size:11px;color:#94a3b8}.dark .sm-foot{border-color:#1f2937}.sm-foot a{color:#7c3aed;font-weight:800;text-decoration:none}.sm-foot a:hover{text-decoration:underline}.dark .sm-foot a{color:#c4b5fd}
 .sm-err{margin:14px 0 0;font-size:12px;text-align:center;color:#b91c1c}.dark .sm-err{color:#fca5a5}
 .sm-bar.nil i{background:repeating-linear-gradient(135deg,rgba(148,163,184,.22) 0 4px,transparent 4px 8px);border-radius:5px}.sm-bar.nil.on i,.sm-bar.nil:hover i{background:repeating-linear-gradient(135deg,rgba(148,163,184,.45) 0 4px,transparent 4px 8px)}

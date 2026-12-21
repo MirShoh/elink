@@ -95,7 +95,7 @@ export default function StatsModal({ lang, online, today, onClose }: { lang: Lan
             {sel && <span className="sm-sel">{cur === days.length - 1 ? x.now : fmtDay(sel.d)}: {sel.v ? <><b>{num(sel.v)}</b> {x.people}</> : x.none}</span>}
           </div>
           <div className="sm-chart" role="img" aria-label={`${x.chart}: ${x.avg} ${avg}`} onMouseLeave={() => setPick(null)}>
-            <div className="sm-avg" style={{ bottom: `calc(6px + (100% - 30px) * ${(avg / max).toFixed(3)})` }}><span>{x.avg} {num(avg)}</span></div>
+            <div className="sm-avg" style={{ bottom: `calc(6px + (100% - 30px) * ${(avg / max).toFixed(3)})` }} />
             {days.map((d, i) => (
               <button type="button" key={d.d} className={'sm-bar' + (i === cur ? ' on' : '') + (d.v ? '' : ' nil')} title={`${fmtDay(d.d)}: ${d.v || x.none}`}
                 aria-label={`${fmtDay(d.d)}: ${d.v || x.none}`} onMouseEnter={() => setPick(i)} onFocus={() => setPick(i)} onClick={() => setPick(i)}>
@@ -105,6 +105,8 @@ export default function StatsModal({ lang, online, today, onClose }: { lang: Lan
             ))}
           </div>
           <div className="sm-axis">{ticks.map(i => <span key={i}>{fmtDay(days[i].d)}</span>)}</div>
+          {/* O'rtacha yozuvi grafik ichida emas — tanlangan kun pufakchasi bilan ustma-ust tushardi */}
+          <div className="sm-leg"><i aria-hidden="true" /><span>{x.avg}: <b>{num(avg)}</b> {x.people}</span></div>
         </>}
         <p className="sm-note">{x.note}</p>
         <div className="sm-foot">
