@@ -60,6 +60,14 @@ function HomeSponsors() {
 }
 
 /** Yangi yil taymeri (bezak davrida, html.ny): 1-yanvar 00:00 Toshkent vaqtigacha (= 31-dekabr 19:00 UTC); yanvarda — tabrik */
+// Taymer belgisi: emoji o'rniga nozik oltinrang yulduzcha (multfilmcha ko'rinmasin)
+const NY_SPARK = <svg className="ny-cd-ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0c.5 3.6 2.4 5.5 6 6-3.6.5-5.5 2.4-6 6-.5-3.6-2.4-5.5-6-6 3.6-.5 5.5-2.4 6-6z" fill="currentColor" /><path d="M13.5 10.5c.2 1.4.9 2.1 2.3 2.3-1.4.2-2.1.9-2.3 2.3-.2-1.4-.9-2.1-2.3-2.3 1.4-.2 2.1-.9 2.3-2.3z" fill="currentColor" opacity=".6" /></svg>;
+
+/** Bosh sahifa blokining tepasidagi chiroqlar shodasi (faqat html.ny da ko'rinadi): bir xil iliq rang, sekin miltillaydi */
+function NyGarland() {
+  return <div className="ny-garland" aria-hidden="true">{Array.from({ length: 22 }, (_, i) => <i key={i} style={{ animationDelay: `${(i * 0.37) % 2.4}s` }} />)}</div>;
+}
+
 function NyCountdown() {
   const t = useCatalog(s => s.t);
   const [now, setNow] = useState<number | null>(null);
@@ -73,12 +81,12 @@ function NyCountdown() {
   const tash = new Date(now + 5 * 3600e3);                 // Toshkent = UTC+5
   const y = tash.getUTCMonth() === 11 ? tash.getUTCFullYear() + 1 : tash.getUTCFullYear();
   const left = Date.UTC(y - 1, 11, 31, 19) - now;
-  if (left <= 0) return <p className="ny-cd ny-cd-happy">🎉 {t('Yangi yil muborak!')}</p>;
+  if (left <= 0) return <p className="ny-cd ny-cd-happy">{NY_SPARK} {t('Yangi yil muborak!')}</p>;
   const d = Math.floor(left / 864e5), h = Math.floor(left / 36e5) % 24, m = Math.floor(left / 6e4) % 60, s = Math.floor(left / 1e3) % 60;
   const p2 = (n: number) => String(n).padStart(2, '0');
   return (
     <p className="ny-cd" role="timer" aria-live="off">
-      <span aria-hidden="true">🎄</span> {t('Yangi yilgacha')}
+      {NY_SPARK} {t('Yangi yilgacha')}
       {d ? <><b>{d}</b> {t('kun')}</> : null}
       <b className="ny-cd-clock">{p2(h)}:{p2(m)}:{p2(s)}</b>
     </p>
@@ -175,6 +183,7 @@ export default function HomeView() {
   return (
     <section className="hm animate-fade-up" aria-label={t('Bosh sahifa')}>
       <div className="hm-hero">
+        <NyGarland />
         <div className="hm-main">
           <div className="hm-hello-row"><p className="hm-hello">{t('Assalomu alaykum!')}</p><NyCountdown /></div>
           <h3 className="hm-t">{t('Kerakli sayt va ilovani tez toping')}</h3>
