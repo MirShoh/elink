@@ -61,6 +61,13 @@ const matchItem = (s: CatalogState, item: Item, cat: Category | null) => {
   return textOk && tagOk;
 };
 export { matchItem };
+// Joriy bo'lim yoki filtrda topilmasa — butun katalogda (filtrsiz) nechta mos resurs bor
+const elsewhereCount = (s: CatalogState, all: Category[]) => {
+  if (!s.cq.trim()) return 0;
+  const seen = new Set<string>();
+  all.forEach(c => c.items.forEach(i => { if (SEARCH.score(i, c, s.cq) > 0) seen.add(i.n.toLowerCase()); }));
+  return seen.size;
+};
 export function sortItems(s: CatalogState, arr: Item[]) {
   if (s.sortMode === 'az') return [...arr].sort((a, b) => a.n.localeCompare(b.n));
   if (s.sortMode === 'za') return [...arr].sort((a, b) => b.n.localeCompare(a.n));
@@ -293,7 +300,8 @@ export default function Content() {
   useEffect(() => {
     if (skel || view.kind === 'collections' || view.kind === 'my_apps') return;
     api.setState({ resultCount: view.kind === 'sections' ? `${view.total} ta resurs` : '' });
-    if (view.kind === 'none') logMiss(api, api.getState().cq);
+    // Boshqa bo'limda yoki filtrsiz topiladigan bo'lsa — bu "topilmagan" so'rov emas
+    if (view.kind === 'none' && !elsewhereCount(api.getState(), api.getState().allData())) logMiss(api, api.getState().cq);
   }, [view, skel, api]);
 
   const hidden = !skel && view.kind === 'none';
@@ -337,14 +345,21 @@ function NoResults({ q }: { q: string }) {
     return [...best.values()].sort((a, b) => b.sc - a.sc).slice(0, 6).map(x => x.i);
   }, [q, data, api]);
   const pick = (name: string) => { const s = api.getState(); s.setQuery(name); s.renderNow(); api.setState({ dropOpen: false }); };
+  const other = useMemo(() => elsewhereCount(api.getState(), api.getState().allData()), [q, data, api]);
+  const searchAll = () => { const s = api.getState(); s.clearAll(); s.applyGlobalSearch(q.trim()); };
   const shortQ = q.trim().slice(0, 60);
   return (
     <div id="noResults" className="flex flex-col items-center justify-center py-20 text-center px-4">
       <div className="w-20 h-20 mb-5 rounded-2xl bg-slate-100 dark:bg-slate-800/80 flex items-center justify-center text-slate-300 dark:text-slate-600">
         <i className="fa-solid fa-magnifying-glass text-4xl" />
       </div>
-      <h3 className="text-xl font-black text-slate-800 dark:text-white mb-2">{shortQ ? `«${shortQ}» — ${t('hech narsa topilmadi')}` : t('Hech narsa topilmadi')}</h3>
+      <h3 className="text-xl font-black text-slate-800 dark:text-white mb-2">{shortQ ? `«${shortQ}» — ${other ? t("bu bo'limda topilmadi") : t('hech narsa topilmadi')}` : t('Hech narsa topilmadi')}</h3>
       <p className="text-sm text-slate-400 mb-5 max-w-sm leading-relaxed">{t("Boshqacha yozib ko'ring: qisqaroq, ruscha yoki inglizcha (masalan, sayt nomi yoki domeni)")}</p>
+      {other ? (
+        <button onClick={searchAll} className="mb-6 flex items-center gap-2 bg-gradient-to-r from-violet-500 to-fuchsia-500 text-white font-bold rounded-xl px-5 py-3 text-sm hover:opacity-90 transition-opacity shadow-lg shadow-violet-500/25">
+          <i className="fa-solid fa-layer-group text-sm" aria-hidden="true" />{t("Boshqa bo'limlarda topildi:")} {other} · {t("Ko'rish")} <i className="fa-solid fa-arrow-right text-xs" aria-hidden="true" />
+        </button>
+      ) : null}
       {near.length ? (
         <div className="mb-6 max-w-lg">
           <p className="text-xs font-bold uppercase tracking-wide text-slate-400 mb-2">{t('Qisman mos')}</p>
@@ -363,7 +378,7 @@ function NoResults({ q }: { q: string }) {
           <i className="fa-solid fa-border-all text-sm" aria-hidden="true" />{t(' Barcha resurslar')}
         </button>
       </div>
-      <p className="text-xs text-slate-400 mt-4 max-w-xs">{t("Bu so'rov bizga yuborildi — tez orada katalogga qo'shishga harakat qilamiz")}</p>
+      {other ? null : <p className="text-xs text-slate-400 mt-4 max-w-xs">{t("Bu so'rov bizga yuborildi — tez orada katalogga qo'shishga harakat qilamiz")}</p>}
     </div>
   );
 }

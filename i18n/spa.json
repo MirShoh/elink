@@ -2392,5 +2392,17 @@
    "Продвинуть: $1",
    "Promote $1"
   ]
- ]
+ ],
+  "Boshqa bo'limlarda topildi:": [
+   "Найдено в других разделах:",
+   "Found in other categories:"
+  ],
+  "Ko'rish": [
+   "Смотреть",
+   "View"
+  ],
+  "bu bo'limda topilmadi": [
+   "в этом разделе не найдено",
+   "not found in this category"
+  ]
 }

@@ -46,10 +46,12 @@ const SYN = [
   'rezyume rezume resume cv', 'frilans freelance', 'savdo torgovlya shop magazin dokon store', 'kiyim odezhda clothes',
   // Ruscha so'rovlar (topilmagan qidiruvlardan): "как восстановить взлом телеграм", "штраф", "справка", "скачать"
   'tiklash tiklanish vosstanov restore recover recovery', 'buzish buzilgan vzlom vzlomal xak xaker hack hacked',
-  'jarima shtraf fine fines', 'parol password', 'yuklab skachat skachivan download', 'malumotnoma spravka certificate',
+  'jarima shtraf penalty', 'parol password', 'yuklab skachat skachivan download', 'malumotnoma spravka certificate',
   'pensiya pension', 'nafaqa posobie allowance benefit', 'guvohnoma prava udostoveren license licence',
   'nikoh brak marriage', 'ajrashish ajralish razvod divorce', 'meros nasledstvo inheritance', 'akkaunt akkount account profil profile',
-  'maqola statya stati article paper', 'royxat registratsiya registration', 'navbat ochered queue', 'bogcha detsad sadik kindergarten', 'kontrakt kontrakta tuition'
+  'maqola statya stati article paper', 'royxat registratsiya registration propiska',
+  'siqish kichraytirish szhat szhatie compress compressor resize razmer', 'valyuta dollar evro rubl currency exchange obmen',
+  'shaxsiyat lichnost personality temperament xarakter mbti', 'navbat ochered queue', 'bogcha detsad sadik kindergarten', 'kontrakt kontrakta tuition'
 ].map(g => g.split(' ').map(stem));
 // Sinonim so'z boshi sifatida faqat 4+ harfli bo'lsa ("nalog" → "nalogovaya"); qisqasi faqat aynan yoki ko'plikda
 // ("tax" → "taxi" EMAS: aks holda "soliq" qidirsa taksi ilovalari chiqib qolardi; "car" → "career" ham)
@@ -67,6 +69,22 @@ const FIX: [RegExp, string][] = [
 ];
 const fix = (w: string) => { for (const [re, to] of FIX) if (re.test(w)) return to; return w; };
 const host = (u: unknown) => { try { return new URL(String(u)).hostname.replace(/^www\./, ''); } catch (e) { return ''; } };
+// Qo'shimcha kalit so'zlar (tavsifda yo'q, lekin odamlar shu so'z bilan qidiradi). Kalit — resurs nomi (kichik harf).
+// Topilmagan qidiruvlardan (admin "Qidiruvlar"): "pasport", "ID karta", "dollar kursi", "PDF kichraytirish"...
+const KW: Record<string, string> = {
+  'my.gov.uz': "pasport id karta biometrik shaxsiy guvohnoma haydovchilik prava propiska ro'yxatga olish ma'lumotnoma spravka jarima nafaqa tug'ilganlik",
+  'oneid': 'login kirish parol akkaunt',
+  'kurs.uz': 'dollar valyuta kursi evro rubl',
+  'cbu.uz': 'dollar valyuta kursi markaziy bank',
+  'xe currency': 'dollar valyuta kursi konvertor',
+  'smallpdf': 'pdf kichraytirish resize birlashtirish',
+  'pdf24': 'pdf kichraytirish resize birlashtirish',
+  'ilovepdf': 'pdf kichraytirish siqish resize birlashtirish',
+  'tinypng': 'rasm siqish resize',
+  'adliya.uz': "nikoh ajrashish tug'ilganlik guvohnoma fhdyo zags",
+  'e-notarius': 'notarius ishonchnoma doverennost',
+  'mfa.uz': 'konsullik chet el pasport',
+};
 const docs = new WeakMap<object, Doc>();
 function docOf(item: SItem, cat: SCat): Doc {
   let d = docs.get(item);
@@ -79,7 +97,7 @@ function docOf(item: SItem, cat: SCat): Doc {
   d = {
     name: norm(item.n),
     fields: [f(item.n, 6), f(host(item.u).replace(/\./g, ' '), 4), f(item.d, 2.2), f(item._d0, 1.6),
-      f(cat ? cat.title : '', 1.4), f(cat ? cat._t0 : '', 1), f((item.t || []).join(' '), 0.6)]
+      f(cat ? cat.title : '', 1.4), f(cat ? cat._t0 : '', 1), f((item.t || []).join(' '), 0.6), f(KW[String(item.n || '').toLowerCase()], 5)]
   };
   docs.set(item, d);
   return d;
@@ -161,7 +179,8 @@ export function score(item: SItem, cat: SCat, q: string): number {
   else if (qTokens.length >= 3 && hit >= qTokens.length - 1) s = total * 0.5;   // uzun savolda bitta so'z yetmasa ham
   // Nomning o'zi bilan moslik — eng oldinga
   if (qNorm && d.name === qNorm) s += 30;
-  else if (qNorm && d.name.startsWith(qNorm)) s += 15;
+  // 1–2 harfli savol ("id") — nom boshlanishi bonusi yo'q: aks holda "id" → Idea, Ideogram chiqib, ID karta xizmatlari pastda qolardi
+  else if (qNorm.length >= 3 && d.name.startsWith(qNorm)) s += 15;
   else if (qNorm.length >= 3 && (' ' + d.name + ' ').includes(' ' + qNorm + ' ')) s += 8;
   else if (s > 0 && qNorm.length >= 3 && d.name.replace(/ /g, '').includes(qNorm.replace(/ /g, ''))) s += 4;   // "vpn" → ProtonVPN, NordVPN
   cache.set(item, s);

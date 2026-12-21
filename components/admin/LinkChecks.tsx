@@ -11,10 +11,10 @@ import { Empty, Loading, StatCard, toast } from './ui';
 type Row = { url: string; name: string; category: string; status: number; kind: string; error: string | null; final_url: string | null; fail_count: number; first_fail_at: string | null; checked_at: string };
 
 const KIND: Record<string, string> = {
-  dns: 'Domen topilmadi', ssl: 'SSL sertifikat xatosi', timeout: 'Javob bermadi', conn: 'Ulanib bo\'lmadi', http: 'Sahifa xatosi', blocked: 'Bot himoyasi', sslwarn: 'SSL ogohlantirish', ok: 'Ishlayapti',
+  dns: 'Domen topilmadi', ssl: 'SSL sertifikat xatosi', timeout: 'Javob bermadi', conn: 'Ulanib bo\'lmadi', http: 'Sahifa xatosi', blocked: 'Bloklangan / bot himoyasi', sslwarn: 'SSL ogohlantirish', ok: 'Ishlayapti',
 };
 const isDead = (r: Row) => r.kind !== 'ok' && r.kind !== 'blocked' && r.kind !== 'sslwarn';
-const PILLS: [string, string][] = [['dead', '🔴 2+ hafta ishlamayapti'], ['new', '🟠 Shu hafta ochilmadi'], ['moved', "↪️ Boshqa saytga yo'naltiradi"], ['blocked', '🛡️ Bot himoyasi / SSL']];
+const PILLS: [string, string][] = [['dead', '🔴 2+ hafta ishlamayapti'], ['new', '🟠 Shu hafta ochilmadi'], ['moved', "↪️ Boshqa saytga yo'naltiradi"], ['blocked', '🛡️ Bloklangan / bot himoyasi']];
 
 export default function LinkChecks({ visit }: { visit: number }) {
   const A = useAdmin();
@@ -78,7 +78,7 @@ export default function LinkChecks({ visit }: { visit: number }) {
           <StatCard bg="rgba(244,63,94,.12)" ico="fa-link-slash" color="var(--rose)" val={dead.length} label="2+ hafta ishlamayapti" sub="tuzatish yoki o'chirish kerak" />
           <StatCard bg="rgba(245,158,11,.15)" ico="fa-triangle-exclamation" color="var(--amber)" val={fresh.length} label="Shu hafta ochilmadi" sub="vaqtinchalik bo'lishi mumkin" />
           <StatCard bg="rgba(14,165,233,.12)" ico="fa-share" color="var(--sky)" val={moved.length} label="Boshqa saytga yo'naltiradi" sub="havolani yangilash kerakmi?" />
-          <StatCard bg="rgba(139,92,246,.12)" ico="fa-shield-halved" color="var(--violet)" val={blocked.length} label="Bot himoyasi / SSL" sub="odatda brauzerda ochiladi" />
+          <StatCard bg="rgba(139,92,246,.12)" ico="fa-shield-halved" color="var(--violet)" val={blocked.length} label="Bloklangan / bot himoyasi" sub="sayt ishlaydi, faqat serverimizdan ochilmaydi" />
         </div>
         <div className="panel">
           <div className="filter-bar">

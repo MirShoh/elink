@@ -112,10 +112,10 @@ function DropContent({ r }: { r: DropData }) {
             const isPul = i.t?.includes('pullik');
             const hasW = i.t?.includes('web') || i.isCustom || (i.u && !i.u.includes('play.google.com') && !i.u.includes('apps.apple.com'));
             const clk = globalClicks[i.n] || 0;
-            const catLabel = isGlobal && i._c ? i._c.title.replace(/^\S+\s/, '').substring(0, 22) : '';
+            const catLabel = isGlobal && i._c ? i._c.title.replace(/^[^\p{L}\p{N}]+\s*/u, '').substring(0, 22) : '';
             return (
               <button key={idx} onClick={() => s().applySearch(i.n)}
-                className={`s-row w-full text-left flex items-center gap-3 px-3 py-2.5 ${idx === 0 && q ? 'bg-violet-50/60 dark:bg-violet-500/8' : ''}`}>
+                className={`s-row w-full text-left flex items-center gap-3 px-3 py-2.5${idx === 0 && q ? ' s-row-top' : ''}`}>
                 <div className="shrink-0 w-9 h-9 rounded-xl overflow-hidden border border-slate-100 dark:border-slate-700/60 bg-white dark:bg-slate-800/80 flex items-center justify-center shadow-sm">
                   <ItemIcon item={i} cls="w-7 h-7 object-contain" />
                 </div>
@@ -125,7 +125,7 @@ function DropContent({ r }: { r: DropData }) {
                     <p className="text-[13px] font-bold text-slate-800 dark:text-slate-100 leading-snug group-hover:text-violet-700 dark:group-hover:text-violet-300 transition-colors">{hl(i.n, q)}</p>
                     {showVerified(api.getState().data, i) ? <Verified title={t('Rasmiy platforma')} /> : null}
                   </div>
-                  {i.d ? <p className="text-[11px] text-slate-400 dark:text-slate-500 mt-0.5 leading-snug">{hl(i.d, q)}</p> : null}
+                  {i.d ? <p className="s-drop-item-desc">{hl(i.d, q)}</p> : null}
                   <div className="flex items-center gap-1.5 mt-1 flex-wrap">
                     {isSponsored(i) ? <span className="badge-sp"><i className="fa-solid fa-star" aria-hidden="true" />{t('Homiy')}</span> : null}
                     {isBep ? <span className="badge-bepul">{t('✓ Bepul')}</span> : null}
@@ -158,7 +158,7 @@ function DropContent({ r }: { r: DropData }) {
                 <p className="text-[12px] font-semibold text-slate-600 dark:text-slate-400 truncate">{hl(i.n, q)}</p>
                 {i.d ? <p className="text-[10px] text-slate-400 dark:text-slate-500 truncate">{i.d}</p> : null}
               </div>
-              <span className="text-[9px] text-slate-300 dark:text-slate-600 whitespace-nowrap shrink-0">{(i._c?.title || '').replace(/^\S+\s/, '').substring(0, 16)}</span>
+              <span className="text-[9px] text-slate-300 dark:text-slate-600 whitespace-nowrap shrink-0">{(i._c?.title || '').replace(/^[^\p{L}\p{N}]+\s*/u, '').substring(0, 16)}</span>
             </button>
           ))}
         </>
