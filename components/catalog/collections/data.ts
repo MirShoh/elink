@@ -70,7 +70,7 @@ export const DEFAULT_COLLECTIONS: Collection[] = [
     group:'it', groupIcon:'fa-laptop-code',
     color:'from-slate-600 to-zinc-700',
     desc:"Server, API, ma'lumotlar bazasi va infratuzilma uchun",
-    items:['GitHub','Docker','Linux','PostgreSQL','Redis','MongoDB Atlas','Nginx','Postman','Supabase','Railway','Vercel','StackOverflow']
+    items:['GitHub','Docker','Ubuntu','PostgreSQL','Redis','MongoDB Atlas','Nginx','Postman','Supabase','Railway','Vercel','StackOverflow']
   },
   {
     id:'c_ai_start', faIcon:'fa-robot', title:"AI boshlang'ich", emoji:'🤖',
