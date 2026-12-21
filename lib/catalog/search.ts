@@ -84,6 +84,7 @@ const KW: Record<string, string> = {
   'adliya.uz': "nikoh ajrashish tug'ilganlik guvohnoma fhdyo zags",
   'e-notarius': 'notarius ishonchnoma doverennost',
   'mfa.uz': 'konsullik chet el pasport',
+  'telegram': 'tg telega messenjer',
 };
 const docs = new WeakMap<object, Doc>();
 function docOf(item: SItem, cat: SCat): Doc {

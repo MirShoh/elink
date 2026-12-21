@@ -262,7 +262,7 @@ function CollectionView({ col, onClose, onAdd }: { col: Collection; onClose: () 
   };
 
   return (
-    <div id="collectionViewModal" className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/60 backdrop-blur-sm" onClick={e => { if (e.target === e.currentTarget) onClose(); }}>
+    <div id="collectionViewModal" className="fixed inset-0 !mt-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/60 backdrop-blur-sm" onClick={e => { if (e.target === e.currentTarget) onClose(); }}>
       <div className="bg-slate-50 dark:bg-slate-900 rounded-t-3xl sm:rounded-3xl w-full sm:max-w-5xl max-h-[92vh] flex flex-col shadow-2xl overflow-hidden">
         <div id="cvGrad" className={`bg-gradient-to-br ${col.color} px-6 py-6 relative overflow-hidden shrink-0`}>
           <div className="absolute inset-0" style={{ background: 'radial-gradient(circle at 80% 0%,rgba(255,255,255,0.18),transparent 60%)' }} />
