@@ -8,8 +8,7 @@ import { SITE_TOTAL_BASE } from '@/lib/site-total';
 export type VisitStats = {
   days: { d: string; v: number }[];   // eng eskisidan bugungacha, 30 ta
   month: number;                      // 30 kunda alohida brauzerlar
-  total: number | null;               // shu hisoblagich bo'yicha jami (BASE qo'shilmagan)
-  base: number;                       // oldingi hisoblagichdan o'tkazilgan son
+  total: number | null;               // jami — vidjetdagi bilan bir xil (SITE_TOTAL_BASE qo'shilgan)
   at: string;                         // hisoblangan vaqt (ISO)
   demo?: boolean;
 };
@@ -30,14 +29,14 @@ const load = unstable_cache(async (): Promise<VisitStats> => {
   for (const r of rows) { by.set(r.date, (by.get(r.date) || 0) + 1); users.add(r.user_id); }
   return {
     days: days.map(d => ({ d, v: by.get(d) || 0 })), month: users.size,
-    total: s && s.total != null ? Number(s.total) : null, base: SITE_TOTAL_BASE, at: new Date().toISOString(),
+    total: s && s.total != null ? Number(s.total) + SITE_TOTAL_BASE : null, at: new Date().toISOString(),
   };
-}, ['visit-stats-v1'], { revalidate: 600 });
+}, ['visit-stats-v2'], { revalidate: 600 });
 
 export async function visitStats(): Promise<VisitStats | null> {
   if (!dbConfigured()) {   // lokal dev: bazasiz namuna
     const days = dayList().map((d, i) => ({ d, v: 60 + ((i * 37) % 70) + i * 2 }));
-    return { days, month: 2900, total: 5900, base: SITE_TOTAL_BASE, at: new Date().toISOString(), demo: true };
+    return { days, month: 2900, total: 5900 + SITE_TOTAL_BASE, at: new Date().toISOString(), demo: true };
   }
   return load().catch(() => null);
 }

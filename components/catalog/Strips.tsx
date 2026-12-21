@@ -60,7 +60,7 @@ export function Trending() {
             </div>
             <span className="text-[11px] font-black text-slate-700 dark:text-slate-200 uppercase tracking-wider hidden sm:inline">{t('Homiylar')}</span>
           </div>
-          <div className="flex flex-nowrap overflow-x-auto gap-2.5 pb-0.5 no-sc flex-1" id="trendingGrid" ref={gridRef}>
+          <div className="flex flex-nowrap overflow-x-auto gap-2.5 px-1.5 pt-1.5 pb-2 -mx-1.5 -my-1.5 no-sc flex-1" id="trendingGrid" ref={gridRef}>
             {top.map((item, idx) => {
               const rawUrl = (item.u || '').trim();
               const safeRawUrl = /^https?:\/\//i.test(rawUrl) ? rawUrl : '';
