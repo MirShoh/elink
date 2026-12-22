@@ -1,0 +1,56 @@
+{
+  "checked": "2026-12-22",
+  "alts": [
+    "uzum-market",
+    "yandex-market",
+    "olx-uz"
+  ],
+  "uz": {
+    "about": "Wildberries — yirik xalqaro onlayn bozor (marketpleys), O'zbekistonda ham ishlaydi. Kiyim, poyabzal, texnika, uy-ro'zg'or va boshqa mahsulotlarni ilova yoki sayt orqali buyurtma qilib, topshirish punktidan olish mumkin.",
+    "for": [
+      "Kiyim va uy buyumlarini onlayn xarid qiluvchilar",
+      "Katta tanlov va arzon narx qidirayotganlar",
+      "Onlayn sotmoqchi bo'lgan tadbirkorlar"
+    ],
+    "can": [
+      "Mahsulotlarni qidirish va buyurtma qilish",
+      "Buyurtmani topshirish punktidan olish",
+      "Kiyimni punktda kiyib ko'rish va qaytarish",
+      "Sharh va reytinglarni o'qish",
+      "Sotuvchi sifatida ro'yxatdan o'tish"
+    ],
+    "tip": "Buyurtmadan oldin yetkazib berish muddati va qaytarish shartlarini o'qing — ba'zi mahsulotlar boshqa davlatdan keladi."
+  },
+  "ru": {
+    "about": "Wildberries — крупный международный онлайн-маркетплейс, работает и в Узбекистане. Одежду, обувь, технику, товары для дома и другое можно заказать в приложении или на сайте и забрать в пункте выдачи.",
+    "for": [
+      "Те, кто покупает одежду и товары для дома онлайн",
+      "Те, кто ищет большой выбор и низкие цены",
+      "Предприниматели, которые хотят продавать онлайн"
+    ],
+    "can": [
+      "Искать и заказывать товары",
+      "Забирать заказ в пункте выдачи",
+      "Примерить одежду в пункте и вернуть",
+      "Читать отзывы и рейтинги",
+      "Зарегистрироваться как продавец"
+    ],
+    "tip": "Перед заказом прочитайте срок доставки и условия возврата — некоторые товары едут из другой страны."
+  },
+  "en": {
+    "about": "Wildberries is a large international online marketplace that also operates in Uzbekistan. Clothes, shoes, electronics, household goods and more can be ordered in the app or on the website and collected at a pickup point.",
+    "for": [
+      "People who buy clothes and household goods online",
+      "Those looking for wide choice and low prices",
+      "Entrepreneurs who want to sell online"
+    ],
+    "can": [
+      "Search and order products",
+      "Collect orders at a pickup point",
+      "Try on clothes at the point and return them",
+      "Read reviews and ratings",
+      "Register as a seller"
+    ],
+    "tip": "Check the delivery time and return terms before ordering — some items ship from another country."
+  }
+}

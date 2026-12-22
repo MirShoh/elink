@@ -1,0 +1,22 @@
+{
+  "checked": "2026-12-22",
+  "alts": ["soliq-uz", "e-imzo-uz", "mehnat-uz"],
+  "uz": {
+    "about": "My.gov.uz — O'zbekistonning Yagona interaktiv davlat xizmatlari portali. Bu yerda yuzlab davlat xizmatlariga idoraga bormasdan, onlayn ariza berish mumkin: ma'lumotnomalar, ruxsatnomalar, ro'yxatdan o'tish va boshqalar. Kirish OneID, elektron raqamli imzo (ERI) yoki mobil ID orqali.",
+    "for": ["Hujjat yoki ma'lumotnoma olmoqchi bo'lgan har bir fuqaro", "Tadbirkorlar va yakka tartibdagi tadbirkorlar", "Ariza holatini uydan kuzatmoqchi bo'lganlar"],
+    "can": ["Davlat xizmatlariga onlayn ariza berish", "Arizaning qaysi bosqichdaligini kuzatish", "Tayyor hujjatni elektron shaklda olish", "Davlat boji va xizmat haqini to'lash", "Davlat idorasiga murojaat yuborish"],
+    "tip": "Ariza berishdan oldin shaxsiy ma'lumotlaringiz (pasport, manzil, telefon) to'g'riligini tekshiring — ko'p rad etishlar shu sababli bo'ladi."
+  },
+  "ru": {
+    "about": "My.gov.uz — Единый портал интерактивных государственных услуг Узбекистана. Здесь можно онлайн подать заявление на сотни госуслуг без визита в ведомство: справки, разрешения, регистрация и другое. Вход через OneID, электронную цифровую подпись (ЭЦП) или Mobile ID.",
+    "for": ["Граждане, которым нужен документ или справка", "Предприниматели и ИП", "Те, кто хочет следить за заявлением из дома"],
+    "can": ["Подать онлайн-заявление на госуслугу", "Отслеживать, на каком этапе заявление", "Получить готовый документ в электронном виде", "Оплатить госпошлину и сбор за услугу", "Отправить обращение в госорган"],
+    "tip": "Перед подачей проверьте свои личные данные (паспорт, адрес, телефон) — многие отказы случаются именно из-за ошибок в них."
+  },
+  "en": {
+    "about": "My.gov.uz is Uzbekistan's Single Portal of Interactive Public Services. You can apply online for hundreds of government services without visiting an office: certificates, permits, registrations and more. Sign-in is via OneID, an electronic digital signature (EDS) or Mobile ID.",
+    "for": ["Citizens who need a document or certificate", "Entrepreneurs and sole proprietors", "Anyone who wants to track an application from home"],
+    "can": ["Apply online for a government service", "Track the status of your application", "Receive the finished document electronically", "Pay the state duty and service fee", "Send an appeal to a government body"],
+    "tip": "Check your personal details (passport, address, phone) before applying — many rejections happen because of mistakes there."
+  }
+}

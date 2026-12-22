@@ -1,0 +1,52 @@
+{
+  "checked": "2026-12-22",
+  "alts": [
+    "uzum-market",
+    "uzum-bank"
+  ],
+  "uz": {
+    "about": "Uzum Nasiya — muddatli to'lov (nasiya) xizmati. Hamkor do'konlarda va onlayn xaridlarda mahsulotni hoziroq olib, pulini bir necha oy davomida bo'lib to'lash mumkin. Limit va shartlar ilovada ko'rsatiladi.",
+    "for": [
+      "Qimmat buyumni bo'lib to'lab olmoqchi bo'lganlar",
+      "Uzum Market xaridorlari",
+      "Hamkor do'konlarda xarid qiluvchilar"
+    ],
+    "can": [
+      "Muddatli to'lov limitini ko'rish",
+      "Mahsulotni bo'lib to'lashga xarid qilish",
+      "To'lov jadvali va qoldiqni kuzatish",
+      "Oylik to'lovni ilovada amalga oshirish"
+    ],
+    "tip": "Nasiyaga olishdan oldin umumiy summani naqd narx bilan solishtiring va to'lov kunlarini kalendarga yozib qo'ying — kechikish qo'shimcha xarajatga olib kelishi mumkin."
+  },
+  "ru": {
+    "about": "Uzum Nasiya — сервис рассрочки. В магазинах-партнёрах и при онлайн-покупках можно забрать товар сейчас и оплачивать его частями несколько месяцев. Лимит и условия показаны в приложении.",
+    "for": [
+      "Те, кто хочет купить дорогую вещь в рассрочку",
+      "Покупатели Uzum Market",
+      "Покупатели в магазинах-партнёрах"
+    ],
+    "can": [
+      "Посмотреть лимит рассрочки",
+      "Купить товар в рассрочку",
+      "Следить за графиком платежей и остатком",
+      "Вносить ежемесячный платёж в приложении"
+    ],
+    "tip": "Перед покупкой в рассрочку сравните итоговую сумму с ценой за наличные и запишите даты платежей — просрочка может стоить дополнительно."
+  },
+  "en": {
+    "about": "Uzum Nasiya is an instalment service. In partner stores and online you can take the product now and pay for it in parts over several months. The limit and terms are shown in the app.",
+    "for": [
+      "People who want to buy an expensive item in instalments",
+      "Uzum Market shoppers",
+      "Shoppers at partner stores"
+    ],
+    "can": [
+      "See your instalment limit",
+      "Buy a product in instalments",
+      "Track the payment schedule and balance",
+      "Make monthly payments in the app"
+    ],
+    "tip": "Before buying in instalments, compare the total with the cash price and note the payment dates — late payments can cost extra."
+  }
+}

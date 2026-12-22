@@ -1,0 +1,53 @@
+{
+  "checked": "2026-12-22",
+  "alts": [
+    "my-gov-uz",
+    "e-imzo-uz",
+    "soliq-uz"
+  ],
+  "uz": {
+    "about": "OneID — O'zbekiston davlat xizmatlari uchun yagona identifikatsiya tizimi. Bitta login va parol bilan my.gov.uz va boshqa ko'plab davlat portallariga kirish mumkin, har biriga alohida ro'yxatdan o'tish shart emas.",
+    "for": [
+      "Davlat xizmatlaridan onlayn foydalanadigan har bir fuqaro",
+      "Bir nechta davlat portalida ishlaydiganlar",
+      "ERI'si bo'lmagan, lekin portalga kirmoqchi bo'lganlar"
+    ],
+    "can": [
+      "Bitta hisob ochib, ko'p portallarga kirish",
+      "Login va parol, ERI yoki mobil ID bilan kirish",
+      "Shaxsiy ma'lumotlarni bir joyda yuritish",
+      "Parolni tiklash va hisobni himoyalash"
+    ],
+    "tip": "Telefon raqamingiz hisobga to'g'ri ulanganiga ishonch hosil qiling — parolni tiklash kodi shu raqamga keladi."
+  },
+  "ru": {
+    "about": "OneID — единая система идентификации для госуслуг Узбекистана. С одним логином и паролем можно входить на my.gov.uz и многие другие госпорталы без отдельной регистрации на каждом.",
+    "for": [
+      "Любой гражданин, пользующийся госуслугами онлайн",
+      "Те, кто работает с несколькими госпорталами",
+      "Те, у кого нет ЭЦП, но нужно войти на портал"
+    ],
+    "can": [
+      "Создать одну учётную запись для многих порталов",
+      "Входить по логину и паролю, ЭЦП или Mobile ID",
+      "Вести личные данные в одном месте",
+      "Восстановить пароль и защитить аккаунт"
+    ],
+    "tip": "Убедитесь, что к аккаунту привязан правильный номер телефона — на него приходит код для восстановления пароля."
+  },
+  "en": {
+    "about": "OneID is the single identification system for Uzbekistan's government services. One login and password gives access to my.gov.uz and many other government portals, with no separate registration for each.",
+    "for": [
+      "Every citizen who uses government services online",
+      "People who work with several government portals",
+      "Those without an EDS who still need to sign in"
+    ],
+    "can": [
+      "Create one account for many portals",
+      "Sign in with login and password, EDS or Mobile ID",
+      "Keep personal details in one place",
+      "Recover the password and protect the account"
+    ],
+    "tip": "Make sure the right phone number is linked to your account — password recovery codes are sent there."
+  }
+}

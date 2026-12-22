@@ -1,0 +1,56 @@
+{
+  "checked": "2026-12-22",
+  "alts": [
+    "stat-uz",
+    "lex-uz",
+    "gov-uz"
+  ],
+  "uz": {
+    "about": "Cbu.uz — O'zbekiston Respublikasi Markaziy bankining rasmiy sayti. Bu yerda har kuni belgilanadigan valyutalarning rasmiy kursi, asosiy stavka, bank tizimi statistikasi, litsenziyaga ega banklar ro'yxati va me'yoriy hujjatlar e'lon qilinadi.",
+    "for": [
+      "Valyuta kursini kuzatuvchilar",
+      "Buxgalterlar, iqtisodchilar va tadbirkorlar",
+      "Bank tanlayotgan yoki bankka shikoyat qilmoqchi bo'lganlar"
+    ],
+    "can": [
+      "Valyutalarning bugungi rasmiy kursini ko'rish",
+      "Asosiy stavka va pul-kredit siyosati haqida bilish",
+      "Litsenziyaga ega banklar ro'yxatini tekshirish",
+      "Bank tizimi statistikasini ko'rish",
+      "Bank xizmati ustidan murojaat yuborish"
+    ],
+    "tip": "Markaziy bankning rasmiy kursi bilan banklardagi sotib olish/sotish kursi farq qiladi — almashtirishdan oldin bankning o'z kursini tekshiring."
+  },
+  "ru": {
+    "about": "Cbu.uz — официальный сайт Центрального банка Республики Узбекистан. Здесь публикуются ежедневные официальные курсы валют, основная ставка, статистика банковской системы, список лицензированных банков и нормативные документы.",
+    "for": [
+      "Те, кто следит за курсом валют",
+      "Бухгалтеры, экономисты и предприниматели",
+      "Те, кто выбирает банк или хочет пожаловаться на банк"
+    ],
+    "can": [
+      "Посмотреть официальный курс валют на сегодня",
+      "Узнать об основной ставке и денежно-кредитной политике",
+      "Проверить список лицензированных банков",
+      "Смотреть статистику банковской системы",
+      "Отправить обращение по банковской услуге"
+    ],
+    "tip": "Официальный курс ЦБ отличается от курса покупки/продажи в банках — перед обменом проверьте курс самого банка."
+  },
+  "en": {
+    "about": "Cbu.uz is the official website of the Central Bank of the Republic of Uzbekistan. It publishes the daily official exchange rates, the policy rate, banking statistics, the list of licensed banks and regulations.",
+    "for": [
+      "People following exchange rates",
+      "Accountants, economists and entrepreneurs",
+      "Those choosing a bank or filing a complaint about one"
+    ],
+    "can": [
+      "See today's official exchange rates",
+      "Learn about the policy rate and monetary policy",
+      "Check the list of licensed banks",
+      "View banking system statistics",
+      "Send an appeal about a banking service"
+    ],
+    "tip": "The Central Bank's official rate differs from banks' buy/sell rates — check the bank's own rate before exchanging."
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "checked": "2026-12-22",
+  "alts": [
+    "lex-uz",
+    "my-gov-uz"
+  ],
+  "uz": {
+    "about": "Gov.uz — O'zbekiston Respublikasi Hukumat portali. Bu yerda vazirliklar, qo'mitalar, hokimliklar va boshqa davlat tashkilotlarining rasmiy sahifalari, ularning yangiliklari, rahbarlari va bog'lanish ma'lumotlari jamlangan.",
+    "for": [
+      "Davlat idorasining rasmiy manzili yoki telefonini qidirayotganlar",
+      "Jurnalistlar va tadqiqotchilar",
+      "Davlat yangiliklarini kuzatuvchilar"
+    ],
+    "can": [
+      "Vazirlik va idoralarning rasmiy sahifalarini topish",
+      "Rahbarlar va qabul kunlari haqida bilish",
+      "Rasmiy yangilik va e'lonlarni o'qish",
+      "Idoraga murojaat yo'llarini topish"
+    ],
+    "tip": "Davlat idorasining telefon yoki manzilini ijtimoiy tarmoqdan emas, shu rasmiy portaldan oling — firibgarlar soxta sahifalar ochadi."
+  },
+  "ru": {
+    "about": "Gov.uz — Правительственный портал Республики Узбекистан. Здесь собраны официальные страницы министерств, комитетов, хокимиятов и других госорганизаций: их новости, руководители и контакты.",
+    "for": [
+      "Те, кто ищет официальный адрес или телефон госоргана",
+      "Журналисты и исследователи",
+      "Те, кто следит за новостями государства"
+    ],
+    "can": [
+      "Найти официальные страницы министерств и ведомств",
+      "Узнать о руководителях и днях приёма",
+      "Читать официальные новости и объявления",
+      "Найти способы обращения в ведомство"
+    ],
+    "tip": "Берите телефон и адрес госоргана с этого официального портала, а не из соцсетей — мошенники создают поддельные страницы."
+  },
+  "en": {
+    "about": "Gov.uz is the Government Portal of the Republic of Uzbekistan. It brings together the official pages of ministries, committees, regional administrations and other state bodies, with their news, leadership and contacts.",
+    "for": [
+      "People looking for the official address or phone of a state body",
+      "Journalists and researchers",
+      "Those who follow government news"
+    ],
+    "can": [
+      "Find official pages of ministries and agencies",
+      "Learn about officials and reception days",
+      "Read official news and announcements",
+      "Find how to contact an agency"
+    ],
+    "tip": "Take a state body's phone or address from this official portal, not from social media — scammers create fake pages."
+  }
+}

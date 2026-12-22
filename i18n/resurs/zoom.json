@@ -1,0 +1,56 @@
+{
+  "checked": "2026-12-22",
+  "alts": [
+    "google-drive",
+    "telegram",
+    "whatsapp"
+  ],
+  "uz": {
+    "about": "Zoom — video konferensiya va onlayn uchrashuvlar xizmati. Kompyuter, telefon yoki brauzer orqali ko'p ishtirokchili video qo'ng'iroq, onlayn dars va vebinar o'tkazish mumkin. Bepul tarifda uchrashuv davomiyligi cheklangan.",
+    "for": [
+      "Masofadan ishlaydigan jamoalar",
+      "O'qituvchilar va onlayn kurs o'tkazuvchilar",
+      "Suhbat (intervyu) va uchrashuv o'tkazadiganlar"
+    ],
+    "can": [
+      "Video uchrashuv yaratish va havola ulashish",
+      "Ekranni boshqalarga ko'rsatish",
+      "Uchrashuvni yozib olish",
+      "Chat va reaksiyalar orqali muloqot",
+      "Ishtirokchilarni kichik guruhlarga ajratish"
+    ],
+    "tip": "Ochiq uchrashuvlarga parol yoki kutish zalini (waiting room) qo'ying — begona odamlar kirib qolmaydi."
+  },
+  "ru": {
+    "about": "Zoom — сервис видеоконференций и онлайн-встреч. Через компьютер, телефон или браузер можно проводить видеозвонки на много участников, онлайн-уроки и вебинары. В бесплатном тарифе длительность встречи ограничена.",
+    "for": [
+      "Команды на удалёнке",
+      "Преподаватели и авторы онлайн-курсов",
+      "Те, кто проводит собеседования и встречи"
+    ],
+    "can": [
+      "Создать видеовстречу и поделиться ссылкой",
+      "Показывать свой экран",
+      "Записывать встречу",
+      "Общаться в чате и реакциями",
+      "Делить участников на малые группы"
+    ],
+    "tip": "Ставьте на открытые встречи пароль или зал ожидания — посторонние не попадут."
+  },
+  "en": {
+    "about": "Zoom is a video conferencing and online meeting service. From a computer, phone or browser you can run multi-person video calls, online classes and webinars. On the free plan, meeting length is limited.",
+    "for": [
+      "Remote teams",
+      "Teachers and online course hosts",
+      "People running interviews and meetings"
+    ],
+    "can": [
+      "Create a video meeting and share the link",
+      "Share your screen",
+      "Record the meeting",
+      "Chat and react",
+      "Split participants into breakout rooms"
+    ],
+    "tip": "Add a passcode or waiting room to open meetings so strangers cannot join."
+  }
+}

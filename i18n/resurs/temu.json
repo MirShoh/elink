@@ -1,0 +1,53 @@
+{
+  "checked": "2026-12-22",
+  "alts": [
+    "aliexpress",
+    "amazon",
+    "uzum-market"
+  ],
+  "uz": {
+    "about": "Temu — juda arzon narxlari bilan tanilgan xalqaro onlayn bozor. Kiyim, uy buyumlari, aksessuarlar va maishiy mahsulotlarni ishlab chiqaruvchilardan to'g'ridan-to'g'ri buyurtma qilish mumkin.",
+    "for": [
+      "Arzon kundalik buyumlar izlovchilar",
+      "Sovg'a va aksessuar xaridorlari",
+      "Narxlarni solishtiruvchilar"
+    ],
+    "can": [
+      "Mahsulotlarni qidirish va chegirmalarni ko'rish",
+      "Buyurtma berish va kuzatish",
+      "Sharh va rasmli izohlarni o'qish",
+      "Qaytarish yoki pulni qaytarishni so'rash"
+    ],
+    "tip": "Sotuvchi reytingi va xaridorlar sharhlarini o'qing, O'zbekistonga yetkazib berish muddati va bojxona qoidalarini oldindan tekshiring."
+  },
+  "ru": {
+    "about": "Temu — международный онлайн-маркетплейс, известный очень низкими ценами. Одежду, товары для дома, аксессуары и бытовые мелочи можно заказать напрямую у производителей.",
+    "for": [
+      "Те, кто ищет недорогие повседневные вещи",
+      "Покупатели подарков и аксессуаров",
+      "Те, кто сравнивает цены"
+    ],
+    "can": [
+      "Искать товары и смотреть скидки",
+      "Оформлять и отслеживать заказы",
+      "Читать отзывы с фото",
+      "Запрашивать возврат товара или денег"
+    ],
+    "tip": "Читайте рейтинг продавца и отзывы покупателей, заранее проверьте срок доставки в Узбекистан и таможенные правила."
+  },
+  "en": {
+    "about": "Temu is an international online marketplace known for very low prices. You can order clothes, home goods, accessories and household items directly from manufacturers.",
+    "for": [
+      "People looking for cheap everyday items",
+      "Gift and accessory shoppers",
+      "Price comparers"
+    ],
+    "can": [
+      "Search products and browse discounts",
+      "Place and track orders",
+      "Read reviews with photos",
+      "Request a return or refund"
+    ],
+    "tip": "Read the seller rating and buyer reviews, and check delivery time to Uzbekistan and customs rules in advance."
+  }
+}

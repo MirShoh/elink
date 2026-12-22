@@ -1,0 +1,53 @@
+{
+  "checked": "2026-12-22",
+  "alts": [
+    "my-gov-uz",
+    "soliq-uz",
+    "lex-uz"
+  ],
+  "uz": {
+    "about": "Kadastr.uz — ko'chmas mulk va yer kadastri bo'yicha mas'ul davlat idorasining rasmiy sayti. Uy-joy va yer uchastkalari huquqini davlat ro'yxatidan o'tkazish, kadastr hujjatlari va ko'chmas mulk reestri haqida ma'lumot beriladi.",
+    "for": [
+      "Uy, kvartira yoki yer sotib oluvchi va sotuvchilar",
+      "Meros yoki hadya orqali mulk olganlar",
+      "Rieltorlar va notariuslar"
+    ],
+    "can": [
+      "Kadastr xizmatlari va talablar bilan tanishish",
+      "Mulk huquqini ro'yxatdan o'tkazish tartibini bilish",
+      "Kadastr hujjatini olish yo'llarini topish",
+      "Xizmatlar narxi va muddatlarini ko'rish"
+    ],
+    "tip": "Uy sotib olishdan oldin uning kadastr hujjati va egasi haqidagi ma'lumotni rasmiy yo'l bilan tekshiring — bu firibgarlikdan himoya qiladi."
+  },
+  "ru": {
+    "about": "Kadastr.uz — официальный сайт госведомства, отвечающего за кадастр недвижимости и земли. Здесь информация о госрегистрации прав на жильё и земельные участки, кадастровых документах и реестре недвижимости.",
+    "for": [
+      "Покупатели и продавцы дома, квартиры или земли",
+      "Получившие имущество по наследству или в дар",
+      "Риелторы и нотариусы"
+    ],
+    "can": [
+      "Ознакомиться с кадастровыми услугами и требованиями",
+      "Узнать порядок регистрации права собственности",
+      "Найти, как получить кадастровый документ",
+      "Посмотреть стоимость и сроки услуг"
+    ],
+    "tip": "Перед покупкой жилья официально проверьте его кадастровый документ и сведения о собственнике — это защищает от мошенничества."
+  },
+  "en": {
+    "about": "Kadastr.uz is the official site of the state body responsible for the real estate and land cadastre. It explains state registration of rights to housing and land plots, cadastral documents and the property register.",
+    "for": [
+      "Buyers and sellers of houses, flats or land",
+      "People who inherited or received property as a gift",
+      "Realtors and notaries"
+    ],
+    "can": [
+      "Learn about cadastre services and requirements",
+      "Learn how to register property rights",
+      "Find how to get a cadastral document",
+      "See service fees and timelines"
+    ],
+    "tip": "Before buying a home, check its cadastral document and owner details through official channels — it protects you from fraud."
+  }
+}

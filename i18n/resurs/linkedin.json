@@ -1,0 +1,55 @@
+{
+  "checked": "2026-12-22",
+  "alts": [
+    "hh-uz",
+    "coursera"
+  ],
+  "uz": {
+    "about": "LinkedIn — professional ijtimoiy tarmoq. Bu yerda rezyume o'rnini bosadigan profil yaratish, kasbdoshlar bilan bog'lanish, xalqaro kompaniyalardagi vakansiyalarni topish va soha yangiliklarini kuzatish mumkin. Asosiy imkoniyatlari bepul.",
+    "for": [
+      "Xalqaro kompaniyada ishlamoqchi bo'lganlar",
+      "Mutaxassislar va menejerlar",
+      "Xodim qidirayotgan HR va kompaniyalar"
+    ],
+    "can": [
+      "Professional profil yaratish",
+      "Kasbdoshlar va rekruterlar bilan bog'lanish",
+      "Vakansiyalarni qidirish va ariza berish",
+      "Kompaniyalar sahifasini kuzatish",
+      "Post va maqolalar orqali tajriba ulashish"
+    ],
+    "tip": "Profilga sifatli rasm, aniq lavozim nomi va ingliz tilida qisqa \"About\" bo'limini yozing — rekruterlar aynan shularga qaraydi."
+  },
+  "ru": {
+    "about": "LinkedIn — профессиональная социальная сеть. Здесь можно создать профиль вместо резюме, налаживать связи с коллегами, находить вакансии в международных компаниях и следить за новостями отрасли. Основные возможности бесплатны.",
+    "for": [
+      "Те, кто хочет работать в международной компании",
+      "Специалисты и менеджеры",
+      "HR и компании, которые ищут сотрудников"
+    ],
+    "can": [
+      "Создать профессиональный профиль",
+      "Связываться с коллегами и рекрутерами",
+      "Искать вакансии и откликаться",
+      "Следить за страницами компаний",
+      "Делиться опытом в постах и статьях"
+    ],
+    "tip": "Добавьте в профиль качественное фото, точное название должности и короткий раздел «About» на английском — рекрутеры смотрят именно на это."
+  },
+  "en": {
+    "about": "LinkedIn is a professional social network. You can create a profile that works as a CV, connect with peers, find vacancies at international companies and follow industry news. The core features are free.",
+    "for": [
+      "People who want to work for an international company",
+      "Specialists and managers",
+      "HR teams and companies hiring"
+    ],
+    "can": [
+      "Create a professional profile",
+      "Connect with peers and recruiters",
+      "Search vacancies and apply",
+      "Follow company pages",
+      "Share experience through posts and articles"
+    ],
+    "tip": "Add a good photo, a precise job title and a short English \"About\" section — that is what recruiters look at."
+  }
+}

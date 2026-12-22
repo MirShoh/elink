@@ -1,0 +1,57 @@
+{
+  "checked": "2026-12-22",
+  "alts": [
+    "chatgpt",
+    "claude",
+    "deepseek",
+    "perplexity"
+  ],
+  "uz": {
+    "about": "Google Gemini — Google kompaniyasining sun'iy intellekt yordamchisi. Savollarga javob beradi, matn yozadi, rasm va fayllarni tahlil qiladi, Google xizmatlari (Gmail, Hujjatlar, YouTube) bilan bog'lanib ishlay oladi. Bepul tarifi bor.",
+    "for": [
+      "Google xizmatlaridan ko'p foydalanadiganlar",
+      "O'quvchilar va talabalar",
+      "Tezkor ma'lumot qidiruvchilar"
+    ],
+    "can": [
+      "Savollarga javob va tushuntirish olish",
+      "Matn, xat va reja yozdirish",
+      "Rasm yuklab, u haqida so'rash",
+      "Google xizmatlaridagi ma'lumot bilan ishlash",
+      "Tarjima va matnni qisqartirish"
+    ],
+    "tip": "Muhim ma'lumotlarni (sana, raqam, qonun) rasmiy manbada tekshiring — AI ba'zan ishonch bilan xato javob beradi. Shaxsiy ma'lumot va parollarni yozmang."
+  },
+  "ru": {
+    "about": "Google Gemini — ИИ-помощник от Google. Отвечает на вопросы, пишет тексты, анализирует изображения и файлы и может работать вместе с сервисами Google (Gmail, Документы, YouTube). Есть бесплатный тариф.",
+    "for": [
+      "Активные пользователи сервисов Google",
+      "Школьники и студенты",
+      "Те, кому нужна быстрая информация"
+    ],
+    "can": [
+      "Получать ответы и объяснения",
+      "Писать тексты, письма и планы",
+      "Загрузить изображение и спросить о нём",
+      "Работать с данными из сервисов Google",
+      "Переводить и сокращать тексты"
+    ],
+    "tip": "Проверяйте важное (даты, цифры, законы) по официальным источникам — ИИ иногда уверенно ошибается. Не вводите личные данные и пароли."
+  },
+  "en": {
+    "about": "Google Gemini is Google's AI assistant. It answers questions, writes text, analyses images and files and can work together with Google services (Gmail, Docs, YouTube). There is a free plan.",
+    "for": [
+      "Heavy users of Google services",
+      "School and university students",
+      "People who need quick information"
+    ],
+    "can": [
+      "Get answers and explanations",
+      "Write texts, letters and plans",
+      "Upload an image and ask about it",
+      "Work with information from Google services",
+      "Translate and summarise text"
+    ],
+    "tip": "Check important facts (dates, numbers, laws) against official sources — AI is sometimes confidently wrong. Do not enter personal data or passwords."
+  }
+}

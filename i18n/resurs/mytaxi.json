@@ -1,0 +1,55 @@
+{
+  "checked": "2026-12-22",
+  "alts": [
+    "yandex-go",
+    "google-maps"
+  ],
+  "uz": {
+    "about": "MyTaxi — O'zbekistonda ishlab chiqilgan taksi chaqirish ilovasi. Ilova orqali manzilni ko'rsatib taksi chaqirish, narxni oldindan bilish va haydovchini xaritada kuzatish mumkin.",
+    "for": [
+      "Taksi chaqiradiganlar",
+      "Mahalliy xizmatni afzal ko'radiganlar",
+      "Shaharda tez harakatlanmoqchi bo'lganlar"
+    ],
+    "can": [
+      "Taksi chaqirish",
+      "Narxni oldindan ko'rish",
+      "Haydovchini xaritada kuzatish",
+      "Safar tarixini ko'rish",
+      "Haydovchini baholash"
+    ],
+    "tip": "Mashinaga o'tirishdan oldin raqami ilovadagi bilan mos kelishini tekshiring."
+  },
+  "ru": {
+    "about": "MyTaxi — приложение для вызова такси, разработанное в Узбекистане. В приложении можно указать адрес, вызвать такси, заранее узнать цену и следить за водителем на карте.",
+    "for": [
+      "Те, кто вызывает такси",
+      "Те, кто предпочитает местный сервис",
+      "Те, кому нужно быстро передвигаться по городу"
+    ],
+    "can": [
+      "Вызвать такси",
+      "Заранее посмотреть цену",
+      "Следить за водителем на карте",
+      "Смотреть историю поездок",
+      "Оценить водителя"
+    ],
+    "tip": "Перед посадкой проверьте, что номер машины совпадает с указанным в приложении."
+  },
+  "en": {
+    "about": "MyTaxi is a taxi app developed in Uzbekistan. In the app you can set the address, order a taxi, see the price in advance and follow the driver on the map.",
+    "for": [
+      "People who order taxis",
+      "Those who prefer a local service",
+      "Anyone who needs to get around the city quickly"
+    ],
+    "can": [
+      "Order a taxi",
+      "See the price upfront",
+      "Follow the driver on the map",
+      "View trip history",
+      "Rate the driver"
+    ],
+    "tip": "Before getting in, check that the plate matches the one in the app."
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "checked": "2026-12-22",
+  "alts": ["click", "paynet", "uzum-bank"],
+  "uz": {
+    "about": "Payme — O'zbekistondagi eng ommabop to'lov ilovalaridan biri. Bank kartangizni (Uzcard, Humo va boshqalar) ulab, kommunal xizmatlar, mobil aloqa, internet va boshqa xizmatlar uchun to'lash, kartadan kartaga pul o'tkazish mumkin. Ilova va veb-sayt orqali ishlaydi.",
+    "for": ["Kommunal va mobil to'lovlarni uydan qiluvchilar", "Kartadan kartaga tez pul o'tkazmoqchi bo'lganlar", "Do'konlarda QR kod orqali to'laydiganlar"],
+    "can": ["Kommunal xizmatlar, mobil aloqa va internetni to'lash", "Kartadan kartaga pul o'tkazish", "Do'konlarda QR kod bilan to'lash", "Jarima va davlat xizmatlari uchun to'lash", "To'lovlar tarixini ko'rish va saqlash"],
+    "tip": "Ilovaga kirish uchun alohida PIN kod qo'ying va SMS kodlarni hech kimga aytmang — firibgarlar ko'pincha aynan shu kodni so'raydi."
+  },
+  "ru": {
+    "about": "Payme — одно из самых популярных платёжных приложений Узбекистана. Подключив банковскую карту (Uzcard, Humo и другие), можно оплачивать коммунальные услуги, мобильную связь, интернет и другие услуги, а также переводить деньги с карты на карту. Работает в приложении и на сайте.",
+    "for": ["Те, кто оплачивает коммуналку и связь из дома", "Те, кому нужны быстрые переводы с карты на карту", "Покупатели, которые платят по QR-коду в магазинах"],
+    "can": ["Оплатить коммунальные услуги, связь и интернет", "Перевести деньги с карты на карту", "Платить по QR-коду в магазинах", "Оплатить штрафы и госуслуги", "Смотреть и сохранять историю платежей"],
+    "tip": "Поставьте отдельный PIN-код на вход в приложение и никому не сообщайте SMS-коды — мошенники чаще всего просят именно их."
+  },
+  "en": {
+    "about": "Payme is one of the most popular payment apps in Uzbekistan. Link your bank card (Uzcard, Humo and others) to pay for utilities, mobile service, internet and other services, and send money from card to card. It works as an app and on the web.",
+    "for": ["People who pay utilities and phone bills from home", "Anyone who needs quick card-to-card transfers", "Shoppers who pay by QR code in stores"],
+    "can": ["Pay utilities, mobile service and internet", "Send money from card to card", "Pay by QR code in stores", "Pay fines and government services", "View and keep your payment history"],
+    "tip": "Set a separate PIN for opening the app and never share SMS codes — scammers most often ask for exactly those."
+  }
+}

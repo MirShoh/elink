@@ -1,0 +1,56 @@
+{
+  "checked": "2026-12-22",
+  "alts": [
+    "express24",
+    "yandex-eats",
+    "korzinka"
+  ],
+  "uz": {
+    "about": "Uzum Tezkor — Uzum ekotizimidagi oziq-ovqat va tayyor taomlarni tez yetkazib berish xizmati. Ilova orqali mahsulot va restoran taomlarini buyurtma qilib, kuryerni kuzatish mumkin.",
+    "for": [
+      "Uyga mahsulot buyurtma qiladiganlar",
+      "Tayyor ovqat buyurtma qiluvchilar",
+      "Vaqtini tejamoqchi bo'lganlar"
+    ],
+    "can": [
+      "Oziq-ovqat mahsulotlarini buyurtma qilish",
+      "Restoran taomlarini buyurtma qilish",
+      "Kuryerni xaritada kuzatish",
+      "Ilovada to'lash",
+      "Buyurtmalar tarixini ko'rish"
+    ],
+    "tip": "Buyurtma berishdan oldin yetkazib berish narxi va vaqtini ko'ring — ular masofa va vaqtga qarab o'zgaradi."
+  },
+  "ru": {
+    "about": "Uzum Tezkor — сервис быстрой доставки продуктов и готовой еды в экосистеме Uzum. В приложении можно заказать продукты и блюда из ресторанов и следить за курьером.",
+    "for": [
+      "Те, кто заказывает продукты домой",
+      "Те, кто заказывает готовую еду",
+      "Те, кто хочет сэкономить время"
+    ],
+    "can": [
+      "Заказывать продукты",
+      "Заказывать блюда из ресторанов",
+      "Следить за курьером на карте",
+      "Оплачивать в приложении",
+      "Смотреть историю заказов"
+    ],
+    "tip": "Перед заказом посмотрите стоимость и время доставки — они зависят от расстояния и времени суток."
+  },
+  "en": {
+    "about": "Uzum Tezkor is a fast grocery and ready-meal delivery service in the Uzum ecosystem. In the app you can order groceries and restaurant meals and follow the courier.",
+    "for": [
+      "People ordering groceries to their home",
+      "Those ordering ready meals",
+      "Anyone who wants to save time"
+    ],
+    "can": [
+      "Order groceries",
+      "Order restaurant meals",
+      "Follow the courier on the map",
+      "Pay in the app",
+      "View order history"
+    ],
+    "tip": "Check the delivery fee and time before ordering — they depend on distance and time of day."
+  }
+}

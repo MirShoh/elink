@@ -1,0 +1,56 @@
+{
+  "checked": "2026-12-22",
+  "alts": [
+    "express24",
+    "uzum-tezkor",
+    "wolt-uzbekistan"
+  ],
+  "uz": {
+    "about": "Yandex Eats — restoran va kafelardan ovqat yetkazib berish xizmati. Ilovada menyuni ko'rib buyurtma berish, yetkazib berish vaqtini bilish va kuryerni xaritada kuzatish mumkin.",
+    "for": [
+      "Uyga yoki ishga ovqat buyurtma qiladiganlar",
+      "Yangi restoranlarni sinab ko'rmoqchi bo'lganlar",
+      "Restoran egalari"
+    ],
+    "can": [
+      "Restoran menyusini ko'rish va buyurtma berish",
+      "Yetkazib berish vaqtini oldindan bilish",
+      "Kuryerni xaritada kuzatish",
+      "Sharh va reytinglarni o'qish",
+      "Buyurtmani takrorlash"
+    ],
+    "tip": "Buyurtma berishdan oldin yetkazib berish narxi va vaqtini ko'ring — ular masofa va vaqtga qarab o'zgaradi."
+  },
+  "ru": {
+    "about": "Яндекс Еда — сервис доставки еды из ресторанов и кафе. В приложении можно посмотреть меню, сделать заказ, узнать время доставки и следить за курьером на карте.",
+    "for": [
+      "Те, кто заказывает еду домой или на работу",
+      "Те, кто хочет попробовать новые рестораны",
+      "Владельцы ресторанов"
+    ],
+    "can": [
+      "Смотреть меню ресторанов и заказывать",
+      "Заранее узнать время доставки",
+      "Следить за курьером на карте",
+      "Читать отзывы и рейтинги",
+      "Повторить прошлый заказ"
+    ],
+    "tip": "Перед заказом посмотрите стоимость и время доставки — они зависят от расстояния и времени суток."
+  },
+  "en": {
+    "about": "Yandex Eats is a food delivery service from restaurants and cafés. In the app you can browse menus, order, see the delivery time and follow the courier on the map.",
+    "for": [
+      "People ordering food to home or work",
+      "Those who want to try new restaurants",
+      "Restaurant owners"
+    ],
+    "can": [
+      "Browse restaurant menus and order",
+      "See the delivery time upfront",
+      "Follow the courier on the map",
+      "Read reviews and ratings",
+      "Repeat a previous order"
+    ],
+    "tip": "Check the delivery fee and time before ordering — they depend on distance and time of day."
+  }
+}

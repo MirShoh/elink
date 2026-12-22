@@ -1,0 +1,53 @@
+{
+  "checked": "2026-12-22",
+  "alts": [
+    "deepl",
+    "google-translate",
+    "chatgpt"
+  ],
+  "uz": {
+    "about": "Grammarly — ingliz tilida yozilgan matndagi grammatika, imlo va uslub xatolarini topib, tuzatishni taklif qiladigan yordamchi. Brauzer kengaytmasi, kompyuter va telefon ilovasi sifatida ishlaydi. Bepul tarifi bor.",
+    "for": [
+      "Inglizcha xat, insho yoki rezyume yozadiganlar",
+      "Xalqaro kompaniyalar xodimlari",
+      "Ingliz tilini o'rganayotganlar"
+    ],
+    "can": [
+      "Grammatika va imlo xatolarini topish",
+      "Gapni aniqroq va qisqaroq qilish bo'yicha taklif olish",
+      "Matn ohangini (rasmiy, do'stona) tekshirish",
+      "Brauzerda yozganda avtomatik tekshirish"
+    ],
+    "tip": "Takliflarni ko'r-ko'rona qabul qilmang — nega xato ekanini o'qib boring, shunda til ham o'rganiladi."
+  },
+  "ru": {
+    "about": "Grammarly — помощник, который находит в английском тексте ошибки грамматики, орфографии и стиля и предлагает исправления. Работает как расширение браузера, приложение для компьютера и телефона. Есть бесплатный тариф.",
+    "for": [
+      "Те, кто пишет письма, эссе или резюме на английском",
+      "Сотрудники международных компаний",
+      "Изучающие английский"
+    ],
+    "can": [
+      "Находить ошибки грамматики и орфографии",
+      "Получать советы, как сделать фразу яснее и короче",
+      "Проверять тон текста (официальный, дружеский)",
+      "Автоматически проверять текст в браузере"
+    ],
+    "tip": "Не принимайте подсказки вслепую — читайте, почему это ошибка, так заодно учите язык."
+  },
+  "en": {
+    "about": "Grammarly is an assistant that finds grammar, spelling and style mistakes in English text and suggests fixes. It works as a browser extension and a desktop and mobile app. There is a free plan.",
+    "for": [
+      "People writing letters, essays or CVs in English",
+      "Employees of international companies",
+      "English learners"
+    ],
+    "can": [
+      "Find grammar and spelling mistakes",
+      "Get suggestions to make sentences clearer and shorter",
+      "Check the tone (formal, friendly)",
+      "Check text automatically as you type in the browser"
+    ],
+    "tip": "Do not accept suggestions blindly — read why something is wrong and you will learn the language too."
+  }
+}

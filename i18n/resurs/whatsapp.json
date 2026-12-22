@@ -1,0 +1,56 @@
+{
+  "checked": "2026-12-22",
+  "alts": [
+    "telegram",
+    "signal",
+    "viber"
+  ],
+  "uz": {
+    "about": "WhatsApp — Meta kompaniyasining messenjeri, dunyodagi eng ko'p ishlatiladigan aloqa ilovalaridan biri. Telefon raqami orqali xabar, ovozli va video qo'ng'iroq, guruhlar va fayl almashish mumkin. Xabarlar oxirigacha shifrlanadi. Bepul.",
+    "for": [
+      "Chet eldagi qarindosh va do'stlar bilan aloqa qiladiganlar",
+      "Oila va jamoa guruhlari",
+      "Mijozlar bilan yozishadigan kichik biznes"
+    ],
+    "can": [
+      "Xabar, rasm, video va hujjat yuborish",
+      "Ovozli va video qo'ng'iroq qilish",
+      "Guruh chatlari ochish",
+      "Kompyuterda WhatsApp Web orqali foydalanish",
+      "Biznes uchun WhatsApp Business ilovasi"
+    ],
+    "tip": "Kirish kodini (SMS orqali kelgan) hech kimga bermang va ikki bosqichli tekshiruvni yoqing — hisobni o'g'irlashning eng ko'p yo'li shu."
+  },
+  "ru": {
+    "about": "WhatsApp — мессенджер компании Meta, одно из самых используемых приложений для общения в мире. По номеру телефона можно переписываться, звонить голосом и по видео, создавать группы и обмениваться файлами. Сообщения шифруются сквозным шифрованием. Бесплатно.",
+    "for": [
+      "Те, кто общается с родными и друзьями за границей",
+      "Семейные и рабочие группы",
+      "Малый бизнес, который переписывается с клиентами"
+    ],
+    "can": [
+      "Отправлять сообщения, фото, видео и документы",
+      "Звонить голосом и по видео",
+      "Создавать групповые чаты",
+      "Пользоваться на компьютере через WhatsApp Web",
+      "Приложение WhatsApp Business для бизнеса"
+    ],
+    "tip": "Никому не сообщайте код входа из SMS и включите двухэтапную проверку — так чаще всего крадут аккаунты."
+  },
+  "en": {
+    "about": "WhatsApp is Meta's messenger and one of the most used communication apps in the world. With a phone number you can message, make voice and video calls, create groups and share files. Messages are end-to-end encrypted. It is free.",
+    "for": [
+      "People keeping in touch with family and friends abroad",
+      "Family and team groups",
+      "Small businesses chatting with customers"
+    ],
+    "can": [
+      "Send messages, photos, videos and documents",
+      "Make voice and video calls",
+      "Create group chats",
+      "Use it on a computer via WhatsApp Web",
+      "Use the WhatsApp Business app"
+    ],
+    "tip": "Never share the login code from SMS and turn on two-step verification — that is the most common way accounts are stolen."
+  }
+}

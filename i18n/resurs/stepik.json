@@ -1,0 +1,53 @@
+{
+  "checked": "2026-12-22",
+  "alts": [
+    "coursera",
+    "khan-academy",
+    "github"
+  ],
+  "uz": {
+    "about": "Stepik — interaktiv onlayn kurslar platformasi. Dasturlash, matematika, ma'lumotlar tahlili va boshqa sohalarda rus va ingliz tilidagi kurslar bor; ko'p kurslar bepul. Darslar ichida kod yozib, mashqlarni avtomatik tekshirish mumkin.",
+    "for": [
+      "Dasturlashni noldan o'rganayotganlar",
+      "Rus tilida o'qishni afzal ko'radigan talabalar",
+      "Ko'nikmasini amaliy mashq bilan oshirmoqchi bo'lganlar"
+    ],
+    "can": [
+      "Bepul va pullik kurslarni o'tish",
+      "Brauzerda kod yozib, avtomatik tekshirtirish",
+      "Sertifikat olish",
+      "O'z kursingizni yaratish"
+    ],
+    "tip": "Mashqda qiynalsangiz, darsdagi izohlarni o'qing — ko'pincha boshqa o'quvchilar xuddi shu savolni muhokama qilgan bo'ladi."
+  },
+  "ru": {
+    "about": "Stepik — платформа интерактивных онлайн-курсов. Курсы на русском и английском по программированию, математике, анализу данных и другим темам; многие бесплатны. Внутри уроков можно писать код, а задания проверяются автоматически.",
+    "for": [
+      "Те, кто изучает программирование с нуля",
+      "Студенты, которым удобнее учиться на русском",
+      "Те, кто хочет прокачать навык практикой"
+    ],
+    "can": [
+      "Проходить бесплатные и платные курсы",
+      "Писать код в браузере с автопроверкой",
+      "Получать сертификаты",
+      "Создать собственный курс"
+    ],
+    "tip": "Если застряли на задании, почитайте комментарии к шагу — часто другие ученики уже обсудили тот же вопрос."
+  },
+  "en": {
+    "about": "Stepik is a platform for interactive online courses in Russian and English on programming, maths, data analysis and more; many are free. You can write code inside lessons and exercises are checked automatically.",
+    "for": [
+      "People learning to code from scratch",
+      "Students who prefer to learn in Russian",
+      "Anyone who wants to build skills through practice"
+    ],
+    "can": [
+      "Take free and paid courses",
+      "Write code in the browser with auto-checking",
+      "Earn certificates",
+      "Create your own course"
+    ],
+    "tip": "If you are stuck on an exercise, read the comments on that step — other learners have often discussed the same question."
+  }
+}

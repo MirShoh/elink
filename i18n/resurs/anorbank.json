@@ -1,0 +1,56 @@
+{
+  "checked": "2026-12-22",
+  "alts": [
+    "tbc-bank-uzbekistan",
+    "uzum-bank",
+    "kapitalbank"
+  ],
+  "uz": {
+    "about": "Anorbank — O'zbekistondagi raqamli tijorat banki. Karta, omonat, kredit va to'lov xizmatlarining asosiy qismi mobil ilova orqali ishlaydi, ko'p ishni filialga bormasdan bajarish mumkin.",
+    "for": [
+      "Bank ishlarini telefondan bajaruvchilar",
+      "Onlayn omonat yoki kredit qidirayotganlar",
+      "Kichik biznes egalari"
+    ],
+    "can": [
+      "Ilovada karta ochish",
+      "To'lov va pul o'tkazmalari",
+      "Omonat ochish",
+      "Kredit shartlarini ko'rish",
+      "Biznes uchun xizmatlar bilan tanishish"
+    ],
+    "tip": "Ilovani faqat rasmiy do'konlardan (Google Play, App Store) yuklang — soxta ilovalar karta ma'lumotlarini o'g'irlashi mumkin."
+  },
+  "ru": {
+    "about": "Anorbank — цифровой коммерческий банк в Узбекистане. Большая часть услуг (карты, вклады, кредиты, платежи) работает через мобильное приложение, многое можно сделать без визита в отделение.",
+    "for": [
+      "Те, кто решает банковские вопросы с телефона",
+      "Те, кто ищет онлайн-вклад или кредит",
+      "Владельцы малого бизнеса"
+    ],
+    "can": [
+      "Открыть карту в приложении",
+      "Платежи и переводы",
+      "Открыть вклад",
+      "Посмотреть условия кредита",
+      "Узнать об услугах для бизнеса"
+    ],
+    "tip": "Скачивайте приложение только из официальных магазинов (Google Play, App Store) — поддельные приложения могут украсть данные карты."
+  },
+  "en": {
+    "about": "Anorbank is a digital commercial bank in Uzbekistan. Most of its services (cards, deposits, loans, payments) work through the mobile app, so much can be done without visiting a branch.",
+    "for": [
+      "People who bank from their phone",
+      "Those looking for an online deposit or loan",
+      "Small business owners"
+    ],
+    "can": [
+      "Open a card in the app",
+      "Make payments and transfers",
+      "Open a deposit",
+      "Check loan terms",
+      "Explore business services"
+    ],
+    "tip": "Download the app only from official stores (Google Play, App Store) — fake apps can steal card details."
+  }
+}

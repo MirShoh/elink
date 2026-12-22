@@ -15,6 +15,7 @@ import { P, type Lang } from '@/lib/i18n/core';
 import { favicon, host as hostOf } from '@/lib/catalog-meta';
 import { Ls } from '@/components/seo/guide-i18n';
 import { getSeo } from './seo-data';
+import { guideGraph } from './jsonld';
 import type { GuideListItem, Item } from '@/lib/types';
 
 marked.setOptions({ mangle: false, headerIds: false });
@@ -24,7 +25,7 @@ const QDIR = path.join(ROOT, 'qanday');
 
 export type GuideMeta = {
   title?: string; description?: string; cluster?: string; short?: string; price?: string; duration?: string; where?: string;
-  checked?: string; draft?: boolean; related?: string[]; sources?: string[]; keywords?: string[];
+  checked?: string; published?: string; draft?: boolean; related?: string[]; sources?: string[]; keywords?: string[];
   [k: string]: unknown;
 };
 export type Guide = { slug: string; meta: GuideMeta; body: string; hosts: string[] };
@@ -326,18 +327,7 @@ export async function getGuideView(lang: Lang, slug: string): Promise<GuideView 
   const related = (m.related || []).map(s => set.bySlug.get(s)).filter(r => r && (!r.meta.draft || m.draft));
   const sources = (m.sources || []).map(s => { const [n, u] = s.split('|').map(x => x.trim()); return { n, u }; })
     .filter(s => /^https?:\/\//.test(s.u || ''));
-  const graph: Record<string, unknown>[] = [
-    { '@type': 'Article', '@id': url + '#article', headline: m.title, description: m.description || m.short || '',
-      inLanguage: 'uz', url, dateModified: m.checked || undefined,
-      publisher: { '@id': `${site}/#organization` }, isPartOf: { '@id': `${site}/#website` } },
-    { '@type': 'BreadcrumbList', itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'eLink', item: `${site}/` },
-      { '@type': 'ListItem', position: 2, name: 'Qanday qilinadi?', item: `${site}/how-to/` },
-      { '@type': 'ListItem', position: 3, name: m.title, item: url } ] },
-  ];
-  if (steps.length) graph.push({ '@type': 'HowTo', name: m.title, inLanguage: 'uz',
-    step: steps.map((s, i) => ({ '@type': 'HowToStep', position: i + 1, text: s })) });
-  if (faq.length) graph.push({ '@type': 'FAQPage', mainEntity: faq.map(f => ({
-    '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) });
+  const graph = guideGraph({ slug: t.slug, title: m.title || t.slug, description: m.description || m.short || '', checked: m.checked, published: m.published,
+    cluster: m.cluster, keywords: Array.isArray(m.keywords) ? m.keywords.map(String) : undefined, sources, steps, faq });
   return { guide: t, sections, toc, facts, priceSom: bhmToSom(m.price), calc: CALC_FOR[t.slug], lists: extractLists(t.body), related, sources, graph };
 }

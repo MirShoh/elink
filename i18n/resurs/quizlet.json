@@ -1,0 +1,53 @@
+{
+  "checked": "2026-12-22",
+  "alts": [
+    "duolingo",
+    "kahoot",
+    "khan-academy"
+  ],
+  "uz": {
+    "about": "Quizlet — kartochkalar (flashcards) va o'yinli testlar orqali yodlash platformasi. So'z, atama va formulalarni o'z to'plamingizga yozish yoki boshqalar tuzgan millionlab tayyor to'plamlardan foydalanish mumkin.",
+    "for": [
+      "Chet tili so'zlarini yodlayotganlar",
+      "IELTS, SAT va boshqa imtihonlarga tayyorlanuvchilar",
+      "O'qituvchilar"
+    ],
+    "can": [
+      "Kartochka to'plami yaratish",
+      "Tayyor to'plamlarni qidirish",
+      "Test, yozish va o'yin rejimlarida mashq qilish",
+      "To'plamni sinfdoshlar bilan ulashish"
+    ],
+    "tip": "Har kuni 10–15 daqiqa takrorlang — bir kunda ko'p yodlagandan ko'ra muntazam takrorlash samaraliroq."
+  },
+  "ru": {
+    "about": "Quizlet — платформа для запоминания с помощью карточек (flashcards) и игровых тестов. Можно записывать слова, термины и формулы в свои наборы или пользоваться миллионами готовых наборов других пользователей.",
+    "for": [
+      "Те, кто учит иностранные слова",
+      "Готовящиеся к IELTS, SAT и другим экзаменам",
+      "Преподаватели"
+    ],
+    "can": [
+      "Создавать наборы карточек",
+      "Искать готовые наборы",
+      "Тренироваться в режимах теста, письма и игр",
+      "Делиться набором с одноклассниками"
+    ],
+    "tip": "Повторяйте по 10–15 минут каждый день — регулярность работает лучше, чем зубрёжка за один день."
+  },
+  "en": {
+    "about": "Quizlet is a study platform built on flashcards and game-like tests. You can put words, terms and formulas into your own sets or use millions of ready-made sets from other users.",
+    "for": [
+      "Foreign language learners",
+      "People preparing for IELTS, SAT and other exams",
+      "Teachers"
+    ],
+    "can": [
+      "Create flashcard sets",
+      "Search ready-made sets",
+      "Practise in test, write and game modes",
+      "Share a set with classmates"
+    ],
+    "tip": "Review for 10–15 minutes every day — regular review works better than cramming in one day."
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "checked": "2026-12-22",
+  "alts": [
+    "uztelecom",
+    "beeline-uz",
+    "ucell"
+  ],
+  "uz": {
+    "about": "Speedtest — internet tezligini o'lchash xizmati. Bir tugma bilan yuklab olish (download), yuklash (upload) tezligi va kechikish (ping) aniqlanadi; brauzerda va ilovada ishlaydi.",
+    "for": [
+      "Uy interneti tezligini tekshirmoqchi bo'lganlar",
+      "Provayder yoki tarifni solishtiruvchilar",
+      "Onlayn o'yin va video qo'ng'iroq qiluvchilar"
+    ],
+    "can": [
+      "Download va upload tezligini o'lchash",
+      "Ping (kechikish)ni bilish",
+      "Natijalar tarixini saqlash",
+      "Yaqin serverni tanlash"
+    ],
+    "tip": "Aniq natija uchun boshqa yuklab olishlarni to'xtating va iloji bo'lsa kompyuterni kabel bilan ulab o'lchang; tarifdagi tezlik bilan solishtiring."
+  },
+  "ru": {
+    "about": "Speedtest — сервис измерения скорости интернета. Одной кнопкой определяется скорость загрузки (download), отдачи (upload) и задержка (ping); работает в браузере и в приложении.",
+    "for": [
+      "Те, кто хочет проверить скорость домашнего интернета",
+      "Те, кто сравнивает провайдеров или тарифы",
+      "Онлайн-геймеры и участники видеозвонков"
+    ],
+    "can": [
+      "Измерять скорость download и upload",
+      "Узнать ping (задержку)",
+      "Сохранять историю результатов",
+      "Выбирать ближайший сервер"
+    ],
+    "tip": "Для точного результата остановите другие загрузки и по возможности подключите компьютер кабелем; сравните с заявленной скоростью тарифа."
+  },
+  "en": {
+    "about": "Speedtest is an internet speed testing service. One tap measures download and upload speed and latency (ping); it works in the browser and as an app.",
+    "for": [
+      "People checking their home internet speed",
+      "Those comparing providers or plans",
+      "Online gamers and video callers"
+    ],
+    "can": [
+      "Measure download and upload speed",
+      "Check ping (latency)",
+      "Keep a history of results",
+      "Choose a nearby server"
+    ],
+    "tip": "For an accurate result, stop other downloads and use a cable if you can; compare with the speed your plan promises."
+  }
+}

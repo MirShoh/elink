@@ -1,0 +1,57 @@
+{
+  "checked": "2026-12-22",
+  "alts": [
+    "payme",
+    "click",
+    "kapitalbank",
+    "uzum-nasiya"
+  ],
+  "uz": {
+    "about": "Uzum Bank — Uzum ekotizimiga kiruvchi raqamli bank. Ilova orqali karta ochish, to'lovlar va pul o'tkazmalarini bajarish, omonat va boshqa bank xizmatlaridan filialga bormasdan foydalanish mumkin.",
+    "for": [
+      "Bank ishlarini telefondan bajarishni xohlovchilar",
+      "Uzum Market xaridorlari",
+      "Tez va qulay to'lov ilovasini qidirayotganlar"
+    ],
+    "can": [
+      "Ilovada karta ochish",
+      "Kommunal va boshqa xizmatlarni to'lash",
+      "Kartadan kartaga pul o'tkazish",
+      "Omonat ochish va bank mahsulotlarini ko'rish",
+      "Xarajatlar tarixini kuzatish"
+    ],
+    "tip": "Bank mahsulotining foizi va shartlarini (muddat, komissiya) ilovadagi rasmiy sahifadan o'qing — ular vaqti-vaqti bilan o'zgaradi."
+  },
+  "ru": {
+    "about": "Uzum Bank — цифровой банк экосистемы Uzum. В приложении можно открыть карту, совершать платежи и переводы, открыть вклад и пользоваться другими банковскими услугами без визита в отделение.",
+    "for": [
+      "Те, кто хочет решать банковские вопросы с телефона",
+      "Покупатели Uzum Market",
+      "Те, кто ищет удобное приложение для платежей"
+    ],
+    "can": [
+      "Открыть карту в приложении",
+      "Оплатить коммуналку и другие услуги",
+      "Перевести деньги с карты на карту",
+      "Открыть вклад и посмотреть банковские продукты",
+      "Следить за историей расходов"
+    ],
+    "tip": "Ставки и условия (срок, комиссия) читайте на официальной странице в приложении — они периодически меняются."
+  },
+  "en": {
+    "about": "Uzum Bank is the digital bank of the Uzum ecosystem. In the app you can open a card, make payments and transfers, open a deposit and use other banking services without visiting a branch.",
+    "for": [
+      "People who want to do their banking from a phone",
+      "Uzum Market shoppers",
+      "Anyone looking for a convenient payments app"
+    ],
+    "can": [
+      "Open a card in the app",
+      "Pay utilities and other services",
+      "Send money from card to card",
+      "Open a deposit and browse bank products",
+      "Track your spending history"
+    ],
+    "tip": "Read rates and terms (period, fees) on the official page in the app — they change from time to time."
+  }
+}

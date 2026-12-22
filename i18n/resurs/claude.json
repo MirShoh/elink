@@ -1,0 +1,57 @@
+{
+  "checked": "2026-12-22",
+  "alts": [
+    "chatgpt",
+    "google-gemini",
+    "deepseek",
+    "perplexity"
+  ],
+  "uz": {
+    "about": "Claude — Anthropic kompaniyasining sun'iy intellekt yordamchisi. Uzun matn va hujjatlar bilan ishlash, yozish, tahlil qilish va kod yozishda kuchli. Unga oddiy tilda, jumladan o'zbekcha yozish mumkin. Bepul tarifi bor, kengroq imkoniyatlar pullik obunada.",
+    "for": [
+      "Uzun hujjat, maqola yoki hisobot bilan ishlaydiganlar",
+      "Dasturchilar",
+      "Matn yozuvchi va tahrirlovchilar"
+    ],
+    "can": [
+      "Uzun hujjat va fayllarni yuklab, xulosa olish",
+      "Matn yozish, tahrirlash va tarjima qilish",
+      "Kod yozish va tushuntirish",
+      "Murakkab mavzuni oddiy tilda tushuntirtirish",
+      "Fikrlarni tartiblash va reja tuzish"
+    ],
+    "tip": "Muhim ma'lumotlarni (sana, raqam, qonun) rasmiy manbada tekshiring — AI ba'zan ishonch bilan xato javob beradi. Shaxsiy ma'lumot va parollarni yozmang."
+  },
+  "ru": {
+    "about": "Claude — ИИ-помощник компании Anthropic. Особенно силён в работе с длинными текстами и документами, в письме, анализе и программировании. Писать ему можно обычным языком, в том числе на узбекском. Есть бесплатный тариф, расширенные возможности — по платной подписке.",
+    "for": [
+      "Те, кто работает с длинными документами, статьями или отчётами",
+      "Программисты",
+      "Авторы и редакторы текстов"
+    ],
+    "can": [
+      "Загрузить длинный документ и получить выжимку",
+      "Писать, редактировать и переводить тексты",
+      "Писать и объяснять код",
+      "Простыми словами объяснить сложную тему",
+      "Упорядочить мысли и составить план"
+    ],
+    "tip": "Проверяйте важное (даты, цифры, законы) по официальным источникам — ИИ иногда уверенно ошибается. Не вводите личные данные и пароли."
+  },
+  "en": {
+    "about": "Claude is an AI assistant from Anthropic. It is especially strong with long texts and documents, writing, analysis and coding. You can write to it in plain language, including Uzbek. There is a free plan; extended features come with a paid subscription.",
+    "for": [
+      "People working with long documents, articles or reports",
+      "Developers",
+      "Writers and editors"
+    ],
+    "can": [
+      "Upload a long document and get a summary",
+      "Write, edit and translate text",
+      "Write and explain code",
+      "Explain a complex topic in simple words",
+      "Organise ideas and draft a plan"
+    ],
+    "tip": "Check important facts (dates, numbers, laws) against official sources — AI is sometimes confidently wrong. Do not enter personal data or passwords."
+  }
+}

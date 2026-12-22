@@ -1,0 +1,57 @@
+{
+  "checked": "2026-12-22",
+  "alts": [
+    "youtube-music",
+    "apple-music",
+    "soundcloud",
+    "deezer"
+  ],
+  "uz": {
+    "about": "Spotify — musiqa va podkastlar tinglash uchun yirik striming xizmati. Millionlab qo'shiqlar, tayyor pleylistlar va shaxsiy tavsiyalar bor. Bepul tarifda reklama bo'ladi, Premium obunada reklamasiz va oflayn tinglash mumkin.",
+    "for": [
+      "Musiqa tinglashni yoqtiradiganlar",
+      "Podkast tinglovchilar",
+      "Sport yoki ish paytida pleylist kerak bo'lganlar"
+    ],
+    "can": [
+      "Qo'shiq, albom va ijrochilarni qidirish",
+      "Pleylist tuzish va ulashish",
+      "Shaxsiy tavsiyalar va haftalik tanlovlarni tinglash",
+      "Podkastlarni tinglash",
+      "Premium bilan oflayn yuklab olish"
+    ],
+    "tip": "Yoqqan qo'shiqlarni \"Like\" qilib boring — Spotify tavsiyalari shunga qarab yaxshilanadi."
+  },
+  "ru": {
+    "about": "Spotify — крупный стриминговый сервис музыки и подкастов. Миллионы песен, готовые плейлисты и персональные рекомендации. В бесплатном тарифе есть реклама, в Premium — без рекламы и с офлайн-прослушиванием.",
+    "for": [
+      "Любители музыки",
+      "Слушатели подкастов",
+      "Те, кому нужен плейлист для спорта или работы"
+    ],
+    "can": [
+      "Искать песни, альбомы и исполнителей",
+      "Создавать плейлисты и делиться ими",
+      "Слушать персональные рекомендации и подборки недели",
+      "Слушать подкасты",
+      "Скачивать для офлайна с Premium"
+    ],
+    "tip": "Отмечайте понравившиеся песни — рекомендации Spotify становятся точнее."
+  },
+  "en": {
+    "about": "Spotify is a major music and podcast streaming service, with millions of songs, ready-made playlists and personal recommendations. The free plan has ads; Premium is ad-free and allows offline listening.",
+    "for": [
+      "Music lovers",
+      "Podcast listeners",
+      "People who need a playlist for sport or work"
+    ],
+    "can": [
+      "Search for songs, albums and artists",
+      "Create and share playlists",
+      "Listen to personal recommendations and weekly mixes",
+      "Listen to podcasts",
+      "Download for offline listening with Premium"
+    ],
+    "tip": "Like the songs you enjoy — Spotify's recommendations improve as you do."
+  }
+}

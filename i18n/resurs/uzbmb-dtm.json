@@ -1,0 +1,56 @@
+{
+  "checked": "2026-12-22",
+  "alts": [
+    "my-edu-uz",
+    "edu-uz",
+    "hemis"
+  ],
+  "uz": {
+    "about": "My.uzbmb.uz — Bilim va malakalarni baholash agentligining (ilgari DTM) rasmiy portali. Abituriyentlar oliy ta'lim muassasalariga kirish testlari uchun ro'yxatdan o'tadi va natijalarini ko'radi; til va fanlar bo'yicha milliy sertifikat imtihonlari ham shu yerda.",
+    "for": [
+      "Oliy ta'limga kirayotgan abituriyentlar",
+      "Milliy sertifikat imtihonini topshiruvchilar",
+      "Abituriyent farzandi bor ota-onalar"
+    ],
+    "can": [
+      "Kirish testlariga ro'yxatdan o'tish",
+      "Test natijalari va to'plangan ballni ko'rish",
+      "Milliy sertifikat imtihoniga yozilish va natijani bilish",
+      "Ruxsatnomani (propusk) yuklab olish",
+      "Rasmiy e'lon va muddatlarni kuzatish"
+    ],
+    "tip": "Ro'yxatdan o'tish muddatlari qat'iy — e'lonlarni oldindan kuzating va natijani faqat rasmiy saytdan tekshiring, \"ball oshirib beramiz\" degan firibgarlarga ishonmang."
+  },
+  "ru": {
+    "about": "My.uzbmb.uz — официальный портал Агентства по оценке знаний и навыков (ранее ГЦТ/DTM). Абитуриенты регистрируются здесь на вступительные тесты в вузы и смотрят результаты; здесь же экзамены на национальный сертификат по языкам и предметам.",
+    "for": [
+      "Абитуриенты, поступающие в вузы",
+      "Сдающие экзамен на национальный сертификат",
+      "Родители абитуриентов"
+    ],
+    "can": [
+      "Зарегистрироваться на вступительные тесты",
+      "Посмотреть результаты и набранные баллы",
+      "Записаться на экзамен на национальный сертификат и узнать результат",
+      "Скачать пропуск на экзамен",
+      "Следить за официальными объявлениями и сроками"
+    ],
+    "tip": "Сроки регистрации строгие — следите за объявлениями заранее и проверяйте результаты только на официальном сайте; не верьте мошенникам, обещающим «поднять баллы»."
+  },
+  "en": {
+    "about": "My.uzbmb.uz is the official portal of the Agency for Assessment of Knowledge and Skills (formerly DTM). University applicants register here for entrance tests and see their results; national certificate exams in languages and subjects are also handled here.",
+    "for": [
+      "University applicants",
+      "People taking a national certificate exam",
+      "Parents of applicants"
+    ],
+    "can": [
+      "Register for entrance tests",
+      "See results and scores",
+      "Sign up for a national certificate exam and get the result",
+      "Download the exam pass",
+      "Follow official announcements and deadlines"
+    ],
+    "tip": "Registration deadlines are strict — follow announcements early and check results only on the official site; do not trust scammers who promise to \"raise your score\"."
+  }
+}

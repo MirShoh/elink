@@ -1,0 +1,22 @@
+{
+  "checked": "2026-12-22",
+  "alts": ["olx-uz", "mehnat-uz"],
+  "uz": {
+    "about": "HH.uz (HeadHunter) — O'zbekistondagi eng katta ish qidirish va xodim topish platformalaridan biri. Ish izlovchilar rezyume joylab vakansiyalarga ariza beradi, kompaniyalar esa vakansiya e'lon qilib, mos nomzodlarni qidiradi.",
+    "for": ["Ish qidirayotgan yoki ishini almashtirmoqchi bo'lganlar", "Talabalar va endi ish boshlayotganlar", "Xodim qidirayotgan kompaniyalar"],
+    "can": ["Rezyume yaratish va joylash", "Vakansiyalarni soha, shahar va maosh bo'yicha qidirish", "Bir bosishda ariza yuborish", "Yangi vakansiyalar haqida xabar olish", "Kompaniya sifatida vakansiya e'lon qilish"],
+    "tip": "Rezyumeda tajribangizni aniq natijalar bilan yozing va har bir vakansiyaga qisqa xat qo'shing — javob olish ehtimoli oshadi."
+  },
+  "ru": {
+    "about": "HH.uz (HeadHunter) — одна из крупнейших платформ поиска работы и сотрудников в Узбекистане. Соискатели размещают резюме и откликаются на вакансии, а компании публикуют вакансии и ищут подходящих кандидатов.",
+    "for": ["Те, кто ищет работу или хочет её сменить", "Студенты и начинающие специалисты", "Компании, которые ищут сотрудников"],
+    "can": ["Создать и разместить резюме", "Искать вакансии по сфере, городу и зарплате", "Откликнуться в одно нажатие", "Получать уведомления о новых вакансиях", "Публиковать вакансии как компания"],
+    "tip": "Описывайте опыт в резюме конкретными результатами и добавляйте к отклику короткое письмо — так отвечают чаще."
+  },
+  "en": {
+    "about": "HH.uz (HeadHunter) is one of the largest platforms for finding jobs and staff in Uzbekistan. Job seekers post a CV and apply to vacancies, while companies publish vacancies and search for suitable candidates.",
+    "for": ["People looking for a job or a change", "Students and early-career specialists", "Companies looking for staff"],
+    "can": ["Create and publish a CV", "Search vacancies by field, city and salary", "Apply in one click", "Get alerts about new vacancies", "Post vacancies as a company"],
+    "tip": "Describe your experience with concrete results and add a short cover note to each application — you will get more replies."
+  }
+}

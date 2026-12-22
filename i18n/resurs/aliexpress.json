@@ -1,0 +1,53 @@
+{
+  "checked": "2026-12-22",
+  "alts": [
+    "temu",
+    "amazon",
+    "uzum-market"
+  ],
+  "uz": {
+    "about": "AliExpress — Xitoy kompaniyasi Alibaba'ning xalqaro onlayn savdo maydoni. Elektronika, kiyim, uy-ro'zg'or buyumlari va boshqa millionlab mahsulotni to'g'ridan-to'g'ri sotuvchilardan arzon narxda buyurtma qilib, O'zbekistonga yetkazib berish mumkin.",
+    "for": [
+      "Arzon mahsulot izlovchilar",
+      "Kichik biznes uchun tovar topuvchilar",
+      "Mahalliy do'konlarda yo'q narsani qidiruvchilar"
+    ],
+    "can": [
+      "Millionlab mahsulotni qidirish va solishtirish",
+      "Sotuvchi reytingi va sharhlarni ko'rish",
+      "Buyurtmani kuzatish",
+      "Mahsulot kelmasa nizo ochish"
+    ],
+    "tip": "Sotuvchi reytingi va xaridorlar sharhlarini o'qing, O'zbekistonga yetkazib berish muddati va bojxona qoidalarini oldindan tekshiring."
+  },
+  "ru": {
+    "about": "AliExpress — международная онлайн-площадка китайской компании Alibaba. Электронику, одежду, товары для дома и миллионы других товаров можно недорого заказать напрямую у продавцов с доставкой в Узбекистан.",
+    "for": [
+      "Те, кто ищет недорогие товары",
+      "Малый бизнес в поиске товара",
+      "Те, кто ищет то, чего нет в местных магазинах"
+    ],
+    "can": [
+      "Искать и сравнивать миллионы товаров",
+      "Смотреть рейтинг продавца и отзывы",
+      "Отслеживать заказ",
+      "Открыть спор, если товар не пришёл"
+    ],
+    "tip": "Читайте рейтинг продавца и отзывы покупателей, заранее проверьте срок доставки в Узбекистан и таможенные правила."
+  },
+  "en": {
+    "about": "AliExpress is the international online marketplace of China's Alibaba. You can order electronics, clothes, household goods and millions of other items cheaply, straight from sellers, with delivery to Uzbekistan.",
+    "for": [
+      "Bargain hunters",
+      "Small businesses sourcing goods",
+      "People looking for things local shops do not have"
+    ],
+    "can": [
+      "Search and compare millions of products",
+      "See seller ratings and reviews",
+      "Track your order",
+      "Open a dispute if an item does not arrive"
+    ],
+    "tip": "Read the seller rating and buyer reviews, and check delivery time to Uzbekistan and customs rules in advance."
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "checked": "2026-12-22",
+  "alts": [
+    "gov-uz",
+    "my-gov-uz"
+  ],
+  "uz": {
+    "about": "Lex.uz — O'zbekiston qonun hujjatlari milliy bazasi. Bu yerda Konstitutsiya, kodekslar, qonunlar, Prezident farmonlari, hukumat qarorlari va boshqa hujjatlarning rasmiy matnlari, ularning barcha o'zgarishlari bilan birga joylangan. Foydalanish bepul.",
+    "for": [
+      "Yuristlar va huquqshunos talabalar",
+      "Tadbirkorlar va buxgalterlar",
+      "O'z huquqini bilmoqchi bo'lgan har bir fuqaro"
+    ],
+    "can": [
+      "Qonun va qarorlarning amaldagi matnini o'qish",
+      "Hujjatni nomi, raqami yoki so'z bo'yicha qidirish",
+      "Hujjatga kiritilgan o'zgarishlar tarixini ko'rish",
+      "Matnni o'zbek (lotin, kirill) va rus tilida o'qish",
+      "Yangi qabul qilingan hujjatlarni kuzatish"
+    ],
+    "tip": "Hujjatdan iqtibos keltirganda uning amaldagi tahririni tekshiring — eski tahrir kuchini yo'qotgan bo'lishi mumkin."
+  },
+  "ru": {
+    "about": "Lex.uz — Национальная база законодательства Узбекистана. Здесь размещены официальные тексты Конституции, кодексов, законов, указов Президента, постановлений правительства и других документов со всеми изменениями. Пользование бесплатное.",
+    "for": [
+      "Юристы и студенты-правоведы",
+      "Предприниматели и бухгалтеры",
+      "Любой гражданин, который хочет знать свои права"
+    ],
+    "can": [
+      "Читать действующие тексты законов и постановлений",
+      "Искать документ по названию, номеру или слову",
+      "Смотреть историю изменений документа",
+      "Читать текст на узбекском (латиница, кириллица) и русском",
+      "Следить за новыми документами"
+    ],
+    "tip": "Когда ссылаетесь на документ, проверьте действующую редакцию — старая могла утратить силу."
+  },
+  "en": {
+    "about": "Lex.uz is the National Database of Legislation of Uzbekistan. It holds the official texts of the Constitution, codes, laws, presidential decrees, government resolutions and other acts, with all their amendments. It is free to use.",
+    "for": [
+      "Lawyers and law students",
+      "Entrepreneurs and accountants",
+      "Any citizen who wants to know their rights"
+    ],
+    "can": [
+      "Read the current text of laws and resolutions",
+      "Search by title, number or keyword",
+      "See the amendment history of a document",
+      "Read texts in Uzbek (Latin, Cyrillic) and Russian",
+      "Follow newly adopted acts"
+    ],
+    "tip": "When quoting a document, check you have the current version — an older one may no longer be in force."
+  }
+}

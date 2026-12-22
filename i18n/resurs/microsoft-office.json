@@ -1,0 +1,56 @@
+{
+  "checked": "2026-12-22",
+  "alts": [
+    "google-docs",
+    "google-drive",
+    "ilovepdf"
+  ],
+  "uz": {
+    "about": "Microsoft 365 (Office) — Word, Excel, PowerPoint, Outlook va boshqa ofis dasturlari to'plami. Kompyuter ilovalari va brauzer versiyasi bor; OneDrive bulutli xotirasi bilan ishlaydi. Brauzerdagi asosiy versiyasi Microsoft hisobi bilan bepul.",
+    "for": [
+      "Ofis xodimlari va buxgalterlar",
+      "Talabalar",
+      "Hujjat, jadval va taqdimot tayyorlaydiganlar"
+    ],
+    "can": [
+      "Word'da hujjat yozish",
+      "Excel'da jadval va hisob-kitob qilish",
+      "PowerPoint'da taqdimot tayyorlash",
+      "Fayllarni OneDrive'da saqlash va ulashish",
+      "Brauzerda bepul tahrirlash"
+    ],
+    "tip": "Ko'p universitetlar talabalarga Microsoft 365'ni bepul beradi — o'qish joyingizdagi elektron pochta orqali tekshirib ko'ring."
+  },
+  "ru": {
+    "about": "Microsoft 365 (Office) — пакет офисных программ: Word, Excel, PowerPoint, Outlook и другие. Есть приложения для компьютера и версия в браузере; работает с облаком OneDrive. Базовая браузерная версия бесплатна с аккаунтом Microsoft.",
+    "for": [
+      "Офисные сотрудники и бухгалтеры",
+      "Студенты",
+      "Те, кто готовит документы, таблицы и презентации"
+    ],
+    "can": [
+      "Писать документы в Word",
+      "Вести таблицы и расчёты в Excel",
+      "Готовить презентации в PowerPoint",
+      "Хранить и делиться файлами в OneDrive",
+      "Бесплатно редактировать в браузере"
+    ],
+    "tip": "Многие вузы дают студентам Microsoft 365 бесплатно — проверьте через учебную почту."
+  },
+  "en": {
+    "about": "Microsoft 365 (Office) is a suite of office apps — Word, Excel, PowerPoint, Outlook and more. There are desktop apps and a browser version, working with OneDrive cloud storage. The basic browser version is free with a Microsoft account.",
+    "for": [
+      "Office workers and accountants",
+      "Students",
+      "Anyone preparing documents, spreadsheets and slides"
+    ],
+    "can": [
+      "Write documents in Word",
+      "Build spreadsheets and calculations in Excel",
+      "Prepare slides in PowerPoint",
+      "Store and share files in OneDrive",
+      "Edit for free in the browser"
+    ],
+    "tip": "Many universities give students Microsoft 365 for free — check with your university email."
+  }
+}

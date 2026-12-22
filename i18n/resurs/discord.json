@@ -1,0 +1,56 @@
+{
+  "checked": "2026-12-22",
+  "alts": [
+    "telegram",
+    "zoom",
+    "whatsapp"
+  ],
+  "uz": {
+    "about": "Discord — matn, ovoz va video orqali muloqot qilish platformasi. Foydalanuvchilar mavzuli serverlar va kanallarda jamoalar tuzadi; geymerlar, dasturchilar va o'quv guruhlari orasida mashhur. Asosiy imkoniyatlari bepul.",
+    "for": [
+      "Geymerlar",
+      "Dasturchilar va IT hamjamiyatlari",
+      "O'quv guruhlari va qiziqishlar bo'yicha jamoalar"
+    ],
+    "can": [
+      "Server ochish va kanallarga ajratish",
+      "Ovozli kanallarda gaplashish",
+      "Ekranni ko'rsatish va video qo'ng'iroq",
+      "Rollar orqali a'zolarni boshqarish",
+      "Botlar qo'shish"
+    ],
+    "tip": "Notanish odamlardan kelgan \"bepul Nitro\" yoki sovg'a havolalarini ochmang — bu hisobni o'g'irlashning keng tarqalgan usuli."
+  },
+  "ru": {
+    "about": "Discord — платформа для общения текстом, голосом и видео. Пользователи собирают сообщества на тематических серверах и каналах; популярна среди геймеров, разработчиков и учебных групп. Основные возможности бесплатны.",
+    "for": [
+      "Геймеры",
+      "Разработчики и IT-сообщества",
+      "Учебные группы и сообщества по интересам"
+    ],
+    "can": [
+      "Создать сервер и разделить его на каналы",
+      "Общаться в голосовых каналах",
+      "Показывать экран и созваниваться по видео",
+      "Управлять участниками через роли",
+      "Добавлять ботов"
+    ],
+    "tip": "Не открывайте ссылки на «бесплатный Nitro» или подарки от незнакомцев — это частый способ угона аккаунта."
+  },
+  "en": {
+    "about": "Discord is a platform for text, voice and video chat. Users build communities on topic-based servers and channels; it is popular with gamers, developers and study groups. The core features are free.",
+    "for": [
+      "Gamers",
+      "Developers and IT communities",
+      "Study groups and interest communities"
+    ],
+    "can": [
+      "Create a server and split it into channels",
+      "Talk in voice channels",
+      "Share your screen and video call",
+      "Manage members with roles",
+      "Add bots"
+    ],
+    "tip": "Do not open \"free Nitro\" or gift links from strangers — it is a common way to steal accounts."
+  }
+}

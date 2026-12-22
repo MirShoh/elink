@@ -1,0 +1,22 @@
+{
+  "checked": "2026-12-22",
+  "alts": ["deepl", "yandex-translate"],
+  "uz": {
+    "about": "Google Translate — Google kompaniyasining bepul tarjimon xizmati. 100 dan ortiq tilni, jumladan o'zbek tilini qo'llab-quvvatlaydi. Matn, hujjat, veb-sayt, ovoz va kamera orqali rasm ichidagi yozuvni tarjima qiladi.",
+    "for": ["Chet tilidagi matnni tushunmoqchi bo'lganlar", "Sayohatchilar", "Til o'rganayotganlar"],
+    "can": ["Matn va hujjatlarni tarjima qilish", "Kamera orqali yozuv va menyularni tarjima qilish", "Ovozli suhbatni ikki tomonlama tarjima qilish", "Veb-saytni butunlay tarjima qilish", "Ilovada tillarni yuklab, internetsiz tarjima qilish"],
+    "tip": "Rasmiy hujjat yoki shartnoma uchun mashina tarjimasiga to'liq ishonmang — muhim matnni tarjimonga tekshirtiring."
+  },
+  "ru": {
+    "about": "Google Translate — бесплатный переводчик от Google. Поддерживает более 100 языков, включая узбекский. Переводит текст, документы, сайты, речь и надписи на фото через камеру.",
+    "for": ["Те, кому нужно понять текст на иностранном языке", "Путешественники", "Изучающие языки"],
+    "can": ["Переводить тексты и документы", "Переводить надписи и меню через камеру", "Переводить разговор голосом в обе стороны", "Переводить сайт целиком", "Скачать языки в приложении и переводить без интернета"],
+    "tip": "Не полагайтесь полностью на машинный перевод для официальных документов и договоров — важный текст лучше проверить у переводчика."
+  },
+  "en": {
+    "about": "Google Translate is a free translation service from Google. It supports more than 100 languages, including Uzbek, and translates text, documents, websites, speech and text in photos through the camera.",
+    "for": ["Anyone who needs to understand text in a foreign language", "Travellers", "Language learners"],
+    "can": ["Translate text and documents", "Translate signs and menus with the camera", "Translate a spoken conversation both ways", "Translate a whole website", "Download languages in the app and translate offline"],
+    "tip": "Do not fully rely on machine translation for official documents or contracts — have important text checked by a translator."
+  }
+}

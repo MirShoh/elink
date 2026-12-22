@@ -1,0 +1,53 @@
+{
+  "checked": "2026-12-22",
+  "alts": [
+    "hh-uz",
+    "my-gov-uz",
+    "olx-uz"
+  ],
+  "uz": {
+    "about": "Mehnat.uz — O'zbekistonda bandlik va mehnat munosabatlari bo'yicha mas'ul vazirlikning rasmiy portali. Bu yerda ish izlovchilar, ishsizlar va ish beruvchilar uchun xizmatlar, mehnat qonunchiligi bo'yicha tushuntirishlar va vazirlik yangiliklari joylangan.",
+    "for": [
+      "Ish izlayotgan yoki ishsiz deb ro'yxatdan o'tmoqchi bo'lganlar",
+      "Ish beruvchilar va kadrlar bo'limi xodimlari",
+      "Mehnat huquqlari haqida bilmoqchi bo'lganlar"
+    ],
+    "can": [
+      "Bandlik bo'yicha davlat xizmatlari haqida bilish",
+      "Vakansiyalar va kasbga o'qitish dasturlarini topish",
+      "Mehnat qonunchiligi bo'yicha tushuntirishlarni o'qish",
+      "Vazirlikka murojaat yuborish"
+    ],
+    "tip": "Ishsizlik nafaqasi va kasbga o'qitish bo'yicha arizalar ko'pincha my.gov.uz orqali beriladi — talablarni avval shu yerda o'qib oling."
+  },
+  "ru": {
+    "about": "Mehnat.uz — официальный портал министерства, отвечающего за занятость и трудовые отношения в Узбекистане. Здесь есть услуги для соискателей, безработных и работодателей, разъяснения трудового законодательства и новости министерства.",
+    "for": [
+      "Те, кто ищет работу или хочет встать на учёт как безработный",
+      "Работодатели и кадровики",
+      "Те, кто хочет знать свои трудовые права"
+    ],
+    "can": [
+      "Узнать о госуслугах в сфере занятости",
+      "Найти вакансии и программы профобучения",
+      "Читать разъяснения трудового законодательства",
+      "Отправить обращение в министерство"
+    ],
+    "tip": "Заявления на пособие по безработице и профобучение часто подаются через my.gov.uz — сначала прочитайте требования здесь."
+  },
+  "en": {
+    "about": "Mehnat.uz is the official portal of the ministry responsible for employment and labour relations in Uzbekistan. It offers services for job seekers, the unemployed and employers, explanations of labour law and ministry news.",
+    "for": [
+      "People looking for work or registering as unemployed",
+      "Employers and HR staff",
+      "Anyone who wants to know their labour rights"
+    ],
+    "can": [
+      "Learn about public employment services",
+      "Find vacancies and vocational training programmes",
+      "Read explanations of labour law",
+      "Send an appeal to the ministry"
+    ],
+    "tip": "Applications for unemployment benefit and vocational training are often filed via my.gov.uz — read the requirements here first."
+  }
+}

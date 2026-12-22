@@ -1,0 +1,56 @@
+{
+  "checked": "2026-12-22",
+  "alts": [
+    "smallpdf",
+    "microsoft-office",
+    "google-docs"
+  ],
+  "uz": {
+    "about": "iLovePDF — PDF fayllar bilan ishlash uchun bepul onlayn vositalar to'plami. PDF'ni birlashtirish, bo'lish, siqish, Word, Excel yoki rasmga aylantirish va aksincha o'girish mumkin.",
+    "for": [
+      "Talabalar va ofis xodimlari",
+      "Hujjat topshiradigan fuqarolar",
+      "Fayl hajmini kichraytirish kerak bo'lganlar"
+    ],
+    "can": [
+      "Bir nechta PDF'ni birlashtirish yoki bo'lish",
+      "PDF hajmini siqish",
+      "PDF'ni Word/Excel/JPG'ga va aksincha aylantirish",
+      "Sahifalarni aylantirish va raqamlash",
+      "PDF'ga imzo qo'yish"
+    ],
+    "tip": "Shaxsiy yoki maxfiy hujjatlarni (pasport, shartnoma) onlayn xizmatlarga yuklashdan oldin o'ylab ko'ring — imkon bo'lsa, kompyuter dasturidan foydalaning."
+  },
+  "ru": {
+    "about": "iLovePDF — набор бесплатных онлайн-инструментов для работы с PDF. Можно объединять, разделять и сжимать PDF, конвертировать в Word, Excel или картинки и обратно.",
+    "for": [
+      "Студенты и офисные сотрудники",
+      "Граждане, подающие документы",
+      "Те, кому нужно уменьшить размер файла"
+    ],
+    "can": [
+      "Объединять или разделять PDF",
+      "Сжимать PDF",
+      "Конвертировать PDF в Word/Excel/JPG и обратно",
+      "Поворачивать и нумеровать страницы",
+      "Подписывать PDF"
+    ],
+    "tip": "Подумайте, прежде чем загружать личные или конфиденциальные документы (паспорт, договор) в онлайн-сервисы — по возможности используйте программу на компьютере."
+  },
+  "en": {
+    "about": "iLovePDF is a set of free online tools for PDF files. You can merge, split and compress PDFs and convert them to Word, Excel or images and back.",
+    "for": [
+      "Students and office workers",
+      "Citizens submitting documents",
+      "Anyone who needs to shrink a file"
+    ],
+    "can": [
+      "Merge or split PDFs",
+      "Compress a PDF",
+      "Convert PDF to Word/Excel/JPG and back",
+      "Rotate and number pages",
+      "Sign a PDF"
+    ],
+    "tip": "Think twice before uploading personal or confidential documents (passport, contracts) to online services — use a desktop app when you can."
+  }
+}

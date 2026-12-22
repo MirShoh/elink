@@ -1,0 +1,55 @@
+{
+  "checked": "2026-12-22",
+  "alts": [
+    "stepik",
+    "figma"
+  ],
+  "uz": {
+    "about": "GitHub — dasturchilar uchun kod saqlash va birgalikda ishlash platformasi. Loyihalar Git repozitoriylarida saqlanadi; jamoa o'zgarishlarni ko'rib chiqadi, xatolarni kuzatadi va ochiq manbali loyihalarga hissa qo'shadi. Ommaviy repozitoriylar bepul.",
+    "for": [
+      "Dasturchilar va dasturlashni o'rganayotganlar",
+      "Ochiq manbali loyihalar mualliflari",
+      "Ishga kirishda portfolio ko'rsatmoqchi bo'lganlar"
+    ],
+    "can": [
+      "Kodni repozitoriyda saqlash va versiyalarini kuzatish",
+      "Pull request orqali o'zgarishlarni ko'rib chiqish",
+      "Xato va vazifalarni (issues) yuritish",
+      "Ochiq manbali loyihalarni topish va ishlatish",
+      "GitHub Pages orqali oddiy sayt joylash"
+    ],
+    "tip": "Repozitoriyga parol, API kalit va .env fayllarni yuklamang — ochiq repozitoriydagi kalitlarni botlar bir necha daqiqada topadi."
+  },
+  "ru": {
+    "about": "GitHub — платформа для хранения кода и совместной разработки. Проекты хранятся в Git-репозиториях; команда просматривает изменения, отслеживает ошибки и вносит вклад в open source. Публичные репозитории бесплатны.",
+    "for": [
+      "Программисты и изучающие программирование",
+      "Авторы open-source проектов",
+      "Те, кто хочет показать портфолио при трудоустройстве"
+    ],
+    "can": [
+      "Хранить код в репозитории и вести версии",
+      "Просматривать изменения через pull request",
+      "Вести задачи и ошибки (issues)",
+      "Находить и использовать open-source проекты",
+      "Разместить простой сайт через GitHub Pages"
+    ],
+    "tip": "Не загружайте в репозиторий пароли, API-ключи и файлы .env — боты находят ключи в открытых репозиториях за минуты."
+  },
+  "en": {
+    "about": "GitHub is a platform for hosting code and collaborating. Projects live in Git repositories; teams review changes, track bugs and contribute to open source. Public repositories are free.",
+    "for": [
+      "Developers and people learning to code",
+      "Open-source maintainers",
+      "Job seekers who want to show a portfolio"
+    ],
+    "can": [
+      "Store code in a repository and track versions",
+      "Review changes through pull requests",
+      "Track bugs and tasks (issues)",
+      "Find and use open-source projects",
+      "Host a simple site with GitHub Pages"
+    ],
+    "tip": "Never commit passwords, API keys or .env files — bots find keys in public repositories within minutes."
+  }
+}

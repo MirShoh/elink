@@ -1,0 +1,53 @@
+{
+  "checked": "2026-12-22",
+  "alts": [
+    "chatgpt",
+    "claude",
+    "google-gemini"
+  ],
+  "uz": {
+    "about": "DeepSeek — xitoylik DeepSeek kompaniyasining sun'iy intellekt yordamchisi. Ayniqsa matematika, mantiqiy masalalar va dasturlashda kuchli. Veb-sayt va mobil ilova orqali bepul foydalanish mumkin.",
+    "for": [
+      "Matematika va mantiqiy masalalar yechuvchilar",
+      "Dasturchilar",
+      "Bepul AI yordamchi qidirayotganlar"
+    ],
+    "can": [
+      "Masalani bosqichma-bosqich yechtirish",
+      "Kod yozish va xatolarni topish",
+      "Savollarga javob olish",
+      "Matn yozish va tarjima qilish"
+    ],
+    "tip": "Maxfiy ish hujjatlari va shaxsiy ma'lumotlarni hech qaysi AI xizmatiga yuklamang. Muhim javoblarni boshqa manbada tekshiring."
+  },
+  "ru": {
+    "about": "DeepSeek — ИИ-помощник китайской компании DeepSeek. Особенно силён в математике, логических задачах и программировании. Пользоваться можно бесплатно на сайте и в мобильном приложении.",
+    "for": [
+      "Те, кто решает математические и логические задачи",
+      "Программисты",
+      "Те, кто ищет бесплатного ИИ-помощника"
+    ],
+    "can": [
+      "Решать задачи пошагово",
+      "Писать код и искать ошибки",
+      "Получать ответы на вопросы",
+      "Писать и переводить тексты"
+    ],
+    "tip": "Не загружайте конфиденциальные рабочие документы и личные данные ни в один ИИ-сервис. Важные ответы проверяйте по другим источникам."
+  },
+  "en": {
+    "about": "DeepSeek is an AI assistant from the Chinese company DeepSeek. It is especially strong in maths, logic problems and coding, and can be used for free on the website and in the mobile app.",
+    "for": [
+      "People solving maths and logic problems",
+      "Developers",
+      "Anyone looking for a free AI assistant"
+    ],
+    "can": [
+      "Solve problems step by step",
+      "Write code and find bugs",
+      "Get answers to questions",
+      "Write and translate text"
+    ],
+    "tip": "Do not upload confidential work documents or personal data to any AI service. Double-check important answers elsewhere."
+  }
+}

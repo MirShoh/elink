@@ -1,0 +1,53 @@
+{
+  "checked": "2026-12-22",
+  "alts": [
+    "google-translate",
+    "yandex-translate",
+    "grammarly"
+  ],
+  "uz": {
+    "about": "DeepL — tabiiy va aniq tarjimasi bilan tanilgan onlayn tarjimon. Matn va butun hujjatlarni (Word, PDF, PowerPoint) formatini saqlab tarjima qiladi. Bepul tarifi bor, kengroq imkoniyatlar pullik.",
+    "for": [
+      "Ingliz, nemis va boshqa Yevropa tillarida ishlaydiganlar",
+      "Hujjatlarni tarjima qiladiganlar",
+      "Talabalar va tadqiqotchilar"
+    ],
+    "can": [
+      "Matnni tarjima qilish va muqobil so'zlarni tanlash",
+      "Word, PDF va PowerPoint fayllarini tarjima qilish",
+      "Rasmiy yoki norasmiy uslubni tanlash",
+      "Brauzer va kompyuter ilovasidan foydalanish"
+    ],
+    "tip": "Rasmiy hujjat yoki shartnoma uchun mashina tarjimasiga to'liq ishonmang — muhim matnni tarjimonga tekshirtiring."
+  },
+  "ru": {
+    "about": "DeepL — онлайн-переводчик, известный естественным и точным переводом. Переводит текст и целые документы (Word, PDF, PowerPoint) с сохранением форматирования. Есть бесплатный тариф, расширенные возможности платные.",
+    "for": [
+      "Те, кто работает с английским, немецким и другими европейскими языками",
+      "Те, кто переводит документы",
+      "Студенты и исследователи"
+    ],
+    "can": [
+      "Переводить текст и выбирать альтернативные слова",
+      "Переводить файлы Word, PDF и PowerPoint",
+      "Выбирать официальный или неофициальный стиль",
+      "Пользоваться расширением браузера и приложением"
+    ],
+    "tip": "Не полагайтесь полностью на машинный перевод для официальных документов и договоров — важный текст лучше проверить у переводчика."
+  },
+  "en": {
+    "about": "DeepL is an online translator known for natural, accurate translations. It translates text and whole documents (Word, PDF, PowerPoint) while keeping the formatting. There is a free plan; extended features are paid.",
+    "for": [
+      "People working with English, German and other European languages",
+      "Those who translate documents",
+      "Students and researchers"
+    ],
+    "can": [
+      "Translate text and pick alternative words",
+      "Translate Word, PDF and PowerPoint files",
+      "Choose a formal or informal tone",
+      "Use the browser extension and desktop app"
+    ],
+    "tip": "Do not fully rely on machine translation for official documents or contracts — have important text checked by a translator."
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "checked": "2026-12-22",
+  "alts": [
+    "google-drive",
+    "canva"
+  ],
+  "uz": {
+    "about": "Notion — eslatmalar, hujjatlar, vazifalar va ma'lumotlar bazalarini bir joyda yuritish uchun ish maydoni. Shaxsiy rejalar, o'qish konspektlari yoki jamoa loyihalarini sahifalar va jadvallar ko'rinishida tartiblash mumkin. Shaxsiy foydalanish uchun bepul tarifi bor.",
+    "for": [
+      "Rejalarini tartibli yuritmoqchi bo'lganlar",
+      "Talabalar",
+      "Kichik jamoalar va startaplar"
+    ],
+    "can": [
+      "Eslatma va hujjatlar yozish",
+      "Vazifalar ro'yxati va kanban doska yuritish",
+      "Jadval va ma'lumotlar bazasi yaratish",
+      "Tayyor shablonlardan foydalanish",
+      "Sahifani jamoa bilan ulashish"
+    ],
+    "tip": "Boshlashda tayyor shablonni oling (masalan, kundalik yoki vazifalar) va uni o'zingizga moslang."
+  },
+  "ru": {
+    "about": "Notion — рабочее пространство для заметок, документов, задач и баз данных в одном месте. Личные планы, конспекты или командные проекты можно упорядочить в виде страниц и таблиц. Для личного использования есть бесплатный тариф.",
+    "for": [
+      "Те, кто хочет вести планы упорядоченно",
+      "Студенты",
+      "Небольшие команды и стартапы"
+    ],
+    "can": [
+      "Писать заметки и документы",
+      "Вести списки задач и канбан-доску",
+      "Создавать таблицы и базы данных",
+      "Пользоваться готовыми шаблонами",
+      "Делиться страницей с командой"
+    ],
+    "tip": "Для начала возьмите готовый шаблон (например, дневник или задачи) и подстройте его под себя."
+  },
+  "en": {
+    "about": "Notion is a workspace for notes, documents, tasks and databases in one place. Personal plans, study notes or team projects can be organised as pages and tables. There is a free plan for personal use.",
+    "for": [
+      "People who want to keep their plans organised",
+      "Students",
+      "Small teams and startups"
+    ],
+    "can": [
+      "Write notes and documents",
+      "Keep task lists and kanban boards",
+      "Create tables and databases",
+      "Use ready-made templates",
+      "Share a page with your team"
+    ],
+    "tip": "Start from a ready template (for example, a journal or task list) and adapt it to yourself."
+  }
+}

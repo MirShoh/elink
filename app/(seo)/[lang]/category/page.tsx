@@ -8,6 +8,7 @@ import { altOf, navOf, pageMeta } from '@/lib/server/seo-page';
 import Shell from '@/components/seo/Shell';
 import { JsonLd } from '@/components/seo/common';
 import { prebuildParams } from '@/lib/server/static-params';
+import { categoryIndexGraph } from '@/lib/server/jsonld';
 
 export const revalidate = 86400; // katalog o'zgarsa — admin updateTag bilan darhol (lib/actions/admin.ts)
 export function generateStaticParams() { return prebuildParams(() => LANGS.map(lang => ({ lang }))); }
@@ -41,7 +42,7 @@ export default async function CategoriesPage({ params }: Props) {
   if (!isLang(lang)) notFound();
   const { seo, title, description, url } = await data(lang);
   const ui = UI[lang], t = T[lang];
-  const jsonld = { '@context': 'https://schema.org', '@type': 'CollectionPage', url, name: title, description, inLanguage: lang, isPartOf: { '@id': `${SITE}/#website` } };
+  const jsonld = categoryIndexGraph({ lang, title, description, crumbCats: ui.crumbCats, cats: seo.cats.map(c => ({ name: catName(c.id, c.name, lang), slug: c.slug })) });
   return (
     <><JsonLd data={jsonld} />
     <Shell lang={lang} active="kategoriyalar" alt={altOf(PATH)} nav={navOf(seo)} crumbs={[{ label: 'eLink', href: P(lang, '/') }, { label: ui.crumbCats }]}>

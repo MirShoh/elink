@@ -1,0 +1,56 @@
+{
+  "checked": "2026-12-22",
+  "alts": [
+    "beeline-uz",
+    "mobiuz",
+    "uztelecom"
+  ],
+  "uz": {
+    "about": "Ucell — O'zbekistondagi mobil aloqa operatori (Coscom kompaniyasining brendi). Saytda va mobil ilovada tariflar, internet paketlari va xizmatlar haqida ma'lumot olish, balansni ko'rish va to'ldirish, raqamni boshqarish mumkin.",
+    "for": [
+      "Ucell abonentlari",
+      "Yangi SIM-karta yoki tarif tanlayotganlar",
+      "Mobil internetdan ko'p foydalanadiganlar"
+    ],
+    "can": [
+      "Tarif va internet paketlarini solishtirish",
+      "Balans va qolgan daqiqa, SMS, internetni ko'rish",
+      "Balansni to'ldirish va paket ulash",
+      "Xizmatlarni ulash yoki o'chirish",
+      "Operator bilan chat orqali bog'lanish"
+    ],
+    "tip": "Tarif tanlashdan oldin oxirgi oylarda qancha internet va daqiqa ishlatganingizni ilovada ko'ring — keraksiz katta paketga pul to'lamaysiz."
+  },
+  "ru": {
+    "about": "Ucell — оператор мобильной связи в Узбекистане (бренд компании Coscom). На сайте и в мобильном приложении можно узнать о тарифах, интернет-пакетах и услугах, посмотреть и пополнить баланс, управлять номером.",
+    "for": [
+      "Абоненты Ucell",
+      "Те, кто выбирает новую SIM-карту или тариф",
+      "Активные пользователи мобильного интернета"
+    ],
+    "can": [
+      "Сравнить тарифы и интернет-пакеты",
+      "Посмотреть баланс и остаток минут, SMS, интернета",
+      "Пополнить баланс и подключить пакет",
+      "Подключить или отключить услуги",
+      "Написать оператору в чат"
+    ],
+    "tip": "Перед выбором тарифа посмотрите в приложении, сколько интернета и минут вы тратили в последние месяцы — не переплатите за лишний пакет."
+  },
+  "en": {
+    "about": "Ucell is a mobile operator in Uzbekistan (a brand of the Coscom company). On the website and in the mobile app you can learn about plans, internet packages and services, check and top up your balance, and manage your number.",
+    "for": [
+      "Ucell subscribers",
+      "People choosing a new SIM card or plan",
+      "Heavy mobile internet users"
+    ],
+    "can": [
+      "Compare plans and internet packages",
+      "See balance and remaining minutes, SMS and data",
+      "Top up the balance and add a package",
+      "Turn services on or off",
+      "Chat with the operator"
+    ],
+    "tip": "Before choosing a plan, check in the app how much data and how many minutes you used in recent months — you will not overpay for a package you do not need."
+  }
+}

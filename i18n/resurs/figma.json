@@ -1,0 +1,55 @@
+{
+  "checked": "2026-12-22",
+  "alts": [
+    "canva",
+    "notion"
+  ],
+  "uz": {
+    "about": "Figma — brauzerda ishlaydigan interfeys (UI/UX) dizayn vositasi. Sayt va ilova ekranlarini chizish, interaktiv prototip yasash va jamoa bilan bir faylda real vaqtda ishlash mumkin. Bepul tarifi bor.",
+    "for": [
+      "UI/UX dizaynerlar",
+      "Dasturchilar va mahsulot menejerlari",
+      "Dizaynni o'rganayotgan talabalar"
+    ],
+    "can": [
+      "Sayt va ilova ekranlarini loyihalash",
+      "Bosiladigan prototip yaratish",
+      "Jamoa bilan bir vaqtda tahrirlash va izoh qoldirish",
+      "Komponent va dizayn tizimi yuritish",
+      "Dasturchilar uchun o'lcham va kodni ko'rsatish"
+    ],
+    "tip": "Community bo'limidagi tayyor UI to'plamlar va plaginlardan foydalaning — ko'p narsani noldan chizish shart emas."
+  },
+  "ru": {
+    "about": "Figma — инструмент дизайна интерфейсов (UI/UX), работающий в браузере. Можно рисовать экраны сайтов и приложений, делать интерактивные прототипы и работать с командой в одном файле в реальном времени. Есть бесплатный тариф.",
+    "for": [
+      "UI/UX-дизайнеры",
+      "Разработчики и продакт-менеджеры",
+      "Студенты, изучающие дизайн"
+    ],
+    "can": [
+      "Проектировать экраны сайтов и приложений",
+      "Создавать кликабельные прототипы",
+      "Одновременно редактировать с командой и оставлять комментарии",
+      "Вести компоненты и дизайн-систему",
+      "Показывать разработчикам размеры и код"
+    ],
+    "tip": "Пользуйтесь готовыми UI-наборами и плагинами из раздела Community — многое не нужно рисовать с нуля."
+  },
+  "en": {
+    "about": "Figma is a browser-based interface (UI/UX) design tool. You can design website and app screens, build interactive prototypes and work with your team in one file in real time. There is a free plan.",
+    "for": [
+      "UI/UX designers",
+      "Developers and product managers",
+      "Students learning design"
+    ],
+    "can": [
+      "Design website and app screens",
+      "Build clickable prototypes",
+      "Edit together and leave comments",
+      "Maintain components and a design system",
+      "Show developers sizes and code"
+    ],
+    "tip": "Use ready-made UI kits and plugins from the Community section — you do not need to draw everything from scratch."
+  }
+}

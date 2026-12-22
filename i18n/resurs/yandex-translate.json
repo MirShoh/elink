@@ -1,0 +1,55 @@
+{
+  "checked": "2026-12-22",
+  "alts": [
+    "google-translate",
+    "deepl"
+  ],
+  "uz": {
+    "about": "Yandex Tarjimon — Yandex kompaniyasining bepul onlayn tarjimoni. O'zbek, rus, ingliz va boshqa ko'plab tillar o'rtasida matn, sayt, hujjat va rasm ichidagi yozuvni tarjima qiladi; o'zbek-rus juftligida ayniqsa qulay.",
+    "for": [
+      "O'zbek va rus tillari o'rtasida tarjima qiladiganlar",
+      "Talabalar",
+      "Ruscha saytlarni o'qiydiganlar"
+    ],
+    "can": [
+      "Matnni tarjima qilish",
+      "Saytni butunlay tarjima qilish",
+      "Rasm yoki hujjat ichidagi matnni tarjima qilish",
+      "So'zning boshqa ma'nolari va misollarini ko'rish",
+      "Ovoz bilan kiritish va tinglash"
+    ],
+    "tip": "Rasmiy hujjat yoki shartnoma uchun mashina tarjimasiga to'liq ishonmang — muhim matnni tarjimonga tekshirtiring."
+  },
+  "ru": {
+    "about": "Яндекс Переводчик — бесплатный онлайн-переводчик от Яндекса. Переводит текст, сайты, документы и надписи на фото между узбекским, русским, английским и многими другими языками; особенно удобен для пары узбекский–русский.",
+    "for": [
+      "Те, кто переводит между узбекским и русским",
+      "Студенты",
+      "Читатели русскоязычных сайтов"
+    ],
+    "can": [
+      "Переводить текст",
+      "Переводить сайт целиком",
+      "Переводить текст на изображении или в документе",
+      "Смотреть другие значения слова и примеры",
+      "Вводить голосом и слушать перевод"
+    ],
+    "tip": "Не полагайтесь полностью на машинный перевод для официальных документов и договоров — важный текст лучше проверить у переводчика."
+  },
+  "en": {
+    "about": "Yandex Translate is Yandex's free online translator. It translates text, websites, documents and text in images between Uzbek, Russian, English and many other languages, and is especially handy for Uzbek–Russian.",
+    "for": [
+      "People translating between Uzbek and Russian",
+      "Students",
+      "Readers of Russian-language sites"
+    ],
+    "can": [
+      "Translate text",
+      "Translate a whole website",
+      "Translate text in an image or document",
+      "See other meanings and examples of a word",
+      "Use voice input and listen to translations"
+    ],
+    "tip": "Do not fully rely on machine translation for official documents or contracts — have important text checked by a translator."
+  }
+}

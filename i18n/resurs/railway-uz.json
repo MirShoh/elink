@@ -1,0 +1,55 @@
+{
+  "checked": "2026-12-22",
+  "alts": [
+    "uzbekistan-airways",
+    "yandex-go"
+  ],
+  "uz": {
+    "about": "Railway.uz — \"O'zbekiston temir yo'llari\" kompaniyasining rasmiy sayti. Poyezdlar jadvali, yo'nalishlar, jumladan tezyurar Afrosiyob poyezdlari va onlayn chipta sotib olish haqida ma'lumot bor.",
+    "for": [
+      "Shaharlararo poyezdda yuradiganlar",
+      "Samarqand, Buxoro, Xivaga sayohat qiluvchilar",
+      "Yuk tashuvchi kompaniyalar"
+    ],
+    "can": [
+      "Poyezdlar jadvalini ko'rish",
+      "Onlayn chipta sotib olish",
+      "Vagon va o'rin tanlash",
+      "Chiptani qaytarish shartlarini bilish",
+      "Yangiliklar va yo'nalish o'zgarishlarini kuzatish"
+    ],
+    "tip": "Bayram va dam olish kunlariga chiptalar tez tugaydi — oldindan, rasmiy sayt yoki ilova orqali oling."
+  },
+  "ru": {
+    "about": "Railway.uz — официальный сайт компании «Узбекистон темир йуллари». Расписание поездов, маршруты, включая скоростные поезда Afrosiyob, и онлайн-покупка билетов.",
+    "for": [
+      "Пассажиры междугородних поездов",
+      "Путешественники в Самарканд, Бухару, Хиву",
+      "Грузовые компании"
+    ],
+    "can": [
+      "Смотреть расписание поездов",
+      "Купить билет онлайн",
+      "Выбрать вагон и место",
+      "Узнать условия возврата билета",
+      "Следить за новостями и изменениями маршрутов"
+    ],
+    "tip": "Билеты на праздники и выходные быстро заканчиваются — покупайте заранее на официальном сайте или в приложении."
+  },
+  "en": {
+    "about": "Railway.uz is the official website of Uzbekistan Railways. It covers train schedules and routes, including the high-speed Afrosiyob trains, and online ticket sales.",
+    "for": [
+      "Intercity train passengers",
+      "Travellers to Samarkand, Bukhara and Khiva",
+      "Freight companies"
+    ],
+    "can": [
+      "View train schedules",
+      "Buy tickets online",
+      "Choose a carriage and seat",
+      "Learn ticket refund rules",
+      "Follow news and route changes"
+    ],
+    "tip": "Tickets for holidays and weekends sell out fast — buy early on the official site or app."
+  }
+}

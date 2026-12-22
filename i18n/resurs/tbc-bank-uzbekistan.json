@@ -1,0 +1,56 @@
+{
+  "checked": "2026-12-22",
+  "alts": [
+    "anorbank",
+    "uzum-bank",
+    "kapitalbank"
+  ],
+  "uz": {
+    "about": "TBC Bank Uzbekistan — O'zbekistondagi raqamli bank. Asosiy xizmatlar mobil ilova orqali ishlaydi: karta ochish, to'lovlar, pul o'tkazmalari, omonat va kreditlar filialga bormasdan rasmiylashtiriladi.",
+    "for": [
+      "Bank xizmatlarini to'liq telefondan olmoqchi bo'lganlar",
+      "Onlayn omonat yoki kredit qidirayotganlar",
+      "Yoshlar va faol internet foydalanuvchilari"
+    ],
+    "can": [
+      "Ilovada karta ochish",
+      "To'lov va pul o'tkazmalari",
+      "Onlayn omonat ochish",
+      "Kredit shartlarini ko'rish va ariza berish",
+      "Xarajatlarni kuzatish"
+    ],
+    "tip": "Omonat yoki kredit tanlashda bir nechta bankning shartlarini solishtiring — foiz va komissiyalar bankdan bankka farq qiladi."
+  },
+  "ru": {
+    "about": "TBC Bank Uzbekistan — цифровой банк в Узбекистане. Основные услуги работают через мобильное приложение: открытие карты, платежи, переводы, вклады и кредиты оформляются без визита в отделение.",
+    "for": [
+      "Те, кто хочет получать банковские услуги полностью с телефона",
+      "Те, кто ищет онлайн-вклад или кредит",
+      "Молодёжь и активные пользователи интернета"
+    ],
+    "can": [
+      "Открыть карту в приложении",
+      "Платежи и переводы",
+      "Открыть вклад онлайн",
+      "Посмотреть условия кредита и подать заявку",
+      "Следить за расходами"
+    ],
+    "tip": "Выбирая вклад или кредит, сравните условия нескольких банков — ставки и комиссии отличаются."
+  },
+  "en": {
+    "about": "TBC Bank Uzbekistan is a digital bank in Uzbekistan. Its main services work through the mobile app: cards, payments, transfers, deposits and loans are arranged without visiting a branch.",
+    "for": [
+      "People who want banking entirely from a phone",
+      "Those looking for an online deposit or loan",
+      "Young and active internet users"
+    ],
+    "can": [
+      "Open a card in the app",
+      "Make payments and transfers",
+      "Open a deposit online",
+      "Check loan terms and apply",
+      "Track spending"
+    ],
+    "tip": "When choosing a deposit or loan, compare several banks — rates and fees differ."
+  }
+}

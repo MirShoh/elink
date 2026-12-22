@@ -1,0 +1,52 @@
+{
+  "checked": "2026-12-22",
+  "alts": [
+    "uzum-market",
+    "ziyonet"
+  ],
+  "uz": {
+    "about": "Kitob.uz — kitoblar internet-do'koni. Badiiy, ilmiy-ommabop, o'quv va bolalar kitoblarini saytda tanlab, O'zbekiston bo'ylab yetkazib berish bilan buyurtma qilish mumkin.",
+    "for": [
+      "Kitobxonlar",
+      "O'quvchi va talabalar",
+      "Sovg'a uchun kitob qidirayotganlar"
+    ],
+    "can": [
+      "Kitoblarni janr va muallif bo'yicha qidirish",
+      "Kitob haqida qisqacha ma'lumot o'qish",
+      "Onlayn buyurtma berish",
+      "Yetkazib berish usulini tanlash"
+    ],
+    "tip": "Buyurtmadan oldin kitob tili va nashr yilini tekshiring — bir kitobning bir nechta tarjimasi bo'lishi mumkin."
+  },
+  "ru": {
+    "about": "Kitob.uz — книжный интернет-магазин. Художественные, научно-популярные, учебные и детские книги можно выбрать на сайте и заказать с доставкой по Узбекистану.",
+    "for": [
+      "Любители чтения",
+      "Школьники и студенты",
+      "Те, кто ищет книгу в подарок"
+    ],
+    "can": [
+      "Искать книги по жанру и автору",
+      "Читать краткое описание книги",
+      "Оформить заказ онлайн",
+      "Выбрать способ доставки"
+    ],
+    "tip": "Перед заказом проверьте язык и год издания — у книги может быть несколько переводов."
+  },
+  "en": {
+    "about": "Kitob.uz is an online bookstore. You can choose fiction, popular science, study and children's books on the site and order them with delivery across Uzbekistan.",
+    "for": [
+      "Readers",
+      "School and university students",
+      "People looking for a book as a gift"
+    ],
+    "can": [
+      "Search books by genre and author",
+      "Read a short description",
+      "Order online",
+      "Choose a delivery method"
+    ],
+    "tip": "Check the language and edition year before ordering — a book may have several translations."
+  }
+}

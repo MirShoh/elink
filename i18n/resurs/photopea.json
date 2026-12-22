@@ -1,0 +1,53 @@
+{
+  "checked": "2026-12-22",
+  "alts": [
+    "canva",
+    "remove-bg",
+    "figma"
+  ],
+  "uz": {
+    "about": "Photopea — brauzerda ishlaydigan bepul rasm muharriri, interfeysi Photoshop'ga o'xshaydi. PSD, JPG, PNG va boshqa formatlarni ochadi, qatlamlar bilan ishlaydi; o'rnatish talab qilinmaydi.",
+    "for": [
+      "Photoshop sotib olish imkoni yo'q dizaynerlar",
+      "Rasmni tez tahrirlash kerak bo'lganlar",
+      "Grafik dizaynni o'rganayotganlar"
+    ],
+    "can": [
+      "PSD fayllarni ochish va tahrirlash",
+      "Qatlamlar, maska va filtrlar bilan ishlash",
+      "Rasm o'lchamini o'zgartirish va qirqish",
+      "Turli formatlarda saqlash"
+    ],
+    "tip": "Photoshop darslari Photopea'da ham deyarli bir xil ishlaydi — internetdagi Photoshop qo'llanmalaridan bemalol foydalaning."
+  },
+  "ru": {
+    "about": "Photopea — бесплатный графический редактор в браузере с интерфейсом, похожим на Photoshop. Открывает PSD, JPG, PNG и другие форматы, работает со слоями; установка не нужна.",
+    "for": [
+      "Дизайнеры без лицензии Photoshop",
+      "Те, кому нужно быстро отредактировать фото",
+      "Изучающие графический дизайн"
+    ],
+    "can": [
+      "Открывать и редактировать PSD-файлы",
+      "Работать со слоями, масками и фильтрами",
+      "Менять размер и обрезать изображения",
+      "Сохранять в разных форматах"
+    ],
+    "tip": "Уроки по Photoshop почти полностью подходят для Photopea — смело пользуйтесь ими."
+  },
+  "en": {
+    "about": "Photopea is a free browser-based image editor with a Photoshop-like interface. It opens PSD, JPG, PNG and other formats and works with layers; nothing to install.",
+    "for": [
+      "Designers without a Photoshop licence",
+      "People who need a quick photo edit",
+      "Graphic design learners"
+    ],
+    "can": [
+      "Open and edit PSD files",
+      "Work with layers, masks and filters",
+      "Resize and crop images",
+      "Save in various formats"
+    ],
+    "tip": "Photoshop tutorials work almost the same in Photopea — feel free to use them."
+  }
+}

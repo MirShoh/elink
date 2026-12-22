@@ -1,0 +1,55 @@
+{
+  "checked": "2026-12-22",
+  "alts": [
+    "google-maps",
+    "yandex-go"
+  ],
+  "uz": {
+    "about": "Yandex Xaritalar — Yandex kompaniyasining xarita va navigatsiya xizmati. O'zbekiston shaharlari bo'yicha batafsil xarita, tirbandliklar, jamoat transporti marshrutlari va tashkilotlar ma'lumotlarini ko'rsatadi.",
+    "for": [
+      "Shaharda mashinada yuruvchilar",
+      "Jamoat transportidan foydalanuvchilar",
+      "Yaqin atrofdagi tashkilotni qidiruvchilar"
+    ],
+    "can": [
+      "Manzil va tashkilotlarni qidirish",
+      "Tirbandlikni hisobga olib marshrut tuzish",
+      "Avtobus va metro marshrutlarini ko'rish",
+      "Ish vaqti, telefon va sharhlarni ko'rish",
+      "Ovozli navigatsiyadan foydalanish"
+    ],
+    "tip": "Chiqishdan oldin tirbandlik qatlamini yoqib, bir nechta marshrutni solishtiring — ba'zan aylanma yo'l tezroq bo'ladi."
+  },
+  "ru": {
+    "about": "Яндекс Карты — сервис карт и навигации от Яндекса. Показывает подробную карту городов Узбекистана, пробки, маршруты общественного транспорта и данные об организациях.",
+    "for": [
+      "Те, кто ездит по городу на машине",
+      "Пассажиры общественного транспорта",
+      "Те, кто ищет организацию поблизости"
+    ],
+    "can": [
+      "Искать адреса и организации",
+      "Строить маршрут с учётом пробок",
+      "Смотреть маршруты автобусов и метро",
+      "Смотреть часы работы, телефон и отзывы",
+      "Пользоваться голосовой навигацией"
+    ],
+    "tip": "Перед выездом включите слой пробок и сравните несколько маршрутов — иногда объезд быстрее."
+  },
+  "en": {
+    "about": "Yandex Maps is Yandex's map and navigation service. It shows detailed maps of cities in Uzbekistan, traffic, public transport routes and business information.",
+    "for": [
+      "People driving around the city",
+      "Public transport users",
+      "Anyone looking for a business nearby"
+    ],
+    "can": [
+      "Search for addresses and businesses",
+      "Plan routes that account for traffic",
+      "View bus and metro routes",
+      "See opening hours, phone and reviews",
+      "Use voice navigation"
+    ],
+    "tip": "Before leaving, turn on the traffic layer and compare several routes — sometimes a detour is faster."
+  }
+}

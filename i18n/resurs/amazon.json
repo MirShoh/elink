@@ -1,0 +1,53 @@
+{
+  "checked": "2026-12-22",
+  "alts": [
+    "aliexpress",
+    "temu",
+    "uzum-market"
+  ],
+  "uz": {
+    "about": "Amazon — dunyodagi eng yirik onlayn savdo maydonlaridan biri (AQSh). Kitob, elektronika, kiyim va boshqa mahsulotlar sotiladi; O'zbekistonga ayrim mahsulotlar to'g'ridan-to'g'ri yoki pochta-ekspeditor xizmatlari orqali yetkaziladi.",
+    "for": [
+      "Sifatli brend mahsulotlarni izlovchilar",
+      "Kitob va elektron kitob o'quvchilar",
+      "Xalqaro savdo bilan shug'ullanuvchi tadbirkorlar"
+    ],
+    "can": [
+      "Mahsulotlarni qidirish va sharhlarni o'qish",
+      "Kindle elektron kitoblarini sotib olish",
+      "Buyurtmani kuzatish",
+      "Sotuvchi sifatida mahsulot joylash"
+    ],
+    "tip": "Sotuvchi reytingi va xaridorlar sharhlarini o'qing, O'zbekistonga yetkazib berish muddati va bojxona qoidalarini oldindan tekshiring."
+  },
+  "ru": {
+    "about": "Amazon — одна из крупнейших в мире онлайн-площадок (США). Продаются книги, электроника, одежда и другие товары; в Узбекистан часть товаров доставляется напрямую или через почтовых форвардеров.",
+    "for": [
+      "Те, кто ищет качественные брендовые товары",
+      "Читатели книг и электронных книг",
+      "Предприниматели в международной торговле"
+    ],
+    "can": [
+      "Искать товары и читать отзывы",
+      "Покупать электронные книги Kindle",
+      "Отслеживать заказ",
+      "Размещать товары как продавец"
+    ],
+    "tip": "Читайте рейтинг продавца и отзывы покупателей, заранее проверьте срок доставки в Узбекистан и таможенные правила."
+  },
+  "en": {
+    "about": "Amazon is one of the world's largest online marketplaces (USA), selling books, electronics, clothes and more; some items ship to Uzbekistan directly or through parcel forwarding services.",
+    "for": [
+      "People looking for quality branded products",
+      "Book and e-book readers",
+      "Entrepreneurs in international trade"
+    ],
+    "can": [
+      "Search products and read reviews",
+      "Buy Kindle e-books",
+      "Track your order",
+      "List products as a seller"
+    ],
+    "tip": "Read the seller rating and buyer reviews, and check delivery time to Uzbekistan and customs rules in advance."
+  }
+}

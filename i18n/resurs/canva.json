@@ -1,0 +1,54 @@
+{
+  "checked": "2026-12-22",
+  "alts": [
+    "google-drive"
+  ],
+  "uz": {
+    "about": "Canva — hamma uchun oddiy grafik dizayn xizmati. Tayyor shablonlar asosida taqdimot, post, rezyume, taklifnoma, logotip va boshqa dizaynlarni dizaynerlik tajribasisiz yaratish mumkin. Bepul tarifi bor.",
+    "for": [
+      "O'quvchilar, talabalar va o'qituvchilar",
+      "Ijtimoiy tarmoqlar uchun post tayyorlaydiganlar",
+      "Kichik biznes egalari"
+    ],
+    "can": [
+      "Shablondan taqdimot va post yaratish",
+      "Rezyume va taklifnoma tayyorlash",
+      "Rasm, matn va belgilarni sudrab joylashtirish",
+      "Jamoa bilan birga tahrirlash",
+      "PDF, PNG yoki video sifatida yuklab olish"
+    ],
+    "tip": "Birdan noldan boshlamang — kerakli turdagi shablonni tanlab, matn va ranglarni o'zgartiring, bu ancha tez."
+  },
+  "ru": {
+    "about": "Canva — простой сервис графического дизайна для всех. На основе готовых шаблонов можно без опыта дизайнера создать презентацию, пост, резюме, приглашение, логотип и многое другое. Есть бесплатный тариф.",
+    "for": [
+      "Школьники, студенты и учителя",
+      "Те, кто готовит посты для соцсетей",
+      "Владельцы малого бизнеса"
+    ],
+    "can": [
+      "Создать презентацию или пост из шаблона",
+      "Подготовить резюме и приглашение",
+      "Перетаскивать фото, текст и элементы",
+      "Редактировать вместе с командой",
+      "Скачать как PDF, PNG или видео"
+    ],
+    "tip": "Не начинайте с нуля — выберите шаблон нужного типа и поменяйте текст и цвета, так гораздо быстрее."
+  },
+  "en": {
+    "about": "Canva is a simple graphic design service for everyone. Using ready-made templates, you can create presentations, posts, CVs, invitations, logos and more without design experience. There is a free plan.",
+    "for": [
+      "School and university students and teachers",
+      "People who make social media posts",
+      "Small business owners"
+    ],
+    "can": [
+      "Create a presentation or post from a template",
+      "Make a CV or invitation",
+      "Drag and drop photos, text and elements",
+      "Edit together with a team",
+      "Download as PDF, PNG or video"
+    ],
+    "tip": "Do not start from scratch — pick a template of the right type and change the text and colours; it is much faster."
+  }
+}

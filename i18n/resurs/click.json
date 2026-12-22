@@ -1,0 +1,22 @@
+{
+  "checked": "2026-12-22",
+  "alts": ["payme", "paynet", "uzum-bank"],
+  "uz": {
+    "about": "Click — O'zbekistondagi yirik to'lov tizimi va ilovasi. Bank kartasini ulab, kommunal xizmatlar, mobil aloqa, internet, ta'lim va boshqa xizmatlar uchun to'lash, pul o'tkazish va do'konlarda QR kod orqali to'lash mumkin. Ilova, veb-sayt va USSD orqali ishlaydi.",
+    "for": ["Har kuni to'lov qiladigan har bir karta egasi", "Kartadan kartaga pul o'tkazuvchilar", "Onlayn do'konlarda xarid qiluvchilar"],
+    "can": ["Kommunal, mobil aloqa va internetni to'lash", "Kartadan kartaga pul o'tkazish", "QR kod orqali do'konlarda to'lash", "Kontrakt, jarima va boshqa xizmatlarni to'lash", "Tez-tez qilinadigan to'lovlarni saqlab qo'yish"],
+    "tip": "Har oy qiladigan to'lovlarni (uy, telefon) saqlab qo'ying — keyingi safar ikki bosishda to'lanadi."
+  },
+  "ru": {
+    "about": "Click — крупная платёжная система и приложение Узбекистана. Подключив банковскую карту, можно оплачивать коммунальные услуги, связь, интернет, обучение и другие услуги, переводить деньги и платить по QR-коду в магазинах. Работает в приложении, на сайте и через USSD.",
+    "for": ["Любой владелец карты, который платит каждый день", "Те, кто переводит деньги с карты на карту", "Покупатели интернет-магазинов"],
+    "can": ["Оплатить коммуналку, связь и интернет", "Перевести деньги с карты на карту", "Платить по QR-коду в магазинах", "Оплатить контракт, штрафы и другие услуги", "Сохранить частые платежи"],
+    "tip": "Сохраните ежемесячные платежи (квартира, телефон) — в следующий раз они оплачиваются в два нажатия."
+  },
+  "en": {
+    "about": "Click is a major payment system and app in Uzbekistan. Link a bank card to pay for utilities, mobile service, internet, tuition and other services, send money, and pay by QR code in stores. It works as an app, on the web and via USSD.",
+    "for": ["Any card holder who makes everyday payments", "People who send card-to-card transfers", "Online shoppers"],
+    "can": ["Pay utilities, mobile service and internet", "Send money from card to card", "Pay by QR code in stores", "Pay tuition, fines and other services", "Save frequent payments"],
+    "tip": "Save your monthly payments (home, phone) — next time they take two taps."
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "checked": "2026-12-22",
+  "alts": [
+    "canva",
+    "tiktok",
+    "figma"
+  ],
+  "uz": {
+    "about": "Pinterest — rasm va g'oyalar uchun vizual qidiruv platformasi. Dizayn, uy bezagi, taom retseptlari, kiyim uslubi va boshqa mavzularda g'oya topib, ularni o'z doskalaringizga saqlash mumkin.",
+    "for": [
+      "Dizaynerlar va ijodkorlar",
+      "Uy bezash yoki to'y tayyorlayotganlar",
+      "Retsept va hunarmandchilik g'oyalarini izlovchilar"
+    ],
+    "can": [
+      "Mavzu bo'yicha rasm va g'oya qidirish",
+      "Yoqqan rasmlarni doskalarga saqlash",
+      "Rasm orqali o'xshash g'oyalarni topish",
+      "O'z ishlaringizni joylash"
+    ],
+    "tip": "Rasmni o'z loyihangizda ishlatmoqchi bo'lsangiz, manbasini oching — mualliflik huquqi asl muallifda qoladi."
+  },
+  "ru": {
+    "about": "Pinterest — визуальная поисковая платформа для картинок и идей. Можно находить идеи по дизайну, интерьеру, рецептам, стилю одежды и другим темам и сохранять их на свои доски.",
+    "for": [
+      "Дизайнеры и творческие люди",
+      "Те, кто обустраивает дом или готовит свадьбу",
+      "Ищущие рецепты и идеи рукоделия"
+    ],
+    "can": [
+      "Искать картинки и идеи по теме",
+      "Сохранять понравившееся на доски",
+      "Находить похожие идеи по изображению",
+      "Публиковать свои работы"
+    ],
+    "tip": "Если хотите использовать картинку в своём проекте, откройте источник — авторские права остаются у автора."
+  },
+  "en": {
+    "about": "Pinterest is a visual discovery platform for images and ideas. You can find ideas for design, home decor, recipes, fashion and more and save them to your own boards.",
+    "for": [
+      "Designers and creatives",
+      "People decorating a home or planning a wedding",
+      "Those looking for recipes and craft ideas"
+    ],
+    "can": [
+      "Search images and ideas by topic",
+      "Save what you like to boards",
+      "Find similar ideas from an image",
+      "Post your own work"
+    ],
+    "tip": "If you want to use an image in your project, open its source — copyright stays with the original author."
+  }
+}

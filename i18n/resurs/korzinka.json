@@ -1,0 +1,53 @@
+{
+  "checked": "2026-12-22",
+  "alts": [
+    "express24",
+    "uzum-tezkor",
+    "yandex-eats"
+  ],
+  "uz": {
+    "about": "Korzinka — O'zbekistondagi yirik supermarketlar tarmog'i. Saytda do'konlar manzili, aksiyalar va chegirmalar haqida ma'lumot bor; ilova orqali bonus kartasidan foydalanish va ayrim hududlarda mahsulotlarni onlayn buyurtma qilish mumkin.",
+    "for": [
+      "Korzinka do'konlarida xarid qiladiganlar",
+      "Aksiya va chegirmalarni kuzatuvchilar",
+      "Mahsulotni uyga buyurtma qilmoqchi bo'lganlar"
+    ],
+    "can": [
+      "Yaqin do'kon manzili va ish vaqtini topish",
+      "Haftalik aksiya va chegirmalarni ko'rish",
+      "Bonus karta orqali ball yig'ish",
+      "Mahsulotlarni onlayn buyurtma qilish (mavjud hududlarda)"
+    ],
+    "tip": "Xariddan oldin ilovadagi aksiyalarni ko'rib chiqing va bonus kartani ko'rsatishni unutmang."
+  },
+  "ru": {
+    "about": "Korzinka — крупная сеть супермаркетов в Узбекистане. На сайте есть адреса магазинов, акции и скидки; в приложении можно пользоваться бонусной картой, а в некоторых районах заказать продукты онлайн.",
+    "for": [
+      "Покупатели магазинов Korzinka",
+      "Те, кто следит за акциями и скидками",
+      "Те, кто хочет заказать продукты домой"
+    ],
+    "can": [
+      "Найти адрес и часы работы ближайшего магазина",
+      "Смотреть еженедельные акции и скидки",
+      "Копить баллы на бонусной карте",
+      "Заказывать продукты онлайн (где доступно)"
+    ],
+    "tip": "Перед покупкой посмотрите акции в приложении и не забудьте показать бонусную карту."
+  },
+  "en": {
+    "about": "Korzinka is a large supermarket chain in Uzbekistan. The website lists store addresses, promotions and discounts; in the app you can use the loyalty card and, in some areas, order groceries online.",
+    "for": [
+      "Korzinka shoppers",
+      "People who follow promotions and discounts",
+      "Those who want groceries delivered"
+    ],
+    "can": [
+      "Find the nearest store's address and hours",
+      "See weekly promotions and discounts",
+      "Collect points with the loyalty card",
+      "Order groceries online (where available)"
+    ],
+    "tip": "Check the promotions in the app before shopping and remember to show your loyalty card."
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "checked": "2026-12-22",
+  "alts": [
+    "coursera",
+    "khan-academy",
+    "udemy"
+  ],
+  "uz": {
+    "about": "edX — Garvard va MIT tomonidan asos solingan onlayn ta'lim platformasi. Dunyoning yetakchi universitetlari kurslarini ko'p hollarda bepul tinglash mumkin; sertifikat va to'liq dasturlar pullik.",
+    "for": [
+      "Jahon universitetlari darajasida bilim olmoqchi bo'lganlar",
+      "Xorijda o'qishga tayyorlanuvchilar",
+      "Kasbiy malakasini oshiruvchilar"
+    ],
+    "can": [
+      "Universitet kurslarini bepul tinglash",
+      "Tasdiqlangan sertifikat olish",
+      "Professional va MicroMasters dasturlarida o'qish",
+      "Fan va tillar bo'yicha kurs qidirish"
+    ],
+    "tip": "Kursni bepul \"audit\" rejimida boshlab ko'ring — yoqsa, keyin sertifikatga o'tish mumkin."
+  },
+  "ru": {
+    "about": "edX — платформа онлайн-образования, основанная Гарвардом и MIT. Курсы ведущих университетов мира часто можно слушать бесплатно; сертификаты и полные программы платные.",
+    "for": [
+      "Те, кто хочет учиться на уровне мировых вузов",
+      "Готовящиеся к учёбе за рубежом",
+      "Те, кто повышает квалификацию"
+    ],
+    "can": [
+      "Бесплатно слушать университетские курсы",
+      "Получить подтверждённый сертификат",
+      "Учиться по профессиональным программам и MicroMasters",
+      "Искать курсы по предметам и языкам"
+    ],
+    "tip": "Начните курс в бесплатном режиме audit — если понравится, можно перейти на сертификат."
+  },
+  "en": {
+    "about": "edX is an online learning platform founded by Harvard and MIT. Courses from leading universities can often be taken for free; certificates and full programmes are paid.",
+    "for": [
+      "People who want world-class university learning",
+      "Those preparing to study abroad",
+      "Professionals upskilling"
+    ],
+    "can": [
+      "Take university courses for free",
+      "Earn a verified certificate",
+      "Study in professional and MicroMasters programmes",
+      "Search courses by subject and language"
+    ],
+    "tip": "Start a course in free audit mode — if you like it, you can upgrade to a certificate later."
+  }
+}

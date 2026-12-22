@@ -1,0 +1,56 @@
+{
+  "checked": "2026-12-22",
+  "alts": [
+    "mediapark",
+    "alif",
+    "uzum-market"
+  ],
+  "uz": {
+    "about": "Texnomart — O'zbekistondagi elektronika va maishiy texnika do'konlari tarmog'i va onlayn do'koni. Telefon, noutbuk, televizor, muzlatkich va boshqa texnikani saytda tanlab, muddatli to'lov bilan yoki to'liq to'lab, yetkazib berish orqali olish mumkin.",
+    "for": [
+      "Telefon yoki maishiy texnika olmoqchi bo'lganlar",
+      "Muddatli to'lov bilan xarid qiluvchilar",
+      "Narxlarni solishtiruvchilar"
+    ],
+    "can": [
+      "Texnikani kategoriya va xususiyatlar bo'yicha tanlash",
+      "Narx va xususiyatlarni solishtirish",
+      "Muddatli to'lov shartlarini ko'rish",
+      "Onlayn buyurtma va yetkazib berish",
+      "Do'kon manzillarini topish"
+    ],
+    "tip": "Muddatli to'lovda umumiy summani naqd narx bilan solishtiring va kafolat shartlarini so'rab oling."
+  },
+  "ru": {
+    "about": "Texnomart — сеть магазинов электроники и бытовой техники в Узбекистане и интернет-магазин. Телефоны, ноутбуки, телевизоры, холодильники и другую технику можно выбрать на сайте и купить в рассрочку или сразу, с доставкой.",
+    "for": [
+      "Те, кто покупает телефон или бытовую технику",
+      "Покупатели в рассрочку",
+      "Те, кто сравнивает цены"
+    ],
+    "can": [
+      "Выбирать технику по категориям и характеристикам",
+      "Сравнивать цены и характеристики",
+      "Смотреть условия рассрочки",
+      "Заказывать онлайн с доставкой",
+      "Находить адреса магазинов"
+    ],
+    "tip": "При рассрочке сравните итоговую сумму с ценой за наличные и уточните условия гарантии."
+  },
+  "en": {
+    "about": "Texnomart is a chain of electronics and appliance stores in Uzbekistan with an online shop. Phones, laptops, TVs, fridges and other appliances can be chosen on the site and bought in instalments or outright, with delivery.",
+    "for": [
+      "People buying a phone or appliance",
+      "Instalment shoppers",
+      "Price comparers"
+    ],
+    "can": [
+      "Browse by category and specs",
+      "Compare prices and specs",
+      "See instalment terms",
+      "Order online with delivery",
+      "Find store locations"
+    ],
+    "tip": "With instalments, compare the total with the cash price and ask about warranty terms."
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "checked": "2026-12-22",
+  "alts": [
+    "quizlet",
+    "khan-academy",
+    "zoom"
+  ],
+  "uz": {
+    "about": "Kahoot! — interaktiv viktorina va testlar platformasi. O'qituvchi yoki boshlovchi savollar tuzadi, ishtirokchilar esa telefonidan PIN kod bilan kirib, real vaqtda javob beradi va ball to'playdi.",
+    "for": [
+      "O'qituvchilar",
+      "Trening va tadbir o'tkazuvchilar",
+      "Darsni qiziqarli qilmoqchi bo'lgan o'quvchilar"
+    ],
+    "can": [
+      "Viktorina va test yaratish",
+      "Tayyor viktorinalardan foydalanish",
+      "Sinf yoki zal bilan jonli o'yin o'tkazish",
+      "Natijalar hisobotini ko'rish"
+    ],
+    "tip": "Ishtirokchilardan haqiqiy ism yozishni so'rang — keyin natijalarni kim qanday bajarganini ko'rish oson bo'ladi."
+  },
+  "ru": {
+    "about": "Kahoot! — платформа интерактивных викторин и тестов. Учитель или ведущий составляет вопросы, а участники заходят с телефона по PIN-коду, отвечают в реальном времени и набирают баллы.",
+    "for": [
+      "Учителя",
+      "Тренеры и организаторы мероприятий",
+      "Ученики, которые хотят сделать урок интереснее"
+    ],
+    "can": [
+      "Создавать викторины и тесты",
+      "Пользоваться готовыми викторинами",
+      "Проводить живую игру с классом или залом",
+      "Смотреть отчёт по результатам"
+    ],
+    "tip": "Попросите участников вводить настоящие имена — потом легко увидеть, кто как справился."
+  },
+  "en": {
+    "about": "Kahoot! is a platform for interactive quizzes and tests. A teacher or host writes questions, and participants join from their phones with a PIN, answer in real time and earn points.",
+    "for": [
+      "Teachers",
+      "Trainers and event hosts",
+      "Students who want to make lessons more fun"
+    ],
+    "can": [
+      "Create quizzes and tests",
+      "Use ready-made quizzes",
+      "Run a live game with a class or audience",
+      "View a results report"
+    ],
+    "tip": "Ask participants to use real names — it makes it easy to see how everyone did afterwards."
+  }
+}

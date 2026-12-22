@@ -1,0 +1,49 @@
+{
+  "checked": "2026-12-22",
+  "alts": [
+    "photopea",
+    "canva"
+  ],
+  "uz": {
+    "about": "Remove.bg — rasm orqa fonini sun'iy intellekt yordamida bir necha soniyada avtomatik olib tashlaydigan xizmat. Odam, mahsulot yoki hayvon rasmini yuklasangiz, shaffof fonli PNG olasiz.",
+    "for": [
+      "Onlayn do'konga mahsulot rasmi tayyorlaydiganlar",
+      "Hujjat yoki profil uchun rasm kerak bo'lganlar",
+      "Dizaynerlar va SMM mutaxassislari"
+    ],
+    "can": [
+      "Rasm fonini avtomatik olib tashlash",
+      "Yangi fon rangi yoki rasm qo'yish",
+      "Natijani PNG ko'rinishida yuklab olish"
+    ],
+    "tip": "Bepul versiyada natija past o'lchamda bo'ladi — chop etish uchun yuqori sifat kerak bo'lsa, buni oldindan hisobga oling."
+  },
+  "ru": {
+    "about": "Remove.bg — сервис, который с помощью ИИ за несколько секунд автоматически удаляет фон с фото. Загрузите снимок человека, товара или животного и получите PNG с прозрачным фоном.",
+    "for": [
+      "Те, кто готовит фото товаров для интернет-магазина",
+      "Тем, кому нужно фото для документа или профиля",
+      "Дизайнеры и SMM-специалисты"
+    ],
+    "can": [
+      "Автоматически удалять фон с фото",
+      "Ставить новый цвет фона или картинку",
+      "Скачивать результат в PNG"
+    ],
+    "tip": "В бесплатной версии результат в низком разрешении — учтите это, если нужно высокое качество для печати."
+  },
+  "en": {
+    "about": "Remove.bg is a service that uses AI to remove an image's background automatically in seconds. Upload a photo of a person, product or animal and get a PNG with a transparent background.",
+    "for": [
+      "People preparing product photos for an online shop",
+      "Anyone needing a photo for a document or profile",
+      "Designers and social media specialists"
+    ],
+    "can": [
+      "Remove a photo's background automatically",
+      "Add a new background colour or image",
+      "Download the result as PNG"
+    ],
+    "tip": "The free version gives a low-resolution result — keep that in mind if you need high quality for print."
+  }
+}

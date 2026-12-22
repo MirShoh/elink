@@ -1,0 +1,53 @@
+{
+  "checked": "2026-12-22",
+  "alts": [
+    "beeline-uz",
+    "ucell",
+    "mobiuz"
+  ],
+  "uz": {
+    "about": "Uztelecom — O'zbekistonning milliy telekommunikatsiya operatori. Uy interneti, statsionar telefon, IPTV va UzMobile brendi ostida mobil aloqa xizmatlarini ko'rsatadi. Saytda tariflar, ulanish va to'lov haqida ma'lumot bor.",
+    "for": [
+      "Uyga yoki ofisga internet ulamoqchi bo'lganlar",
+      "Statsionar telefon va IPTV foydalanuvchilari",
+      "UzMobile abonentlari"
+    ],
+    "can": [
+      "Uy interneti tariflarini ko'rish va ulanishga ariza berish",
+      "Shaxsiy kabinetda balans va to'lovlarni ko'rish",
+      "Xizmatlar uchun to'lash",
+      "Texnik nosozlik haqida xabar berish"
+    ],
+    "tip": "Uy interneti tezligi past bo'lsa, avval routerni o'chirib-yoqing va kabel orqali tekshiring, keyin texnik yordamga murojaat qiling."
+  },
+  "ru": {
+    "about": "Uztelecom — национальный телекоммуникационный оператор Узбекистана. Предоставляет домашний интернет, стационарный телефон, IPTV и мобильную связь под брендом UzMobile. На сайте есть тарифы и информация о подключении и оплате.",
+    "for": [
+      "Те, кто хочет провести интернет домой или в офис",
+      "Пользователи стационарного телефона и IPTV",
+      "Абоненты UzMobile"
+    ],
+    "can": [
+      "Посмотреть тарифы домашнего интернета и подать заявку",
+      "Смотреть баланс и платежи в личном кабинете",
+      "Оплатить услуги",
+      "Сообщить о технической неисправности"
+    ],
+    "tip": "Если домашний интернет медленный, сначала перезагрузите роутер и проверьте по кабелю, затем обращайтесь в техподдержку."
+  },
+  "en": {
+    "about": "Uztelecom is Uzbekistan's national telecom operator. It provides home internet, landline phone, IPTV and mobile service under the UzMobile brand. The site has plans and information on connecting and paying.",
+    "for": [
+      "People getting internet at home or in the office",
+      "Landline and IPTV users",
+      "UzMobile subscribers"
+    ],
+    "can": [
+      "View home internet plans and apply to connect",
+      "See balance and payments in your account",
+      "Pay for services",
+      "Report a technical fault"
+    ],
+    "tip": "If home internet is slow, first restart the router and test over a cable, then contact support."
+  }
+}

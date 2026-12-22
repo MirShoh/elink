@@ -1,0 +1,55 @@
+{
+  "checked": "2026-12-22",
+  "alts": [
+    "railway-uz",
+    "google-maps"
+  ],
+  "uz": {
+    "about": "Uzbekistan Airways — O'zbekistonning milliy aviakompaniyasi. Saytda ichki va xalqaro reyslar jadvali, chipta sotib olish, onlayn ro'yxatdan o'tish va bagaj qoidalari haqida ma'lumot bor.",
+    "for": [
+      "Samolyotda uchadigan yo'lovchilar",
+      "Xorijga ishga yoki o'qishga ketayotganlar",
+      "Sayohatchilar"
+    ],
+    "can": [
+      "Reyslar jadvalini ko'rish",
+      "Chipta qidirish va sotib olish",
+      "Onlayn ro'yxatdan o'tish",
+      "Bagaj va qo'l yuki qoidalarini bilish",
+      "Reys holatini tekshirish"
+    ],
+    "tip": "Chiptani faqat rasmiy sayt, ilova yoki ishonchli agentlikdan oling va uchishdan oldin bagaj me'yorini tekshiring."
+  },
+  "ru": {
+    "about": "Uzbekistan Airways — национальная авиакомпания Узбекистана. На сайте есть расписание внутренних и международных рейсов, покупка билетов, онлайн-регистрация и правила провоза багажа.",
+    "for": [
+      "Пассажиры авиарейсов",
+      "Те, кто едет за границу на работу или учёбу",
+      "Путешественники"
+    ],
+    "can": [
+      "Смотреть расписание рейсов",
+      "Искать и покупать билеты",
+      "Пройти онлайн-регистрацию",
+      "Узнать правила багажа и ручной клади",
+      "Проверить статус рейса"
+    ],
+    "tip": "Покупайте билеты только на официальном сайте, в приложении или у надёжного агентства и перед вылетом проверьте норму багажа."
+  },
+  "en": {
+    "about": "Uzbekistan Airways is the national airline of Uzbekistan. The site has domestic and international flight schedules, ticket booking, online check-in and baggage rules.",
+    "for": [
+      "Air passengers",
+      "People going abroad for work or study",
+      "Travellers"
+    ],
+    "can": [
+      "View flight schedules",
+      "Search and buy tickets",
+      "Check in online",
+      "Learn baggage and hand luggage rules",
+      "Check flight status"
+    ],
+    "tip": "Buy tickets only via the official site, app or a trusted agency, and check the baggage allowance before flying."
+  }
+}

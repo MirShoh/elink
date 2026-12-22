@@ -1,0 +1,22 @@
+{
+  "checked": "2026-12-22",
+  "alts": ["soliq-kabineti", "my-gov-uz", "e-imzo-uz"],
+  "uz": {
+    "about": "My.soliq.uz — Davlat soliq qo'mitasining jismoniy shaxslar va tadbirkorlar uchun interaktiv xizmatlari. Bu yerda soliq qarzingizni ko'rish, mol-mulk va yer solig'ini to'lash, daromad haqida deklaratsiya topshirish va boshqa soliq ishlarini onlayn bajarish mumkin.",
+    "for": ["Uy, yer yoki avtomobil egalari", "Yakka tartibdagi tadbirkorlar va o'zini o'zi band qilganlar", "Daromad deklaratsiyasi topshiradiganlar"],
+    "can": ["Soliq qarzi va to'lovlarni tekshirish", "Mol-mulk va yer solig'ini onlayn to'lash", "Deklaratsiya va hisobot topshirish", "Soliq to'lovchi sifatida ro'yxatdan o'tish", "Soliq idorasiga murojaat yuborish"],
+    "tip": "Kirish uchun odatda elektron raqamli imzo (ERI) yoki OneID kerak — ERI kalitingiz muddati tugamaganini oldindan tekshiring."
+  },
+  "ru": {
+    "about": "My.soliq.uz — интерактивные услуги Государственного налогового комитета для физических лиц и предпринимателей. Здесь можно посмотреть налоговую задолженность, оплатить налог на имущество и землю, подать декларацию о доходах и решить другие налоговые вопросы онлайн.",
+    "for": ["Владельцы квартиры, земли или автомобиля", "ИП и самозанятые", "Те, кто подаёт декларацию о доходах"],
+    "can": ["Проверить налоговую задолженность и платежи", "Онлайн оплатить налог на имущество и землю", "Подать декларацию и отчётность", "Встать на учёт как налогоплательщик", "Отправить обращение в налоговую"],
+    "tip": "Для входа обычно нужна ЭЦП или OneID — заранее проверьте, не истёк ли срок вашего ключа ЭЦП."
+  },
+  "en": {
+    "about": "My.soliq.uz is the State Tax Committee's interactive service for individuals and businesses. Here you can see your tax debt, pay property and land tax, file an income declaration and handle other tax matters online.",
+    "for": ["Owners of a flat, land or a car", "Sole proprietors and the self-employed", "People who file an income declaration"],
+    "can": ["Check tax debt and payments", "Pay property and land tax online", "File declarations and reports", "Register as a taxpayer", "Send an appeal to the tax office"],
+    "tip": "Sign-in usually needs an electronic digital signature (EDS) or OneID — check in advance that your EDS key has not expired."
+  }
+}

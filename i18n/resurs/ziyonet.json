@@ -1,0 +1,53 @@
+{
+  "checked": "2026-12-22",
+  "alts": [
+    "my-edu-uz",
+    "uzbmb-dtm",
+    "khan-academy"
+  ],
+  "uz": {
+    "about": "ZiyoNET — O'zbekistonning ta'limga oid milliy axborot-ta'lim tarmog'i. Saytda elektron kutubxona, darslik va o'quv qo'llanmalar, referat va ilmiy materiallar, shuningdek yoshlar va ta'lim sohasidagi yangiliklar jamlangan.",
+    "for": [
+      "Maktab o'quvchilari va talabalar",
+      "O'qituvchilar",
+      "Ilmiy ish yozayotgan magistrant va izlanuvchilar"
+    ],
+    "can": [
+      "Elektron kitob va darsliklarni o'qish",
+      "O'quv va ilmiy materiallarni qidirish",
+      "Ta'lim yangiliklari va tanlovlarni kuzatish",
+      "Materiallarni yuklab olish"
+    ],
+    "tip": "Topilgan materialni o'z ishingizda ishlatsangiz, manbani ko'rsating — ko'chirib olish (plagiat) tekshiruvdan o'tmaydi."
+  },
+  "ru": {
+    "about": "ZiyoNET — национальная информационно-образовательная сеть Узбекистана. На сайте собраны электронная библиотека, учебники и пособия, рефераты и научные материалы, а также новости для молодёжи и сферы образования.",
+    "for": [
+      "Школьники и студенты",
+      "Учителя и преподаватели",
+      "Магистранты и соискатели, пишущие научные работы"
+    ],
+    "can": [
+      "Читать электронные книги и учебники",
+      "Искать учебные и научные материалы",
+      "Следить за новостями образования и конкурсами",
+      "Скачивать материалы"
+    ],
+    "tip": "Если используете найденный материал в своей работе, указывайте источник — списанное (плагиат) проверку не пройдёт."
+  },
+  "en": {
+    "about": "ZiyoNET is Uzbekistan's national educational information network. The site gathers an e-library, textbooks and study guides, essays and research materials, plus news for young people and the education sector.",
+    "for": [
+      "School and university students",
+      "Teachers",
+      "Master's students and researchers writing papers"
+    ],
+    "can": [
+      "Read e-books and textbooks",
+      "Search for study and research materials",
+      "Follow education news and competitions",
+      "Download materials"
+    ],
+    "tip": "If you use a material in your own work, cite the source — copied work (plagiarism) will not pass checks."
+  }
+}

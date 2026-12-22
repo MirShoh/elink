@@ -1,0 +1,56 @@
+{
+  "checked": "2026-12-22",
+  "alts": [
+    "uzum-bank",
+    "tbc-bank-uzbekistan",
+    "anorbank"
+  ],
+  "uz": {
+    "about": "Kapitalbank — O'zbekistondagi yirik tijorat banklaridan biri. Jismoniy shaxslar va biznes uchun kartalar, omonatlar, kreditlar va pul o'tkazmalari xizmatlarini taklif qiladi; ko'p ishlarni mobil ilova orqali bajarish mumkin.",
+    "for": [
+      "Karta, omonat yoki kredit kerak bo'lgan fuqarolar",
+      "Kichik va o'rta biznes egalari",
+      "Xorijdan pul o'tkazmasi oladiganlar"
+    ],
+    "can": [
+      "Karta ochish va boshqarish",
+      "Omonat ochish",
+      "Kredit shartlari bilan tanishish va ariza berish",
+      "To'lov va pul o'tkazmalari",
+      "Biznes uchun hisob raqam ochish"
+    ],
+    "tip": "Kredit olishdan oldin oylik to'lovni va umumiy ortiqcha to'lov summasini hisoblab chiqing — bunda eLink'dagi kredit kalkulyatori yordam beradi."
+  },
+  "ru": {
+    "about": "Kapitalbank — один из крупных коммерческих банков Узбекистана. Предлагает частным клиентам и бизнесу карты, вклады, кредиты и переводы; многое можно сделать в мобильном приложении.",
+    "for": [
+      "Граждане, которым нужна карта, вклад или кредит",
+      "Владельцы малого и среднего бизнеса",
+      "Те, кто получает переводы из-за рубежа"
+    ],
+    "can": [
+      "Открыть карту и управлять ею",
+      "Открыть вклад",
+      "Узнать условия кредита и подать заявку",
+      "Платежи и переводы",
+      "Открыть расчётный счёт для бизнеса"
+    ],
+    "tip": "Перед кредитом посчитайте ежемесячный платёж и общую переплату — в этом поможет кредитный калькулятор на eLink."
+  },
+  "en": {
+    "about": "Kapitalbank is one of the larger commercial banks in Uzbekistan. It offers cards, deposits, loans and transfers for individuals and businesses, and much of it can be done in the mobile app.",
+    "for": [
+      "Citizens who need a card, deposit or loan",
+      "Small and medium business owners",
+      "People receiving transfers from abroad"
+    ],
+    "can": [
+      "Open and manage a card",
+      "Open a deposit",
+      "Check loan terms and apply",
+      "Make payments and transfers",
+      "Open a business account"
+    ],
+    "tip": "Before taking a loan, work out the monthly payment and total overpayment — eLink's loan calculator helps with that."
+  }
+}

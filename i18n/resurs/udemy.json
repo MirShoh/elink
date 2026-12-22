@@ -1,0 +1,53 @@
+{
+  "checked": "2026-12-22",
+  "alts": [
+    "coursera",
+    "stepik",
+    "edx"
+  ],
+  "uz": {
+    "about": "Udemy — turli sohalardagi mutaxassislar tayyorlagan pullik va bepul video kurslar bozori. Dasturlash, dizayn, marketing, biznes, til va boshqa mavzularda yuz minglab kurs bor; sotib olingan kurs umrbod ochiq qoladi.",
+    "for": [
+      "Yangi kasb o'rganmoqchi bo'lganlar",
+      "Malakasini oshirmoqchi bo'lgan mutaxassislar",
+      "Amaliy ko'nikma izlovchi talabalar"
+    ],
+    "can": [
+      "Kurslarni mavzu va reyting bo'yicha qidirish",
+      "Video darslarni o'z tezligingizda ko'rish",
+      "Tugatish sertifikatini olish",
+      "O'z kursingizni yaratib sotish"
+    ],
+    "tip": "Udemy'da chegirmalar tez-tez bo'ladi — kursni to'liq narxda olishga shoshilmang va avval sharhlarni o'qing."
+  },
+  "ru": {
+    "about": "Udemy — маркетплейс платных и бесплатных видеокурсов от специалистов разных сфер. Сотни тысяч курсов по программированию, дизайну, маркетингу, бизнесу, языкам и другим темам; купленный курс остаётся доступным навсегда.",
+    "for": [
+      "Те, кто хочет освоить новую профессию",
+      "Специалисты, повышающие квалификацию",
+      "Студенты в поиске практических навыков"
+    ],
+    "can": [
+      "Искать курсы по теме и рейтингу",
+      "Смотреть видеоуроки в своём темпе",
+      "Получать сертификат об окончании",
+      "Создать и продавать свой курс"
+    ],
+    "tip": "На Udemy часто бывают скидки — не спешите покупать по полной цене и сначала почитайте отзывы."
+  },
+  "en": {
+    "about": "Udemy is a marketplace of paid and free video courses made by experts in many fields. There are hundreds of thousands of courses in programming, design, marketing, business, languages and more; a purchased course stays available for life.",
+    "for": [
+      "People who want to learn a new profession",
+      "Specialists upskilling",
+      "Students looking for practical skills"
+    ],
+    "can": [
+      "Search courses by topic and rating",
+      "Watch lessons at your own pace",
+      "Get a certificate of completion",
+      "Create and sell your own course"
+    ],
+    "tip": "Udemy has frequent sales — do not rush to pay full price, and read the reviews first."
+  }
+}

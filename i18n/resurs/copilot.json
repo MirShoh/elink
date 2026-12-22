@@ -1,0 +1,53 @@
+{
+  "checked": "2026-12-22",
+  "alts": [
+    "chatgpt",
+    "google-gemini",
+    "claude"
+  ],
+  "uz": {
+    "about": "Microsoft Copilot — Microsoft kompaniyasining sun'iy intellekt yordamchisi. Internetdan ma'lumot qidirib javob beradi, matn yozadi, rasm yaratadi va Windows hamda Microsoft 365 dasturlari bilan bog'lanib ishlaydi. Bepul foydalanish mumkin.",
+    "for": [
+      "Windows va Microsoft Office foydalanuvchilari",
+      "Ofis xodimlari",
+      "Bepul AI yordamchi qidirayotganlar"
+    ],
+    "can": [
+      "Savollarga internetdagi manbalar bilan javob olish",
+      "Matn va xat yozdirish",
+      "Tavsif bo'yicha rasm yaratish",
+      "Word, Excel va boshqa dasturlarda yordam olish (obuna bilan)"
+    ],
+    "tip": "Muhim ma'lumotlarni (sana, raqam, qonun) rasmiy manbada tekshiring — AI ba'zan ishonch bilan xato javob beradi. Shaxsiy ma'lumot va parollarni yozmang."
+  },
+  "ru": {
+    "about": "Microsoft Copilot — ИИ-помощник Microsoft. Ищет информацию в интернете и отвечает, пишет тексты, создаёт изображения и работает вместе с Windows и программами Microsoft 365. Пользоваться можно бесплатно.",
+    "for": [
+      "Пользователи Windows и Microsoft Office",
+      "Офисные сотрудники",
+      "Те, кто ищет бесплатного ИИ-помощника"
+    ],
+    "can": [
+      "Получать ответы с источниками из интернета",
+      "Писать тексты и письма",
+      "Создавать изображения по описанию",
+      "Получать помощь в Word, Excel и других программах (по подписке)"
+    ],
+    "tip": "Проверяйте важное (даты, цифры, законы) по официальным источникам — ИИ иногда уверенно ошибается. Не вводите личные данные и пароли."
+  },
+  "en": {
+    "about": "Microsoft Copilot is Microsoft's AI assistant. It searches the web to answer questions, writes text, creates images and works with Windows and Microsoft 365 apps. It can be used for free.",
+    "for": [
+      "Windows and Microsoft Office users",
+      "Office workers",
+      "Anyone looking for a free AI assistant"
+    ],
+    "can": [
+      "Get answers with web sources",
+      "Write texts and letters",
+      "Create images from a description",
+      "Get help in Word, Excel and other apps (with a subscription)"
+    ],
+    "tip": "Check important facts (dates, numbers, laws) against official sources — AI is sometimes confidently wrong. Do not enter personal data or passwords."
+  }
+}

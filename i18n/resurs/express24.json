@@ -1,0 +1,56 @@
+{
+  "checked": "2026-12-22",
+  "alts": [
+    "yandex-eats",
+    "uzum-tezkor",
+    "korzinka"
+  ],
+  "uz": {
+    "about": "Express24 — O'zbekistonda ovqat, mahsulot va dori-darmon yetkazib berish xizmati. Ilova yoki sayt orqali restoran va do'konlardan buyurtma berib, kuryer qayerdaligini kuzatish mumkin.",
+    "for": [
+      "Uydan yoki ofisdan ovqat buyurtma qiladiganlar",
+      "Dorixona va do'kondan tez yetkazib berish kerak bo'lganlar",
+      "Restoran va do'kon egalari"
+    ],
+    "can": [
+      "Restoran va kafelardan ovqat buyurtma qilish",
+      "Do'kon va dorixonadan mahsulot buyurtma qilish",
+      "Kuryerni xaritada kuzatish",
+      "Karta yoki naqd pul bilan to'lash",
+      "Buyurtmalar tarixini ko'rish"
+    ],
+    "tip": "Buyurtma berishdan oldin yetkazib berish narxi va vaqtini ko'ring — ular masofa va vaqtga qarab o'zgaradi."
+  },
+  "ru": {
+    "about": "Express24 — сервис доставки еды, продуктов и лекарств в Узбекистане. В приложении или на сайте можно заказать из ресторанов и магазинов и следить за курьером.",
+    "for": [
+      "Те, кто заказывает еду домой или в офис",
+      "Те, кому нужна быстрая доставка из аптеки или магазина",
+      "Владельцы ресторанов и магазинов"
+    ],
+    "can": [
+      "Заказать еду из ресторанов и кафе",
+      "Заказать продукты из магазина и аптеки",
+      "Следить за курьером на карте",
+      "Оплатить картой или наличными",
+      "Смотреть историю заказов"
+    ],
+    "tip": "Перед заказом посмотрите стоимость и время доставки — они зависят от расстояния и времени суток."
+  },
+  "en": {
+    "about": "Express24 is a food, grocery and medicine delivery service in Uzbekistan. In the app or on the website you can order from restaurants and shops and follow the courier.",
+    "for": [
+      "People ordering food to home or office",
+      "Anyone who needs fast delivery from a pharmacy or shop",
+      "Restaurant and shop owners"
+    ],
+    "can": [
+      "Order food from restaurants and cafés",
+      "Order groceries and pharmacy items",
+      "Follow the courier on the map",
+      "Pay by card or cash",
+      "View order history"
+    ],
+    "tip": "Check the delivery fee and time before ordering — they depend on distance and time of day."
+  }
+}

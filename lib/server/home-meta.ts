@@ -1,25 +1,26 @@
 // Bosh sahifa (katalog) meta ma'lumotlari — asl index.html <head> va server.js → HOME_META (ru/en)
 import type { Metadata } from 'next';
 import { LOCALE, type Lang } from '@/lib/i18n/core';
-import { roundTotal, withTotal } from '@/lib/round-total';
+import { withTotal } from '@/lib/round-total';
+import { homeGraph } from './jsonld';
 
 const SITE = 'https://elink.uz';
 
 const META: Record<Lang, { title: string; desc: string; ogDesc: string; twTitle: string; twDesc: string }> = {
   uz: {
     title: 'eLink — Onlayn resurslar katalogi | elink.uz',
-    desc: "eLink.uz — Har bir mutaxassis uchun 3000+ onlayn resurslar bitta joyda. Davlat xizmatlari (my.gov.uz), tibbiyot, ta'lim, AI vositalar, to'lov tizimlari va mobil ilovalar. eLink orqali tez toping!",
+    desc: "eLink.uz — 3000+ onlayn resurs bitta joyda: davlat xizmatlari (my.gov.uz), banklar va to'lovlar, ta'lim, tibbiyot, AI vositalar va mobil ilovalar.",
     ogDesc: "eLink.uz — Har bir mutaxassis uchun 3000+ onlayn resurs bitta joyda: davlat xizmatlari, AI vositalar, ta'lim, tibbiyot, to'lov tizimlari va ko'proq. Tez toping, oson foydalaning!",
     twTitle: 'eLink — Har bir mutaxassis uchun onlayn resurslar katalogi | elink.uz',
     twDesc: 'Har bir mutaxassis uchun 3000+ onlayn resurs bitta joyda. Tez toping, oson foydalaning!',
   },
   ru: {
-    title: 'eLink — каталог онлайн-ресурсов Узбекистана | elink.uz',
+    title: 'Каталог онлайн-ресурсов Узбекистана | eLink',
     desc: 'eLink.uz — 3000+ онлайн-ресурсов в одном месте: госуслуги (my.gov.uz), банки и платежи, образование, AI-инструменты, узбекские стартапы и приложения. Находите быстро!',
     ogDesc: '', twTitle: '', twDesc: '',
   },
   en: {
-    title: 'eLink — catalog of online resources for Uzbekistan | elink.uz',
+    title: 'Uzbekistan online resources catalog | eLink',
     desc: 'eLink.uz — 3000+ online resources in one place: Uzbek government services (my.gov.uz), banks and payments, education, AI tools, local startups and apps. Find it fast!',
     ogDesc: '', twTitle: '', twDesc: '',
   },
@@ -81,60 +82,21 @@ export function homeMetadata(lang: Lang, total = 0): Metadata {
   };
 }
 
-// JSON-LD (asl index.html dagi @graph)
-const HOME_JSONLD_BASE = {
-  '@context': 'https://schema.org',
-  '@graph': [
-    {
-      '@type': 'WebSite', '@id': 'https://elink.uz/#website', url: 'https://elink.uz/', name: 'eLink',
-      alternateName: ['elink.uz', 'eLink UZ', 'elink uz', 'E-Link', 'eLink katalog'],
-      description: "Har bir mutaxassis uchun 3000+ onlayn resurs katalogi: davlat xizmatlari, AI vositalar, ta'lim, tibbiyot va ko'proq.",
-      inLanguage: 'uz', publisher: { '@id': 'https://elink.uz/#organization' },
-      potentialAction: [{ '@type': 'SearchAction', target: { '@type': 'EntryPoint', urlTemplate: 'https://elink.uz/?q={search_term_string}' }, 'query-input': 'required name=search_term_string' }],
-    },
-    {
-      '@type': 'Organization', '@id': 'https://elink.uz/#organization', name: 'eLink',
-      alternateName: ['elink.uz', 'eLink UZ', 'elink uz', 'E-Link Uzbekistan', 'eLink katalog', 'E-Link UZ'],
-      url: 'https://elink.uz/',
-      logo: { '@type': 'ImageObject', url: 'https://elink.uz/images/eLink_Logo.png', width: 512, height: 512 },
-      sameAs: ['https://elink.uz/'],
-      email: 'support@elink.uz',
-      areaServed: { '@type': 'Country', name: 'Uzbekistan' },
-      description: "eLink.uz — O'zbekiston aholisi uchun 3000+ onlayn resurslar katalogi. Davlat xizmatlari, ta'lim, tibbiyot, AI vositalar va ko'proq.",
-      foundingLocation: { '@type': 'Place', name: "Toshkent, O'zbekiston" },
-    },
-    {
-      '@type': 'WebPage', '@id': 'https://elink.uz/#webpage', url: 'https://elink.uz/',
-      name: "eLink — O'zbekiston onlayn resurslar katalogi | elink.uz",
-      description: "eLink.uz — O'zbekiston uchun 3000+ onlayn resurs bitta joyda: davlat xizmatlari, AI vositalar, ta'lim, tibbiyot va ko'proq.",
-      isPartOf: { '@id': 'https://elink.uz/#website' }, about: { '@id': 'https://elink.uz/#organization' }, inLanguage: 'uz',
-      breadcrumb: { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Bosh sahifa', item: 'https://elink.uz/' }] },
-      potentialAction: { '@type': 'ReadAction', target: ['https://elink.uz/'] },
-    },
-    {
-      '@type': 'ItemList', name: "O'zbekiston onlayn resurslar kategoriyalari", description: 'eLink.uz saytidagi asosiy resurs kategoriyalari',
-      url: 'https://elink.uz/', numberOfItems: 3000,
-      itemListElement: ['Davlat xizmatlari', "Ta'lim portallari", 'Tibbiyot resurslari', 'AI vositalar', "To'lov tizimlari", 'Mobil ilovalar', 'Huquq va qonunchilik', 'Iqtisodiyot va moliya']
-        .map((name, k) => ({ '@type': 'ListItem', position: k + 1, name, url: 'https://elink.uz/' })),
-    },
-    {
-      '@type': 'FAQPage',
-      mainEntity: [
-        ['eLink nima?', "eLink (elink.uz) — O'zbekiston aholisi uchun 3000+ onlayn resursni bitta joyda jamlagan katalog. Davlat xizmatlari, ta'lim, tibbiyot, AI vositalar, to'lov tizimlari va ko'plab foydali saytlarni tezda topishingiz mumkin."],
-        ['eLink.uz qaysi sayt?', "eLink.uz — O'zbekistondagi eng yirik onlayn resurslar katalogi. Rasmiy manzil: https://elink.uz. Bu saytda davlat portallari, ta'lim, tibbiyot, moliya, AI va boshqa 3000+ resurs mavjud."],
-        ['eLink uz — bu nima?', "eLink uz yoki eLink UZ — bu elink.uz saytining nomi. O'zbekiston uchun eng ko'p ishlatiladigan onlayn xizmatlar, saytlar va ilovalarning katalogi."],
-        ['eLink.uz da qanday resurslar bor?', "eLink.uz da my.gov.uz, hemis.uz, lex.uz, dmed.uz, Payme, Click, Uzum kabi 3000+ O'zbek onlayn resurslar, shuningdek global AI vositalar, ta'lim platformalari, tibbiyot portallari va ko'plab foydali saytlar mavjud."],
-        ['eLink.uz bepulmi?', "Ha, eLink.uz mutlaqo bepul. Ro'yxatdan o'tmasdan ham barcha resurslardan foydalanishingiz mumkin."],
-        ['eLink.uz da qanday qidiruv ishlaydi?', "eLink.uz da tezkor qidiruv mavjud. Qidiruv qatoriga sayt nomi yoki kalit so'z yozsangiz, katalogdagi 3000+ resurs ichidan bir zumda topasiz. Saytni https://elink.uz/?q=soʻrov orqali to'g'ridan-to'g'ri qidirishingiz ham mumkin."],
-      ].map(([name, text]) => ({ '@type': 'Question', name, acceptedAnswer: { '@type': 'Answer', text } })),
-    },
-  ],
+// JSON-LD (lib/server/jsonld.ts → homeGraph): har til o'z manzili va matni bilan; FAQ olib tashlandi — sahifada ko'rinmasdi
+const HOME_LD: Record<Lang, { siteDesc: string; orgDesc: string; listName: string }> = {
+  uz: {
+    siteDesc: "Har bir mutaxassis uchun 3000+ onlayn resurs katalogi: davlat xizmatlari, AI vositalar, ta'lim, tibbiyot va ko'proq.",
+    orgDesc: "eLink.uz — O'zbekiston aholisi uchun 3000+ onlayn resurslar katalogi. Davlat xizmatlari, ta'lim, tibbiyot, AI vositalar va ko'proq.",
+    listName: 'eLink katalogi kategoriyalari',
+  },
+  ru: { siteDesc: '', orgDesc: '', listName: 'Категории каталога eLink' },
+  en: { siteDesc: '', orgDesc: '', listName: 'eLink catalog categories' },
 };
 
-export function homeJsonLd(total = 0) {
-  const v = JSON.parse(withTotal(JSON.stringify(HOME_JSONLD_BASE), total));
-  if (total >= 500) v['@graph'].forEach((g: { numberOfItems?: number }) => { if (g.numberOfItems) g.numberOfItems = roundTotal(total); });
-  return v;
+export function homeJsonLd(lang: Lang, total: number, cats: { name: string; slug: string }[]) {
+  const m = JSON.parse(withTotal(JSON.stringify(META[lang]), total)) as (typeof META)[Lang];
+  const u = JSON.parse(withTotal(JSON.stringify(HOME_LD.uz), total)) as (typeof HOME_LD)['uz'];
+  return homeGraph({ lang, title: m.title, description: m.desc, siteDesc: u.siteDesc, orgDesc: u.orgDesc, listName: HOME_LD[lang].listName, cats });
 }
 
 /** <script type="application/ld+json"> uchun xavfsiz matn */

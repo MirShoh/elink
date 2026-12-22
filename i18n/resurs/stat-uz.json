@@ -1,0 +1,56 @@
+{
+  "checked": "2026-12-22",
+  "alts": [
+    "cbu-uz",
+    "gov-uz",
+    "lex-uz"
+  ],
+  "uz": {
+    "about": "Stat.uz — O'zbekiston Respublikasi statistika agentligining rasmiy sayti. Aholi soni, narxlar va inflyatsiya, ish haqi, bandlik, YaIM va boshqa ko'rsatkichlar bo'yicha rasmiy statistika, hududlar kesimidagi jadvallar va ochiq ma'lumotlar joylangan.",
+    "for": [
+      "Talabalar, tadqiqotchilar va jurnalistlar",
+      "Iqtisodchilar va biznes-tahlilchilar",
+      "Davlat va xalqaro tashkilot xodimlari"
+    ],
+    "can": [
+      "Rasmiy statistik ko'rsatkichlarni ko'rish",
+      "Hududlar bo'yicha ma'lumotlarni solishtirish",
+      "Jadvallarni yuklab olish",
+      "Statistik nashr va hisobotlarni o'qish",
+      "Ochiq ma'lumotlardan foydalanish"
+    ],
+    "tip": "Maqola yoki kurs ishida raqam keltirganda, manba sifatida stat.uz sahifasi va ma'lumot sanasini ko'rsating."
+  },
+  "ru": {
+    "about": "Stat.uz — официальный сайт Агентства статистики Республики Узбекистан. Здесь размещена официальная статистика по численности населения, ценам и инфляции, зарплатам, занятости, ВВП и другим показателям, таблицы по регионам и открытые данные.",
+    "for": [
+      "Студенты, исследователи и журналисты",
+      "Экономисты и бизнес-аналитики",
+      "Сотрудники госорганов и международных организаций"
+    ],
+    "can": [
+      "Смотреть официальные статистические показатели",
+      "Сравнивать данные по регионам",
+      "Скачивать таблицы",
+      "Читать статистические публикации и отчёты",
+      "Пользоваться открытыми данными"
+    ],
+    "tip": "Приводя цифры в статье или курсовой, указывайте страницу stat.uz и дату данных как источник."
+  },
+  "en": {
+    "about": "Stat.uz is the official website of the Statistics Agency of the Republic of Uzbekistan. It holds official statistics on population, prices and inflation, wages, employment, GDP and more, with regional tables and open data.",
+    "for": [
+      "Students, researchers and journalists",
+      "Economists and business analysts",
+      "Staff of government and international organisations"
+    ],
+    "can": [
+      "View official statistical indicators",
+      "Compare data by region",
+      "Download tables",
+      "Read statistical publications and reports",
+      "Use open data"
+    ],
+    "tip": "When quoting figures in an article or coursework, cite the stat.uz page and the data date as the source."
+  }
+}

@@ -13,15 +13,32 @@ export const DEFAULT_ROBOTS = 'index, follow, max-snippet:-1, max-image-preview:
 /** Sahifaning uch tildagi manzillari: altOf('/category/x/') → { uz: '/category/x/', ru: '/ru/kategoriya/x/', ... } */
 export const altOf = (p: string): Alt => Object.fromEntries(LANGS.map(l => [l, P(l, p)])) as Alt;
 
-export function pageMeta({ title, description, canonical, alt, robots, lang }:
-  { title: string; description: string; canonical: string; alt: Alt; robots?: string; lang: Lang }): Metadata {
+/** Google natijada ~60–65 belgidan keyin sarlavhani kesadi: uzun bo'lsa avval " | eLink.uz" → " | eLink",
+ *  keyin ham sig'masa o'rtadagi " — ..." qismi qisqartiriladi yoki (masalan " — qadamma-qadam qo'llanma") olib tashlanadi. */
+export function fitTitle(t: string, max = 65) {
+  if (t.length <= max) return t;
+  const s = t.replace(/ \| eLink\.uz$/, ' | eLink');
+  if (s.length <= max) return s;
+  const m = /^(.+) — ([^|—]+)( \| eLink)$/.exec(s);
+  if (!m) return s;
+  // Bosh qismi qisqa bo'lsa (resurs nomi) — o'rtadagi tavsif so'z chegarasida qisqartiriladi; uzun bo'lsa (qo'llanma nomi) — olib tashlanadi
+  const room = max - m[1].length - m[3].length - 3;
+  if (room < 20) return m[1] + m[3];
+  const mid = m[2].slice(0, room + 1).replace(/\s+\S*$/, '').replace(/[,.:;–-]+$/, '');
+  return `${m[1]} — ${mid}${m[3]}`;
+}
+
+/** langs — sahifa qaysi tillarda indekslanadi (hreflang faqat shularga); berilmasa — uchala til */
+export function pageMeta({ title, description, canonical, alt, robots, lang, langs = LANGS }:
+  { title: string; description: string; canonical: string; alt: Alt; robots?: string; lang: Lang; langs?: readonly Lang[] }): Metadata {
+  title = fitTitle(title);
   return {
     title: { absolute: title },
     description,
     robots: robots || DEFAULT_ROBOTS,
     alternates: {
       canonical,
-      languages: { ...Object.fromEntries(LANGS.map(l => [l, SITE + alt[l]])), 'x-default': SITE + alt.uz },
+      languages: { ...Object.fromEntries(langs.map(l => [l, SITE + alt[l]])), 'x-default': SITE + alt.uz },
     },
     openGraph: { type: 'website', siteName: 'eLink', locale: LOCALE[lang], url: canonical, title, description, images: [SITE + '/og-image.png'] },
     twitter: { card: 'summary_large_image' },
@@ -44,4 +61,3 @@ export function cardOf(seo: SeoData, gmap: Map<string, { slug: string }[]>, lang
 
 export const catLinksOf = (seo: SeoData) => seo.cats.map(c => ({ id: c.id, name: c.name, icon: c.icon, slug: c.slug, count: c.items.length }));
 
-export const breadcrumbLd = (list: [string, string][]) => ({ '@type': 'BreadcrumbList', itemListElement: list.map(([name, item], k) => ({ '@type': 'ListItem', position: k + 1, name, item })) });

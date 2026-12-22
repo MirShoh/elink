@@ -1,0 +1,53 @@
+{
+  "checked": "2026-12-22",
+  "alts": [
+    "uzcard",
+    "payme",
+    "click"
+  ],
+  "uz": {
+    "about": "Humo — O'zbekistonning milliy to'lov tizimi. Ko'plab banklar Humo kartalarini chiqaradi: ular bilan do'konlarda, onlayn va to'lov ilovalarida to'lash, bankomatdan naqd pul olish mumkin. Saytda tizim, hamkor banklar va xizmatlar haqida ma'lumot bor.",
+    "for": [
+      "Humo kartasi egalari",
+      "Kartani qaysi bankdan olishni tanlayotganlar",
+      "Do'kon va biznes egalari"
+    ],
+    "can": [
+      "Humo xizmatlari haqida ma'lumot olish",
+      "Karta chiqaradigan hamkor banklarni topish",
+      "Kartani himoyalash bo'yicha maslahatlarni o'qish",
+      "Biznes uchun karta qabul qilish haqida bilish"
+    ],
+    "tip": "Karta raqami, amal qilish muddati va SMS kodni hech kimga bermang — bank xodimi ham bularni so'ramaydi."
+  },
+  "ru": {
+    "about": "Humo — национальная платёжная система Узбекистана. Карты Humo выпускают многие банки: ими можно платить в магазинах, онлайн и в платёжных приложениях, снимать наличные в банкоматах. На сайте есть информация о системе, банках-партнёрах и услугах.",
+    "for": [
+      "Владельцы карт Humo",
+      "Те, кто выбирает, в каком банке оформить карту",
+      "Владельцы магазинов и бизнеса"
+    ],
+    "can": [
+      "Узнать об услугах Humo",
+      "Найти банки-партнёры, выпускающие карты",
+      "Прочитать советы по защите карты",
+      "Узнать о приёме карт для бизнеса"
+    ],
+    "tip": "Никому не сообщайте номер карты, срок действия и SMS-код — сотрудник банка их тоже не спрашивает."
+  },
+  "en": {
+    "about": "Humo is Uzbekistan's national payment system. Many banks issue Humo cards, which you can use in stores, online and in payment apps, and to withdraw cash at ATMs. The site has information on the system, partner banks and services.",
+    "for": [
+      "Humo card holders",
+      "People choosing which bank to get a card from",
+      "Shop and business owners"
+    ],
+    "can": [
+      "Learn about Humo services",
+      "Find partner banks that issue cards",
+      "Read card safety advice",
+      "Learn how a business can accept cards"
+    ],
+    "tip": "Never share your card number, expiry date or SMS code — a real bank employee will not ask for them."
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "checked": "2026-12-22",
+  "alts": [
+    "uzum-market",
+    "wildberries",
+    "olx-uz"
+  ],
+  "uz": {
+    "about": "Yandex Market — O'zbekistonda ishlaydigan onlayn bozor (marketpleys). Texnika, kiyim, uy-ro'zg'or buyumlari va boshqa mahsulotlarni ilova yoki sayt orqali buyurtma qilib, topshirish punkti yoki kuryer orqali olish mumkin.",
+    "for": [
+      "Texnika va uy buyumlarini onlayn xarid qiluvchilar",
+      "Narxlarni solishtiruvchilar",
+      "Onlayn sotmoqchi bo'lgan tadbirkorlar"
+    ],
+    "can": [
+      "Mahsulotlarni qidirish va solishtirish",
+      "Buyurtma berish va yetkazib berishni tanlash",
+      "Sharh va reytinglarni o'qish",
+      "Buyurtma holatini kuzatish",
+      "Sotuvchi sifatida ro'yxatdan o'tish"
+    ],
+    "tip": "Bir xil mahsulotni bir nechta marketpleysda solishtiring — narx va yetkazib berish muddati farq qilishi mumkin."
+  },
+  "ru": {
+    "about": "Yandex Market — онлайн-маркетплейс, работающий в Узбекистане. Технику, одежду, товары для дома и другое можно заказать в приложении или на сайте и получить в пункте выдачи или курьером.",
+    "for": [
+      "Те, кто покупает технику и товары для дома онлайн",
+      "Те, кто сравнивает цены",
+      "Предприниматели, которые хотят продавать онлайн"
+    ],
+    "can": [
+      "Искать и сравнивать товары",
+      "Оформить заказ и выбрать доставку",
+      "Читать отзывы и рейтинги",
+      "Следить за статусом заказа",
+      "Зарегистрироваться как продавец"
+    ],
+    "tip": "Сравните один и тот же товар на нескольких маркетплейсах — цена и срок доставки могут отличаться."
+  },
+  "en": {
+    "about": "Yandex Market is an online marketplace operating in Uzbekistan. Electronics, clothes, household goods and more can be ordered in the app or on the website and received at a pickup point or by courier.",
+    "for": [
+      "People who buy electronics and household goods online",
+      "Price comparers",
+      "Entrepreneurs who want to sell online"
+    ],
+    "can": [
+      "Search and compare products",
+      "Place an order and choose delivery",
+      "Read reviews and ratings",
+      "Track the order status",
+      "Register as a seller"
+    ],
+    "tip": "Compare the same product on several marketplaces — price and delivery time can differ."
+  }
+}

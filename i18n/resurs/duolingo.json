@@ -1,0 +1,55 @@
+{
+  "checked": "2026-12-22",
+  "alts": [
+    "coursera",
+    "google-translate"
+  ],
+  "uz": {
+    "about": "Duolingo — chet tillarini o'yin shaklida o'rganish uchun mashhur ilova. Qisqa kunlik darslar, ballar va eslatmalar orqali ingliz, rus, koreys, nemis va boshqa ko'plab tillarni bosqichma-bosqich o'rganish mumkin. Asosiy kurslar bepul.",
+    "for": [
+      "Til o'rganishni endi boshlayotganlar",
+      "Har kuni oz-ozdan shug'ullanmoqchi bo'lganlar",
+      "Bolalar va kattalar"
+    ],
+    "can": [
+      "Kunlik qisqa darslar o'tish",
+      "So'z va grammatikani mashq qilish",
+      "Talaffuzni ovoz bilan mashq qilish",
+      "Kunlik maqsad va eslatma qo'yish",
+      "Natijalarni do'stlar bilan solishtirish"
+    ],
+    "tip": "Har kuni 10–15 daqiqa shug'ullanish haftada bir marta uzoq o'tirishdan samaraliroq — kunlik eslatmani yoqib qo'ying."
+  },
+  "ru": {
+    "about": "Duolingo — популярное приложение для изучения иностранных языков в игровой форме. Короткие ежедневные уроки, очки и напоминания помогают шаг за шагом учить английский, корейский, немецкий и многие другие языки. Основные курсы бесплатны.",
+    "for": [
+      "Те, кто только начинает учить язык",
+      "Те, кто хочет заниматься понемногу каждый день",
+      "Дети и взрослые"
+    ],
+    "can": [
+      "Проходить короткие ежедневные уроки",
+      "Тренировать слова и грамматику",
+      "Тренировать произношение голосом",
+      "Ставить дневную цель и напоминания",
+      "Сравнивать успехи с друзьями"
+    ],
+    "tip": "Заниматься по 10–15 минут каждый день эффективнее, чем один долгий раз в неделю — включите ежедневное напоминание."
+  },
+  "en": {
+    "about": "Duolingo is a popular app for learning foreign languages as a game. Short daily lessons, points and reminders help you learn English, Korean, German and many other languages step by step. The core courses are free.",
+    "for": [
+      "People just starting a language",
+      "Those who want to practise a little every day",
+      "Children and adults"
+    ],
+    "can": [
+      "Take short daily lessons",
+      "Practise vocabulary and grammar",
+      "Practise pronunciation by voice",
+      "Set a daily goal and reminders",
+      "Compare progress with friends"
+    ],
+    "tip": "Practising 10–15 minutes every day works better than one long session a week — turn on the daily reminder."
+  }
+}

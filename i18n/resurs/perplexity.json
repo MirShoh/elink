@@ -1,0 +1,53 @@
+{
+  "checked": "2026-12-22",
+  "alts": [
+    "chatgpt",
+    "google-gemini",
+    "claude"
+  ],
+  "uz": {
+    "about": "Perplexity — sun'iy intellektga asoslangan qidiruv tizimi. Savolingizga internetdan topilgan ma'lumot asosida qisqa javob beradi va har bir fikr uchun manba havolasini ko'rsatadi, shuning uchun javobni tekshirish oson.",
+    "for": [
+      "Tezkor va manbali javob kerak bo'lganlar",
+      "Talabalar va tadqiqotchilar",
+      "Jurnalistlar va kontent yozuvchilar"
+    ],
+    "can": [
+      "Savolga manbalar bilan javob olish",
+      "Mavzu bo'yicha yangiliklarni qidirish",
+      "Qo'shimcha savollar bilan mavzuni chuqurlashtirish",
+      "Javobdagi manbalarni ochib tekshirish"
+    ],
+    "tip": "Javob ostidagi manbalarni ochib ko'ring — ba'zan manba aytilgan fikrni to'liq tasdiqlamaydi."
+  },
+  "ru": {
+    "about": "Perplexity — поисковик на основе ИИ. Отвечает на вопрос кратко по данным из интернета и показывает ссылку на источник для каждого утверждения, поэтому ответ легко проверить.",
+    "for": [
+      "Те, кому нужен быстрый ответ с источниками",
+      "Студенты и исследователи",
+      "Журналисты и авторы контента"
+    ],
+    "can": [
+      "Получить ответ с источниками",
+      "Искать новости по теме",
+      "Углубляться в тему уточняющими вопросами",
+      "Открыть и проверить источники ответа"
+    ],
+    "tip": "Открывайте источники под ответом — иногда источник не полностью подтверждает сказанное."
+  },
+  "en": {
+    "about": "Perplexity is an AI-powered search engine. It answers your question briefly from information found online and shows a source link for each statement, so the answer is easy to check.",
+    "for": [
+      "People who need a quick answer with sources",
+      "Students and researchers",
+      "Journalists and content writers"
+    ],
+    "can": [
+      "Get an answer with sources",
+      "Search for news on a topic",
+      "Dig deeper with follow-up questions",
+      "Open and check the sources"
+    ],
+    "tip": "Open the sources under the answer — sometimes a source does not fully support what was said."
+  }
+}

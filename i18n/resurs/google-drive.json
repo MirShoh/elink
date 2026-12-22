@@ -1,0 +1,55 @@
+{
+  "checked": "2026-12-22",
+  "alts": [
+    "notion",
+    "canva"
+  ],
+  "uz": {
+    "about": "Google Drive — Google kompaniyasining bulutli fayl saqlash xizmati. Fayllarni internetda saqlash, istalgan qurilmadan ochish va boshqalar bilan ulashish mumkin. Google Hujjatlar, Jadvallar va Slaydlar bilan birga ishlaydi. Har bir Google hisobiga bepul joy beriladi.",
+    "for": [
+      "Fayllarini yo'qotib qo'yishdan qo'rqadiganlar",
+      "Jamoa bilan birga hujjat ustida ishlaydiganlar",
+      "Talabalar va o'qituvchilar"
+    ],
+    "can": [
+      "Fayl va papkalarni bulutda saqlash",
+      "Havola orqali fayl ulashish va ruxsatni boshqarish",
+      "Hujjat, jadval va taqdimotni birga tahrirlash",
+      "Telefondagi rasmlarni zaxiralash",
+      "Fayllarni istalgan qurilmadan ochish"
+    ],
+    "tip": "Faylni havola orqali ulashganda kimga ochiq ekanini tekshiring — \"havolasi bor har kim\" rejimi shaxsiy hujjatlar uchun xavfli."
+  },
+  "ru": {
+    "about": "Google Drive — облачное хранилище файлов от Google. Файлы можно хранить в интернете, открывать с любого устройства и делиться ими. Работает вместе с Google Документами, Таблицами и Презентациями. Каждому аккаунту Google даётся бесплатное место.",
+    "for": [
+      "Те, кто боится потерять файлы",
+      "Те, кто работает над документами вместе с командой",
+      "Студенты и преподаватели"
+    ],
+    "can": [
+      "Хранить файлы и папки в облаке",
+      "Делиться файлом по ссылке и управлять доступом",
+      "Вместе редактировать документы, таблицы и презентации",
+      "Резервировать фото с телефона",
+      "Открывать файлы с любого устройства"
+    ],
+    "tip": "Делясь файлом по ссылке, проверьте, кому он открыт — режим «все, у кого есть ссылка» опасен для личных документов."
+  },
+  "en": {
+    "about": "Google Drive is Google's cloud file storage. You can keep files online, open them from any device and share them. It works together with Google Docs, Sheets and Slides, and every Google account gets free storage.",
+    "for": [
+      "People afraid of losing their files",
+      "Those working on documents with a team",
+      "Students and teachers"
+    ],
+    "can": [
+      "Store files and folders in the cloud",
+      "Share a file by link and manage access",
+      "Edit documents, spreadsheets and slides together",
+      "Back up photos from your phone",
+      "Open files from any device"
+    ],
+    "tip": "When sharing by link, check who has access — \"anyone with the link\" is risky for personal documents."
+  }
+}

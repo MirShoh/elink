@@ -1,0 +1,56 @@
+{
+  "checked": "2026-12-22",
+  "alts": [
+    "payme",
+    "click",
+    "uzum-bank"
+  ],
+  "uz": {
+    "about": "Paynet — O'zbekistondagi to'lov xizmati. Ilova va to'lov shoxobchalari orqali mobil aloqa, internet, kommunal xizmatlar va boshqa to'lovlarni amalga oshirish, pul o'tkazish mumkin.",
+    "for": [
+      "Mobil aloqa va kommunal to'lovlarni qiluvchilar",
+      "Naqd pul bilan to'lashni afzal ko'radiganlar",
+      "Kartadan kartaga pul o'tkazuvchilar"
+    ],
+    "can": [
+      "Mobil aloqa va internetni to'lash",
+      "Kommunal xizmatlarni to'lash",
+      "Pul o'tkazmalari",
+      "To'lov shoxobchalarida naqd pul bilan to'lash",
+      "To'lov tarixini ko'rish"
+    ],
+    "tip": "To'lovdan keyin chekni (yoki ilovadagi kvitansiyani) saqlang — muammo bo'lsa, shu bilan pulni qaytarish oson."
+  },
+  "ru": {
+    "about": "Paynet — платёжный сервис Узбекистана. Через приложение и пункты оплаты можно оплачивать мобильную связь, интернет, коммунальные и другие услуги, а также переводить деньги.",
+    "for": [
+      "Те, кто оплачивает связь и коммуналку",
+      "Те, кто предпочитает платить наличными",
+      "Те, кто переводит деньги с карты на карту"
+    ],
+    "can": [
+      "Оплатить мобильную связь и интернет",
+      "Оплатить коммунальные услуги",
+      "Денежные переводы",
+      "Оплата наличными в пунктах оплаты",
+      "Смотреть историю платежей"
+    ],
+    "tip": "Сохраняйте чек (или квитанцию в приложении) — при проблеме по нему проще вернуть деньги."
+  },
+  "en": {
+    "about": "Paynet is a payment service in Uzbekistan. Through its app and payment points you can pay for mobile service, internet, utilities and other services, and send money.",
+    "for": [
+      "People paying phone and utility bills",
+      "Those who prefer to pay in cash",
+      "People sending card-to-card transfers"
+    ],
+    "can": [
+      "Pay mobile service and internet",
+      "Pay utilities",
+      "Send money transfers",
+      "Pay in cash at payment points",
+      "View payment history"
+    ],
+    "tip": "Keep the receipt (or the in-app receipt) — if something goes wrong, it makes getting a refund easier."
+  }
+}

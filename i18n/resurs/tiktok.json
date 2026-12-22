@@ -1,0 +1,53 @@
+{
+  "checked": "2026-12-22",
+  "alts": [
+    "youtube",
+    "pinterest",
+    "telegram"
+  ],
+  "uz": {
+    "about": "TikTok — qisqa vertikal videolar platformasi. Foydalanuvchilar musiqa va effektlar bilan video yaratadi, tomosha qiladi; \"Siz uchun\" lentasi qiziqishlaringizga qarab video tanlaydi. O'zbekistonda ham juda mashhur.",
+    "for": [
+      "Qisqa video tomosha qilishni yoqtiradiganlar",
+      "Blogerlar va kontent yaratuvchilar",
+      "Mahsulot yoki xizmatini reklama qiluvchi bizneslar"
+    ],
+    "can": [
+      "Qisqa videolarni tomosha qilish",
+      "Musiqa va effektlar bilan video yaratish",
+      "Jonli efir o'tkazish",
+      "Mualliflarga obuna bo'lish va izoh qoldirish"
+    ],
+    "tip": "Bolalar hisobida \"Oilaviy rejim\"ni yoqing va ekran vaqtiga cheklov qo'ying."
+  },
+  "ru": {
+    "about": "TikTok — платформа коротких вертикальных видео. Пользователи создают и смотрят ролики с музыкой и эффектами; лента «Для вас» подбирает видео по интересам. Очень популярна и в Узбекистане.",
+    "for": [
+      "Любители коротких видео",
+      "Блогеры и авторы контента",
+      "Бизнес, продвигающий товары и услуги"
+    ],
+    "can": [
+      "Смотреть короткие видео",
+      "Создавать ролики с музыкой и эффектами",
+      "Вести прямые эфиры",
+      "Подписываться на авторов и комментировать"
+    ],
+    "tip": "На детском аккаунте включите «Семейный режим» и ограничение экранного времени."
+  },
+  "en": {
+    "about": "TikTok is a short vertical video platform. Users create and watch clips with music and effects; the For You feed picks videos based on your interests. It is very popular in Uzbekistan too.",
+    "for": [
+      "People who enjoy short videos",
+      "Bloggers and content creators",
+      "Businesses promoting products and services"
+    ],
+    "can": [
+      "Watch short videos",
+      "Create clips with music and effects",
+      "Go live",
+      "Follow creators and comment"
+    ],
+    "tip": "On a child's account, turn on Family Pairing and set a screen time limit."
+  }
+}

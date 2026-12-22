@@ -1,0 +1,53 @@
+{
+  "checked": "2026-12-22",
+  "alts": [
+    "coursera",
+    "stepik",
+    "duolingo"
+  ],
+  "uz": {
+    "about": "Khan Academy — butunlay bepul onlayn ta'lim platformasi. Matematika, fizika, kimyo, biologiya, iqtisodiyot va boshqa fanlardan qisqa video darslar va mashqlar mavjud; ba'zi kurslar rus tilida ham bor.",
+    "for": [
+      "Maktab o'quvchilari va abituriyentlar",
+      "Bilimini mustahkamlamoqchi bo'lgan talabalar",
+      "Farzandiga qo'shimcha dars izlayotgan ota-onalar"
+    ],
+    "can": [
+      "Video darslarni bepul ko'rish",
+      "Mashqlar bilan mavzuni mustahkamlash",
+      "O'z darajangizni aniqlab, shu yerdan boshlash",
+      "O'qituvchi sifatida sinf ochib, o'quvchilarni kuzatish"
+    ],
+    "tip": "Har bir mavzudan keyin mashqlarni albatta bajaring — faqat video ko'rish bilimni mustahkamlamaydi."
+  },
+  "ru": {
+    "about": "Khan Academy — полностью бесплатная онлайн-платформа обучения. Короткие видеоуроки и упражнения по математике, физике, химии, биологии, экономике и другим предметам; часть курсов есть и на русском.",
+    "for": [
+      "Школьники и абитуриенты",
+      "Студенты, которые хотят подтянуть знания",
+      "Родители, которые ищут ребёнку дополнительные занятия"
+    ],
+    "can": [
+      "Бесплатно смотреть видеоуроки",
+      "Закреплять тему упражнениями",
+      "Определить свой уровень и начать с него",
+      "Создать класс как учитель и следить за учениками"
+    ],
+    "tip": "После каждой темы обязательно делайте упражнения — одни видео знания не закрепляют."
+  },
+  "en": {
+    "about": "Khan Academy is a completely free online learning platform. It offers short video lessons and exercises in maths, physics, chemistry, biology, economics and more; some courses are also in Russian.",
+    "for": [
+      "School students and university applicants",
+      "Students who want to strengthen their knowledge",
+      "Parents looking for extra lessons for their child"
+    ],
+    "can": [
+      "Watch video lessons for free",
+      "Reinforce topics with exercises",
+      "Find your level and start there",
+      "Create a class as a teacher and track students"
+    ],
+    "tip": "Always do the exercises after each topic — watching videos alone does not make knowledge stick."
+  }
+}

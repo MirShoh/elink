@@ -1,0 +1,55 @@
+{
+  "checked": "2026-12-22",
+  "alts": [
+    "mytaxi",
+    "google-maps"
+  ],
+  "uz": {
+    "about": "Yandex Go — taksi chaqirish, yetkazib berish va kuryer xizmatlari ilovasi. O'zbekistonning ko'plab shaharlarida ishlaydi: manzilni kiritasiz, narxni oldindan ko'rasiz va mashina qayerdaligini xaritada kuzatasiz.",
+    "for": [
+      "Taksi chaqiradiganlar",
+      "Hujjat yoki buyumni tez yetkazmoqchi bo'lganlar",
+      "Shaharga kelgan mehmonlar"
+    ],
+    "can": [
+      "Taksi chaqirish va narxni oldindan bilish",
+      "Tarif tanlash (ekonom, komfort va boshqalar)",
+      "Mashinani xaritada kuzatish",
+      "Kuryer orqali buyum yuborish",
+      "Safar tarixini ko'rish"
+    ],
+    "tip": "Mashinaga o'tirishdan oldin raqami va rangi ilovadagi bilan bir xilligini tekshiring."
+  },
+  "ru": {
+    "about": "Yandex Go — приложение для вызова такси, доставки и курьерских услуг. Работает во многих городах Узбекистана: вводите адрес, заранее видите цену и следите за машиной на карте.",
+    "for": [
+      "Те, кто вызывает такси",
+      "Те, кому нужно быстро доставить документ или вещь",
+      "Гости города"
+    ],
+    "can": [
+      "Вызвать такси и заранее узнать цену",
+      "Выбрать тариф (эконом, комфорт и другие)",
+      "Следить за машиной на карте",
+      "Отправить вещь курьером",
+      "Смотреть историю поездок"
+    ],
+    "tip": "Перед посадкой проверьте, что номер и цвет машины совпадают с указанными в приложении."
+  },
+  "en": {
+    "about": "Yandex Go is an app for ordering taxis, deliveries and couriers. It works in many cities in Uzbekistan: enter the address, see the price in advance and follow the car on the map.",
+    "for": [
+      "People who order taxis",
+      "Anyone who needs to deliver a document or item quickly",
+      "Visitors to the city"
+    ],
+    "can": [
+      "Order a taxi and see the price upfront",
+      "Choose a tariff (economy, comfort and others)",
+      "Follow the car on the map",
+      "Send an item by courier",
+      "View trip history"
+    ],
+    "tip": "Before getting in, check that the car's plate and colour match the app."
+  }
+}

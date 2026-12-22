@@ -1,0 +1,56 @@
+{
+  "checked": "2026-12-22",
+  "alts": [
+    "telegram",
+    "whatsapp",
+    "signal"
+  ],
+  "uz": {
+    "about": "Viber — xabar almashish va bepul qo'ng'iroqlar uchun messenjer. Telefon raqami orqali ishlaydi: matn, ovozli va video qo'ng'iroq, guruhlar va jamoalar mavjud. Viber Out orqali oddiy telefon raqamlariga pullik qo'ng'iroq qilish mumkin.",
+    "for": [
+      "Oila va do'stlar bilan aloqa qiladiganlar",
+      "Chet eldagi yaqinlariga qo'ng'iroq qiladiganlar",
+      "Kompaniyalarning xabarnomalarini oladiganlar"
+    ],
+    "can": [
+      "Xabar va fayl yuborish",
+      "Bepul ovozli va video qo'ng'iroq",
+      "Guruh va jamoalarga qo'shilish",
+      "Kompyuterda Viber Desktop'dan foydalanish",
+      "Oddiy raqamlarga Viber Out orqali qo'ng'iroq (pullik)"
+    ],
+    "tip": "Kirish kodini (SMS orqali kelgan) hech kimga bermang va ikki bosqichli tekshiruvni yoqing — hisobni o'g'irlashning eng ko'p yo'li shu."
+  },
+  "ru": {
+    "about": "Viber — мессенджер для переписки и бесплатных звонков. Работает по номеру телефона: текст, голосовые и видеозвонки, группы и сообщества. Через Viber Out можно платно звонить на обычные номера.",
+    "for": [
+      "Те, кто общается с семьёй и друзьями",
+      "Те, кто звонит близким за границу",
+      "Получатели уведомлений от компаний"
+    ],
+    "can": [
+      "Отправлять сообщения и файлы",
+      "Бесплатные голосовые и видеозвонки",
+      "Вступать в группы и сообщества",
+      "Пользоваться Viber Desktop на компьютере",
+      "Звонить на обычные номера через Viber Out (платно)"
+    ],
+    "tip": "Никому не сообщайте код входа из SMS и включите двухэтапную проверку — так чаще всего крадут аккаунты."
+  },
+  "en": {
+    "about": "Viber is a messenger for chatting and free calls. It works with your phone number: text, voice and video calls, groups and communities. Viber Out lets you make paid calls to regular phone numbers.",
+    "for": [
+      "People keeping in touch with family and friends",
+      "Those calling relatives abroad",
+      "People receiving notifications from companies"
+    ],
+    "can": [
+      "Send messages and files",
+      "Make free voice and video calls",
+      "Join groups and communities",
+      "Use Viber Desktop on a computer",
+      "Call regular numbers via Viber Out (paid)"
+    ],
+    "tip": "Never share the login code from SMS and turn on two-step verification — that is the most common way accounts are stolen."
+  }
+}

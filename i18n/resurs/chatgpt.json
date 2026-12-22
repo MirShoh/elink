@@ -1,0 +1,22 @@
+{
+  "checked": "2026-12-22",
+  "alts": ["claude", "google-gemini", "deepseek", "perplexity", "copilot"],
+  "uz": {
+    "about": "ChatGPT — OpenAI kompaniyasining sun'iy intellekt yordamchisi. Unga oddiy tilda, jumladan o'zbekcha savol berib, matn yozdirish, tarjima qildirish, mavzuni tushuntirtirish yoki kod yozdirish mumkin. Bepul tarifi bor, kengroq imkoniyatlar pullik obunada.",
+    "for": ["O'quvchilar va talabalar", "Matn, xat yoki post yozadiganlar", "Dasturchilar va ofis xodimlari"],
+    "can": ["Savollarga tushunarli javob olish", "Matn, xat va rezyume yozdirish yoki tahrirlash", "Tarjima qilish va matnni qisqartirish", "Kod yozish va xatolarni topish", "Rasm yoki fayl yuklab, u haqida so'rash"],
+    "tip": "Muhim ma'lumotlarni (sana, raqam, qonun) rasmiy manbada tekshiring — AI ba'zan ishonch bilan xato javob beradi. Shaxsiy ma'lumot va parollarni yozmang."
+  },
+  "ru": {
+    "about": "ChatGPT — ИИ-помощник компании OpenAI. Ему можно писать обычным языком, в том числе на узбекском: попросить написать текст, перевести, объяснить тему или написать код. Есть бесплатный тариф, расширенные возможности — по платной подписке.",
+    "for": ["Школьники и студенты", "Те, кто пишет тексты, письма или посты", "Программисты и офисные сотрудники"],
+    "can": ["Получать понятные ответы на вопросы", "Писать и редактировать тексты, письма и резюме", "Переводить и сокращать тексты", "Писать код и искать ошибки", "Загрузить картинку или файл и спросить о нём"],
+    "tip": "Проверяйте важное (даты, цифры, законы) по официальным источникам — ИИ иногда уверенно ошибается. Не вводите личные данные и пароли."
+  },
+  "en": {
+    "about": "ChatGPT is an AI assistant from OpenAI. You can write to it in plain language, including Uzbek, and ask it to write text, translate, explain a topic or write code. There is a free plan; extended features come with a paid subscription.",
+    "for": ["School and university students", "People who write texts, letters or posts", "Developers and office workers"],
+    "can": ["Get clear answers to questions", "Write and edit texts, letters and CVs", "Translate and summarise text", "Write code and find bugs", "Upload an image or file and ask about it"],
+    "tip": "Check important facts (dates, numbers, laws) against official sources — AI is sometimes confidently wrong. Do not enter personal data or passwords."
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "checked": "2026-12-22",
+  "alts": [
+    "microsoft-office",
+    "google-drive",
+    "notion"
+  ],
+  "uz": {
+    "about": "Google Hujjatlar (Google Docs) — brauzerda ishlaydigan bepul matn muharriri. Hujjat yaratish, bir nechta odam bilan bir vaqtda tahrirlash va izoh qoldirish mumkin; fayllar Google Drive'da avtomatik saqlanadi va Word formatida yuklab olinadi.",
+    "for": [
+      "Talabalar va o'qituvchilar",
+      "Jamoa bilan hujjat ustida ishlaydiganlar",
+      "Kompyuterida Word bo'lmaganlar"
+    ],
+    "can": [
+      "Hujjat yaratish va formatlash",
+      "Birga tahrirlash va izoh qoldirish",
+      "O'zgarishlar tarixini ko'rish va eski versiyani tiklash",
+      "Word va PDF ko'rinishida yuklab olish",
+      "Ovoz bilan matn kiritish"
+    ],
+    "tip": "\"Versiyalar tarixi\" orqali tasodifan o'chirilgan matnni qaytarish mumkin — yo'qoldi deb vahima qilmang."
+  },
+  "ru": {
+    "about": "Google Документы (Google Docs) — бесплатный текстовый редактор в браузере. Можно создавать документы, редактировать их одновременно с другими и оставлять комментарии; файлы автоматически сохраняются в Google Drive и скачиваются в формате Word.",
+    "for": [
+      "Студенты и преподаватели",
+      "Те, кто работает над документами с командой",
+      "Те, у кого на компьютере нет Word"
+    ],
+    "can": [
+      "Создавать и форматировать документы",
+      "Редактировать вместе и комментировать",
+      "Смотреть историю изменений и восстанавливать версии",
+      "Скачивать в Word и PDF",
+      "Вводить текст голосом"
+    ],
+    "tip": "Через «Историю версий» можно вернуть случайно удалённый текст — не паникуйте."
+  },
+  "en": {
+    "about": "Google Docs is a free browser-based text editor. You can create documents, edit them together with others at the same time and leave comments; files save automatically to Google Drive and download as Word.",
+    "for": [
+      "Students and teachers",
+      "Teams working on documents",
+      "People without Word on their computer"
+    ],
+    "can": [
+      "Create and format documents",
+      "Edit together and comment",
+      "See version history and restore old versions",
+      "Download as Word or PDF",
+      "Type with your voice"
+    ],
+    "tip": "Version history lets you bring back accidentally deleted text — no need to panic."
+  }
+}

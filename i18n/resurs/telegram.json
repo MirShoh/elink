@@ -1,0 +1,57 @@
+{
+  "checked": "2026-12-22",
+  "alts": [
+    "whatsapp",
+    "signal",
+    "viber",
+    "youtube"
+  ],
+  "uz": {
+    "about": "Telegram — tezkor va ko'p funksiyali messenjer, O'zbekistonda eng ko'p ishlatiladigan aloqa ilovalaridan biri. Xabar, ovozli va video qo'ng'iroq, guruhlar, kanallar va botlar orqali yangilik o'qish, xizmatlardan foydalanish mumkin. Bepul.",
+    "for": [
+      "Do'stlar, oila va hamkasblar bilan yozishadiganlar",
+      "Yangilik kanallarini kuzatuvchilar",
+      "Biznes va jamoalar"
+    ],
+    "can": [
+      "Xabar, rasm, video va fayl yuborish",
+      "Ovozli va video qo'ng'iroq qilish",
+      "Guruh va kanal ochish yoki kuzatish",
+      "Botlar orqali xizmatlardan foydalanish",
+      "Bir hisobga telefon va kompyuterdan kirish"
+    ],
+    "tip": "Sozlamalarda ikki bosqichli tekshiruvni (parol) yoqing va kirish kodini hech kimga bermang — hisobni o'g'irlashning eng ko'p yo'li shu."
+  },
+  "ru": {
+    "about": "Telegram — быстрый и многофункциональный мессенджер, одно из самых популярных приложений для общения в Узбекистане. Сообщения, голосовые и видеозвонки, группы, каналы и боты для новостей и сервисов. Бесплатно.",
+    "for": [
+      "Те, кто переписывается с друзьями, семьёй и коллегами",
+      "Читатели новостных каналов",
+      "Бизнес и команды"
+    ],
+    "can": [
+      "Отправлять сообщения, фото, видео и файлы",
+      "Звонить голосом и по видео",
+      "Создавать группы и каналы или подписываться на них",
+      "Пользоваться сервисами через ботов",
+      "Входить в один аккаунт с телефона и компьютера"
+    ],
+    "tip": "Включите в настройках двухэтапную проверку (пароль) и никому не сообщайте код входа — так чаще всего крадут аккаунты."
+  },
+  "en": {
+    "about": "Telegram is a fast, feature-rich messenger and one of the most used communication apps in Uzbekistan. It offers messages, voice and video calls, groups, channels and bots for news and services. It is free.",
+    "for": [
+      "People chatting with friends, family and colleagues",
+      "Readers of news channels",
+      "Businesses and teams"
+    ],
+    "can": [
+      "Send messages, photos, videos and files",
+      "Make voice and video calls",
+      "Create or follow groups and channels",
+      "Use services through bots",
+      "Use one account on phone and computer"
+    ],
+    "tip": "Turn on two-step verification (a password) in settings and never share your login code — that is the most common way accounts are stolen."
+  }
+}

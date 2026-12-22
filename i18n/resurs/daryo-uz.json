@@ -1,0 +1,52 @@
+{
+  "checked": "2026-12-22",
+  "alts": [
+    "kun-uz",
+    "gov-uz"
+  ],
+  "uz": {
+    "about": "Daryo.uz — O'zbekistondagi yirik yangiliklar nashri. O'zbekiston va dunyo yangiliklari, iqtisodiyot, jamiyat, sport va texnologiya mavzularidagi maqolalar o'zbek va rus tillarida chiqadi; sayt, ilova va ijtimoiy tarmoqlardagi kanallar orqali o'qish mumkin.",
+    "for": [
+      "Kundalik yangiliklarni kuzatuvchilar",
+      "Iqtisodiyot va qonunchilikdagi o'zgarishlarni bilmoqchi bo'lganlar",
+      "Rasmiy e'lonlar va voqealarni tezkor bilmoqchi bo'lganlar"
+    ],
+    "can": [
+      "So'nggi yangiliklarni o'qish",
+      "Mavzu bo'yicha (iqtisodiyot, sport, jamiyat) saralash",
+      "Video va fotoreportajlarni ko'rish",
+      "Telegram kanali orqali yangiliklarni olish"
+    ],
+    "tip": "Muhim xabarni (narx, qaror, qonun) bitta manbadan emas, rasmiy idora sayti yoki Lex.uz orqali ham tekshiring."
+  },
+  "ru": {
+    "about": "Daryo.uz — крупное новостное издание Узбекистана. Новости Узбекистана и мира, материалы об экономике, обществе, спорте и технологиях выходят на узбекском и русском языках; читать можно на сайте, в приложении и в каналах в соцсетях.",
+    "for": [
+      "Те, кто ежедневно следит за новостями",
+      "Те, кто хочет знать об изменениях в экономике и законах",
+      "Те, кому важно быстро узнавать об официальных решениях и событиях"
+    ],
+    "can": [
+      "Читать последние новости",
+      "Фильтровать по темам (экономика, спорт, общество)",
+      "Смотреть видео и фоторепортажи",
+      "Получать новости через Telegram-канал"
+    ],
+    "tip": "Важную новость (цены, решения, законы) проверяйте не только в одном источнике, но и на сайте ведомства или на Lex.uz."
+  },
+  "en": {
+    "about": "Daryo.uz is a major news outlet in Uzbekistan. News from Uzbekistan and the world, plus articles on the economy, society, sport and technology, are published in Uzbek and Russian; you can read them on the website, in the app and on its social media channels.",
+    "for": [
+      "People who follow the news daily",
+      "Those who want to know about changes in the economy and laws",
+      "People who want quick news of official decisions and events"
+    ],
+    "can": [
+      "Read the latest news",
+      "Filter by topic (economy, sport, society)",
+      "Watch video and photo reports",
+      "Get news through the Telegram channel"
+    ],
+    "tip": "Check important news (prices, decisions, laws) not only in one outlet but also on the agency's website or Lex.uz."
+  }
+}

@@ -4,7 +4,8 @@ import { isLang, LANGS, P, UI, catName, catIntro, type Lang } from '@/lib/i18n/c
 import { SITE, catSlug } from '@/lib/catalog-meta';
 import { getSeo } from '@/lib/server/seo-data';
 import { guidesByHost } from '@/lib/server/guides';
-import { altOf, breadcrumbLd, cardOf, catLinksOf, navOf, pageMeta } from '@/lib/server/seo-page';
+import { categoryGraph } from '@/lib/server/jsonld';
+import { altOf, cardOf, catLinksOf, navOf, pageMeta } from '@/lib/server/seo-page';
 import Shell from '@/components/seo/Shell';
 import { CatLinks, JsonLd, ResourceCards } from '@/components/seo/common';
 import { prebuildParams } from '@/lib/server/static-params';
@@ -52,13 +53,8 @@ export default async function CategoryPage({ params }: Props) {
   const { seo, c, p, name, intro, url, title, description } = d;
   const ui = UI[lang];
   const gmap = await guidesByHost();
-  const jsonld = { '@context': 'https://schema.org', '@graph': [
-    { '@type': 'CollectionPage', '@id': url + '#page', url, name: title, description, inLanguage: lang,
-      isPartOf: { '@id': `${SITE}/#website` },
-      mainEntity: { '@type': 'ItemList', numberOfItems: c.items.length,
-        itemListElement: c.items.slice(0, 100).map((i, k) => ({ '@type': 'ListItem', position: k + 1, name: i.n, url: SITE + P(lang, `/r/${seo.slugOf.get(i)}/`) })) } },
-    breadcrumbLd([['eLink', SITE + P(lang, '/')], [ui.crumbCats, SITE + P(lang, '/category/')], [name, url]]),
-  ] };
+  const jsonld = categoryGraph({ lang, url, title, description, name, crumbCats: ui.crumbCats, total: c.items.length,
+    items: c.items.slice(0, 100).map(i => ({ name: i.n, url: SITE + P(lang, `/r/${seo.slugOf.get(i)}/`) })) });
   return (
     <><JsonLd data={jsonld} />
     <Shell lang={lang} active={'cat:' + c.id} alt={altOf(p)} nav={navOf(seo)}

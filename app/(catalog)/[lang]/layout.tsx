@@ -8,12 +8,14 @@ import '@fortawesome/fontawesome-free/css/solid.min.css';
 import '@fortawesome/fontawesome-free/css/brands.min.css';
 import '@/styles/catalog.css';
 import { jakarta } from '@/lib/fonts';
-import { isLang, LANGS, UI } from '@/lib/i18n/core';
+import { catName, isLang, LANGS, UI } from '@/lib/i18n/core';
 import NewYear from '@/components/widgets/NewYear';
 import { homeJsonLd, homeMetadata, ldJson } from '@/lib/server/home-meta';
 import { getSeo } from '@/lib/server/seo-data';
 
 const catalogTotal = () => getSeo().then(s => s.total, () => 0);
+// Bosh sahifa JSON-LD uchun: haqiqiy kategoriyalar (nomi shu tilda + /category/<slug>/)
+const catalogCats = (lang: Parameters<typeof catName>[2]) => getSeo().then(s => s.cats.map(c => ({ name: catName(c.id, c.name, lang), slug: c.slug })), () => []);
 import { catalogAsset } from '@/lib/server/catalog-asset';
 import { prebuildParams } from '@/lib/server/static-params';
 
@@ -65,13 +67,13 @@ export default async function CatalogLayout({ children, params }: { children: Re
   const { lang } = await params;
   if (!isLang(lang)) notFound();
   // Katalog alohida, bir yilga keshlanadigan faylda (asl data.js kabi) — gidratsiyadan oldin yuklanadi
-  const [cat, total] = await Promise.all([catalogAsset(lang), catalogTotal()]);
+  const [cat, total, cats] = await Promise.all([catalogAsset(lang), catalogTotal(), catalogCats(lang)]);
   return (
     <html lang={lang} prefix="og: https://ogp.me/ns#" className={jakarta.variable} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: LANG_SCRIPT }} />
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson(homeJsonLd(total)) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson(homeJsonLd(lang, total, cats)) }} />
         <script type="speculationrules" dangerouslySetInnerHTML={{ __html: SPECULATION }} />
         <link rel="preconnect" href="https://www.google.com" crossOrigin="" />
         <link rel="dns-prefetch" href="https://www.googletagmanager.com" />

@@ -1,0 +1,56 @@
+{
+  "checked": "2026-12-22",
+  "alts": [
+    "oneid",
+    "my-gov-uz",
+    "soliq-uz"
+  ],
+  "uz": {
+    "about": "E-imzo — O'zbekistonda elektron raqamli imzo (ERI) xizmati. ERI — qog'ozdagi imzoning elektron o'rinbosari: u bilan davlat portallariga kirish, hujjat va hisobotlarni imzolash mumkin. Saytda ERI kalitini olish, o'rnatish va ishlatish bo'yicha dasturlar va yo'riqnomalar bor.",
+    "for": [
+      "Davlat portallaridan foydalanadigan fuqarolar",
+      "Tadbirkorlar va buxgalterlar",
+      "Soliq hisoboti topshiradiganlar"
+    ],
+    "can": [
+      "ERI kalitini kompyuterga o'rnatish",
+      "Kerakli dastur va brauzer modulini yuklab olish",
+      "Davlat portallariga ERI bilan kirish",
+      "Hujjatlarni elektron imzolash",
+      "Kalitning amal qilish muddatini kuzatish"
+    ],
+    "tip": "ERI kalitining nusxasini fleshkada saqlang va muddati tugashidan oldin yangilang — muddati o'tgan kalit bilan portallarga kirib bo'lmaydi."
+  },
+  "ru": {
+    "about": "E-imzo — сервис электронной цифровой подписи (ЭЦП) в Узбекистане. ЭЦП — электронная замена подписи на бумаге: с ней можно входить на госпорталы, подписывать документы и отчёты. На сайте есть программы и инструкции по получению, установке и использованию ключа ЭЦП.",
+    "for": [
+      "Граждане, пользующиеся госпорталами",
+      "Предприниматели и бухгалтеры",
+      "Те, кто сдаёт налоговую отчётность"
+    ],
+    "can": [
+      "Установить ключ ЭЦП на компьютер",
+      "Скачать нужную программу и модуль для браузера",
+      "Входить на госпорталы с ЭЦП",
+      "Подписывать документы электронно",
+      "Следить за сроком действия ключа"
+    ],
+    "tip": "Храните копию ключа ЭЦП на флешке и обновляйте его до истечения срока — с просроченным ключом войти на порталы нельзя."
+  },
+  "en": {
+    "about": "E-imzo is Uzbekistan's electronic digital signature (EDS) service. An EDS is the electronic replacement for a paper signature: it lets you sign in to government portals and sign documents and reports. The site has the software and instructions for getting, installing and using an EDS key.",
+    "for": [
+      "Citizens who use government portals",
+      "Entrepreneurs and accountants",
+      "People who file tax reports"
+    ],
+    "can": [
+      "Install an EDS key on your computer",
+      "Download the required software and browser module",
+      "Sign in to government portals with an EDS",
+      "Sign documents electronically",
+      "Keep track of the key's expiry date"
+    ],
+    "tip": "Keep a copy of your EDS key on a USB drive and renew it before it expires — an expired key will not let you into the portals."
+  }
+}

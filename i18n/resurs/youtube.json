@@ -1,0 +1,55 @@
+{
+  "checked": "2026-12-22",
+  "alts": [
+    "telegram",
+    "coursera"
+  ],
+  "uz": {
+    "about": "YouTube — dunyodagi eng katta video platformasi. Bu yerda o'quv darslari, yangiliklar, musiqa, ko'ngilochar va boshqa millionlab videolarni bepul ko'rish, o'z kanalingizni ochib video joylash mumkin.",
+    "for": [
+      "Video orqali o'rganishni yoqtiradiganlar",
+      "Kontent yaratuvchilar va bloggerlar",
+      "Musiqa va ko'ngilochar videolar tomoshabinlari"
+    ],
+    "can": [
+      "Videolarni bepul ko'rish",
+      "Kanallarga obuna bo'lish",
+      "Pleylist tuzish va keyin ko'rish uchun saqlash",
+      "O'z kanalingizni ochib video joylash",
+      "Subtitr va avtomatik tarjimani yoqish"
+    ],
+    "tip": "Bolalar uchun alohida YouTube Kids ilovasi yoki cheklangan rejimdan foydalaning."
+  },
+  "ru": {
+    "about": "YouTube — крупнейшая видеоплатформа в мире. Здесь можно бесплатно смотреть обучающие уроки, новости, музыку, развлекательные и миллионы других видео, а также открыть свой канал и публиковать видео.",
+    "for": [
+      "Те, кто любит учиться по видео",
+      "Авторы контента и блогеры",
+      "Зрители музыки и развлекательных видео"
+    ],
+    "can": [
+      "Бесплатно смотреть видео",
+      "Подписываться на каналы",
+      "Создавать плейлисты и сохранять на потом",
+      "Открыть свой канал и публиковать видео",
+      "Включать субтитры и автоперевод"
+    ],
+    "tip": "Для детей используйте отдельное приложение YouTube Kids или безопасный режим."
+  },
+  "en": {
+    "about": "YouTube is the world's largest video platform. You can watch tutorials, news, music, entertainment and millions of other videos for free, and open your own channel to publish videos.",
+    "for": [
+      "People who like learning from video",
+      "Content creators and bloggers",
+      "Viewers of music and entertainment"
+    ],
+    "can": [
+      "Watch videos for free",
+      "Subscribe to channels",
+      "Make playlists and save videos for later",
+      "Open your own channel and upload videos",
+      "Turn on subtitles and auto-translation"
+    ],
+    "tip": "For children, use the separate YouTube Kids app or restricted mode."
+  }
+}

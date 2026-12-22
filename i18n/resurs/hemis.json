@@ -1,0 +1,22 @@
+{
+  "checked": "2026-12-22",
+  "alts": ["edu-uz", "my-edu-uz", "my-gov-uz"],
+  "uz": {
+    "about": "HEMIS — O'zbekiston oliy ta'lim muassasalarining yagona axborot tizimi. Talabalar o'z universitetining HEMIS talaba portaliga kirib, dars jadvali, baholar, davomat va o'qish bilan bog'liq ma'lumotlarni ko'radi. Universitetlar esa o'quv jarayonini shu tizimda yuritadi.",
+    "for": ["Oliy ta'lim muassasalari talabalari", "O'qituvchilar va dekanat xodimlari", "Talabaning o'qishini kuzatmoqchi bo'lgan ota-onalar"],
+    "can": ["Dars jadvalini ko'rish", "Baholar va reytingni kuzatish", "Davomatni tekshirish", "Fan topshiriqlari va test natijalarini ko'rish", "O'qishga oid ma'lumotnomalarni olish"],
+    "tip": "Har bir universitetning HEMIS portali alohida manzilda bo'ladi — kirish manzili, login va parolni o'z universitetingizdan oling."
+  },
+  "ru": {
+    "about": "HEMIS — единая информационная система высших учебных заведений Узбекистана. Студенты заходят в студенческий портал HEMIS своего вуза и видят расписание, оценки, посещаемость и другие данные об учёбе. Вузы ведут в этой системе учебный процесс.",
+    "for": ["Студенты вузов", "Преподаватели и сотрудники деканата", "Родители, которые следят за учёбой студента"],
+    "can": ["Смотреть расписание занятий", "Следить за оценками и рейтингом", "Проверять посещаемость", "Смотреть задания и результаты тестов", "Получать справки об учёбе"],
+    "tip": "У каждого вуза свой адрес портала HEMIS — адрес входа, логин и пароль получите в своём университете."
+  },
+  "en": {
+    "about": "HEMIS is the unified information system of higher education institutions in Uzbekistan. Students log in to their university's HEMIS student portal to see their timetable, grades, attendance and other study details, and universities run the study process in it.",
+    "for": ["University students", "Teachers and dean's office staff", "Parents who follow a student's progress"],
+    "can": ["View the class timetable", "Track grades and ranking", "Check attendance", "See assignments and test results", "Get study-related certificates"],
+    "tip": "Each university has its own HEMIS portal address — get the address, login and password from your university."
+  }
+}

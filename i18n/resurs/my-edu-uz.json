@@ -1,0 +1,53 @@
+{
+  "checked": "2026-12-22",
+  "alts": [
+    "uzbmb-dtm",
+    "hemis",
+    "my-gov-uz"
+  ],
+  "uz": {
+    "about": "My.edu.uz — ta'lim sohasidagi onlayn davlat xizmatlari portali. Talabalar, abituriyentlar va bitiruvchilar ta'limga oid ariza va ma'lumotnomalarni idoraga bormasdan, onlayn rasmiylashtirishi mumkin.",
+    "for": [
+      "Talabalar va abituriyentlar",
+      "Oliy ta'lim bitiruvchilari",
+      "Ta'lim bo'yicha hujjat kerak bo'lgan ota-onalar"
+    ],
+    "can": [
+      "Ta'limga oid onlayn ariza berish",
+      "Ma'lumotnoma va hujjatlarni so'rash",
+      "Ariza holatini kuzatish",
+      "Xizmatlar ro'yxati va talablar bilan tanishish"
+    ],
+    "tip": "Ariza berishdan oldin talab qilinadigan hujjatlarni (pasport, diplom nusxasi) skaner qilib tayyorlab qo'ying."
+  },
+  "ru": {
+    "about": "My.edu.uz — портал онлайн-госуслуг в сфере образования. Студенты, абитуриенты и выпускники могут оформить заявления и справки по образованию онлайн, без визита в ведомство.",
+    "for": [
+      "Студенты и абитуриенты",
+      "Выпускники вузов",
+      "Родители, которым нужен документ об образовании"
+    ],
+    "can": [
+      "Подать онлайн-заявление по образованию",
+      "Запросить справки и документы",
+      "Отслеживать статус заявления",
+      "Ознакомиться со списком услуг и требованиями"
+    ],
+    "tip": "Перед подачей отсканируйте нужные документы (паспорт, копию диплома)."
+  },
+  "en": {
+    "about": "My.edu.uz is the portal of online public services in education. Students, applicants and graduates can file education-related applications and request certificates online, without visiting an office.",
+    "for": [
+      "Students and applicants",
+      "University graduates",
+      "Parents who need an education document"
+    ],
+    "can": [
+      "File an education-related application online",
+      "Request certificates and documents",
+      "Track the application status",
+      "See the list of services and requirements"
+    ],
+    "tip": "Scan the required documents (passport, diploma copy) before applying."
+  }
+}

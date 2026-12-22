@@ -1,0 +1,22 @@
+{
+  "checked": "2026-12-22",
+  "alts": ["uzum-market", "hh-uz", "yandex-market"],
+  "uz": {
+    "about": "OLX.uz — O'zbekistondagi eng katta e'lonlar doskasi. Bu yerda odamlar va kompaniyalar ishlatilgan va yangi buyumlar, uy-joy, avtomobil, ish o'rinlari va xizmatlar haqida e'lon beradi. Oddiy e'lon joylashtirish bepul.",
+    "for": ["Ishlatilgan buyumini sotmoqchi yoki arzonroq olmoqchi bo'lganlar", "Kvartira ijaraga oluvchi yoki sotuvchilar", "Avtomobil, ish yoki usta qidiruvchilar"],
+    "can": ["Bepul e'lon joylashtirish", "Shahar, narx va holati bo'yicha qidirish", "Sotuvchiga chatda yozish yoki qo'ng'iroq qilish", "Yoqqan e'lonlarni saqlab qo'yish", "E'lonni tepaga ko'tarish (pullik)"],
+    "tip": "Oldindan pul o'tkazmang va karta ma'lumotlaringizni hech kimga bermang — buyumni ko'rib, uchrashib oling."
+  },
+  "ru": {
+    "about": "OLX.uz — крупнейшая доска объявлений Узбекистана. Здесь люди и компании размещают объявления о новых и б/у вещах, недвижимости, автомобилях, вакансиях и услугах. Обычное объявление размещается бесплатно.",
+    "for": ["Те, кто продаёт б/у вещь или хочет купить дешевле", "Те, кто снимает или продаёт квартиру", "Ищущие автомобиль, работу или мастера"],
+    "can": ["Бесплатно разместить объявление", "Искать по городу, цене и состоянию", "Написать продавцу в чат или позвонить", "Сохранять понравившиеся объявления", "Поднять объявление наверх (платно)"],
+    "tip": "Не переводите деньги заранее и никому не сообщайте данные карты — смотрите вещь и забирайте при встрече."
+  },
+  "en": {
+    "about": "OLX.uz is the largest classifieds board in Uzbekistan. People and companies post ads for new and used items, property, cars, jobs and services. A basic ad is free to post.",
+    "for": ["People selling a used item or looking for a cheaper one", "Those renting or selling a flat", "People looking for a car, a job or a handyman"],
+    "can": ["Post an ad for free", "Search by city, price and condition", "Message or call the seller", "Save ads you like", "Bump an ad to the top (paid)"],
+    "tip": "Never pay in advance or share your card details — see the item and pay when you meet."
+  }
+}

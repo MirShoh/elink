@@ -1,0 +1,53 @@
+{
+  "checked": "2026-12-22",
+  "alts": [
+    "ilovepdf",
+    "microsoft-office",
+    "google-docs"
+  ],
+  "uz": {
+    "about": "Smallpdf — PDF hujjatlarni siqish, aylantirish, tahrirlash va elektron imzolash uchun onlayn xizmat. Brauzerda ishlaydi, kuniga cheklangan miqdorda bepul foydalanish mumkin.",
+    "for": [
+      "Ofis xodimlari va tadbirkorlar",
+      "Talabalar",
+      "Shartnomani masofadan imzolatmoqchi bo'lganlar"
+    ],
+    "can": [
+      "PDF hajmini siqish",
+      "PDF'ni boshqa formatlarga aylantirish",
+      "Matn va izoh qo'shish",
+      "Hujjatni elektron imzolash va imzoga yuborish"
+    ],
+    "tip": "Shaxsiy yoki maxfiy hujjatlarni (pasport, shartnoma) onlayn xizmatlarga yuklashdan oldin o'ylab ko'ring — imkon bo'lsa, kompyuter dasturidan foydalaning."
+  },
+  "ru": {
+    "about": "Smallpdf — онлайн-сервис для сжатия, конвертации, редактирования и электронной подписи PDF. Работает в браузере, бесплатно можно пользоваться ограниченное число раз в день.",
+    "for": [
+      "Офисные сотрудники и предприниматели",
+      "Студенты",
+      "Те, кому нужно подписать договор удалённо"
+    ],
+    "can": [
+      "Сжимать PDF",
+      "Конвертировать PDF в другие форматы",
+      "Добавлять текст и комментарии",
+      "Подписывать документ и отправлять на подпись"
+    ],
+    "tip": "Подумайте, прежде чем загружать личные или конфиденциальные документы (паспорт, договор) в онлайн-сервисы — по возможности используйте программу на компьютере."
+  },
+  "en": {
+    "about": "Smallpdf is an online service for compressing, converting, editing and e-signing PDFs. It runs in the browser, with a limited number of free uses per day.",
+    "for": [
+      "Office workers and entrepreneurs",
+      "Students",
+      "Anyone who needs a contract signed remotely"
+    ],
+    "can": [
+      "Compress a PDF",
+      "Convert PDF to other formats",
+      "Add text and comments",
+      "E-sign a document and send it for signature"
+    ],
+    "tip": "Think twice before uploading personal or confidential documents (passport, contracts) to online services — use a desktop app when you can."
+  }
+}

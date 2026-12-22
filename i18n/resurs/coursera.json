@@ -1,0 +1,55 @@
+{
+  "checked": "2026-12-22",
+  "alts": [
+    "duolingo",
+    "youtube"
+  ],
+  "uz": {
+    "about": "Coursera — dunyoning yetakchi universitetlari va kompaniyalari (masalan, Stanford, Google) kurslarini onlayn o'tish platformasi. Ko'p kurslarni bepul tinglash mumkin, sertifikat va to'liq dasturlar odatda pullik.",
+    "for": [
+      "Yangi kasb yoki ko'nikma o'rganmoqchi bo'lganlar",
+      "Talabalar",
+      "Rezyumesini sertifikat bilan kuchaytirmoqchi bo'lganlar"
+    ],
+    "can": [
+      "Video darslar va topshiriqlar bilan kurs o'tish",
+      "Kursni bepul tinglash rejimida o'rganish",
+      "Sertifikat olish",
+      "IT, biznes, til va boshqa sohalarda dasturlar tanlash",
+      "Moliyaviy yordamga ariza berish"
+    ],
+    "tip": "Pullik sertifikat kerak bo'lsa, kurs sahifasidagi moliyaviy yordam (Financial aid) imkoniyatini tekshiring."
+  },
+  "ru": {
+    "about": "Coursera — платформа онлайн-курсов ведущих университетов и компаний мира (например, Stanford, Google). Многие курсы можно слушать бесплатно, сертификаты и полные программы обычно платные.",
+    "for": [
+      "Те, кто хочет освоить новую профессию или навык",
+      "Студенты",
+      "Те, кто хочет усилить резюме сертификатом"
+    ],
+    "can": [
+      "Проходить курсы с видеоуроками и заданиями",
+      "Учиться в бесплатном режиме прослушивания",
+      "Получить сертификат",
+      "Выбирать программы по IT, бизнесу, языкам и другим сферам",
+      "Подать заявку на финансовую помощь"
+    ],
+    "tip": "Если нужен платный сертификат, проверьте на странице курса возможность финансовой помощи (Financial aid)."
+  },
+  "en": {
+    "about": "Coursera is a platform for online courses from leading universities and companies worldwide (for example, Stanford and Google). Many courses can be audited for free; certificates and full programmes are usually paid.",
+    "for": [
+      "People learning a new profession or skill",
+      "Students",
+      "Those who want to strengthen a CV with a certificate"
+    ],
+    "can": [
+      "Take courses with video lessons and assignments",
+      "Study in free audit mode",
+      "Earn a certificate",
+      "Choose programmes in IT, business, languages and more",
+      "Apply for financial aid"
+    ],
+    "tip": "If you need a paid certificate, check the Financial aid option on the course page."
+  }
+}

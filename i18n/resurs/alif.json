@@ -1,0 +1,53 @@
+{
+  "checked": "2026-12-22",
+  "alts": [
+    "uzum-nasiya",
+    "texnomart",
+    "uzum-market"
+  ],
+  "uz": {
+    "about": "Alif — O'zbekistondagi raqamli moliyaviy xizmatlar kompaniyasi. Hamkor do'konlarda va o'z onlayn do'konida mahsulotni bo'lib to'lash (nasiya), to'lovlar va boshqa moliyaviy xizmatlardan ilova orqali foydalanish mumkin.",
+    "for": [
+      "Mahsulotni bo'lib to'lab olmoqchi bo'lganlar",
+      "Onlayn xarid qiluvchilar",
+      "Hamkor do'kon egalari"
+    ],
+    "can": [
+      "Bo'lib to'lash limitini bilish",
+      "Onlayn do'kondan muddatli to'lovga xarid qilish",
+      "To'lov jadvalini kuzatish",
+      "Ilovada to'lovlarni amalga oshirish"
+    ],
+    "tip": "Bo'lib to'lashga olishdan oldin oylik to'lovni byudjetingiz bilan solishtiring va to'lov kunlarini eslatmaga qo'ying."
+  },
+  "ru": {
+    "about": "Alif — компания цифровых финансовых услуг в Узбекистане. В магазинах-партнёрах и в собственном интернет-магазине можно купить товар в рассрочку, а также пользоваться платежами и другими финансовыми услугами в приложении.",
+    "for": [
+      "Те, кто хочет купить товар в рассрочку",
+      "Онлайн-покупатели",
+      "Владельцы магазинов-партнёров"
+    ],
+    "can": [
+      "Узнать лимит рассрочки",
+      "Купить в интернет-магазине в рассрочку",
+      "Следить за графиком платежей",
+      "Совершать платежи в приложении"
+    ],
+    "tip": "Перед рассрочкой сравните ежемесячный платёж со своим бюджетом и поставьте напоминания о датах платежей."
+  },
+  "en": {
+    "about": "Alif is a digital financial services company in Uzbekistan. In partner stores and its own online shop you can buy in instalments, and use payments and other financial services in the app.",
+    "for": [
+      "People who want to buy in instalments",
+      "Online shoppers",
+      "Partner store owners"
+    ],
+    "can": [
+      "Check your instalment limit",
+      "Buy from the online shop in instalments",
+      "Track the payment schedule",
+      "Make payments in the app"
+    ],
+    "tip": "Before buying in instalments, compare the monthly payment with your budget and set reminders for payment dates."
+  }
+}

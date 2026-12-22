@@ -11,6 +11,7 @@ import { CatLinks, JsonLd } from '@/components/seo/common';
 import { Ls, Lx } from '@/components/seo/guide-i18n';
 import GuideHub, { type HubGroup } from '@/components/seo/guide/GuideHub';
 import { tashkentToday } from '@/lib/news';
+import { guideIndexGraph } from '@/lib/server/jsonld';
 
 // ?qoralama=1 o'qiladi — har so'rovda chiziladi (build'da oldindan tayyorlanmagani uchun buni aniq aytish shart)
 export const dynamic = 'force-dynamic';
@@ -65,8 +66,8 @@ export default async function GuidesHubPage({ params, searchParams }: Props) {
       };
     }),
   }));
-  const jsonld = JSON.parse(L(JSON.stringify({ '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Qanday qilinadi?', url: `${SITE}/how-to/`,
-    inLanguage: 'uz', isPartOf: { '@id': `${SITE}/#website` } })));
+  const jsonld = JSON.parse(L(JSON.stringify(guideIndexGraph({ title: 'Qanday qilinadi?', description: DESC,
+    guides: list.filter(t => !t.meta.draft).map(t => ({ name: t.meta.title || t.slug, slug: t.slug })) }))));
   return (
     <><JsonLd data={jsonld} />
     <Shell lang={lang} active="qanday" alt={altOf('/how-to/')} nav={navOf(seo)} crumbs={[{ label: 'eLink', href: '/' }, { label: L('Qanday qilinadi?') }]}>

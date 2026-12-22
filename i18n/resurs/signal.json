@@ -1,0 +1,56 @@
+{
+  "checked": "2026-12-22",
+  "alts": [
+    "telegram",
+    "whatsapp",
+    "viber"
+  ],
+  "uz": {
+    "about": "Signal — maxfiylikka urg'u beradigan bepul messenjer. Xabarlar va qo'ng'iroqlar oxirigacha shifrlanadi, ilova notijorat fond tomonidan ishlab chiqiladi va reklama ko'rsatmaydi.",
+    "for": [
+      "Yozishmalari maxfiy bo'lishini muhim deb biluvchilar",
+      "Jurnalistlar va huquq himoyachilari",
+      "Reklamasiz messenjer qidirayotganlar"
+    ],
+    "can": [
+      "Shifrlangan xabar yuborish",
+      "Ovozli va video qo'ng'iroq qilish",
+      "Yo'qoladigan xabarlarni yoqish",
+      "Guruh chatlari ochish",
+      "Kompyuter ilovasidan foydalanish"
+    ],
+    "tip": "Muhim suhbatlar uchun sozlamalarda yo'qoladigan xabarlarni yoqing va ilovaga ekran qulfini qo'ying."
+  },
+  "ru": {
+    "about": "Signal — бесплатный мессенджер с упором на приватность. Сообщения и звонки шифруются сквозным шифрованием, приложение разрабатывает некоммерческий фонд, рекламы нет.",
+    "for": [
+      "Те, для кого важна конфиденциальность переписки",
+      "Журналисты и правозащитники",
+      "Те, кто ищет мессенджер без рекламы"
+    ],
+    "can": [
+      "Отправлять зашифрованные сообщения",
+      "Звонить голосом и по видео",
+      "Включать исчезающие сообщения",
+      "Создавать групповые чаты",
+      "Пользоваться приложением на компьютере"
+    ],
+    "tip": "Для важных разговоров включите исчезающие сообщения и поставьте блокировку экрана на приложение."
+  },
+  "en": {
+    "about": "Signal is a free messenger focused on privacy. Messages and calls are end-to-end encrypted, the app is built by a non-profit foundation and shows no ads.",
+    "for": [
+      "People for whom private messaging matters",
+      "Journalists and human rights defenders",
+      "Those looking for an ad-free messenger"
+    ],
+    "can": [
+      "Send encrypted messages",
+      "Make voice and video calls",
+      "Turn on disappearing messages",
+      "Create group chats",
+      "Use the desktop app"
+    ],
+    "tip": "For important conversations, turn on disappearing messages and set a screen lock for the app."
+  }
+}

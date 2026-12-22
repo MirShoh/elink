@@ -1,0 +1,53 @@
+{
+  "checked": "2026-12-22",
+  "alts": [
+    "youtube",
+    "imdb",
+    "spotify"
+  ],
+  "uz": {
+    "about": "Netflix — dunyodagi eng yirik kino va serial striming xizmatlaridan biri. Oylik obuna asosida film, serial, hujjatli film va o'zining original loyihalarini reklamasiz tomosha qilish mumkin; ko'p kontentda subtitr va dublyaj tanlash bor.",
+    "for": [
+      "Kino va serial ishqibozlari",
+      "Ingliz tilini film orqali o'rganayotganlar",
+      "Oilaviy tomosha uchun xizmat izlayotganlar"
+    ],
+    "can": [
+      "Film va seriallarni istalgan qurilmada ko'rish",
+      "Subtitr va audio tilini tanlash",
+      "Oila a'zolari uchun alohida profil ochish",
+      "Ilovada yuklab olib oflayn ko'rish"
+    ],
+    "tip": "Bolalar uchun alohida \"Kids\" profil oching — unda faqat yoshiga mos kontent chiqadi."
+  },
+  "ru": {
+    "about": "Netflix — один из крупнейших в мире стриминговых сервисов фильмов и сериалов. По ежемесячной подписке можно без рекламы смотреть фильмы, сериалы, документальное кино и собственные проекты; для многих материалов есть выбор субтитров и озвучки.",
+    "for": [
+      "Любители кино и сериалов",
+      "Те, кто учит английский по фильмам",
+      "Те, кто ищет сервис для семейного просмотра"
+    ],
+    "can": [
+      "Смотреть фильмы и сериалы на любом устройстве",
+      "Выбирать субтитры и язык озвучки",
+      "Создавать отдельные профили для членов семьи",
+      "Скачивать в приложении и смотреть офлайн"
+    ],
+    "tip": "Создайте для детей отдельный профиль Kids — там показывается только подходящий по возрасту контент."
+  },
+  "en": {
+    "about": "Netflix is one of the world's largest film and series streaming services. With a monthly subscription you can watch films, series, documentaries and its own originals without ads; many titles let you choose subtitles and dubbing.",
+    "for": [
+      "Film and series fans",
+      "People learning English through films",
+      "Those looking for a family streaming service"
+    ],
+    "can": [
+      "Watch films and series on any device",
+      "Choose subtitles and audio language",
+      "Create separate profiles for family members",
+      "Download in the app and watch offline"
+    ],
+    "tip": "Create a separate Kids profile for children — it only shows age-appropriate content."
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "checked": "2026-12-22",
+  "alts": ["wildberries", "yandex-market", "olx-uz"],
+  "uz": {
+    "about": "Uzum Market — O'zbekistondagi yirik onlayn bozor (marketpleys). Bu yerda kiyim, texnika, uy-ro'zg'or buyumlari, kosmetika va boshqa minglab mahsulotlarni ilova yoki sayt orqali buyurtma qilib, topshirish punktidan yoki kuryer orqali olish mumkin.",
+    "for": ["Uydan chiqmasdan xarid qilmoqchi bo'lganlar", "Narxlarni solishtirib, arzonini topmoqchi bo'lganlar", "O'z mahsulotini onlayn sotmoqchi bo'lgan tadbirkorlar"],
+    "can": ["Mahsulotlarni qidirish, solishtirish va buyurtma qilish", "Buyurtmani topshirish punkti yoki kuryer orqali olish", "Muddatli to'lov bilan xarid qilish", "Boshqa xaridorlarning sharhlarini o'qish", "Sotuvchi sifatida do'kon ochish"],
+    "tip": "Buyurtmadan oldin mahsulot sharhlari va reytingiga qarang, kiyimda esa o'lchamlar jadvalini tekshiring."
+  },
+  "ru": {
+    "about": "Uzum Market — крупный онлайн-маркетплейс Узбекистана. Здесь можно заказать одежду, технику, товары для дома, косметику и тысячи других товаров через приложение или сайт и забрать заказ в пункте выдачи или получить курьером.",
+    "for": ["Те, кто хочет покупать, не выходя из дома", "Те, кто сравнивает цены и ищет дешевле", "Предприниматели, которые хотят продавать онлайн"],
+    "can": ["Искать, сравнивать и заказывать товары", "Получить заказ в пункте выдачи или курьером", "Купить в рассрочку", "Читать отзывы других покупателей", "Открыть магазин как продавец"],
+    "tip": "Перед заказом посмотрите отзывы и рейтинг товара, а для одежды — таблицу размеров."
+  },
+  "en": {
+    "about": "Uzum Market is a large online marketplace in Uzbekistan. You can order clothes, electronics, household goods, cosmetics and thousands of other products in the app or on the website, then collect them at a pickup point or get them by courier.",
+    "for": ["People who want to shop without leaving home", "Shoppers comparing prices to find a better deal", "Entrepreneurs who want to sell online"],
+    "can": ["Search, compare and order products", "Collect orders at a pickup point or by courier", "Buy in instalments", "Read reviews from other buyers", "Open a store as a seller"],
+    "tip": "Check the reviews and rating before ordering, and the size chart for clothes."
+  }
+}

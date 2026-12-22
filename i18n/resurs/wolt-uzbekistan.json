@@ -1,0 +1,56 @@
+{
+  "checked": "2026-12-22",
+  "alts": [
+    "yandex-eats",
+    "express24",
+    "uzum-tezkor"
+  ],
+  "uz": {
+    "about": "Wolt — restoran taomlari va do'kon mahsulotlarini yetkazib berish xizmati, O'zbekistonda ham ishlaydi. Ilovada restoranlarni tanlab buyurtma berish, yetkazib berish vaqtini bilish va kuryerni kuzatish mumkin.",
+    "for": [
+      "Uyga yoki ishga ovqat buyurtma qiladiganlar",
+      "Yangi restoranlarni sinab ko'rmoqchi bo'lganlar",
+      "Restoran va do'kon egalari"
+    ],
+    "can": [
+      "Restoran va do'konlardan buyurtma berish",
+      "Yetkazib berish vaqtini oldindan bilish",
+      "Kuryerni xaritada kuzatish",
+      "Ilovada karta bilan to'lash",
+      "Sevimli restoranlarni saqlash"
+    ],
+    "tip": "Buyurtma berishdan oldin yetkazib berish narxi va vaqtini ko'ring — ular masofa va vaqtga qarab o'zgaradi."
+  },
+  "ru": {
+    "about": "Wolt — сервис доставки еды из ресторанов и товаров из магазинов, работает и в Узбекистане. В приложении можно выбрать ресторан, сделать заказ, узнать время доставки и следить за курьером.",
+    "for": [
+      "Те, кто заказывает еду домой или на работу",
+      "Те, кто хочет попробовать новые рестораны",
+      "Владельцы ресторанов и магазинов"
+    ],
+    "can": [
+      "Заказывать из ресторанов и магазинов",
+      "Заранее узнать время доставки",
+      "Следить за курьером на карте",
+      "Оплачивать картой в приложении",
+      "Сохранять любимые рестораны"
+    ],
+    "tip": "Перед заказом посмотрите стоимость и время доставки — они зависят от расстояния и времени суток."
+  },
+  "en": {
+    "about": "Wolt is a delivery service for restaurant food and shop items that also operates in Uzbekistan. In the app you can pick a restaurant, order, see the delivery time and follow the courier.",
+    "for": [
+      "People ordering food to home or work",
+      "Those who want to try new restaurants",
+      "Restaurant and shop owners"
+    ],
+    "can": [
+      "Order from restaurants and shops",
+      "See the delivery time upfront",
+      "Follow the courier on the map",
+      "Pay by card in the app",
+      "Save favourite restaurants"
+    ],
+    "tip": "Check the delivery fee and time before ordering — they depend on distance and time of day."
+  }
+}

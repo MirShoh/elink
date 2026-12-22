@@ -1,0 +1,55 @@
+{
+  "checked": "2026-12-22",
+  "alts": [
+    "yandex-go",
+    "mytaxi"
+  ],
+  "uz": {
+    "about": "Google Maps — Google kompaniyasining xarita va navigatsiya xizmati. Joy va manzil qidirish, piyoda, mashina yoki jamoat transportida marshrut tuzish, tashkilotlarning ish vaqti va sharhlarini ko'rish mumkin.",
+    "for": [
+      "Yangi joyga boradiganlar",
+      "Haydovchilar va sayohatchilar",
+      "Yaqin atrofdan do'kon, dorixona yoki kafe qidiruvchilar"
+    ],
+    "can": [
+      "Manzil va tashkilotlarni qidirish",
+      "Marshrut tuzish va yo'l vaqtini bilish",
+      "Ish vaqti, telefon va sharhlarni ko'rish",
+      "Joylashuvingizni boshqalarga ulashish",
+      "Xaritani yuklab, internetsiz foydalanish"
+    ],
+    "tip": "Internet yomon joyga borishdan oldin o'sha hudud xaritasini ilovada oflayn yuklab oling."
+  },
+  "ru": {
+    "about": "Google Maps — сервис карт и навигации от Google. Можно искать места и адреса, строить маршруты пешком, на машине или общественном транспорте, смотреть часы работы и отзывы об организациях.",
+    "for": [
+      "Те, кто едет в новое место",
+      "Водители и путешественники",
+      "Те, кто ищет рядом магазин, аптеку или кафе"
+    ],
+    "can": [
+      "Искать адреса и организации",
+      "Строить маршрут и узнавать время в пути",
+      "Смотреть часы работы, телефон и отзывы",
+      "Делиться своим местоположением",
+      "Скачать карту и пользоваться без интернета"
+    ],
+    "tip": "Перед поездкой туда, где плохой интернет, скачайте карту этого района в приложении офлайн."
+  },
+  "en": {
+    "about": "Google Maps is Google's map and navigation service. You can search for places and addresses, plan routes on foot, by car or public transport, and see opening hours and reviews of businesses.",
+    "for": [
+      "People going somewhere new",
+      "Drivers and travellers",
+      "Anyone looking for a shop, pharmacy or café nearby"
+    ],
+    "can": [
+      "Search for addresses and businesses",
+      "Plan a route and see travel time",
+      "See opening hours, phone and reviews",
+      "Share your location",
+      "Download a map and use it offline"
+    ],
+    "tip": "Before going somewhere with poor internet, download that area's map in the app for offline use."
+  }
+}
