@@ -118,7 +118,7 @@ export const CALC_NAMES: Record<string, string> = { bhm: "BHM → so'm kalkulyat
 export const CLUSTER_ICONS: Record<string, string> = {
   'Shaxsiy hujjatlar': 'fa-id-card', 'Raqamli kirish': 'fa-fingerprint', 'Soliq va biznes': 'fa-receipt', "Ta'lim": 'fa-graduation-cap',
   "Moliya va to'lovlar": 'fa-credit-card', 'Transport': 'fa-car', 'Ish va pensiya': 'fa-briefcase', "Sog'liq": 'fa-heart-pulse',
-  'Xorij va migratsiya': 'fa-plane', 'Ijtimoiy yordam': 'fa-hand-holding-heart',
+  'Xorij va migratsiya': 'fa-plane', 'Ijtimoiy yordam': 'fa-hand-holding-heart', 'Tanlovlar': 'fa-trophy',
 };
 
 const MONTHS = ['yanvar', 'fevral', 'mart', 'aprel', 'may', 'iyun', 'iyul', 'avgust', 'sentabr', 'oktabr', 'noyabr', 'dekabr'];
@@ -207,6 +207,7 @@ const listItem = (lang: Lang, t: Guide): GuideListItem => ({
   slug: t.slug, title: t.meta.title, cluster: t.meta.cluster || '', duration: t.meta.duration || '', href: P(lang, `/how-to/${t.slug}/`),
   hosts: t.hosts, draft: !!t.meta.draft, checked: t.meta.checked || '',
   ...(t.meta.new_until ? { nw: String(t.meta.new_until).slice(0, 10) } : {}),
+  ...(t.meta.top ? { top: true } : {}),
   ...(Array.isArray(t.meta.keywords) && t.meta.keywords.length ? { kw: t.meta.keywords.map(String).join(', ') } : {}),
   ...(t.meta.description ? { ds: String(t.meta.description) } : {}),
 });

@@ -3,17 +3,19 @@ title: Getting compulsory car insurance (OSGO) online
 description: Getting a compulsory motor third-party liability insurance (OSGO) policy online: adding drivers, payment, the electronic policy and the 2026 changes.
 cluster: Transport
 short: You get a compulsory car insurance policy online through an insurance company's website or app, or through my.gov.uz: enter the car details, specify the drivers (limited or unlimited) and pay — the electronic policy is issued instantly. Driving without a policy results in a fine.
-price: Depends on the car and number of drivers — shown in the calculator
+price: Up to 5 named drivers, passenger car: Tashkent city and region — 192,000 so'm, other regions — 160,000 so'm (2026 tariff); unlimited drivers cost more
 duration: 5–10 minutes
 where: Online — insurance company website or app, my.gov.uz
-checked: 2026-11-28
+checked: 2026-12-22
 draft: false
 keywords: [osgo, osago, compulsory car insurance, motor liability insurance, car insurance online, insurance policy, e-policy, vehicle insurance, mandatory insurance]
 related: [avtomobilni-qayta-royxatdan-otkazish, yhxbb-jarimalarini-tekshirish]
 sources:
+  - Lex.uz: Law on Compulsory Motor Third-Party Liability Insurance (No. 155) | https://lex.uz/en/docs/1342474
+  - My.gov.uz: compulsory motor liability insurance | https://my.gov.uz/en/service/853
   - Unified Interactive Public Services Portal | https://my.gov.uz/
-  - My.gov.uz (old version): compulsory liability insurance for vehicle owners | https://oldmy.gov.uz/oz/service/853
-  - Kun.uz: from 2026 the compulsory insurance sum limit will double | https://kun.uz/kr/news/2025/07/24/2026-yildan-transport-majburiy-sugurtasi-boyicha-sugurta-summasi-chegarasi-ikki-baravar-oshadi
+  - Spot.uz: 2026 OSAGO tariffs (06.02.2026) | https://www.spot.uz/oz/2026/02/06/osago/
+  - Kun.uz: from 2026 the compulsory insurance sum limit will double | https://kun.uz/news/2025/07/24/2026-yildan-transport-majburiy-sugurtasi-boyicha-sugurta-summasi-chegarasi-ikki-baravar-oshadi
 ---
 ## Who needs it
 

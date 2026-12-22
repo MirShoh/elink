@@ -33,7 +33,7 @@ function parseFrontmatter(src) {
 
 const DIR = path.join(__dirname, '..', 'qanday');
 const CLUSTERS = ['Shaxsiy hujjatlar', 'Raqamli kirish', 'Soliq va biznes', "Ta'lim", "Moliya va to'lovlar", 'Transport',
-  'Ish va pensiya', "Sog'liq", 'Xorij va migratsiya', 'Ijtimoiy yordam'];
+  'Ish va pensiya', "Sog'liq", 'Xorij va migratsiya', 'Ijtimoiy yordam', 'Tanlovlar'];
 const STALE_DAYS = 180;
 
 const files = fs.readdirSync(DIR).filter(f => f.endsWith('.md') && !f.startsWith('_'));

@@ -6,12 +6,13 @@ short: Log in to kb.iiv.uz with OneID, pick a matching vacancy and press "Hujjat
 price: Free
 duration: 15–20 minutes
 where: kb.iiv.uz (via OneID)
-checked: 2026-12-10
+checked: 2026-12-22
 new_until: 2026-12-24
 draft: false
 keywords: [ministry of internal affairs jobs uzbekistan, police jobs uzbekistan, kb.iiv.uz, iiv vacancies, iiv ishga kirish, работа в мвд]
 related: [oneid-royxatdan-otish, ish-qidirish-onlayn, sudlanmaganlik-malumotnomasi]
 sources:
+  - Lex.uz: Law on Internal Affairs Bodies (No. 407) | https://lex.uz/en/docs/3027843
   - Ministry of Internal Affairs: candidates platform | https://kb.iiv.uz/
   - Admission to internal affairs service — vacancies | https://kb.iiv.uz/new/ADMISSION/YUhKMlFHTkFibU41TVRGMjE=
 ---
@@ -29,9 +30,9 @@ sources:
 
 ## Step by step
 
-1. Open the vacancies page: [[kb.iiv.uz — vacancies|https://kb.iiv.uz/new/ADMISSION/YUhKMlFHTkFibU41TVRGMjE=]]. Home page: [[kb.iiv.uz|https://kb.iiv.uz/]]. The site is in Uzbek.
+1. Open kb.iiv.uz and go to the **"Xizmatga qabul"** (admission to service) vacancies section: [[kb.iiv.uz|https://kb.iiv.uz/]]. There is also a direct link, but it changes from time to time: [[Admission vacancies|https://kb.iiv.uz/new/ADMISSION/YUhKMlFHTkFibU41TVRGMjE=]]
 2. Use the **"Izlash"** (search) filter to choose your region and position. Each vacancy shows its **deadline** — often less than a week, so don't wait.
-3. Open a vacancy and expand **"E'lon asosiy talablari"** (main requirements): education, age limit (e.g. 18–35), gender, height and number of places. Also check which region you must be registered in.
+3. Open a vacancy and expand **"E'lon asosiy talablari"** (main requirements): education, age limit (stated in each vacancy), gender, height and number of places. Also check which region you must be registered in.
 4. If you qualify, press **"Hujjatlarni yuborish"** (send documents) — OneID opens. Log in with login and password, Mobile-ID, e-signature or QR code.
 5. Fill in your details, upload the documents and send the application.
 6. Follow the result in your personal account on the site. For questions, call the **"Aloqa uchun"** (contact) number under the vacancy.
@@ -50,7 +51,7 @@ No, it is free. Don't pay anyone.
 
 ### I can't log in to OneID. What should I do?
 
-Recover your login or password on id.egov.uz, or log in with MyID / Mobile-ID. Registration is explained in a separate guide.
+Recover your login or password on id.egov.uz, or log in another way from step 4: Mobile-ID, e-signature or QR code. How to register: [OneID registration](/how-to/oneid-royxatdan-otish/).
 
 ### Can I apply from another region?
 

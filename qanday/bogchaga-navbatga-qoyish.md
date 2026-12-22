@@ -6,11 +6,16 @@ short: My.gov.uz yoki MyGov ilovasida "Bolani davlat maktabgacha ta'lim tashkilo
 price: Bepul
 duration: 5–10 daqiqa
 where: Onlayn — my.gov.uz yoki MyGov ilovasi
-checked: 2026-11-28
+checked: 2026-12-22
 draft: false
 keywords: [bog'cha, bogcha, detskiy sad, детский сад, очередь, navbat, mtt, maktabgacha, yo'llanma, putevka]
 related: [birinchi-sinfga-ariza-berish, my-gov-uz-dan-foydalanish]
 sources:
+  - Lex.uz: "Maktabgacha ta'lim va tarbiya to'g'risida"gi qonun (O'RQ-595) | https://lex.uz/docs/4646908
+  - Advice.uz: Korrupsiyaga qarshi kurashish agentligi aloqa kanallari (1253) | https://www.advice.uz/oz/document/2842
+  - Talimxabarlari.uz: davlat bog'chasiga navbatda turish yo'riqnomasi | https://talimxabarlari.uz/82188/
+  - Kun.uz: bog'cha navbati bo'yicha soha mas'uli izohi (3 tagacha bog'cha) | https://kun.uz/news/2024/05/18/bolani-davlat-bogchasiga-joylash-uchun-yillab-navbat-kutiladimi-soha-masuli-izoh-berdi
+  - Kursiv: bog'chaga imtiyozli navbat onlayn shaklga o'tkazildi (2026) | https://uz.kursiv.media/uz/2026-07-08/bogchaga-imtiyozli-navbat-olish-onlayn-shaklga-otkazildi/amp/
   - Yagona interaktiv davlat xizmatlari portali | https://my.gov.uz/
   - Bog'cha navbatini tekshirish | https://navbat.uzedu.uz/
   - Advice.uz: bog'chaga navbat bo'yicha (2026) | https://advice.uz/oz/news/3416
@@ -53,4 +58,4 @@ Yo'q, navbatga qo'yish bepul. Bog'chadagi oylik to'lov alohida belgilanadi.
 
 ### Pora so'rashsa-chi?
 
-Navbat avtomatik yuritiladi — hech kim "navbatni tezlashtira" olmaydi. Bunday holatda ishonch telefoniga yoki prokuraturaga xabar bering.
+Navbat avtomatik yuritiladi — hech kim "navbatni tezlashtira" olmaydi. Pora so'rashsa, Korrupsiyaga qarshi kurashish agentligining 1253 qo'ng'iroq markaziga (anticorruption.uz), prokuraturaga yoki my.gov.uz dagi murojaat bo'limiga xabar bering.

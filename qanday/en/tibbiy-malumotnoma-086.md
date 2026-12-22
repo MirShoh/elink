@@ -6,11 +6,12 @@ short: First get examined by the required doctors at your clinic. Once the docto
 price: Getting it via my.gov.uz — free
 duration: Check-up — depends on the clinic; download — a few minutes once the data is entered
 where: Your assigned clinic (check-up) + my.gov.uz (certificate)
-checked: 2026-12-07
+checked: 2026-12-22
 draft: false
 keywords: [086, form 086, medical certificate 086, medical certificate for university, medical certificate for job, spravka 086, tibbiy ma'lumotnoma]
 related: [poliklinikaga-biriktirish, shifokor-qabuliga-yozilish, otmga-hujjat-topshirish, my-gov-uz-dan-foydalanish]
 sources:
+  - Lex.uz: Law on Protection of Citizens' Health | https://lex.uz/en/docs/26013
   - Anhor.uz: Form 086 certificate via my.gov.uz (2026) | https://anhor.uz/uzl/news/endi-086-shakldagi-tibbiy-ma-lumotnomani-my-gov-uz-orqali-olish-mumkin/
   - Zamin.uz: the 086 certificate is now online and free (2026) | https://zamin.uz/uz/jamiyat/199185-086-shakldagi-tibbiy-malumotnoma-endi-onlayn-va-bepul.html
   - Gov.uz (Ministry of Health): 44 medical services on my.gov.uz (2026) | https://gov.uz/uz/ssv/news/view/248180
@@ -54,3 +55,7 @@ Validity depends on the requirements of the organization asking for it. Check wi
 ### Is the electronic certificate accepted?
 
 The service was digitized precisely so you don't have to go back to the clinic for paper. If an organization asks for a paper copy, print the downloaded file; if in doubt, check with the receiving organization in advance.
+
+### I finished the check-up but the certificate does not appear on the portal?
+
+Then one of the doctors has not entered their conclusion yet. Ask the reception or the deputy head doctor which conclusion is missing. If it still does not appear after a few days, call the my.gov.uz call centre 1242.

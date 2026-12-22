@@ -3,16 +3,17 @@ title: Getting a certificate of no criminal record
 description: How to get a certificate of no criminal record online through my.gov.uz: when you need it, the steps, the cost and the electronic certificate with a QR code.
 cluster: Shaxsiy hujjatlar
 short: You get the no-criminal-record certificate that is requested for work, a visa or study by logging in to my.gov.uz with OneID and submitting an application. A small state fee is paid, and the finished certificate with a QR code arrives in your personal account.
-price: Shown on the portal (a small fraction of BHM)
+price: State fee about 10% of BHM (~44,000 so'm at 440,000); getting it the same day at a centre costs the same again; the exact amount is on the payment page
 duration: Application — 5 minutes, processing — usually a few working days
 where: Online — my.gov.uz or the Public Services Center
-checked: 2026-11-28
+checked: 2026-12-22
 draft: false
 keywords: [no criminal record certificate, certificate of no criminal record, criminal record check, how to get a police clearance, certificate for a visa, certificate for a job]
 related: [my-gov-uz-dan-foydalanish, oneid-royxatdan-otish]
 sources:
   - Unified Portal of Interactive Public Services | https://my.gov.uz/
-  - My.gov.uz (old version): certificate of no criminal record service | https://oldmy.gov.uz/oz/service/135
+  - My.gov.uz: certificate of no criminal record service | https://my.gov.uz/en/service/135
+  - Norma.uz: how to get a criminal record certificate | https://www.norma.uz/oz/qonunchilikda_yangi/sudlanganlik_haqida_malumotnoma_qanday_olinadi
 ---
 ## Who needs it
 

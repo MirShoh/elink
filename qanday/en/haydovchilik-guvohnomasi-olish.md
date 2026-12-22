@@ -6,11 +6,12 @@ short: First you get a medical certificate (083/h) and two dispensary certificat
 price: Exams 1.5 + 1.5 million soum, license ≈1.4 BHM; driving school extra
 duration: Usually 2–3 months (driving school takes about 2–2.5 months)
 where: Online (my.gov.uz, yim.uz) + driving school, clinic, exam track
-checked: 2026-12-07
+checked: 2026-12-22
 draft: false
 keywords: [driver's license, driving license, first license, get a license, driving school, driving exam, category B, medical certificate 083, yim.uz, prava olish]
 related: [haydovchilik-guvohnomasini-almashtirish, oneid-royxatdan-otish, yhxbb-jarimalarini-tekshirish]
 sources:
+  - Lex.uz: Law on Road Traffic (No. 900) | https://lex.uz/en/docs/6764454
   - Unified Interactive Public Services Portal | https://my.gov.uz/
   - Unified Examination Center | https://yim.uz/
   - Spot.uz: getting a driver's license, steps and prices (2026) | https://www.spot.uz/oz/2026/11/10/driver-license/
@@ -37,7 +38,7 @@ Anyone getting a license for the first time, or adding a new category (for examp
 3. Choose a driving school. For A1 training is not required. For A and B you may study theory on your own, but practical lessons at a driving school are mandatory. For C and D both theory and practice are done at a driving school. The completion certificate is sent electronically, so you do not need to bring a paper copy to the exam.
 4. Book the theory exam online: [[Unified Examination Center|https://yim.uz/]]. The exam is 20 multiple-choice questions in 25 minutes. You need 18 correct answers to pass (16 for A1). The result shows on screen as soon as the test ends.
 5. Take the practical exam. It is held on an automated track with sensors and video monitoring, and the system scores it. If your penalty points total 99 or less, you pass.
-6. Log in to my.gov.uz with OneID and choose "Driver's license issuance". Consent to the use of your photo (or have a new one taken at the center), sign the application electronically and pay.
+6. Log in to my.gov.uz with OneID and choose "Driver's license issuance". Consent to the use of your photo (or have a new one taken at the center), sign the application electronically and pay. [[Licence issuance|https://my.gov.uz/en/service/255]]
 7. Collect the finished license at the traffic police (YHXBB) office named in your application, or order mail delivery for an extra fee.
 
 ## Common mistakes
@@ -60,7 +61,7 @@ Retakes are paid: 1.6 million soum per exam. For a practical retake you must wai
 
 ### Can I get a license without a driving school?
 
-Only for category A1. For A and B you may learn theory on your own, but practical lessons at a driving school are mandatory.
+Fully without a driving school — only category A1 (light motorcycle). In categories A and B you may study theory yourself and pass the theory exam, but practical driving lessons must still be at a driving school. In C and D both theory and practice are at a driving school only.
 
 ### Do I need a license for a scooter or moped?
 

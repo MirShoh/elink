@@ -3,14 +3,16 @@ title: Permanent or temporary propiska (residence registration)
 description: Registering your permanent or temporary place of residence (propiska) online via my.gov.uz: required details, homeowner's consent and the certificate with a QR code.
 cluster: Shaxsiy hujjatlar
 short: You do the propiska online on my.gov.uz: log in with OneID and use the service "Registration at the place of permanent residence" or "Temporary registration". The homeowner confirms consent through the system, and the finished certificate with a QR code arrives in your account.
-price: Shown on the portal
+price: A small state fee (a fraction of BHM) — the exact amount is on the payment page
 duration: Application — 10 minutes, review — a few working days
 where: Online — my.gov.uz or the Public Services Center
-checked: 2026-11-28
+checked: 2026-12-22
 draft: false
 keywords: [propiska Uzbekistan, permanent residence registration, temporary registration, residence registration online, change of address, moving house, residence certificate]
 related: [id-karta-olish, my-gov-uz-dan-foydalanish]
 sources:
+  - Lex.uz: Regulation on registration at place of residence and stay (Cabinet Resolution No. 224, 05.05.2026) | https://lex.uz/en/docs/8177297
+  - Advice.uz: registration at permanent residence and temporary stay | https://www.advice.uz/oz/document/2104
   - Unified Interactive Public Services Portal | https://my.gov.uz/
   - Kun.uz: service for correcting place-of-residence data launched (2026) | https://kun.uz/news/2026/02/02/yashash-joyi-boyicha-malumotni-tuzatish-xizmati-yolga-qoyildi
 ---

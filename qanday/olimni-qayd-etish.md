@@ -6,13 +6,14 @@ short: Tibbiy guvohnoma berilgandan keyin 3 kun ichida qarindoshlar marhumning y
 price: Bepul
 duration: Murojaat kuni
 where: FHDYo bo'limi; ma'lumotnoma — my.gov.uz
-checked: 2026-12-07
+checked: 2026-12-22
 draft: false
 keywords: [o'lim haqida guvohnoma, vafot guvohnomasi, свидетельство о смерти, o'limni qayd etish, fhdyo, dafn, marhum]
 related: [my-gov-uz-dan-foydalanish, pensiyaga-chiqish]
 sources:
   - Gov.uz: o'limni qayd etish | https://gov.uz/oz/advice/58/document/1472
-  - Anhor.uz: dafn etish ishlarini ro'yxatga olish raqamlashtirilmoqda (735-son qaror) | https://anhor.uz/uzl/news/dafn-etish-ishlarini-royxatga-olish/
+  - Lex.uz: Vazirlar Mahkamasining 21.11.2025 yildagi 735-son qarori | https://lex.uz/docs/7851758
+  - Anhor.uz: dafn etish ishlarini ro'yxatga olish raqamlashtirilmoqda (735-son qaror, 21.11.2025) | https://anhor.uz/uzl/news/dafn-etish-ishlarini-royxatga-olish/
   - Kursiv: QR-kodli ma'lumotnomani bepul olish | https://uz.kursiv.media/uz/2025-11-21/dafn-etish-ishlarini-raqamlashtirish-joriy-qilinadi/amp/
   - Yagona interaktiv davlat xizmatlari portali | https://my.gov.uz/
 ---

@@ -119,7 +119,8 @@
   "Ish va pensiya": ["Работа и пенсия", "Work & pension"],
   "Sog'liq": ["Здоровье", "Health"],
   "Xorij va migratsiya": ["Зарубежье и миграция", "Abroad & migration"],
-  "Ijtimoiy yordam": ["Социальная помощь", "Social support"]
+  "Ijtimoiy yordam": ["Социальная помощь", "Social support"],
+  "Tanlovlar": ["Конкурсы", "Competitions"]
  },
  "months": [
   ["января","февраля","марта","апреля","мая","июня","июля","августа","сентября","октября","ноября","декабря"],

@@ -6,11 +6,12 @@ short: Ko'p banklar kartani to'liq onlayn ochadi: bank ilovasini o'rnatib, telef
 price: Ko'pincha bepul (bank tarifiga qarab)
 duration: 5–15 daqiqa
 where: Bank mobil ilovasi
-checked: 2026-11-30
+checked: 2026-12-22
 draft: false
 keywords: [karta ochish, onlayn karta, virtual karta, uzcard, humo, открыть карту онлайн, bank karta]
 related: [myid-orqali-tasdiqlash, kredit-tarixini-tekshirish, kommunal-tolovlar]
 sources:
+  - Lex.uz: "To'lovlar va to'lov tizimlari to'g'risida"gi qonun (O'RQ-578) | https://lex.uz/docs/4575786
   - O'zbekiston Respublikasi Markaziy banki | https://cbu.uz/
   - MyID — rasmiy sayt | https://myid.uz/
 ---
@@ -26,7 +27,7 @@ Ish haqi, to'lovlar va onlayn xaridlar uchun karta kerak bo'lganlarga — bankka
 
 ## Qadamma-qadam
 
-1. Tanlagan bankingizning rasmiy ilovasini App Store yoki Google Play'dan o'rnating.
+1. Tanlagan bankingizning rasmiy ilovasini App Store yoki Google Play'dan o'rnating. Kartani to'liq onlayn ochadigan banklarga misollar: TBC Bank, Anorbank, Uzum Bank, Kapitalbank (Apelsin ilovasi). Ilova bankning o'z saytida ko'rsatilgan ilova ekanini tekshiring. Litsenziyali banklar ro'yxati Markaziy bank saytida.
 2. Telefon raqamingiz bilan ro'yxatdan o'ting va SMS kodni kiriting.
 3. MyID orqali shaxsingizni tasdiqlang: [MyID orqali tasdiqlash](/how-to/myid-orqali-tasdiqlash/).
 4. "Karta ochish" bo'limida Uzcard yoki Humo ni tanlang — virtual karta darhol ochiladi.
@@ -51,3 +52,7 @@ Ayrim banklar bolalar uchun ota-ona nazoratidagi karta beradi. Shartlar bankka b
 ### Bir nechta bankda karta bo'lsa muammo bo'ladimi?
 
 Yo'q, bir nechta bankda karta ochish mumkin.
+
+### MyID xato bersa yoki tasdiqlash o'tmasa-chi?
+
+Yorug' joyda qayta urinib ko'ring (maslahatlar: [MyID orqali tasdiqlash](/how-to/myid-orqali-tasdiqlash/)). Bir necha urinishdan keyin ham o'tmasa, pasport bilan bankning eng yaqin filialiga boring — karta u yerda ochiladi. Bank asossiz rad etsa, Markaziy bankning murojaatlar bo'limiga yozish mumkin.

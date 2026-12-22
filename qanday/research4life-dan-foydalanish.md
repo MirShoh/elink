@@ -6,11 +6,12 @@ short: Research4Life — BMT tashkilotlari va 200 gacha nashriyotning platformas
 price: Talaba va xodim uchun bepul (obunani universitet rasmiylashtiradi)
 duration: Kirish 2–3 daqiqa
 where: Onlayn — research4life.org
-checked: 2026-12-17
+checked: 2026-12-22
 draft: false
 keywords: [research4life, research for life, r4l, hinari, agora, oare, ardi, goali, ilmiy maqola, ilmiy jurnal, maqola yuklab olish, elektron kutubxona, scopus, elsevier, springer, научные статьи, научные журналы, доступ к журналам]
 related: [otmga-hujjat-topshirish, talim-kreditini-olish]
 sources:
+  - Research4Life — foydalanish shartlari (yuklab olish cheklovlari) | https://www.research4life.org/about/terms-of-use/
   - Research4Life — rasmiy sayt | https://www.research4life.org/
   - Research4Life — kontent portali | https://portal.research4life.org/
   - FAO, 2022. AGORA foydalanuvchi qo'llanmasi (PDF) | https://doi.org/10.4060/cb8611en
@@ -84,7 +85,7 @@ Ro'yxatdan o'tgan universitet yoki ilmiy muassasaning talabasi, magistranti, dok
 
 ### Pullikmi?
 
-Talaba va xodim uchun **bepul**. Muassasa A guruhida bepul, B guruhida yiliga 1 500 AQSh dollari to'laydi. Rasmiy ro'yxatga ko'ra O'zbekiston B guruhida, ro'yxat o'zgarib turadi.
+Talaba va xodim uchun **bepul**. Muassasa A guruhida bepul, B guruhida yiliga taxminan 1 500 AQSh dollari to'laydi ("Kimlar foydalana oladi" sahifasi). Rasmiy ro'yxatga ko'ra O'zbekiston B guruhida, ro'yxat o'zgarib turadi.
 
 ### Login-parolni qayerdan olaman?
 

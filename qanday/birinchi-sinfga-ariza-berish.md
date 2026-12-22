@@ -2,15 +2,16 @@
 title: Bolani 1-sinfga onlayn yozish
 description: Farzandni maktabning 1-sinfiga my.maktab.uz yoki my.gov.uz orqali onlayn yozish: qabul qachon boshlanadi, yosh talabi, mikrohudud bo'yicha maktab va kerakli ma'lumotlar.
 cluster: Ta'lim
-short: 1-sinfga qabul har yili yozda (2026 yilda — 20-iyundan) boshlanadi. My.maktab.uz yoki my.gov.uz da manzilingizni kiritib, mikrohududingizdagi maktabni bilasiz va OneID orqali ariza berasiz. Shu yili 7 yoshga to'ladigan bolalar qabul qilinadi.
+short: 1-sinfga qabul har yili yozda ikki bosqichda o'tadi (2026-yilda: 20-iyun – 31-iyul mikrohudud bo'yicha, 1–31-avgust boshqa hududdagi bo'sh o'rinlarga). My.maktab.uz yoki my.gov.uz da OneID orqali ariza berasiz, u 3 ish kunida ko'riladi. Shu yili 7 yoshga to'ladigan bolalar qabul qilinadi. 2027-yil sanalari bahorda e'lon qilinadi.
 price: Bepul
 duration: 5–10 daqiqa
 where: Onlayn — my.maktab.uz yoki my.gov.uz
-checked: 2026-11-28
+checked: 2026-12-22
 draft: false
 keywords: [1-sinf, birinchi sinf, первый класс, maktab, школа, qabul, my maktab, mikrohudud, приём в школу]
 related: [bogchaga-navbatga-qoyish, my-gov-uz-dan-foydalanish]
 sources:
+  - Lex.uz: "Ta'lim to'g'risida"gi qonun (O'RQ-637) | https://lex.uz/docs/5013007
   - My.maktab.uz — 1-sinfga qabul | https://my.maktab.uz/
   - Yagona interaktiv davlat xizmatlari portali | https://my.gov.uz/
   - Kun.uz: bolani birinchi sinfga qanday joylashtirish mumkin (2026) | https://kun.uz/news/2026/07/24/bolani-birinchi-sinfga-qanday-joylashtirish-mumkin
@@ -27,11 +28,11 @@ Farzandi shu yili 7 yoshga to'ladigan (2026–2027 o'quv yili uchun — 2019-yil
 
 ## Qadamma-qadam
 
-1. Qabul boshlanishini kuzating — sanani Maktabgacha va maktab ta'limi vazirligi har yili e'lon qiladi.
+1. Qabul boshlanishini kuzating — sanani Maktabgacha va maktab ta'limi vazirligi har yili e'lon qiladi. 2026-yilda qabul ikki bosqichda o'tgan: 1-bosqich (20-iyun – 31-iyul) — maktab mikrohududida yashovchilar uchun, joy kafolatlangan; 2-bosqich (1–31-avgust) — boshqa mikrohududdagi maktablarning bo'sh o'rinlariga, kafolatsiz. Onlayn ariza 135 ta tuman va shaharda ishlagan; boshqa hududlarda ariza maktabning o'ziga beriladi.
 2. My.maktab.uz ga kiring va manzilingizni kiritib, qaysi maktab mikrohududingizga kirishini bilib oling: [[My.maktab.uz|https://my.maktab.uz/]]
 3. OneID orqali kirib, "Bolani birinchi sinfga joylashtirish" arizasini oching. Xuddi shu xizmat my.gov.uz da ham bor: [[My.gov.uz|https://my.gov.uz/uz/service/797]]
 4. Farzandingizni tanlang, maktabni va ta'lim tilini belgilang.
-5. Arizani yuboring — u shaxsiy kabinetda "Ko'rib chiqilmoqda" holatida turadi.
+5. Arizani yuboring — u shaxsiy kabinetda "Ko'rib chiqilmoqda" holatida turadi va 3 ish kuni ichida ko'riladi. Rad etish faqat 4 holatda mumkin: ma'lumot noto'g'ri, umumta'lim maktabiga to'sqinlik qiladigan tibbiy xulosa, tanlangan tilda boshlang'ich muloqot ko'nikmasi yo'q, yoki boshqa mikrohududdagi maktabda bo'sh o'rin qolmagan.
 6. Natijani kuting: qabul qilinganda bildirishnoma keladi. Keyin maktab aytgan kuni hujjatlarning asl nusxasi bilan boring.
 
 ## Ko'p uchraydigan xatolar
@@ -48,7 +49,7 @@ Asosiy qabul mikrohudud bo'yicha bitta maktabga bo'ladi. Joriy yil qoidalarini m
 
 ### 6 yoshli bolani qabul qilishadimi?
 
-Qabul qoidalarida yosh chegarasi belgilangan. Istisno holatlar bo'yicha maktab va tuman ta'lim bo'limidan so'rang.
+Qabul qilinadigan bolalar — qabul yilida 7 yoshga to'ladiganlar (2026–2027 o'quv yili uchun 2019-yil 31-dekabrgacha tug'ilganlar). Erta qabul bo'yicha istisnolarni maktab va tuman ta'lim bo'limidan so'rang.
 
 ### Ariza pullikmi?
 

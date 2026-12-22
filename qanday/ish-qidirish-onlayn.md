@@ -6,11 +6,12 @@ short: Ishni rasmiy vakansiyalar portalida qidirasiz: OneID orqali kirib rezyume
 price: Bepul
 duration: Rezyume joylash — 15–20 daqiqa
 where: Onlayn yoki bandlikka ko'maklashish markazi
-checked: 2026-11-30
+checked: 2026-12-22
 draft: false
 keywords: [ish qidirish, vakansiya, ish topish, bandlik markazi, работа вакансии, rezyume, ishsiz royxat]
 related: [ishsizlik-nafaqasi, ish-stajini-tekshirish, xorijda-ishlash]
 sources:
+  - Lex.uz: "Aholi bandligi to'g'risida"gi qonun (O'RQ-642) | https://lex.uz/docs/5055690
   - Kambag'allikni qisqartirish va bandlik vazirligi | https://mehnat.uz/
   - Yagona interaktiv davlat xizmatlari portali | https://my.gov.uz/
 ---
@@ -26,11 +27,11 @@ Ish izlayotgan, kasbini o'zgartirmoqchi yoki ishsiz qolib davlat yordamidan foyd
 
 ## Qadamma-qadam
 
-1. Bandlik vazirligi saytidagi vakansiyalar bo'limini oching: [[Mehnat.uz|https://mehnat.uz/]]
+1. Kambag'allikni qisqartirish va bandlik vazirligi saytidagi vakansiyalar bo'limini oching: [[Mehnat.uz|https://mehnat.uz/]]
 2. OneID orqali kiring va rezyumengizni to'ldiring.
 3. Hudud, kasb va maosh bo'yicha vakansiyalarni saralang, mosiga ariza yuboring.
-4. Katalogdagi xususiy ish saytlarida ham qidiring — ko'proq imkoniyat bo'ladi.
-5. Ish topilmasa, bandlik markazida ishsiz sifatida ro'yxatga turing: [ishsizlik nafaqasi](/how-to/ishsizlik-nafaqasi/).
+4. Xususiy ish saytlarida ham qidiring: masalan, hh.uz, olx.uz ("Ish" bo'limi) va katalogimizdagi boshqa ish saytlari — ko'proq imkoniyat bo'ladi.
+5. Ish topilmasa, bandlik markazida ishsiz sifatida ro'yxatga turing: [ishsizlik nafaqasi](/how-to/ishsizlik-nafaqasi/). Onlayn ro'yxatdan o'tish: [[Ish qidiruvchi sifatida ro'yxatdan o'tish|https://my.gov.uz/uz/service/903]]
 
 ## Ko'p uchraydigan xatolar
 

@@ -6,11 +6,13 @@ short: Uyni ijaraga beruvchi shartnomani ijara.soliq.uz da bepul ro'yxatdan o'tk
 price: Ro'yxatdan o'tkazish bepul; soliq — ijara daromadining 12 foizi
 duration: Ro'yxatdan o'tkazish — 10–15 daqiqa
 where: ijara.soliq.uz (ERI kaliti bilan)
-checked: 2026-12-07
+checked: 2026-12-22
 draft: false
 keywords: [ijara, аренда квартиры, ijara shartnomasi, ijara solig'i, e-ijara, ijara.soliq.uz, uyni ijaraga berish, talabaga ijara]
 related: [mol-mulk-solig-ini-tolash, eri-olish, stir-raqamini-bilish, kadastr-hujjatini-olish]
 sources:
+  - Lex.uz: Soliq kodeksi | https://lex.uz/docs/4674902
+  - Lex.uz: Fuqarolik kodeksi (birinchi qism) | https://lex.uz/docs/111189
   - Gov.uz: uy-joyni ijaraga berish shartnomasini tuzish | https://gov.uz/oz/advice/645/document/2778
   - Gov.uz: ijaraga berishdan tushgan daromadlarning soliqqa tortilishi | https://gov.uz/oz/advice/70/document/1338
   - UzA: 2026-yilgi asosiy soliq stavkalari | https://uza.uz/ar/posts/2026-yilda-jismoniy-shaxslar-daromad-soligi-yuridik-shaxslar-mol-mulkiga-solinadigan-soliq-stavkasi-qancha-boladi_797216
@@ -41,7 +43,7 @@ Kvartirasi, uyi, xonasi yoki noturar joyini boshqa odamga ijaraga beradigan fuqa
 
 ## Ko'p uchraydigan xatolar
 
-- **Shartnomani ro'yxatdan o'tkazmaslik** — buning uchun 5 dan 10 BHM gacha jarima bor.
+- **Shartnomani ro'yxatdan o'tkazmaslik** — ma'muriy jarimaga va yashirilgan daromadga soliqni penya bilan qayta hisoblashga olib keladi. Soliq qo'mitasi ijara ma'lumotlarini e-ijara bazasi bilan solishtiradi.
 - **Summani sun'iy kamaytirish** — soliq baribir eng kam stavka (kv. metr bo'yicha) asosida hisoblanadi.
 - **Ijara tugaganda shartnomani yopmaslik** — tizim soliqni hisoblashda davom etadi, keyin tuzatish qiyin bo'ladi. Uyni sotsangiz ham ijara shartnomasini hisobdan chiqaring.
 
@@ -53,8 +55,8 @@ Yo'q, uy-joyni talabalarga ijaraga berishdan olingan daromad soliqdan ozod. Leki
 
 ### Eng kam stavka qancha?
 
-U har yili davlat budjeti to'g'risidagi qonunda belgilanadi va hudud hamda joy turiga (turar yoki noturar) bog'liq, kv. metr uchun oylik summa ko'rinishida. Mahalliy kengashlar uni 2 baravargacha oshirishi mumkin. Aniq stavkani soliq inspeksiyasidan yoki portaldan bilib oling.
+U har yili davlat byudjeti to'g'risidagi qonunda belgilanadi (2026-yil uchun — 25.12.2025 yildagi O'RQ-1105 qonun), hudud va joy turiga (turar yoki noturar) bog'liq, kv. metr uchun oylik summa ko'rinishida. Mahalliy kengashlar uni 2 baravargacha oshirishi mumkin. 2027-yil stavkalari yangi byudjet qonuni chiqqach o'zgaradi — portaldan tekshiring.
 
 ### Yillik deklaratsiya topshirishim kerakmi?
 
-Ko'chmas mulk ijara shartnomasi soliq organida ro'yxatdan o'tgan bo'lsa, alohida dastlabki deklaratsiya talab qilinmaydi. Yil davomida to'langan va yillik hisoblangan soliq o'rtasidagi farq keyingi yilning 1-iyunigacha hisob-kitob qilinadi.
+Ro'yxatdan o'tgan ijara bo'yicha alohida deklaratsiya shart emas: soliqni har oy (keyingi oyning 15-sanasigacha) to'laysiz. Yil oxirida yil davomida to'langan soliq bilan yillik hisoblangan soliq solishtiriladi; farq bo'lsa, uni keyingi yilning 1-iyunigacha to'laysiz. Ya'ni 1-iyun — oylik to'lovlar o'rniga emas, faqat yakuniy farq uchun muddat.

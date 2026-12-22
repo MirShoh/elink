@@ -3,10 +3,10 @@ title: How to claim an inheritance
 description: How to inherit a house, car and other property after a relative dies: the 6-month deadline, the notary, the documents you need, state duty and renouncing an inheritance.
 cluster: Shaxsiy hujjatlar
 short: Within 6 months, apply to the notary at the deceased person's last place of residence. The inheritance certificate is usually issued 6 months after the death. State duty is 0.5 BHM for each house or vehicle and 0.3 BHM for other property. Then you register the property in your name.
-price: 0.5 BHM (220,000 soum) for each property or vehicle, 0.3 BHM (132,000 soum) for other property; some heirs get exemptions; notary services extra
+price: 0.5 BHM (220,000 soum) for each property or vehicle, 0.3 BHM (132,000 soum) for other property; the notary tells you whether a fee exemption applies (e.g. for people with disabilities); notary services extra
 duration: Application — within 6 months of the death; certificate — usually after 6 months
 where: The notary where the inheritance opens (the deceased's last residence); booking and applications — e-notarius.uz
-checked: 2026-12-07
+checked: 2026-12-22
 draft: false
 keywords: [inheritance, claiming an inheritance, will, inheritance certificate, notary, renouncing inheritance, meros]
 related: [kadastr-hujjatini-olish, avtomobilni-qayta-royxatdan-otkazish, mol-mulk-solig-ini-tolash, onlayn-ishonchnoma]
@@ -48,7 +48,7 @@ People whose relative has died and who want to inherit their house, apartment, c
 
 ### Can I renounce an inheritance?
 
-Yes, at any time after the inheritance opens, by applying to a notary. A renunciation can't be withdrawn later.
+Yes, but within a limited time: you apply to a notary within the period for accepting the inheritance — usually 6 months from the day it opens. A renunciation cannot be withdrawn or cancelled later.
 
 ### Who inherits first?
 

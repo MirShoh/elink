@@ -3,15 +3,17 @@ title: Ko'chmas mulk (kadastr) ko'chirmasini olish
 description: Uy, kvartira yoki yer uchastkasiga bo'lgan huquq haqidagi ko'chirma (kadastr ma'lumoti) ni my.gov.uz orqali onlayn olish: kerakli ma'lumotlar, muddat va maslahatlar.
 cluster: Shaxsiy hujjatlar
 short: Ko'chmas mulkka egalik haqidagi ko'chirmani my.gov.uz dagi kadastr xizmati orqali onlayn buyurtma qilasiz: mulkning kadastr raqami yoki manzilini kiritib, to'lovni qilasiz va tayyor elektron hujjatni kabinetdan yuklab olasiz. Hujjat QR-kod bilan tasdiqlanadi.
-price: Portalda ko'rsatiladi
-duration: Ariza — 10 daqiqa, tayyorlanishi — portalda ko'rsatiladi
+price: To'lov BHM ga bog'liq, mulk turi va maydoniga qarab farq qiladi — summa ariza yuborishda to'lov sahifasida chiqadi
+duration: Ariza — 10 daqiqa; elektron ko'chirma ariza ko'rib chiqilgach kabinetga keladi (muddat xizmat sahifasida yoziladi)
 where: Onlayn (my.gov.uz) yoki Davlat xizmatlari markazi
-checked: 2026-11-30
+checked: 2026-12-22
 draft: false
 keywords: [kadastr, kadastr kochirma, uy hujjati, kochmas mulk, выписка кадастр, kvartira hujjati, yer hujjati]
 related: [doimiy-propiska-qilish, mol-mulk-solig-ini-tolash, my-gov-uz-dan-foydalanish]
 sources:
   - Kadastr agentligi — rasmiy sayt | https://kadastr.uz/
+  - Gov.uz: kadastr hujjatlarini onlayn olish (2026) | https://gov.uz/oz/digital/news/view/124545
+  - Lex.uz: kadastr xizmatlari narxlari to'g'risidagi qaror | https://lex.uz/docs/-2425158
   - Yagona interaktiv davlat xizmatlari portali | https://my.gov.uz/
 ---
 ## Kimga kerak
@@ -26,7 +28,7 @@ Uy sotish yoki sotib olish, bankdan kredit (garov), meros, propiska va boshqa ho
 
 ## Qadamma-qadam
 
-1. my.gov.uz ga OneID orqali kiring: [[My.gov.uz]]
+1. my.gov.uz ga OneID orqali kiring va "Kadastr" bo'limini oching: [[My.gov.uz|https://my.gov.uz/uz]] Internet bo'lmasa yoki onlayn ishlamasa, pasport va mulk hujjati bilan Davlat xizmatlari markaziga boring — xodim arizani siz uchun beradi.
 2. Kadastr bo'limidan ko'chmas mulk huquqi haqidagi ko'chirma xizmatini tanlang.
 3. Kadastr raqami yoki manzilni kiriting, ma'lumotlarni tekshiring.
 4. To'lovni onlayn amalga oshiring va arizani yuboring.

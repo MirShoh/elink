@@ -3,10 +3,10 @@ title: Merosni rasmiylashtirish
 description: Yaqin inson vafotidan keyin uy, mashina va boshqa mulkni meros sifatida rasmiylashtirish: 6 oylik muddat, notarius, kerakli hujjatlar, davlat boji va merosdan voz kechish.
 cluster: Shaxsiy hujjatlar
 short: Meros qoldiruvchining oxirgi yashash joyidagi notariusga 6 oy ichida ariza bering. Merosga bo'lgan huquq guvohnomasi odatda vafotdan 6 oy o'tgach beriladi. Davlat boji har bir uy yoki mashina uchun 0,5 BHM, boshqa mulk uchun 0,3 BHM. Keyin mulkni o'z nomingizga ro'yxatdan o'tkazasiz.
-price: Uy-joy yoki transport vositasi uchun har biriga 0,5 BHM (220 000 so'm), boshqa mulk uchun 0,3 BHM (132 000 so'm); ayrim merosxo'rlarga imtiyozlar bor; notarius xizmatlari alohida
+price: Uy-joy yoki transport vositasi uchun har biriga 0,5 BHM (220 000 so'm), boshqa mulk uchun 0,3 BHM (132 000 so'm); boj imtiyozlari (masalan, nogironligi borlar uchun) bor-yo'qligini notarius aytadi; notarius xizmatlari alohida
 duration: Ariza — vafotdan keyin 6 oy ichida; guvohnoma — odatda 6 oy o'tgach
 where: Meros ochilgan joydagi (marhumning oxirgi yashash joyi) notarius; navbat va ariza — e-notarius.uz
-checked: 2026-12-07
+checked: 2026-12-22
 draft: false
 keywords: [meros, наследство, merosni rasmiylashtirish, vasiyatnoma, завещание, meros guvohnomasi, notarius, merosdan voz kechish]
 related: [kadastr-hujjatini-olish, avtomobilni-qayta-royxatdan-otkazish, mol-mulk-solig-ini-tolash, onlayn-ishonchnoma]
@@ -48,7 +48,7 @@ Yaqin insoni vafot etgan va uning uyi, kvartirasi, mashinasi, bankdagi omonati y
 
 ### Merosdan voz kechish mumkinmi?
 
-Ha, meros ochilgan kundan istalgan vaqtda notariusga ariza berib voz kechish mumkin. Voz kechishni keyin qaytarib olib bo'lmaydi.
+Ha, lekin muddati cheklangan: merosdan voz kechish uchun notariusga merosni qabul qilish muddati ichida — odatda meros ochilgan kundan 6 oy ichida ariza beriladi. Voz kechishni keyin qaytarib olib yoki bekor qilib bo'lmaydi.
 
 ### Kim birinchi navbatda meros oladi?
 

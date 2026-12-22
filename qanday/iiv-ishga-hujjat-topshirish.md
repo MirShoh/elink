@@ -6,12 +6,13 @@ short: kb.iiv.uz saytida OneID orqali kiring, o'zingizga mos e'lonni tanlang va 
 price: Bepul
 duration: 15–20 daqiqa
 where: kb.iiv.uz (OneID orqali)
-checked: 2026-12-10
+checked: 2026-12-22
 new_until: 2026-12-24
 draft: false
 keywords: [iiv ishga kirish, ichki ishlar ishga olish, militsiyaga ishga kirish, politsiyaga ishga kirish, kb.iiv.uz, iiv bo'sh ish o'rinlari, iiv tanlov, safdor xodim, работа в мвд узбекистан, вакансии мвд]
 related: [oneid-royxatdan-otish, ish-qidirish-onlayn, sudlanmaganlik-malumotnomasi]
 sources:
+  - Lex.uz: "Ichki ishlar organlari to'g'risida"gi qonun (O'RQ-407) | https://lex.uz/docs/3027843
   - Ichki ishlar vazirligi: nomzodlar platformasi | https://kb.iiv.uz/
   - Ichki ishlar organlariga xizmatga qabul — e'lonlar | https://kb.iiv.uz/new/ADMISSION/YUhKMlFHTkFibU41TVRGMjE=
 ---
@@ -29,9 +30,9 @@ sources:
 
 ## Qadamma-qadam
 
-1. E'lonlar sahifasini oching: [[kb.iiv.uz — xizmatga qabul e'lonlari|https://kb.iiv.uz/new/ADMISSION/YUhKMlFHTkFibU41TVRGMjE=]]. Asosiy sahifa: [[kb.iiv.uz|https://kb.iiv.uz/]].
+1. kb.iiv.uz saytini oching va **"Xizmatga qabul"** e'lonlari bo'limiga o'ting: [[kb.iiv.uz|https://kb.iiv.uz/]]. To'g'ridan-to'g'ri havola ham bor, lekin u vaqti-vaqti bilan o'zgaradi: [[Xizmatga qabul e'lonlari|https://kb.iiv.uz/new/ADMISSION/YUhKMlFHTkFibU41TVRGMjE=]]
 2. **"Izlash"** filtri orqali hududingiz va lavozimni tanlang. Har bir e'londa **amal qilish muddati** yozilgan — ko'pincha bir haftadan kam, shuning uchun kechiktirmang.
-3. E'lonni oching va **"E'lon asosiy talablari"** bo'limini bosing: ma'lumot darajasi, yosh chegarasi (masalan, 18–35), jinsi, bo'y uzunligi va o'rinlar soni ko'rsatilgan. Shuningdek, qaysi hududda doimiy ro'yxatda bo'lish kerakligini tekshiring.
+3. E'lonni oching va **"E'lon asosiy talablari"** bo'limini bosing: ma'lumot darajasi, yosh chegarasi (har bir e'londa alohida yoziladi), jinsi, bo'y uzunligi va o'rinlar soni ko'rsatilgan. Shuningdek, qaysi hududda doimiy ro'yxatda bo'lish kerakligini tekshiring.
 4. Talablarga mos kelsangiz, **"Hujjatlarni yuborish"** tugmasini bosing — OneID sahifasi ochiladi. Login va parol, Mobile-ID, ERI yoki QR-kod bilan kiring.
 5. So'ralgan ma'lumotlarni to'ldiring, hujjatlarni yuklang va arizani yuboring.
 6. Natijani shu saytdagi shaxsiy kabinetingizda kuzating. Savol bo'lsa, e'lon ostidagi **"Aloqa uchun"** raqamiga qo'ng'iroq qiling.
@@ -50,7 +51,7 @@ Yo'q, bepul. Hech kimga to'lov qilmang.
 
 ### OneID'ga kira olmayapman, nima qilaman?
 
-id.egov.uz sahifasida "Login yoki parol"ni tiklang yoki MyID / Mobile-ID orqali kiring. Ro'yxatdan o'tish tartibi alohida qo'llanmada.
+id.egov.uz sahifasida "Login yoki parol"ni tiklang yoki 4-qadamdagi boshqa usullardan biri bilan kiring: Mobile-ID, ERI yoki QR-kod. Ro'yxatdan o'tish tartibi: [OneID ro'yxatdan o'tish](/how-to/oneid-royxatdan-otish/).
 
 ### Boshqa viloyatdan ariza bersam bo'ladimi?
 

@@ -2,52 +2,55 @@
 title: Ta'lim krediti olish (kontrakt to'lovi uchun)
 description: OTM kontrakt to'lovi uchun ta'lim krediti: kim olishi mumkin, qaysi banklar beradi, qanday hujjatlar kerak va qaytarish shartlari qanday belgilanadi.
 cluster: Ta'lim
-short: Ta'lim krediti — oliy ta'lim kontrakt to'lovini qoplash uchun banklar beradigan imtiyozli kredit. Talaba yoki ota-ona bankka (ko'pincha onlayn ilova orqali) ariza beradi, pul to'g'ridan-to'g'ri OTM hisobiga o'tkaziladi, qaytarish o'qish tugagandan keyin boshlanadi. Aniq foiz va muddatni bank belgilaydi.
-price: Foiz va shartlar bankda ko'rsatiladi
-duration: Ariza — 15–30 daqiqa, ko'rib chiqish — bir necha kun
-where: Bank filiali yoki bank ilovasi
-checked: 2026-11-30
+short: Kunduzgi bo'limda o'qiyotgan talabalar kontrakt to'lovi uchun imtiyozli ta'lim krediti oladi: qizlarga foizsiz, yigitlarga Markaziy bankning asosiy stavkasi darajasida (hozir 14%). Ariza "Ta'lim krediti" axborot tizimi yoki my.gov.uz orqali onlayn beriladi va 5 ish kunida ko'riladi; pul to'g'ridan-to'g'ri OTM hisobiga tushadi. Qaytarish o'qish tugagandan keyingi 7-oydan boshlanib, 7 yil davom etadi.
+price: Qizlarga foizsiz; yigitlarga MB asosiy stavkasi darajasida (2026-yil kuzida 14%)
+duration: Ariza — 15–30 daqiqa, ko'rib chiqish — 5 ish kuni
+where: Onlayn — "Ta'lim krediti" axborot tizimi yoki my.gov.uz; bank (NBU va boshqa banklar)
+checked: 2026-12-22
 draft: false
 keywords: [talim krediti, kontrakt krediti, oqish uchun kredit, образовательный кредит, kontrakt tolash kredit]
 related: [kontrakt-pulini-qaytarish, otmga-hujjat-topshirish, kredit-tarixini-tekshirish]
 sources:
-  - Oliy ta'lim, fan va innovatsiyalar vazirligi | https://edu.uz/
-  - O'zbekiston Respublikasi Markaziy banki | https://cbu.uz/
+  - Lex.uz: Vazirlar Mahkamasining xotin-qizlarga foizsiz ta'lim krediti berish tartibi to'g'risidagi qarori | https://lex.uz/docs/6163025
+  - Lex.uz: "Ta'lim to'g'risida"gi qonun (O'RQ-637) | https://lex.uz/docs/5013007
+  - Oliy ta'lim vazirligi: ta'lim krediti — foiz, kafillik va ariza tartibi | https://gov.uz/oz/edu/news/view/214742
+  - Milliy bank: imtiyozli ta'lim krediti shartlari | https://nbu.uz/jismoniy-shaxslarga-kreditlar/imtiyozli-talim-krediti
+  - Spot.uz: ta'lim kreditlari (2026) | https://www.spot.uz/oz/2026/08/21/study-credits/
+  - Markaziy bank: asosiy stavka va kredit foizlari | https://cbu.uz/
 ---
 ## Kimga kerak
 
-Kontrakt asosida o'qiyotgan va to'lovni bir martada to'lay olmaydigan talabalarga.
+O'zbekistondagi oliy ta'lim muassasasining kunduzgi bo'limida kontrakt asosida o'qiyotgan va to'lovni bir martada to'lay olmaydigan talabalarga. Kechki va masofaviy ta'lim uchun imtiyozli kredit berilmaydi — u yerda ayrim banklar o'z mablag'i hisobidan oddiy shartlarda kredit beradi.
 
 ## Kerakli narsalar
 
-- Talabaning pasporti yoki ID kartasi
+- Talabaning pasporti yoki ID kartasi va OneID akkaunti
 - OTM bilan tuzilgan to'lov-kontrakt shartnomasi
-- Kafil yoki ta'minot (bank talabiga qarab)
-- Bank ilovasi orqali bo'lsa — MyID tasdig'i
+- Kafillik, sug'urta yoki garov (bank talabiga qarab). Ijtimoiy himoya yagona reyestriga kiritilgan oilalar farzandlaridan garov va kafillik talab qilinmaydi.
 
 ## Qadamma-qadam
 
-1. Ta'lim krediti beradigan banklarning shartlarini solishtiring: foiz, imtiyozli davr, qaytarish muddati.
-2. Bank filialiga boring yoki bank ilovasida "Ta'lim krediti" bo'limini oching.
-3. Kontrakt shartnomasi va shaxsingizni tasdiqlovchi ma'lumotlarni kiritib, ariza bering.
-4. Bank arizani ko'rib chiqadi va kredit shartnomasini imzolash uchun taklif qiladi.
-5. Kredit summasi OTM hisobiga o'tkaziladi — to'lov OTM tizimida aks etganini tekshiring.
+1. Shartlarni bilib oling: qizlar uchun kredit foizsiz, yigitlar uchun foiz Markaziy bankning asosiy stavkasi darajasida (2026-yil kuzida 14%). Asosiy stavka pasaysa kredit foizi ham pasayadi, oshsa — oshmaydi.
+2. Arizani "Ta'lim krediti" axborot tizimi yoki my.gov.uz orqali onlayn bering, kontrakt ma'lumotlarini kiriting.
+3. Bank arizani 5 ish kuni ichida ko'rib chiqadi va kredit shartnomasini imzolashga taklif qiladi.
+4. Kredit summasi to'g'ridan-to'g'ri OTM hisobiga o'tkaziladi — to'lov OTM tizimida aks etganini tekshiring.
+5. O'qish tugagandan keyingi 7-oydan boshlab asosiy qarzni 7 yil davomida qaytarasiz.
 
 ## Ko'p uchraydigan xatolar
 
-- **Muddatni o'tkazib yuborish** — kontrakt to'lov muddatidan oldin ariza bering, bank ko'rib chiqishi bir necha kun oladi.
-- **Shartnomani o'qimaslik** — qaytarish qachon boshlanishi va jarima shartlarini oldindan biling.
+- **Muddatni o'tkazib yuborish** — kontrakt to'lov muddatidan oldin ariza bering, ko'rib chiqish 5 ish kuni oladi.
+- **Shartnomani o'qimaslik** — imtiyozli davr, oylik to'lov va kechiktirish jarimasini oldindan biling.
 - **Kredit tarixini buzish** — o'z vaqtida to'lamaslik kelajakdagi kreditlarga ta'sir qiladi.
 
 ## Tez-tez beriladigan savollar
 
 ### Qaytarish qachon boshlanadi?
 
-Odatda o'qish tugagandan keyin, imtiyozli davrdan so'ng. Aniq muddat bank bilan tuziladigan shartnomada yoziladi.
+O'qish muddati tugaganidan keyingi yettinchi oydan, 7 yil davomida. Aniq jadval bank bilan tuziladigan shartnomada yoziladi.
 
-### Ota-ona nomiga olsa bo'ladimi?
+### Foiz qancha?
 
-Ayrim banklar ota-ona yoki boshqa qarz oluvchi nomiga ham beradi. Bu bankning shartlariga bog'liq.
+Qizlar uchun 0%. Yigitlar uchun Markaziy bankning asosiy stavkasi darajasida (2026-yil kuzida 14%). Banklarning joriy foizlarini cbu.uz dagi jadvallarda solishtirish mumkin.
 
 ### Har yil qayta ariza berish kerakmi?
 

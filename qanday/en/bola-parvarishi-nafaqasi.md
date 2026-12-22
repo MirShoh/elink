@@ -6,7 +6,7 @@ short: For a mother working at a non-budget organization, the employer pays the 
 price: Free (nothing to pay to receive the allowance)
 duration: At work — from the month you apply; via the registry — a few working days, assigned for 12 months
 where: Employer (accounting/HR), my.gov.uz or the mahalla / social protection office
-checked: 2026-12-07
+checked: 2026-12-22
 draft: false
 keywords: [childcare allowance, maternity childcare benefit, allowance until age 2, parental leave, bola parvarishi nafaqasi]
 related: [bolalar-nafaqasi, ijtimoiy-reestrga-kirish, tugilganlik-guvohnomasi, ish-stajini-tekshirish]
@@ -15,6 +15,8 @@ sources:
   - Lex.uz: regulation on allowances and material aid for low-income families | https://lex.uz/acts/-2134701
   - Kun.uz: when is the childcare allowance assigned | https://kun.uz/uz/76697143
   - UzA: new allowance for working mothers assigned automatically until the child is 1 | https://uza.uz/ar/posts/ishlaydigan-onalarga-yangi-nafaqa-farzandi-bir-yoshga-tolgunicha-tolov-avtomatik-tarzda-tayinlanadi_904224
+  - Kun.uz: working mothers will also get child money (05.09.2026) | https://kun.uz/news/2026/09/05/ishlaydigan-onalarga-ham-bola-puli-tolanadi-tartibi-qanday
+  - Decree PF-193 (11.09.2026): new rules from 2027 | https://talimxabarlari.uz/78893/
   - Anhor.uz: from 1 January 2027 the State Social Insurance Fund pays the allowance | https://anhor.uz/uzl/jamiyat/talaba-ijarasi-vaucher-orqali-qoplanadi
 ---
 ## Who needs it
@@ -33,11 +35,11 @@ Mothers whose child is under 2 (in some cases the father, adoptive parent or gua
 
 1. Work out which rules apply: do you work at a non-budget organization, at a budget one, or not at all.
 2. If you work at a non-budget organization, after maternity leave write to your employer asking for childcare leave and the allowance. The employer pays it every month.
-3. If you don't work or your family income is low, first check that your family is in the Social Registry. If not, apply to be added: [[Social Registry|https://my.gov.uz/en/service/1017]]
-4. On my.gov.uz open the "Assigning child allowances and material aid" service, or go to the mahalla citizens' assembly with an application. Ask for the childcare allowance there too.
+3. If you don't work or your family income is low, first check that your family is in the Social Registry. If not, apply to be added: [[Joining the Social Registry|https://my.gov.uz/en/service/587]]
+4. On my.gov.uz open the "Assigning child allowances and material aid" service ([[service|https://my.gov.uz/en/service/1017]]), or go to the mahalla citizens' assembly with an application. Ask for the childcare allowance there too.
 5. Check the details, give the bank card for payments and submit the application.
 6. Once it's assigned, the allowance arrives on your card every month. Through the registry it is assigned for 12 months, but no later than the month after the child turns 2. Reapply when the term ends.
-7. From 1 January 2027, a new rule applies to mothers working under an employment contract: the allowance is assigned automatically, without an application. Check the current rules with your employer or the National Agency for Social Protection.
+7. From 1 January 2027, under Presidential Decree PF-193 (11.09.2026), new rules apply: mothers working under an employment contract (covered by social insurance) are paid the allowance by the Social Insurance Fund from the end of maternity leave until the child turns 1. It is assigned automatically from information systems, with no application or documents, and paid to the social card. Self-employed women in voluntary insurance also get it; informal workers do not. Also from 2027, inclusion in the Social Registry uses a new multi-criteria assessment (a points system).
 
 ## Common mistakes
 
@@ -57,7 +59,7 @@ According to older sources, the regulation for working mothers does not apply to
 
 ### How much is it?
 
-Older sources say working mothers at non-budget organizations are paid 60 percent of the minimum wage, but that information is several years old and the rules may have changed in 2026. Ask your employer or the social protection office for the current amount. This guide doesn't state an exact figure.
+The exact amount has not been announced yet. According to the agency, the amount paid by the Social Insurance Fund from 2027 will be announced once the government resolution is adopted. Ask your employer or the social protection office for the current amount.
 
 ### What happens after the child turns 2?
 

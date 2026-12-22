@@ -3,17 +3,19 @@ title: Avtomobil majburiy sug'urtasini (OSGO) onlayn olish
 description: Transport egalari fuqarolik javobgarligini majburiy sug'urtalash (OSGO) polisini onlayn olish: haydovchilarni qo'shish, to'lov, elektron polis va 2026 yil o'zgarishlari.
 cluster: Transport
 short: Majburiy avtosug'urta polisini sug'urta kompaniyasi sayti, ilovasi yoki my.gov.uz orqali onlayn olasiz: avtomobil ma'lumotlarini kiritasiz, haydovchilarni (cheklangan yoki cheklanmagan) belgilaysiz va to'laysiz — elektron polis darhol shakllanadi. Polissiz haydash jarimaga sabab bo'ladi.
-price: Avtomobil va haydovchilar soniga qarab — kalkulyatorda ko'rsatiladi
+price: Cheklangan (5 tagacha) haydovchi, yengil avtomobil: Toshkent shahri va viloyati — 192 000 so'm, boshqa hududlar — 160 000 so'm (2026 tarifi); cheklanmagan haydovchilar uchun qimmatroq
 duration: 5–10 daqiqa
 where: Onlayn — sug'urta kompaniyasi sayti yoki ilovasi, my.gov.uz
-checked: 2026-11-28
+checked: 2026-12-22
 draft: false
 keywords: [osgo, osago, осаго, avtosug'urta, majburiy sug'urta, sug'urta polisi, e-polis, страховка авто, автострахование]
 related: [avtomobilni-qayta-royxatdan-otkazish, yhxbb-jarimalarini-tekshirish]
 sources:
+  - Lex.uz: Transport vositalari egalarining fuqarolik javobgarligini majburiy sug'urta qilish to'g'risidagi qonun (O'RQ-155) | https://lex.uz/docs/1342474
+  - My.gov.uz: transport egalari javobgarligini majburiy sug'urtalash | https://my.gov.uz/uz/service/853
   - Yagona interaktiv davlat xizmatlari portali | https://my.gov.uz/
-  - My.gov.uz (eski talqin): transport egalari javobgarligini majburiy sug'urtalash | https://oldmy.gov.uz/oz/service/853
-  - Kun.uz: 2026 yildan majburiy sug'urta summasi chegarasi ikki baravar oshadi | https://kun.uz/kr/news/2025/07/24/2026-yildan-transport-majburiy-sugurtasi-boyicha-sugurta-summasi-chegarasi-ikki-baravar-oshadi
+  - Spot.uz: 2026-yil OSAGO tariflari (06.02.2026) | https://www.spot.uz/oz/2026/02/06/osago/
+  - Kun.uz: 2026 yildan majburiy sug'urta summasi chegarasi ikki baravar oshadi | https://kun.uz/news/2025/07/24/2026-yildan-transport-majburiy-sugurtasi-boyicha-sugurta-summasi-chegarasi-ikki-baravar-oshadi
 ---
 ## Kimga kerak
 

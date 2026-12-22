@@ -3,16 +3,19 @@ title: Biometrik pasport (xorijga chiqish pasporti) olish
 description: Xorijga chiqish biometrik pasportini olish 2026: my.gov.uz da onlayn anketa, davlat boji, biometrika topshirish va tayyor bo'lish muddati.
 cluster: Shaxsiy hujjatlar
 short: Anketani my.gov.uz da to'ldirib, davlat bojini onlayn to'laysiz (portal orqali arzonroq), keyin tanlangan Davlat xizmatlari markazi yoki migratsiya bo'limiga borib, rasm va barmoq izini topshirasiz. Pasport odatda 10 ish kunigacha tayyorlanadi.
-price: Portal orqali ~0,9 BHM, 16 yoshdan kichiklar uchun kamroq (aniq summa portalda)
+price: Davlat boji 1 BHM atrofida (440 000 so'm), portal orqali arzonroq (~0,9 BHM); 16 yoshgacha kamroq. Aniq summa to'lov sahifasida chiqadi
 duration: 10 ish kunigacha (biometrika topshirilgandan keyin)
 where: Onlayn anketa (my.gov.uz) + markazga bir marta borish
-checked: 2026-11-27
+checked: 2026-12-22
 draft: false
 keywords: [zagranpasport, xorijga chiqish, chet el pasporti, загранпаспорт, загран паспорт, biometrik]
 related: [id-karta-olish, my-gov-uz-dan-foydalanish, oneid-royxatdan-otish]
 sources:
-  - my.gov.uz — xorijga chiqish pasportini rasmiylashtirish uchun ariza | https://my.gov.uz/ru/service/418
-  - UzNews: 2026-yilda xorijga chiqish pasportini olish | https://uznews.uz/ru/news/72191
+  - Daryo.uz: 2022-yildan xorijga chiqish pasporti boji 1 BHM qilib belgilandi | https://daryo.uz/2021/07/25/ozbekistonda-zagranpasport-20-foizga-arzonlashadi/
+  - Lex.uz: "O'zbekiston Respublikasi fuqaroligi to'g'risida"gi qonun (O'RQ-610) | https://lex.uz/docs/4761984
+  - Kun.uz: xorijga chiqish pasportini qanday olish mumkin (2026) | https://kun.uz/news/2026/02/17/xorijga-chiqish-pasportini-qanday-olish-mumkin
+  - my.gov.uz — xorijga chiqish pasportini rasmiylashtirish uchun ariza | https://my.gov.uz/uz/service/418
+  - UzNews: 2026-yilda xorijga chiqish pasportini olish (ruscha) | https://uznews.uz/ru/news/72191
 ---
 ## Kimga kerak
 
@@ -42,7 +45,7 @@ Davlat boji bazaviy hisoblash miqdori (BHM) da belgilanadi va BHM o'zgarganda so
 |---|---|
 | 16 yoshdan katta, portal orqali | ~0,9 BHM |
 | 16 yoshdan katta, markazda | ~1 BHM |
-| 16 yoshgacha | kamroq (~0,8 BHM) |
+| 16 yoshga to'lmaganlar (0–15 yosh) | kamroq (~0,8 BHM) |
 
 To'lashdan oldin aniq summani portaldagi hisob-fakturada tekshiring.
 

@@ -6,13 +6,15 @@ short: You check a fine on my.gov.uz using the vehicle's license plate and techn
 price: The fine amount is shown in the ruling
 duration: 2–5 minutes
 where: Online (my.gov.uz or a banking app)
-checked: 2026-11-28
+checked: 2026-12-22
 draft: false
 keywords: [traffic fine, check fines, pay a fine, traffic police, YHXBB, speed camera fine, radar, Road24, vehicle registration, jarima, штраф]
 related: [haydovchilik-guvohnomasini-almashtirish, my-gov-uz-dan-foydalanish]
 sources:
   - Unified Interactive Public Services Portal | https://my.gov.uz/
-  - Kun.uz: 50% discount on administrative fines paid within 15 days | https://kun.uz/news/2023/04/19/mamuriy-jarimalar-15-kun-ichida-tolansa-50-foiz-chegirma-qollaniladi
+  - Lex.uz: Code of Administrative Liability (Art. 332-1 — discount, Art. 314 — appeal deadline) | https://lex.uz/docs/97661
+  - Kun.uz: the discount and the right to appeal (Art. 332-1, 10.03.2026) | https://kun.uz/news/2026/03/10/chegirma-evaziga-sukutmi-jarima-imtiyozi-va-shikoyat-huquqi-ortasidagi-ziddiyat
+  - UzA: when the 50% discount does not apply | https://uza.uz/ar/posts/qaysi-holatlarda-haydovchilarga-15-kun-ichidagi-jarima-uchun-50-foiz-chegirma-amal-qilmaydi-video_676622
   - Kun.uz: the car is yours but someone else was driving — who gets the penalty points (2026) | https://kun.uz/news/2026/04/03/mashina-sizniki-rulda-boshqa-odam-jarima-balli-haqiqiy-huquqbuzarga-yozilishi-uchun-nima-qilish-kerak
 ---
 ## Who needs it
@@ -31,7 +33,7 @@ Vehicle owners and drivers: to find out about a fine issued by a camera or an in
 2. Type "jarima" in the search and open the YHXBB fines check service.
 3. Enter the license plate and technical passport details — all unpaid fines will appear, with their date, location and (if issued by a camera) a photo.
 4. Open each fine: check the ruling number, the amount and how long the discount is valid.
-5. Click "Pay" and pay by card. If you prefer, you can also pay in a banking app using the ruling number: [[Click|https://click.uz/]] or [[Payme|https://payme.uz/]]
+5. Click "Pay" and pay by card. If you prefer, you can also pay in a banking app using the ruling number: [[Click|https://click.uz/]], [[Payme|https://payme.uz/]] or [[Uzum|https://uzumbank.uz/]] (the "Fines" or "YHXBB" section).
 6. Keep the receipt. The payment usually shows as "paid" in the database within 1–2 days.
 
 ## Common mistakes
@@ -39,7 +41,7 @@ Vehicle owners and drivers: to find out about a fine issued by a camera or an in
 - **Missing the discount** — if you pay 50% of the amount within 15 days, or 70% within 30 days, of the ruling being delivered, you are released from the rest. After the deadline the full amount is due. Turn on notifications on my.gov.uz to learn about fines immediately.
 - **Trusting unofficial apps** — pay fines only through my.gov.uz, banking apps or reliable payment systems. Do not enter your card details on unknown sites.
 - **Losing the discount by appealing** — if the ruling is appealed, the discount does not apply; it also does not apply if the same violation is repeated within a year. Appeal only if the fine is genuinely wrong.
-- **Still not paying after 60 days** — an unpaid fine goes to enforcement and extra costs appear.
+- **Not paying at all** — a fine not paid on time goes to enforcement (MIB), with an extra enforcement fee and restrictions.
 
 ## FAQ
 
@@ -49,11 +51,11 @@ A camera fine is issued to the vehicle owner. There is a procedure for transferr
 
 ### How big is the discount?
 
-If you pay 50% of the fine within 15 days of the ruling being delivered, the rest is waived. On days 16–30, paying 70% is enough. The discount does not apply to certain articles (for example, drunk driving) or to fines that have been appealed.
+If you pay 50% of the fine within 15 days of the ruling being delivered, the rest is waived. On days 16–30, paying 70% is enough (Art. 332-1). The discount does not apply to fines under Art. 131 (drunk driving), 132 (operating a small vessel drunk), 136 (refusing a sobriety test) and 140 (letting a drunk or unlicensed person drive); when the ruling is appealed or protested; or when the same violation is repeated within a year.
 
 ### What if the fine was issued in error?
 
-You can contest the ruling within the set deadline with the YHXBB or in court. Keep the photo and the ruling number.
+You can appeal the ruling within 10 days of receiving its copy (Art. 314) to the higher YHXBB body or to court. Remember: appealing cancels the discount. Keep the photo, video and ruling number.
 
 ### If I pay in a banking app, will it show in the database?
 

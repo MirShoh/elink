@@ -3,14 +3,17 @@ title: Getting a biometric passport (travel passport)
 description: Getting a biometric passport for travel abroad in 2026: online form on my.gov.uz, state fee, biometric data submission and processing time.
 cluster: Shaxsiy hujjatlar
 short: You fill in the form on my.gov.uz and pay the state fee online (cheaper through the portal), then go to the chosen Public Services Center or migration office to submit your photo and fingerprints. The passport is usually ready within 10 working days.
-price: ~0.9 BHM via the portal, less for those under 16 (exact amount on the portal)
+price: State fee about 1 BHM (440,000 so'm), cheaper via the portal (~0.9 BHM); less for under-16s. The exact amount is shown on the payment page
 duration: up to 10 working days (after biometric data is submitted)
 where: Online form (my.gov.uz) + one visit to a center
-checked: 2026-11-27
+checked: 2026-12-22
 draft: false
 keywords: [travel passport, international passport, passport for travel abroad, foreign passport, biometric passport, get a passport, passport application]
 related: [id-karta-olish, my-gov-uz-dan-foydalanish, oneid-royxatdan-otish]
 sources:
+  - Daryo.uz: from 2022 the foreign-travel passport fee is 1 BHM (in Uzbek) | https://daryo.uz/2021/07/25/ozbekistonda-zagranpasport-20-foizga-arzonlashadi/
+  - Lex.uz: Law on Citizenship of the Republic of Uzbekistan (No. 610) | https://lex.uz/en/docs/4761984
+  - Kun.uz: how to get a passport for travel abroad (2026) | https://kun.uz/news/2026/02/17/xorijga-chiqish-pasportini-qanday-olish-mumkin
   - my.gov.uz — application for a passport for travel abroad | https://my.gov.uz/ru/service/418
   - UzNews: getting a travel passport in 2026 | https://uznews.uz/ru/news/72191
 ---
@@ -42,7 +45,7 @@ The state fee is set in the base calculation amount (BHM), and when the BHM chan
 |---|---|
 | Over 16, via the portal | ~0.9 BHM |
 | Over 16, at the center | ~1 BHM |
-| Under 16 | less (~0.8 BHM) |
+| Not yet 16 (aged 0–15) | less (~0.8 BHM) |
 
 Check the exact amount in the portal's invoice before paying.
 

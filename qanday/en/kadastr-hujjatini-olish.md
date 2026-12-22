@@ -3,14 +3,15 @@ title: How to get a real estate (cadastral) extract
 description: How to get online, via my.gov.uz, an extract on the right to a house, apartment or land plot (cadastral information): required details, timing and tips.
 cluster: Shaxsiy hujjatlar
 short: You order the extract confirming ownership of real estate online through the cadastre service on my.gov.uz: enter the property's cadastral number or address, pay, and download the finished electronic document from your account. The document is verified by a QR code.
-price: Shown on the portal
-duration: Application — 10 minutes, processing — shown on the portal
+price: The fee is tied to the BHM and depends on the property type and area — the amount appears on the payment page when you apply
+duration: Application — 10 minutes; the electronic extract arrives in your account after review (the term is shown on the service page)
 where: Online (my.gov.uz) or Public Services Center
-checked: 2026-11-30
+checked: 2026-12-22
 draft: false
 keywords: [cadastre, cadastral extract, house document, real estate, apartment document, land document, property ownership proof]
 related: [doimiy-propiska-qilish, mol-mulk-solig-ini-tolash, my-gov-uz-dan-foydalanish]
 sources:
+  - Lex.uz: resolution on cadastre service fees | https://lex.uz/en/docs/-2425158
   - Cadastre Agency — official website | https://kadastr.uz/
   - Unified Interactive Public Services Portal | https://my.gov.uz/
 ---
@@ -26,7 +27,7 @@ When selling or buying a home, taking a bank loan (collateral), inheriting, regi
 
 ## Step by step
 
-1. Log in to my.gov.uz via OneID: [[My.gov.uz]]
+1. Log in to my.gov.uz via OneID and open the "Kadastr" section: [[My.gov.uz|https://my.gov.uz/en]] If you have no internet or online does not work, go to a public service centre with your passport and property document — staff will apply for you.
 2. In the cadastre section, select the service for an extract on the right to real estate.
 3. Enter the cadastral number or address and check the details.
 4. Pay online and submit the application.

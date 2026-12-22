@@ -6,11 +6,12 @@ short: JShShIR (in Russian, PINFL) is a 14-digit personal number of every citize
 price: Free
 duration: 1–3 minutes
 where: On the document itself or online (my.gov.uz)
-checked: 2026-11-30
+checked: 2026-12-22
 draft: false
 keywords: [jshshir, pinfl, personal number, 14-digit number, identification number, where is pinfl, how to find pinfl]
 related: [stir-raqamini-bilish, id-karta-olish, oneid-royxatdan-otish]
 sources:
+  - Kun.uz: where to find your PINFL on an ID card (2026) | https://kun.uz/en/news/2026/01/26/how-to-find-your-pinfl
   - Unified Interactive Public Services Portal | https://my.gov.uz/
   - OneID — unified identification system | https://id.egov.uz/
 ---
@@ -28,7 +29,7 @@ The JShShIR is requested when applying for public services and in banking, tax, 
 1. If you have an ID card, find the 14-digit number on the back of the card (usually in the bottom lines).
 2. In a biometric passport, look at the data page for the field marked "Shaxsiy raqam / Personal No."
 3. If you do not have the document at hand, log in to OneID: [[OneID|https://id.egov.uz/]]
-4. The JShShIR is shown in your profile details; it is also visible in your my.gov.uz personal account: [[My.gov.uz]]
+4. After logging in to OneID, click your name in the top right corner and open **"Personal data"** (profile) — the JShShIR (PINFL) is next to your passport details. On my.gov.uz it is the same: after logging in, your name → **Profile**. [[My.gov.uz|https://my.gov.uz/]]
 5. Do not share the number where it is not needed — it is personal data.
 
 ## Common mistakes

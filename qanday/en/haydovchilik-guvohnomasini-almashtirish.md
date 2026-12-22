@@ -3,10 +3,10 @@ title: Replacing a driver's license (when it expires)
 description: How to replace an expired or lost driver's license through my.gov.uz: required documents, medical certificate, state fee and collecting the new license.
 cluster: Transport
 short: A license is issued for 10 years. When it expires, you log in to my.gov.uz with OneID, apply for the "Driver's license replacement" service, pay the state fee and collect the finished license at the traffic police (YHXBB) office or order delivery by mail.
-price: The state fee is shown on the portal
+price: Licence issuance fee via my.gov.uz is 1.4 BHM (616,000 so'm); the exact amount appears on the payment page
 duration: Application — 10–15 minutes, production — a few working days
 where: Online (my.gov.uz) + pickup at the traffic police (YHXBB) office or by mail
-checked: 2026-11-28
+checked: 2026-12-22
 draft: false
 keywords: [driver's license, driving license, replace license, renew license, expired license, lost license, medical certificate 083]
 related: [yhxbb-jarimalarini-tekshirish, oneid-royxatdan-otish]
@@ -31,7 +31,7 @@ Drivers whose license has expired, become unusable or been lost, or whose name o
 ## Step by step
 
 1. Log in to my.gov.uz with OneID: [[My.gov.uz|https://my.gov.uz/en/service/255]]
-2. Type "driver's license" in the search box and choose the replacement service.
+2. Search for "driver's license". Replacement is not a separate service: open "Driver's license issuance" and choose replacement as the reason (the link in step 1 is that service).
 3. Select the reason for replacement: expired, lost, unusable or details changed.
 4. Check your personal details and the old license number; if needed, enter the medical certificate details.
 5. Choose where to receive the license: at the traffic police (YHXBB) office or by mail delivery.

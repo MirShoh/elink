@@ -3,14 +3,16 @@ title: Avtomobil sotib olganda o'z nomiga rasmiylashtirish
 description: Ishlatilgan avtomobilni sotib olganda notariusda oldi-sotdi shartnomasi, my.gov.uz orqali YHXBB da qayta ro'yxatdan o'tkazish, 10 kunlik muddat va xarajatlar.
 cluster: Transport
 short: Jismoniy shaxsdan mashina olganda sotuvchi bilan notariusda oldi-sotdi shartnomasini tuzasiz, so'ng 10 kun ichida my.gov.uz orqali YHXBB ga qayta ro'yxatdan o'tkazish arizasini berasiz. YHXBB ga faqat ko'rik va hujjatlarni olish uchun borasiz. Ishlab chiqarilganiga 10 yildan oshmagan avtomobillar uchun pul 2026-yil 1-apreldan faqat bank eskrou hisobi orqali to'lanadi.
-price: Eskrou komissiyasi davlat bankida ≤25% BHM + notarius + davlat boji + YHXBB to'lovlari — portalda ko'rsatiladi
-duration: 1–2 kun
+price: Eskrou komissiyasi (davlat banklarida ko'pi bilan 25% BHM ≈ 110 000 so'm — bu faqat bank komissiyasi) + notarius xizmati + davlat boji + YHXBB to'lovlari (alohida)
+duration: Notarius va bank — odatda 1 kun; YHXBB arizasi shartnomadan keyin 10 kun ichida beriladi, ko'rik belgilangan kuni
 where: Notarius + onlayn ariza (my.gov.uz) + YHXBB bo'limi
-checked: 2026-12-07
+checked: 2026-12-22
 draft: false
 keywords: [avtomobil sotish, mashina olish, переоформление авто, oldi-sotdi, notarius, texpasport, davernos, ro'yxatdan o'tkazish, gai, yhxbb, davlat raqami]
 related: [yhxbb-jarimalarini-tekshirish, haydovchilik-guvohnomasini-almashtirish]
 sources:
+  - Lex.uz: "Yo'l harakati to'g'risida"gi qonun (O'RQ-900) | https://lex.uz/docs/6764454
+  - Lex.uz: Fuqarolik kodeksi (birinchi qism) | https://lex.uz/docs/111189
   - Yagona interaktiv davlat xizmatlari portali — Transport | https://my.gov.uz/uz/spheres/3
   - Kun.uz: avtomobilni qanday rasmiylashtirish va ro'yxatdan o'tkazish mumkin (2026) | https://kun.uz/news/2026/05/04/ozbekistonda-avtomobilni-qanday-rasmiylashtirish-va-royxatdan-otkazish-mumkin
   - Advice.uz: avtomobilni YHXBB va notariusda rasmiylashtirish xarajatlari | https://advice.uz/oz/document/3998
@@ -32,7 +34,7 @@ Ishlatilgan avtomobilni boshqa fuqarodan sotib olgan yoki sotayotganlarga. Diler
 
 ## Qadamma-qadam
 
-1. Sotib olishdan oldin avtomobilda jarima, garov yoki taqiq yo'qligini tekshiring: [[My.gov.uz|https://my.gov.uz/uz/service/654]]
+1. Sotib olishdan oldin avtomobilda garov yoki taqiq yo'qligini tekshiring: [[Taqiqni tekshirish|https://my.gov.uz/uz/service/654]] Bu xizmat faqat taqiq va garovni ko'rsatadi — jarimalarni alohida tekshiring: [YHXBB jarimalarini tekshirish](/how-to/yhxbb-jarimalarini-tekshirish/)
 2. Avtomobil ishlab chiqarilganiga 10 yildan oshmagan bo'lsa, avval bankda eskrou hisobvarag'i oching: xaridor (yoki vakili) bankka yozma yoki elektron ariza beradi va kelishilgan summani eskrou hisobiga kiritadi. Bunga bank kartasi, talab qilib olinguncha hisobvaraq yoki elektron hamyon ham ishlatilishi mumkin.
 3. Sotuvchi bilan birga notariusga boring. Notarius eskrou hisobida pul borligini bank tizimidan elektron tekshiradi, oldi-sotdi shartnomasini tuzadi va bazaga kiritadi.
 4. Shartnoma tasdiqlangach, bank pulni sotuvchi hisobiga o'tkazadi: notarius tasdig'i ish vaqtida kelsa shu kuni, aks holda keyingi ish kuni.
@@ -44,7 +46,7 @@ Ishlatilgan avtomobilni boshqa fuqarodan sotib olgan yoki sotayotganlarga. Diler
 
 ## Ko'p uchraydigan xatolar
 
-- **10 kunlik muddatni o'tkazib yuborish** — kechikkan ro'yxatdan o'tkazish uchun jarima solinadi.
+- **10 kunlik muddatni o'tkazib yuborish** — muddatida qayta ro'yxatdan o'tkazilmagan avtomobil uchun ma'muriy jarima solinishi mumkin. Arizani shartnomadan keyingi kunlardayoq bering.
 - **Ishonchnoma bilan "sotib olish"** — ishonchnoma mulk huquqini bermaydi; mashina rasman sotuvchiniki bo'lib qoladi, jarima va soliqlar unga yoziladi. Faqat oldi-sotdi shartnomasi bilan rasmiylashtiring.
 - **Pulni naqd berish** — ishlab chiqarilganiga 10 yildan oshmagan avtomobillarda 2026-yil 1-apreldan naqd hisob-kitob qilinmaydi. Pulni sotuvchiga qo'lma-qo'l bermang, eskrou hisobidan foydalaning.
 - **Tekshirmasdan pul berish** — garovdagi yoki taqiq qo'yilgan mashinani qayta ro'yxatdan o'tkazib bo'lmaydi. Pul berishdan oldin tekshiring.

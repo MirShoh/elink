@@ -6,11 +6,12 @@ short: Research4Life — платформа организаций ООН и д�
 price: Для студентов и сотрудников бесплатно (подписку оформляет университет)
 duration: Вход за 2–3 минуты
 where: Онлайн — research4life.org
-checked: 2026-12-17
+checked: 2026-12-22
 draft: false
 keywords: [research4life, research for life, r4l, hinari, agora, oare, ardi, goali, научные статьи, научные журналы, скачать статью, доступ к журналам, электронная библиотека, elsevier, springer]
 related: [otmga-hujjat-topshirish, talim-kreditini-olish]
 sources:
+  - Research4Life — условия использования (ограничения на скачивание) | https://www.research4life.org/about/terms-of-use/
   - Research4Life — официальный сайт | https://www.research4life.org/
   - Research4Life — портал контента | https://portal.research4life.org/
   - FAO, 2022. Руководство пользователя AGORA (PDF) | https://doi.org/10.4060/cb8611en

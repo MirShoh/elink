@@ -6,11 +6,12 @@ short: Your workplaces and work record are stored in the electronic employment r
 price: Free
 duration: 5 minutes
 where: Online — my.gov.uz
-checked: 2026-11-28
+checked: 2026-12-22
 draft: false
 keywords: [work record, length of service, employment history, employment record book, electronic work book, pension, check work record, pension service years]
 related: [my-gov-uz-dan-foydalanish, ozini-ozi-band-qilish]
 sources:
+  - Lex.uz: Cabinet Resolution No. 971 of 05.12.2019 — electronic employment record from 1 January 2020 | https://lex.uz/en/docs/-4630020
   - Unified Interactive Public Services Portal | https://my.gov.uz/
   - Gov.uz: employment record book | https://gov.uz/oz/advice/673/document/2912
   - Kursiv: how to find out which work record periods were not counted when assigning a pension (2026) | https://uz.kursiv.media/uz/2026-05-15/pensiya-tayinlashda-hisoblanmagan-ish-stajini-qanday-bilish-mumkin/amp/
@@ -22,7 +23,7 @@ Every working person — to check that your employer has hired you officially; e
 ## What you need
 
 - A OneID account
-- A paper employment record book (if you worked before 2019 — to compare old entries)
+- A paper employment record book (if you worked before 1 January 2020 — service for that period is based on the paper book)
 
 ## Step by step
 
@@ -37,13 +38,13 @@ Every working person — to check that your employer has hired you officially; e
 
 - **Informal work** — if there is no entry in the electronic record book, that period does not count toward your work record. Demand an official contract from your employer.
 - **Old entries not carried over** — old entries from the paper record book may be missing from the electronic system. Do not lose your paper record book — it is the main document for your work record.
-- **Checking only in the last month before retirement** — correcting mistakes takes time. Check your work record once a year.
+- **Checking only in the last month before retirement** — correcting mistakes takes time. Check your record once a year, and definitely 2–3 years before retirement, so errors are fixed in advance.
 
 ## FAQ
 
 ### If the employment record book is lost, is the work record lost too?
 
-No. The period after 2016 is taken from the Pension Fund's electronic register; the earlier period can be confirmed with archive certificates or, if necessary, through a court.
+No. The period from 1 January 2020 is kept in the electronic employment record book (Unified National Labour System); the earlier period can be confirmed with archive certificates or, if necessary, through a court.
 
 ### Where is the certificate accepted?
 

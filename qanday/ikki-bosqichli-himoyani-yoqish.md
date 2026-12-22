@@ -6,12 +6,13 @@ short: Telegram'da Sozlamalar → Maxfiylik va xavfsizlik → Ikki bosqichli tas
 price: Bepul
 duration: Har bir ilova uchun 2–5 daqiqa
 where: Ilovalar sozlamalari
-checked: 2026-12-18
+checked: 2026-12-22
 new_until: 2027-01-08
 draft: false
 keywords: [ikki bosqichli himoya, ikki bosqichli tasdiqlash, 2fa, two factor, two-step verification, bulutli parol, telegram parol qo'yish, telegram himoya, akkaunt buzilmasligi uchun, gmail himoya, instagram himoya, двухэтапная аутентификация, облачный пароль телеграм, двухфакторная аутентификация, защита аккаунта]
 related: [telegram-akkauntni-tiklash, firibgarlikdan-himoyalanish]
 sources:
+  - Tginfo: Telegram ikki bosqichli parolini unutganda (7 kunlik tiklash) | https://tginfo.me/2fa-password-reset-en
   - Telegram FAQ — ikki bosqichli tasdiqlash | https://telegram.org/faq#q-how-does-2-step-verification-work
   - Google — 2 bosqichli tasdiqlashni yoqish | https://support.google.com/accounts/answer/185839
   - Instagram — ikki faktorli autentifikatsiya | https://help.instagram.com/566810106808145
@@ -37,7 +38,7 @@ Har kimga. Firibgarlar SMS-kodni aldab so'rab olsa yoki SIM-kartangizni qayta ch
 
 ## Ko'p uchraydigan xatolar
 
-- **Parolni unutish.** Telegram'da tiklash pochtasi yozilmagan bo'lsa va parol unutilsa, akkauntni faqat 7 kun kutib, barcha chat va kontaktlarni yo'qotib qayta tiklash mumkin. Pochtani albatta qo'shing.
+- **Parolni unutish.** Tiklash pochtasi yozilmagan bo'lsa, Telegram parolni darhol tiklamaydi: parolni o'chirish so'rovi 7 kunlik kutishdan keyin bajariladi (chatlar saqlanadi, lekin akkauntga kirgan begona odam bu muddatda so'rovni bekor qila oladi). Boshqa yo'l — akkauntni to'liq o'chirib qayta ochish, unda barcha chat va kontaktlar yo'qoladi. Pochtani albatta qo'shing.
 - **Hamma joyda bir xil parol.** Bitta sayt sizib chiqsa, hammasi buziladi. Har bir akkaunt uchun alohida parol qo'ying.
 - **Kodni birovga aytish.** Ikki bosqichli himoya ham kodni o'zingiz bersangiz yordam bermaydi. Rasmiy xizmatlar kodni hech qachon so'ramaydi.
 - **Faqat SMS bilan himoya.** SMS'ni SIM-kartani almashtirib o'g'irlash mumkin. Imkon bo'lsa, autentifikatsiya ilovasini tanlang.

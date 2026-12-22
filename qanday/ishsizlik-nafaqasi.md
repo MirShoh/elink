@@ -6,14 +6,15 @@ short: Ishsiz qolganda yashash joyingizdagi bandlikka ko'maklashish markaziga (y
 price: Bepul
 duration: Ro'yxatdan o'tish — 1 kun
 where: Bandlikka ko'maklashish markazi / onlayn (my.gov.uz)
-checked: 2026-11-28
+checked: 2026-12-22
 draft: false
 keywords: [ishsizlik nafaqasi, пособие по безработице, ishsiz, ish qidirish, bandlik markazi, mehnat, kasb-hunar kursi, vakansiya, ish topish]
 related: [ish-stajini-tekshirish, xorijda-ishlash]
 sources:
+  - Lex.uz: "Aholi bandligi to'g'risida"gi qonun (O'RQ-642) | https://lex.uz/docs/5055690
   - Gov.uz: ishsizlarga ijtimoiy to'lovlar | https://gov.uz/oz/advice/554/document/2202
   - Yagona interaktiv davlat xizmatlari portali | https://my.gov.uz/
-  - Kun.uz: kim ishsiz, kim norasmiy ishlayapti — mahallalarda xatlov (2026) | https://kun.uz/news/2026/10/02/kim-ishsiz-kim-norasmiy-ishlayapti-mahallalarda-xatlov-otkaziladi
+  - Norma.uz: ishsizlik nafaqasi — nimalar o'zgaradi | https://www.norma.uz/oz/qonunchilikda_yangi/ishsizlik_nafaqasi_nimalar_uzgaradi
 ---
 ## Kimga kerak
 
@@ -45,7 +46,7 @@ Ishdan bo'shagan va yangi ish qidirayotgan, rasmiy ishi, YaTT yoki o'zini o'zi b
 
 ### Nafaqa qancha muddat to'lanadi?
 
-12 oylik davr ichida ko'pi bilan 26 kalendar hafta. To'lov ish qidiruvchi sifatida ro'yxatga olingan kundan boshlanadi.
+12 oylik davr ichida ko'pi bilan 26 kalendar hafta (gov.uz). To'lov ishsiz deb e'tirof etilgan kundan boshlanadi. Tartib o'zgarib turadi (2025-yil oxiridan nafaqa faqat mehnat shartnomasi bekor qilinganlarga berilishi haqida xabarlar bor), shuning uchun joriy shartlarni bandlik markazidan aniqlang.
 
 ### Hamma ishsizga nafaqa beriladimi?
 
@@ -53,4 +54,4 @@ Yo'q, faqat belgilangan tartibda ishsiz deb e'tirof etilganlarga va qonundagi sh
 
 ### Nafaqa miqdori qancha?
 
-Miqdor oldingi ish haqi va staj kabi omillarga qarab belgilanadi. Aniq summani bandlik organi hisoblab beradi.
+Gov.uz ma'lumotiga ko'ra: ishini yo'qotganlarga — oldingi ish joyidagi o'rtacha oylik ish haqining 50 foizi, lekin eng kam oylik ish haqidan (2026-yil 1-sentabrdan 1 360 000 so'm) kam emas; birinchi marta ish qidirayotganlarga — eng kam oylik ish haqining kamida 75 foizi. Aniq summani bandlik organi hisoblab beradi.

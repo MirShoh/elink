@@ -6,11 +6,13 @@ short: You can view your credit history in the "Obtain credit history" service o
 price: Free once a year, later requests for a small fee
 duration: 5 minutes
 where: Online — my.gov.uz, KATM app
-checked: 2026-11-28
+checked: 2026-12-22
 draft: false
 keywords: [credit history, check credit history, katm, infokredit, credit ban, block loans in my name, installment plan, fraud, credit score]
 related: [my-gov-uz-dan-foydalanish, oneid-royxatdan-otish]
 sources:
+  - Lex.uz: Law on Credit Information Exchange (No. 301) | https://lex.uz/en/docs/1878083
+  - Anhor.uz: credit history review 2025 (free once a year) | https://anhor.uz/uzl/news/kredit-tarixi-2025/
   - Unified Interactive Public Services Portal | https://my.gov.uz/
   - KATM — credit bureau personal account | https://portal.infokredit.uz/
   - Buxgalter.uz: how to check your credit history from home, step-by-step guide | https://buxgalter.uz/oz/publish/doc/text171228_qanday_qilib_uydan_kredit_tarihini_tekshirish_mumkin_qadamma-qadam_yuriqnoma
@@ -31,7 +33,7 @@ Anyone planning to take a loan or installment plan, to see in advance how a bank
 2. In the "Finance and banking" section, or via search, open the "Obtain credit history" service.
 3. Check the details and submit the request — the report arrives in your personal account.
 4. Review the report: the list of all active and closed loans, delays and inquiries. If you see a loan you do not recognize, contact that bank and law enforcement right away.
-5. To protect yourself from fraud, type "ban" in the search and turn on the "Ban on concluding a credit agreement" service.
+5. To protect yourself from fraud, type "ban" in the search and turn on the "Ban on concluding a credit agreement" service. [[Credit ban|https://my.gov.uz/en/service/1242]]
 6. When you need a loan yourself, you can temporarily lift the ban in the same service.
 7. Alternative route — the KATM app or personal account: [[KATM|https://portal.infokredit.uz/]]
 
@@ -54,3 +56,7 @@ It stays in force until you lift it yourself.
 ### What should I do if a loan was taken in my name?
 
 Write down the bank name and loan date from the report, submit a written complaint to the bank and file a report with the internal affairs authorities. Then turn on the credit ban immediately.
+
+### How do I fix a mistake in my credit history?
+
+For example, a closed loan shows as open or a payment is marked late: file a written request with the bank that sent the data and the same objection with KATM (portal.infokredit.uz), attaching receipts. The bank checks the data and sends corrected data to KATM. If the bank does not reply, write to the Central Bank's appeals section.

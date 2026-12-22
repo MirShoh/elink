@@ -6,13 +6,14 @@ short: Within 3 days of the medical death certificate being issued, relatives go
 price: Free
 duration: Same day
 where: Civil registry (FHDYo); QR certificate — my.gov.uz
-checked: 2026-12-07
+checked: 2026-12-22
 draft: false
 keywords: [death certificate, register a death, civil registry, burial, deceased, o'lim haqida guvohnoma]
 related: [my-gov-uz-dan-foydalanish, pensiyaga-chiqish]
 sources:
   - Gov.uz: registering a death | https://gov.uz/oz/advice/58/document/1472
-  - Anhor.uz: digitising burial records (Resolution No. 735) | https://anhor.uz/uzl/news/dafn-etish-ishlarini-royxatga-olish/
+  - Lex.uz: Cabinet Resolution No. 735 of 21.11.2025 | https://lex.uz/docs/7851758
+  - Anhor.uz: digitising burial records (Resolution No. 735 of 21.11.2025) | https://anhor.uz/uzl/news/dafn-etish-ishlarini-royxatga-olish/
   - Kursiv: free QR-code certificate | https://uz.kursiv.media/uz/2025-11-21/dafn-etish-ishlarini-raqamlashtirish-joriy-qilinadi/amp/
   - Unified Interactive Public Services Portal | https://my.gov.uz/
 ---

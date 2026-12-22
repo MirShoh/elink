@@ -4,13 +4,15 @@ description: Who must file the total annual income declaration, when (by 1 April
 cluster: Soliq va biznes
 short: If you have income apart from your main workplace (selling property, rent, income from abroad, etc.), you file a declaration in your my3.soliq.uz personal account by 1 April of the following year and pay the tax by 1 June. The tax rate is 12%.
 price: Tax rate 12%; filing the declaration is free
-duration: Declaration — about 20–40 minutes
+duration: File by 1 April of the following year, pay the tax by 1 June; filling in takes 20–40 minutes
 where: Online (my3.soliq.uz) or the tax inspectorate
-checked: 2026-12-07
+checked: 2026-12-22
 draft: false
 keywords: [income declaration, tax declaration individual, total annual income, personal income tax, 1 April, my3.soliq.uz, tax on selling an apartment, rental income, deklaratsiya]
 related: [eri-olish, yatt-ochish, mol-mulk-solig-ini-tolash, stir-raqamini-bilish]
 sources:
+  - Lex.uz: Tax Code | https://lex.uz/en/docs/4674902
+  - Daryo.uz: fine of 5–10 BHM for not filing the declaration | https://daryo.uz/YH5F-s2vR/
   - Tax Committee: 1 April — last day to file the declaration (2026) | https://gov.uz/oz/soliq/news/view/144996
   - Tax Committee: 1 June — last day to pay income tax (2026) | https://gov.uz/oz/soliq/news/view/171258
   - Gov.uz: individual's total annual income declaration | https://gov.uz/oz/advice/70/document/1336
@@ -48,9 +50,9 @@ Foreign individuals who are residents of Uzbekistan also file. If your employer 
 
 ## Common mistakes
 
-- **Missing a deadline** — filing is due 1 April and payment 1 June. These are two separate deadlines. A late filing may be fined; check the exact amount on soliq.uz.
+- **Missing a deadline** — filing is due 1 April and payment 1 June; these are separate. Not filing or filing late is fined 5 to 10 BHM (2.2–4.4 million so'm) under Article 175 of the Administrative Liability Code, and late payment adds a daily penalty (1/300 of the Central Bank rate).
 - **Leaving out a home sale** — selling a home you owned for less than 36 months requires a declaration.
-- **Wrong payment code** — pick the code by type of income: 172 for tax under the declaration, 182 for rental income. Double-check the code before paying.
+- **Wrong payment code** — the code for tax under the declaration is 172 (Tax Committee notice). Rental income uses a separate code — the Soliq app or the payment window in your account shows it; check before paying.
 - **Expired ERI** — renew the key in advance so you do not lose access to your account.
 
 ## FAQ

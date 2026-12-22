@@ -6,11 +6,12 @@ short: JShShIR (ruscha ПИНФЛ) — har bir fuqaroning 14 xonali shaxsiy raqa
 price: Bepul
 duration: 1–3 daqiqa
 where: Hujjatning o'zida yoki onlayn (my.gov.uz)
-checked: 2026-11-30
+checked: 2026-12-22
 draft: false
 keywords: [jshshir, pinfl, пинфл, shaxsiy raqam, 14 xonali raqam, identifikatsiya raqami, pinfl qayerda]
 related: [stir-raqamini-bilish, id-karta-olish, oneid-royxatdan-otish]
 sources:
+  - Kun.uz: ID-kartadagi JShShIR va uni aniqlash yo'llari (2026) | https://kun.uz/news/2026/01/26/jshshirni-qanday-aniqlash-mumkin
   - Yagona interaktiv davlat xizmatlari portali | https://my.gov.uz/
   - OneID — yagona identifikatsiya tizimi | https://id.egov.uz/
 ---
@@ -28,7 +29,7 @@ Davlat xizmatlariga ariza berish, bank, soliq, nafaqa va ta'lim xizmatlarida JSh
 1. ID kartangiz bo'lsa — kartaning orqa tomonidagi 14 xonali raqamni toping (odatda pastki qatorlarda).
 2. Biometrik pasportda — ma'lumotlar sahifasida "Shaxsiy raqam / Personal No." deb yozilgan joyga qarang.
 3. Hujjat qo'lda bo'lmasa — OneID ga kiring: [[OneID|https://id.egov.uz/]]
-4. Profil ma'lumotlarida JShShIR ko'rsatiladi; my.gov.uz shaxsiy kabinetida ham ko'rinadi: [[My.gov.uz]]
+4. OneID ga kirgach, yuqori o'ng burchakdagi ismingizni bosib **"Shaxsiy ma'lumotlar"** (profil) bo'limini oching — JShShIR (PINFL) pasport ma'lumotlari yonida turadi. My.gov.uz da ham xuddi shunday: kirgach ismingiz → **Profil**. [[My.gov.uz|https://my.gov.uz/]]
 5. Raqamni hech kimga keraksiz joyda aytmang — u shaxsiy ma'lumot hisoblanadi.
 
 ## Ko'p uchraydigan xatolar

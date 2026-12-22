@@ -6,12 +6,14 @@ short: Avval Google Scholar'da qidiring va natija yonidagi [PDF] havolasini bosi
 price: Bepul
 duration: 5–10 daqiqa
 where: Onlayn — scholar.google.com, cyberleninka.ru, arxiv.org
-checked: 2026-12-18
+checked: 2026-12-22
 new_until: 2027-01-08
 draft: false
 keywords: [ilmiy maqola, maqola topish, maqola yuklab olish, maqola pdf, arxiv, arxiv org, google scholar, google akademiya, cyberleninka, kiberleninka, doaj, unpaywall, dissertatsiya, kurs ishi, diplom ishi, adabiyotlar ro'yxati, научные статьи, скачать статью, найти статью, научная статья бесплатно, scientific article, research paper]
 related: [research4life-dan-foydalanish, otmga-hujjat-topshirish]
 sources:
+  - Scopus — jurnal manbalari ro'yxati | https://www.scopus.com/sources
+  - Research4Life — kontent portali | https://portal.research4life.org/
   - Google Scholar — yordam sahifasi | https://scholar.google.com/intl/en/scholar/help.html
   - CyberLeninka — ochiq ilmiy kutubxona | https://cyberleninka.ru/
   - arXiv — preprintlar arxivi | https://arxiv.org/
@@ -31,12 +33,12 @@ Kurs ishi, diplom, magistrlik dissertatsiyasi yoki maqola yozayotgan talaba, o'q
 ## Qadamma-qadam
 
 1. **Google Scholar'da qidiring.** [[Google Scholar|https://scholar.google.com/]] ga kirib, kalit so'zlarni yozing. Chap menyuda yilni tanlab, faqat yangi maqolalarni qoldiring.
-2. **Bepul PDF'ni oling.** Natijaning o'ng tomonida **[PDF]** yoki **[HTML]** havolasi bo'lsa, maqola bepul. Bo'lmasa, natija ostidagi **«Все версии» / «All versions»** ni bosing: ko'pincha muallif yoki universitet saytida bepul nusxa bor.
+2. **Bepul PDF'ni oling.** Natijaning o'ng tomonida **[PDF]** yoki **[HTML]** havolasi bo'lsa, maqola bepul. Bo'lmasa, natija ostidagi **«Barcha versiyalar» («All versions»)** ni bosing: ko'pincha muallif yoki universitet saytida bepul nusxa bor.
 3. **Ruscha maqolalar uchun.** [[CyberLeninka|https://cyberleninka.ru/]] da MDH jurnallaridagi minglab maqolalar to'liq va bepul, PDF tugmasi bilan.
 4. **Fizika, matematika, IT va iqtisod uchun.** [[arXiv|https://arxiv.org/]] da maqolalar jurnalda chiqishidan oldin (preprint) bepul joylanadi.
 5. **Ochiq jurnallar.** [[DOAJ|https://doaj.org/]] — 20 mingdan ortiq to'liq bepul jurnal katalogi. Maqola chop etish uchun ishonchli jurnal tanlashda ham foydali.
 6. **Pullik maqolaning bepul nusxasi.** Maqola sahifasi pullik bo'lsa, uning DOI raqamini (10.xxxx/... ko'rinishida) [[Unpaywall|https://unpaywall.org/]] ga qo'ying yoki brauzeringizga Unpaywall kengaytmasini o'rnating: qonuniy bepul nusxa bo'lsa, yashil tugma chiqadi.
-7. **Universitet obunasi orqali.** Universitetingiz Research4Life'ga ulangan bo'lsa, Elsevier, Springer, Wiley jurnallarini u orqali yuklab oling (alohida qo'llanmamiz bor).
+7. **Universitet obunasi orqali.** Universitetingiz Research4Life'ga ulangan bo'lsa, Elsevier, Springer, Wiley jurnallarini u orqali yuklab oling: [[Research4Life|https://portal.research4life.org/]]. Batafsil: [Research4Life'dan foydalanish](/how-to/research4life-dan-foydalanish/)
 8. **Manbani yozib qo'ying.** Google Scholar'da natija ostidagi **qo'shtirnoq (Cite)** belgisini bosing — tayyor iqtibos (GOST, APA va boshqa uslubda) chiqadi, adabiyotlar ro'yxatiga nusxalang.
 
 ## Ko'p uchraydigan xatolar

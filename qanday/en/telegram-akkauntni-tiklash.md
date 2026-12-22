@@ -6,12 +6,13 @@ short: Open the telegram.org/restore form and enter your number. If you can stil
 price: Free
 duration: A few minutes
 where: telegram.org/restore and Telegram settings
-checked: 2026-12-09
+checked: 2026-12-22
 new_until: 2026-12-23
 draft: false
 keywords: [telegram hacked, recover telegram account, telegram restore, someone else in my telegram, unknown device, two-step verification, взломали телеграм, telegram buzildi]
 related: [firibgarlikdan-himoyalanish, telefon-imei-royxatdan-otkazish]
 sources:
+  - Kaspersky: what to do if your Telegram account is hacked | https://www.kaspersky.com/blog/telegram-account-hacked/52775/
   - Telegram: account recovery form | https://telegram.org/restore
   - Telegram FAQ: if your phone was stolen, two-step verification | https://telegram.org/faq
 ---
@@ -55,4 +56,8 @@ Don't share or enter it. Someone is trying to log in with your number. With two-
 
 ### What if I forget my two-step password?
 
-You reset it via the email you added when turning the password on. So be sure to add an email and check that you can access it.
+You reset it at once via the email you added when turning the password on. Without an email, a password-removal request completes after a 7-day wait (chats are kept). So be sure to add an email and check that you can access it.
+
+### What if the form gets no reply or recovery is refused?
+
+Telegram does not answer every request. Do not send the form many times — fill it in once, fully, from your own phone and internet. To prove the number is yours, first restore the SIM card in your name at the mobile operator: then the login code comes to you. If money was requested or stolen through the account, call 102 or file a report with the police.

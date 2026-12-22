@@ -6,13 +6,14 @@ short: If you work officially and pay income tax, you can get back up to 12% of 
 price: Free
 duration: 20–30 minutes
 where: Online — my.soliq.uz or my.gov.uz
-checked: 2026-11-28
+checked: 2026-12-22
 draft: false
 keywords: [tuition contract, 12 percent, tax deduction, tax benefit, income tax refund, tuition payment, mortgage, private kindergarten, tax declaration]
 related: [otmga-hujjat-topshirish, eri-olish]
 sources:
   - Tax Committee — personal account | https://my.soliq.uz/
   - Kun.uz: how to get back 12% of tuition contract payments (2026) | https://www.kun.uz/news/2026/02/21/oqishga-tolangan-kontrakt-pulining-12-foizini-qanday-qaytarib-olish-mumkin
+  - Lex.uz: Tax Code, Art. 378 clause 16.2 — education payment benefit | https://lex.uz/docs/4674902
   - Kun.uz: refunding income tax on private kindergarten and school fees (2026) | https://www.kun.uz/news/2026/03/04/xususiy-bogcha-va-maktab-uchun-tolangan-tolovdan-daromad-soligini-qanday-qaytarib-olish-mumkin
 ---
 ## Who needs it
@@ -30,7 +31,7 @@ Citizens who work officially and have income tax withheld from their salary, if 
 
 1. Check that the institution has a license and accreditation — otherwise the benefit does not apply.
 2. Log in to your tax account: [[my.soliq.uz|https://my.soliq.uz/]]
-3. Open the individual income declaration or the tax benefit application and select the benefit for education payments.
+3. First file the annual income declaration (service 951 on my.gov.uz, or my.soliq.uz), then the tax refund application (service 931 on my.gov.uz), and select the education payment benefit (Tax Code Art. 378, clause 16.2).
 4. Attach the contract and payment documents (PDF or photo) and enter the amount.
 5. Enter the card or account number where the money should be refunded.
 6. Sign the application with your e-signature (ERI), submit it and track its status in your account.
@@ -55,4 +56,4 @@ Yes, there is also a tax benefit on income used to repay a mortgage loan; check 
 
 ### How long does it take to get the money back?
 
-After the application is reviewed, the tax authority issues a decision and the money is transferred to the account you specified. The status is visible in your account.
+The money is refunded within 15 working days after the application is accepted. If the data do not match, it can take longer. The status is visible in your account. Note: the applicant's name must match the contract, payment documents and declaration — if one person paid and another applies, the claim may be refused.

@@ -6,11 +6,15 @@ short: In my.gov.uz or the MyGov app you apply for free through the service "Pla
 price: Free
 duration: 5–10 minutes
 where: Online — my.gov.uz or the MyGov app
-checked: 2026-11-28
+checked: 2026-12-22
 draft: false
 keywords: [kindergarten waiting list, state kindergarten Uzbekistan, kindergarten referral, preschool registration, kindergarten queue online, my.gov.uz kindergarten]
 related: [birinchi-sinfga-ariza-berish, my-gov-uz-dan-foydalanish]
 sources:
+  - Lex.uz: Law on Preschool Education (No. 595) | https://lex.uz/en/docs/4646908
+  - Advice.uz: Korrupsiyaga qarshi kurashish agentligi aloqa kanallari (1253) | https://www.advice.uz/oz/document/2842
+  - Talimxabarlari.uz: guide to the state kindergarten waiting list | https://talimxabarlari.uz/82188/
+  - Kursiv: priority kindergarten queue moved online (2026) | https://uz.kursiv.media/uz/2026-07-08/bogchaga-imtiyozli-navbat-olish-onlayn-shaklga-otkazildi/amp/
   - Unified Interactive Public Services Portal | https://my.gov.uz/
   - Kindergarten waiting list check | https://navbat.uzedu.uz/
   - Advice.uz: on the kindergarten waiting list (2026) | https://advice.uz/oz/news/3416
@@ -53,4 +57,4 @@ No, joining the list is free. The monthly kindergarten fee is set separately.
 
 ### What if someone asks for a bribe?
 
-The queue is run automatically — nobody can "speed it up". In that case, report it to the hotline or the prosecutor's office.
+The queue runs automatically — nobody can "speed it up". If someone asks for a bribe, report it to the Anti-Corruption Agency call centre 1253 (anticorruption.uz), the prosecutor's office or via the appeals section on my.gov.uz.

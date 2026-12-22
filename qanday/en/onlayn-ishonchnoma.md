@@ -6,11 +6,12 @@ short: If you only need to let someone drive your car, issue an electronic power
 price: Driving via my.gov.uz: 0.18 / 0.9 / 1.8 BHM (1 mo / 6 mo / 3 yrs); notarized: 0.5 BHM for a close relative, 2 BHM for anyone else + notary fees; Vakolat.uz — free
 duration: Electronic — immediately after payment; notarized — at the time agreed with the notary
 where: my.gov.uz, SafeRoad YHXX app, Vakolat.uz platform, e-notarius.uz or a notary office
-checked: 2026-12-07
+checked: 2026-12-22
 draft: false
 keywords: [power of attorney, electronic power of attorney, car power of attorney, notarized power of attorney, vakolat.uz, e-notarius, ishonchnoma]
 related: [avtosugurta-osgo, avtomobilni-qayta-royxatdan-otkazish, my-gov-uz-dan-foydalanish, oneid-royxatdan-otish]
 sources:
+  - Lex.uz: Civil Code (Part One) | https://lex.uz/en/docs/111189
   - Kun.uz: how to get a power of attorney for a vehicle (2026) | https://kun.uz/en/news/2026/09/03/how-to-get-a-power-of-attorney-for-a-vehicle-in-uzbekistan-in-2026
   - Gov.uz: power of attorney to drive and dispose of a vehicle | https://gov.uz/oz/advice/72/document/1899
   - Spot.uz: regulation on the Vakolat.uz platform | https://www.spot.uz/oz/2025/12/27/vakolat-uz/
@@ -56,7 +57,7 @@ For driving, an electronic power of attorney with a QR code has the same legal f
 
 ### How much is it in soum?
 
-At a BHM of 440,000 soum, via my.gov.uz: 1 month — 79,200, 6 months — 396,000, 3 years — 792,000 soum. The SafeRoad YHXX app charges its own fee. Notarized: state duty of 220,000 soum for a close relative and 880,000 for anyone else, plus notary service fees.
+At a BHM of 440,000 soum, via my.gov.uz: 1 month — 79,200, 6 months — 396,000, 3 years — 792,000 soum. Via the SafeRoad app a service fee may be added on top of the state fee — you see it in the payment window; my.gov.uz is the cheapest way. Notarized: state duty of 220,000 soum for a close relative and 880,000 for anyone else, plus notary service fees.
 
 ### How do I revoke it?
 

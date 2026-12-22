@@ -6,11 +6,13 @@ short: Darhol pasport stoli yoki Davlat xizmatlari markaziga xabar bering. Yangi
 price: my.gov.uz orqali 0,801 BHM (≈352 440 so'm), markazda 0,89 BHM; yo'qotganlik uchun jarima ham bo'lishi mumkin
 duration: Ariza — 10 daqiqa, karta — hujjatlar qabul qilingach taxminan 1 ish kuni
 where: Onlayn ariza (my.gov.uz) + pasport stoli yoki Davlat xizmatlari markazi
-checked: 2026-12-07
+checked: 2026-12-22
 draft: false
 keywords: [pasport yo'qoldi, id karta yo'qoldi, потерял паспорт, утеря id-карты, o'g'irlandi, yangi id karta, jarima]
 related: [id-karta-olish, biometrik-pasport-olish, kredit-tarixini-tekshirish]
 sources:
+  - Lex.uz: "O'zbekiston Respublikasi fuqaroligi to'g'risida"gi qonun (O'RQ-610) | https://lex.uz/docs/4761984
+  - NChPL: ID-kartani rasmiylashtirish tartibi va davlat boji (80,1% / 89% BHM) | https://www.nchpl.uz/uz/posts/id-karta
   - Kun.uz: pasport yoki ID-karta yo'qolganda nima qilish kerak (2026) | https://kun.uz/news/2026/09/26/pasport-yoki-id-karta-yoqolganda-nima-qilish-kerak
   - Kun.uz (ru): что делать, если потерял паспорт или ID-карту (2026) | https://kun.uz/ru/14350048
   - Gov.uz: biometrik pasport yo'qotib qo'yilganda nima qilish kerak | https://gov.uz/oz/advice/61/document/1630
@@ -48,7 +50,7 @@ Pasporti yoki ID kartasi yo'qolgan, o'g'irlangan yoki yaroqsiz holga kelgan fuqa
 
 ### Yo'qotganlik uchun jarima bormi?
 
-Hozircha bor: 2026-yil sentyabr holatiga ko'ra birinchi marta 1 BHM, bir yil ichida takroran 5 BHM. 2026-yil 15-iyuldagi prezident farmoni bilan bu jarimani bekor qilib, o'rniga qo'shimcha davlat boji joriy etish rejalashtirilgan, lekin u hali kuchga kirmagan. To'lashdan oldin joriy tartibni tekshiring.
+Hozircha bor: Ma'muriy javobgarlik to'g'risidagi kodeksga ko'ra, ID karta yoki pasportni yo'qotish yoki yaroqsiz holga keltirish uchun BHM ning yarmidan 3 baravarigacha (0,5–3 BHM, ya'ni 220 000 – 1 320 000 so'm) jarima solinadi. Prezidentning 2026-yil 15-iyuldagi qarori bilan bu jarimani bekor qilib, o'rniga yangi hujjat uchun qo'shimcha davlat boji joriy etish topshirilgan (takliflar 2026-yil oktabrigacha tayyorlanishi kerak edi). 2026-yil dekabr holatiga bu o'zgarish hali kuchga kirgani haqida rasmiy xabar yo'q, shuning uchun jarima amalda qolmoqda. To'lashdan oldin joriy tartibni pasport stolidan so'rang.
 
 ### Hujjat yangisi chiqquncha topilsa-chi?
 

@@ -6,11 +6,12 @@ short: Research4Life is a platform of UN agencies and up to 200 publishers with 
 price: Free for students and staff (the university arranges access)
 duration: 2–3 minutes to sign in
 where: Online — research4life.org
-checked: 2026-12-17
+checked: 2026-12-22
 draft: false
 keywords: [research4life, research for life, r4l, hinari, agora, oare, ardi, goali, journal articles, scientific journals, download papers, e-library, elsevier, springer]
 related: [otmga-hujjat-topshirish, talim-kreditini-olish]
 sources:
+  - Research4Life — terms of use (download limits) | https://www.research4life.org/about/terms-of-use/
   - Research4Life — official website | https://www.research4life.org/
   - Research4Life — content portal | https://portal.research4life.org/
   - FAO, 2022. AGORA user guide (PDF) | https://doi.org/10.4060/cb8611en

@@ -115,8 +115,11 @@ export default function SuggestDialog({ u, lang }: { u: SuggestText; lang: Lang 
       .then(() => setBusy(false));
   };
 
+  // Yopiq oyna DOMda turmaydi: aks holda reklama narxlari (49 000 / 125 000 so'm) qo'llanma matni yonida
+  // sahifa matniga va qidiruv tizimlariga tushib, davlat to'lovi deb o'qilishi mumkin edi.
+  if (!open) return null;
   return (
-    <div className="sg-back" id="sg" hidden={!open} onClick={e => { if (e.target === e.currentTarget || (e.target as Element).closest('[data-sg-close]')) close(); }}>
+    <div className="sg-back" id="sg" onClick={e => { if (e.target === e.currentTarget || (e.target as Element).closest('[data-sg-close]')) close(); }}>
       <form className={`sg-box sg-step${done ? 1 : step}`} id="sgForm" role="dialog" aria-modal="true" aria-labelledby="sgTitle" noValidate ref={formRef} onSubmit={submit}>
         {done ? <><button className="sg-x sg-x-done" type="button" data-sg-close aria-label={u.close}><i className="fa-solid fa-xmark" aria-hidden="true" /></button>
           <SubmitDone lang={lang} plan={done.plan} sponsor={done.sponsor} name={done.name} url={done.url} contact={done.contact} onClose={close} onAgain={done.sponsor ? undefined : again} /></> : null}

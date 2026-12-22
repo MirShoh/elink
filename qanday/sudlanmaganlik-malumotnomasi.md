@@ -3,16 +3,17 @@ title: Sudlanmaganlik haqida ma'lumotnoma olish
 description: Sudlanganlik yo'qligi to'g'risidagi ma'lumotnomani my.gov.uz orqali onlayn olish: qachon kerak, qadamlar, narxi va QR kodli elektron ma'lumotnoma.
 cluster: Shaxsiy hujjatlar
 short: Ish, viza yoki o'qish uchun so'raladigan sudlanmaganlik ma'lumotnomasini my.gov.uz da OneID bilan kirib, ariza berib olasiz. Kichik davlat boji to'lanadi, tayyor ma'lumotnoma QR kod bilan shaxsiy kabinetga keladi.
-price: Portalda ko'rsatiladi (BHM ning kichik ulushi)
+price: Davlat boji BHM ning 10 foizi atrofida (440 000 so'mda ~44 000 so'm); markazda shu kuni olish uchun yana shuncha qo'shimcha to'lanadi; aniq summa to'lov sahifasida
 duration: Ariza — 5 daqiqa, tayyorlanishi — odatda bir necha ish kuni
 where: Onlayn — my.gov.uz yoki Davlat xizmatlari markazi
-checked: 2026-11-28
+checked: 2026-12-22
 draft: false
 keywords: [sudlanmaganlik, справка о несудимости, несудимость, sudlanganlik, ma'lumotnoma, spravka, viza, ishga kirish]
 related: [my-gov-uz-dan-foydalanish, oneid-royxatdan-otish]
 sources:
   - Yagona interaktiv davlat xizmatlari portali | https://my.gov.uz/
-  - My.gov.uz (eski talqin): sudlanganlik yo'qligi haqida ma'lumotnoma xizmati | https://oldmy.gov.uz/oz/service/135
+  - My.gov.uz: sudlanganlik yo'qligi haqida ma'lumotnoma xizmati | https://my.gov.uz/uz/service/135
+  - Norma.uz: sudlanganlik haqida ma'lumotnoma qanday olinadi | https://www.norma.uz/oz/qonunchilikda_yangi/sudlanganlik_haqida_malumotnoma_qanday_olinadi
 ---
 ## Kimga kerak
 

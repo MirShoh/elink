@@ -6,11 +6,13 @@ short: OneID is a single login for government services. On id.egov.uz you enter 
 price: Free
 duration: 5–10 minutes
 where: Online — id.egov.uz
-checked: 2026-11-27
+checked: 2026-12-22
 draft: false
 keywords: [oneid, id egov, login, register, unified identification, OneID registration, government services login, sign in to my.gov.uz]
 related: [my-gov-uz-dan-foydalanish, eri-olish]
 sources:
+  - Lex.uz: Law on E-Government (No. 395) | https://lex.uz/en/docs/2833860
+  - Lex.uz: Law on Personal Data (No. 547) | https://lex.uz/en/docs/4396419
   - Unified Identification System (OneID) | https://id.egov.uz/
   - my.gov.uz — guide for individuals | https://my.gov.uz/
 ---
@@ -37,7 +39,8 @@ Citizens of Uzbekistan and foreigners living in Uzbekistan. With a single OneID 
 Some services require the "verified user" status. There are two ways to get it:
 
 - **With an electronic digital signature (e-signature, ERI)** — in your OneID account, go to the verification section, select your key and enter its password. If you do not have an e-signature (ERI): [How to get an e-signature (ERI)](/how-to/eri-olish/)
-- **Via Mobile-ID / MyID** — with a face check (biometric verification).
+- **Via MyID** — a face check with the phone camera (biometric verification): [Confirming with MyID](/how-to/myid-orqali-tasdiqlash/)
+- **Via a Public Services Center** — go with your passport and confirm with a staff member (if neither ERI nor MyID works).
 
 ## Common mistakes
 
@@ -58,3 +61,7 @@ No. OneID is the sign-in system (login), while my.gov.uz is the services portal.
 ### Can I tell my login or SMS code to anyone?
 
 No. Government employees never ask for a login, password or SMS code by phone — such a request is a sign of fraud.
+
+### What if my phone number is registered to someone else?
+
+The SMS code reliably reaches only a number registered to you. Either re-register the number in your name at the mobile operator's office with your passport, or, if you have an e-signature (ERI), log in to OneID with it. Remember that the number's owner can reset your password by SMS.

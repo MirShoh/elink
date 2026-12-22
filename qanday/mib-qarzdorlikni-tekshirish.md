@@ -6,11 +6,14 @@ short: Sud qarori bo'yicha undiriladigan qarz (aliment, jarima, kredit va boshqa
 price: Tekshirish — bepul
 duration: 2–5 daqiqa
 where: Onlayn (my.gov.uz)
-checked: 2026-11-30
+checked: 2026-12-22
 draft: false
 keywords: [mib, majburiy ijro, qarzdorlik tekshirish, chiqish taqiqi, chet elga chiqish cheklovi, долг МИБ, выезд запрет]
 related: [biometrik-pasport-olish, xorijda-ishlash, kredit-tarixini-tekshirish]
 sources:
+  - Lex.uz: "Sud hujjatlari va boshqa organlar hujjatlarini ijro etish to'g'risida"gi qonun | https://lex.uz/docs/26477
+  - Kun.uz: MIBdan qarzdorlikni qanday tekshirish mumkin (2026) | https://kun.uz/news/2026/02/23/mibdan-qarzdorlikni-qanday-tekshirish-mumkin
+  - Majburiy ijro byurosi | https://mib.uz/
   - Yagona interaktiv davlat xizmatlari portali | https://my.gov.uz/
 ---
 ## Kimga kerak
@@ -25,7 +28,7 @@ Chet elga chiqishdan oldin, ayniqsa aeroportda kutilmagan muammo bo'lmasligi uch
 
 ## Qadamma-qadam
 
-1. my.gov.uz ga kiring va MIB (majburiy ijro) qarzdorligini tekshirish xizmatini toping: [[My.gov.uz|https://my.gov.uz/uz/service/1435]]
+1. my.gov.uz ga kiring va qidiruvga "MIB" yoki "qarzdorlik" deb yozing — xizmat nomi vaqti-vaqti bilan o'zgaradi: [[My.gov.uz|https://my.gov.uz/uz/service/1435]]. Muqobil yo'l — mib.uz sayti yoki MIB.UZ mobil ilovasi.
 2. Pasport ma'lumotlari yoki JShShIR ni kiriting.
 3. Natijada ijro ishlari, qarz summasi va cheklovlar (masalan, chiqish cheklovi) ko'rsatiladi.
 4. Qarz bo'lsa, shu yerda yoki to'lov ilovalari orqali to'lang va kvitansiyani saqlang.
@@ -49,4 +52,4 @@ Ijro ishi haqida xabarnoma yuboriladi, lekin u yetib bormagan bo'lishi mumkin. S
 
 ### To'laganimdan keyin cheklov qachon olinadi?
 
-To'lov tizimda aks etib, ijrochi tomonidan qaror chiqarilgach. Muddatni MIB yoki my.gov.uz orqali aniqlashtiring.
+Chiqish cheklovini qarz to'liq to'langandan keyin ijro ishini yuritayotgan MIB inspektori bekor qiladi, so'ng ma'lumot chegara xizmatiga elektron yuboriladi. Qonunda aniq kunlar soni yozilmagan, shuning uchun safardan kamida bir necha kun oldin to'lang va holatni mib.uz da qayta tekshiring. Kechiksa, chek bilan MIB tuman bo'limiga boring; Toshkent aeroportida ham MIB xizmat bo'limi ishlaydi.

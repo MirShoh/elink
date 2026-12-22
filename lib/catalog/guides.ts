@@ -6,7 +6,7 @@ import { tashkentToday } from '@/lib/news';
 
 export const GUIDE_TOP = ['yhxbb-jarimalarini-tekshirish', 'bogchaga-navbatga-qoyish', 'eri-olish', 'biometrik-pasport-olish', 'kredit-tarixini-tekshirish', 'mol-mulk-solig-ini-tolash'];
 export const GUIDE_ICONS: Record<string, string> = { 'Shaxsiy hujjatlar': 'fa-id-card', 'Raqamli kirish': 'fa-fingerprint', 'Soliq va biznes': 'fa-receipt', "Ta'lim": 'fa-graduation-cap',
-  "Moliya va to'lovlar": 'fa-credit-card', 'Transport': 'fa-car', 'Ish va pensiya': 'fa-briefcase', "Sog'liq": 'fa-heart-pulse', 'Ijtimoiy yordam': 'fa-hand-holding-heart' };
+  "Moliya va to'lovlar": 'fa-credit-card', 'Transport': 'fa-car', 'Ish va pensiya': 'fa-briefcase', "Sog'liq": 'fa-heart-pulse', 'Ijtimoiy yordam': 'fa-hand-holding-heart', 'Tanlovlar': 'fa-trophy' };
 // Qaysi bo'limda qaysi qo'llanmalar chiqadi: null = shu bo'lim saytlari bilan bog'liq hammasi; ro'yxat = faqat shu mavzular.
 // Bu yerda yo'q bo'limlarda "Qanday qilinadi?" qatori chiqmaydi.
 const GUIDE_CAT_CLUSTERS: Record<string, string[] | null> = {
@@ -37,7 +37,7 @@ export function matchGuides(guides: GuideListItem[], q: string, max: number) {
 /** "Yangi" qo'llanmalar (new_until bugundan kech emas) — eng yangisi birinchi */
 const freshFirst = (list: GuideListItem[]) => {
   const today = tashkentToday();
-  const on = list.filter(g => g.nw && g.nw >= today).sort((a, b) => (b.checked || '').localeCompare(a.checked || ''));
+  const on = list.filter(g => g.nw && g.nw >= today).sort((a, b) => Number(!!b.top) - Number(!!a.top) || (b.checked || '').localeCompare(a.checked || ''));
   return on.length ? [...on, ...list.filter(g => !on.includes(g))] : list;
 };
 export const guideIsNew = (g: GuideListItem) => !!g.nw && g.nw >= tashkentToday();

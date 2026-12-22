@@ -2,15 +2,17 @@
 title: Bank kartasi va kredit firibgarligidan himoyalanish
 description: SMS-kod so'raydigan firibgarlardan, nomingizga kredit olinishidan qanday saqlanish: kreditga taqiq, o'z nomingizdagi raqamlarni tekshirish va firibgarlik bo'lsa nima qilish.
 cluster: Moliya va to'lovlar
-short: SMS-kod, PIN, CVV va parolni hech kimga aytmang — bank xodimi yoki militsiya ham so'ramaydi. my.gov.uz da bepul "Kreditga taqiq" qo'ying, shunda sizsiz nomingizga kredit rasmiylashtirib bo'lmaydi. Firibgarlik bo'lsa, darhol kartani bloklang, bank ilovasidagi "Firibgarlik haqida xabar berish" tugmasini bosing va 102 ga murojaat qiling.
+short: SMS-kod, PIN, CVV va parolni hech kimga aytmang — bank xodimi yoki ichki ishlar organi xodimi ham so'ramaydi. my.gov.uz da bepul "Kreditga taqiq" qo'ying, shunda sizsiz nomingizga kredit rasmiylashtirib bo'lmaydi. Firibgarlik bo'lsa, darhol kartani bloklang, bank ilovasidagi "Firibgarlik haqida xabar berish" tugmasini bosing va 102 ga murojaat qiling.
 price: Bepul
 duration: Kreditga taqiq — 5 daqiqa, darhol kuchga kiradi
-where: my.gov.uz, bank ilovasi, kredit byurosi sayti, ichki ishlar organlari
-checked: 2026-12-07
+where: my.gov.uz, bank ilovasi, kredit byurosi KATM sayti (portal.infokredit.uz), ichki ishlar organlari
+checked: 2026-12-22
 draft: false
 keywords: [firibgarlik, мошенничество, sms kod, kartadan pul yechildi, kreditga taqiq, запрет на кредит, nomimga kredit olingan, apk fayl]
 related: [kredit-tarixini-tekshirish, bank-kartasini-onlayn-ochish, myid-orqali-tasdiqlash, my-gov-uz-dan-foydalanish]
 sources:
+  - Lex.uz: "Kredit axboroti almashinuvi to'g'risida"gi qonun (O'RQ-301) | https://lex.uz/docs/1878083
+  - Lex.uz: "To'lovlar va to'lov tizimlari to'g'risida"gi qonun (O'RQ-578) | https://lex.uz/docs/4575786
   - Markaziy bank: Cardblock orqali firibgarlik holatlari tahlili (2026) | https://cbu.uz/uz/press_center/releases/4911201/
   - Kun.uz: kredit olishga taqiqni qanday rasmiylashtirish mumkin | https://kun.uz/news/2025/12/26/kredit-olishga-taqiqni-qanday-rasmiylashtirish-mumkin
   - Spot.uz: bank ilovalari uchun yangi qoidalar (2026) | https://www.spot.uz/oz/2026/04/23/mobile-banking/
@@ -35,7 +37,7 @@ Bank kartasi, mobil bank ilovasi yoki telefon raqami bor har bir kishiga. Ayniqs
 4. My.gov.uz dagi "Mening raqamlarim" xizmatida nomingizga qancha SIM-karta rasmiylashtirilganini tekshiring. Begona raqam bo'lsa, operatorga murojaat qiling.
 5. Kartangizni o'zingiz bermagan joyda ishlatilsa yoki shubhali o'tkazma ko'rsangiz, darhol kartani bank ilovasida yoki ishonch telefoni orqali bloklang.
 6. Bank ilovasidagi "Firibgarlik haqida xabar berish" tugmasini bosing va ichki ishlar organlariga (102) ariza bering.
-7. Kredit tarixingizni tekshiring: sizsiz olingan kredit bo'lsa, bank va kredit byurosiga yozma e'tiroz bildiring.
+7. Kredit tarixingizni tekshiring: sizsiz olingan kredit bo'lsa, bank va kredit byurosi KATM ga yozma e'tiroz bildiring.
 
 ## Ko'p uchraydigan xatolar
 

@@ -6,7 +6,7 @@ short: Uy-joyi yo'q va daromadi yuqori bo'lmagan fuqarolar my.gov.uz orqali ariz
 price: Subsidiya qaytarilmaydi; ipoteka foizi va shartlari bankka bog'liq
 duration: Ariza — onlayn; qabul bosqichlari vazirlik e'lon qilgan sanalarda ochiladi
 where: Onlayn (my.gov.uz, myGov ilovasi), Davlat xizmatlari markazi + bank
-checked: 2026-12-07
+checked: 2026-12-22
 draft: false
 keywords: [ipoteka subsidiyasi, subsidiyali ipoteka, ипотека субсидия, boshlang'ich badal, uy-joy krediti, 30 ball, iqtisodiyot va moliya vazirligi]
 related: [kredit-tarixini-tekshirish, ijtimoiy-reestrga-kirish, my-gov-uz-dan-foydalanish]
@@ -15,6 +15,7 @@ sources:
   - Iqtisodiyot va moliya vazirligi: maqsadli ipoteka omonati | https://gov.uz/oz/imv/news/view/185471
   - Gov.uz: subsidiya uchun 30 ball va ijtimoiy mezonlar | https://gov.uz/oz/shahrixon/news/view/198033
   - Spot.uz: ipoteka subsidiyasi, birlamchi bozor va 30 mln so'm (2026) | https://www.spot.uz/oz/2026/03/16/mortgage-subsidy/
+  - Spot.uz: 25-noyabrdan subsidiya arizalari — daromad chegaralari va banklar (24.11.2026) | https://www.spot.uz/oz/2026/11/24/subsidy/
   - Yuz.uz: 2026-yilgi subsidiya dasturi (PF-29) | https://yuz.uz/uz/news/ipoteka-kreditlari-uchun-davlat-subsidiyasiga-arizalar-qabul-qilish-boshlandi
   - Yagona interaktiv davlat xizmatlari portali | https://my.gov.uz/
 ---
@@ -23,9 +24,9 @@ sources:
 Birinchi uyini ipotekaga olmoqchi bo'lgan fuqarolarga. Asosiy shartlar:
 
 - ariza beruvchi va turmush o'rtog'i nomida respublikaning hech bir hududida mulk huquqi bilan turar joy bo'lmasligi
-- oylik o'rtacha daromad belgilangan ijtimoiy mezonlar doirasida bo'lishi
+- oylik o'rtacha daromad: Qoraqalpog'iston va viloyatlarda eng kam oylik ish haqining 2,7–8 baravari (3,67–10,88 mln so'm), Toshkent shahrida 2,7–9,2 baravari (3,67–12,51 mln so'm) — 2026-yil noyabr bosqichi bo'yicha
 - ijtimoiy mezonlar bo'yicha baholashda kamida 30 ball to'planishi
-- kredit tarixi dasturdagi kamida bitta bankning talablariga mos kelishi
+- kredit tarixi dasturdagi kamida bitta bankning ichki talablariga mos kelishi; OneID orqali ma'lumotlarga kirishga rozilik berish va kredit tarixida vaqtinchalik cheklov (o'z-o'zini cheklash) bo'lmasligi
 
 Subsidiya faqat birlamchi bozordan (yangi qurilgan) uy-joy sotib olishga beriladi.
 
@@ -60,11 +61,11 @@ Boshlang'ich badal uchun 30 mln so'mgacha. Bundan tashqari, kreditning dastlabki
 
 ### Kredit qanchagacha beriladi?
 
-Subsidiyali dastur bo'yicha Toshkent shahri uchun 480 mln so'mgacha. Viloyatlar uchun va aniq foiz stavkasini bankdan so'rang.
+Subsidiyali dastur bo'yicha kreditning eng yuqori summasi bank va dastur shartlari bilan belgilanadi; 2026-yil noyabr bosqichi e'lonida aniq chegara ko'rsatilmagan. Hududingiz uchun aniq summa va foizni dasturdagi bankdan so'rang.
 
 ### Arizalar qachon qabul qilinadi?
 
-Yil davomida bir necha bosqichda, vazirlik e'lon qilgan sanalarda. Masalan, 2026-yilda 16-mart, 27-iyul va 25-noyabr kunlari qabul ochilgan.
+Yil davomida bir necha bosqichda, vazirlik e'lon qilgan sanalarda. 2026-yilda 16-mart, 27-iyul va 25-noyabr kunlari qabul ochilgan edi; 2027-yil bosqichlari hali e'lon qilinmagan. Dasturdagi banklar: Agrobank, Aloqabank, Asakabank, Asia Alliance Bank, Biznesni rivojlantirish banki, Hamkorbank, Ipak Yo'li banki, Ipoteka-bank, Mikrokreditbank, Orient Finans Bank, Trastbank, Turonbank, Xalq banki, O'zmilliybank, O'zsanoatqurilishbank.
 
 ### O'qituvchilar uchun alohida imtiyoz bormi?
 

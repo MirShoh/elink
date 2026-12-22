@@ -5,12 +5,14 @@ cluster: Moliya va to'lovlar
 short: Никому не сообщайте SMS-код, PIN, CVV и пароль — ни банк, ни милиция их не спрашивают. Поставьте бесплатный «Запрет на кредит» на my.gov.uz, и без вас кредит на ваше имя не оформят. Если обманули — сразу заблокируйте карту, нажмите в приложении банка «Сообщить о мошенничестве» и обратитесь по 102.
 price: Бесплатно
 duration: Запрет на кредит — 5 минут, действует сразу
-where: my.gov.uz, приложение банка, сайт кредитного бюро, органы внутренних дел
-checked: 2026-12-07
+where: my.gov.uz, приложение банка, сайт кредитного бюро КАТМ (portal.infokredit.uz), органы внутренних дел
+checked: 2026-12-22
 draft: false
 keywords: [мошенничество, sms код, списали деньги с карты, запрет на кредит, кредит на моё имя, apk файл, firibgarlik]
 related: [kredit-tarixini-tekshirish, bank-kartasini-onlayn-ochish, myid-orqali-tasdiqlash, my-gov-uz-dan-foydalanish]
 sources:
+  - Lex.uz: Закон «Об обмене кредитной информацией» (ЗРУ-301) | https://lex.uz/ru/docs/1878083
+  - Lex.uz: Закон «О платежах и платёжных системах» (ЗРУ-578) | https://lex.uz/ru/docs/4575786
   - Центральный банк: анализ случаев мошенничества через Cardblock (2026) | https://cbu.uz/uz/press_center/releases/4911201/
   - Kun.uz: как оформить запрет на кредит | https://kun.uz/news/2025/12/26/kredit-olishga-taqiqni-qanday-rasmiylashtirish-mumkin
   - Spot.uz: новые правила для банковских приложений (2026) | https://www.spot.uz/oz/2026/04/23/mobile-banking/

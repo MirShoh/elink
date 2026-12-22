@@ -6,11 +6,13 @@ short: OneID — davlat xizmatlariga yagona login. id.egov.uz saytida JShShIR va
 price: Bepul
 duration: 5–10 daqiqa
 where: Onlayn — id.egov.uz
-checked: 2026-11-27
+checked: 2026-12-22
 draft: false
 keywords: [oneid, id egov, login, ro'yxatdan o'tish, yagona identifikatsiya, регистрация, госуслуги логин]
 related: [my-gov-uz-dan-foydalanish, eri-olish]
 sources:
+  - Lex.uz: "Elektron hukumat to'g'risida"gi qonun (O'RQ-395) | https://lex.uz/docs/2833860
+  - Lex.uz: "Shaxsga doir ma'lumotlar to'g'risida"gi qonun (O'RQ-547) | https://lex.uz/docs/4396419
   - Yagona identifikatsiya tizimi (OneID) | https://id.egov.uz/
   - my.gov.uz — jismoniy shaxslar uchun yo'riqnoma | https://my.gov.uz/
 ---
@@ -37,7 +39,8 @@ O'zbekiston fuqarolari va O'zbekistonda yashovchi chet elliklar uchun. OneID bit
 Ayrim xizmatlar "tasdiqlangan foydalanuvchi" maqomini talab qiladi. Buni ikki yo'l bilan qilish mumkin:
 
 - **Elektron raqamli imzo (ERI)** bilan — OneID kabinetida tasdiqlash bo'limida kalitingizni tanlab, parolini kiritasiz. ERI yo'q bo'lsa: [ERI qanday olinadi](/how-to/eri-olish/)
-- **Mobile-ID / MyID** orqali — yuzni tekshirish (biometrik tasdiqlash) bilan.
+- **MyID** orqali — telefon kamerasi bilan yuzni tekshirish (biometrik tasdiqlash): [MyID orqali tasdiqlash](/how-to/myid-orqali-tasdiqlash/)
+- **Davlat xizmatlari markazi** orqali — pasport bilan borib, xodim yordamida tasdiqlaysiz (ERI ham, MyID ham ishlamasa).
 
 ## Ko'p uchraydigan xatolar
 
@@ -58,3 +61,7 @@ Yo'q. OneID — kirish tizimi (login), my.gov.uz — xizmatlar portali. my.gov.u
 ### Login yoki SMS kodni kimgadir aytish mumkinmi?
 
 Yo'q. Davlat xodimlari telefon orqali login, parol yoki SMS kodni so'ramaydi — bunday so'rov firibgarlik belgisi.
+
+### Telefon raqamim boshqa odam nomida bo'lsa-chi?
+
+SMS kod faqat o'z nomingizdagi raqamga ishonchli keladi. Ikki yo'l bor: mobil operator ofisiga pasport bilan borib, raqamni o'z nomingizga qayta rasmiylashtirasiz yoki ERI kalitingiz bo'lsa, OneID ga ERI orqali kirasiz. Raqam begona odamda qolsa, u parolingizni SMS bilan tiklay olishini unutmang.

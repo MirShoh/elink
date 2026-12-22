@@ -3,10 +3,10 @@ title: Getting a disability determination (medical-social commission)
 description: How disability is determined: applying via my.gov.uz, an "Inson" center or your family doctor, the medical-social expert commission (TIEK), home assessment, and appealing the decision.
 cluster: Ijtimoiy yordam
 short: You apply through my.gov.uz, an "Inson" center, a social worker or your family doctor. The doctor reviews the records and sends an electronic referral to the medical-social expert commission (TIEK). The commission assesses your health and functioning and determines disability.
-price: No fee is stated in the sources — check on the portal
+price: No state fee for the application or the TIEK assessment
 duration: Referral — 1 working day; TIEK reviews a my.gov.uz application within 2 working days
 where: Online (my.gov.uz), "Inson" center, family clinic, TIEK
-checked: 2026-12-07
+checked: 2026-12-22
 draft: false
 keywords: [disability, disability group, disability status, medical-social expertise, disability pension, inson center, nogironlik]
 related: [pensiyaga-chiqish, ijtimoiy-reestrga-kirish, poliklinikaga-biriktirish]
@@ -52,3 +52,7 @@ If you disagree with the district or inter-district commission, apply to the mai
 ### I cannot leave home. Do I have to go to the commission?
 
 No. The assessment can be done at home or in the hospital where you are being treated.
+
+### How much is the disability pension?
+
+It depends on the disability group and work record. The minimum pension in 2026 is 1,083,000 so'm; people with no work record get an allowance instead. After the TIEK decision, the Social Fund (pension department) calculates the exact amount.

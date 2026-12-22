@@ -3,10 +3,10 @@ title: Ism, familiya yoki otasining ismini o'zgartirish
 description: Ism, familiya va otasining ismini o'zgartirish: kim va qachon ariza beradi, qaysi asoslar bilan, FHDYo va my.gov.uz orqali tartib, muddatlar va hujjatlarni yangilash.
 cluster: Shaxsiy hujjatlar
 short: 16 yoshdan oshgan fuqaro yashash joyidagi FHDYo ga ariza beradi (voyaga yetmagan farzandi bo'lmasa, my.gov.uz orqali ham). Ichki ishlar organi tekshiradi, ariza 2 oy ichida ko'riladi. Ruxsat berilsa, yangi guvohnoma va ID karta olasiz.
-price: Xizmat pullik — summa portalda ko'rsatiladi
+price: Davlat boji to'lanadi — summa ariza yuborishda to'lov sahifasida chiqadi
 duration: 2 oygacha (uzrli sabab bilan yana 1 oyga uzaytirilishi mumkin)
 where: FHDYo bo'limi yoki my.gov.uz
-checked: 2026-12-07
+checked: 2026-12-22
 draft: false
 keywords: [ism o'zgartirish, familiya o'zgartirish, otasining ismi, смена фамилии, смена имени, fhdyo, ism familiya]
 related: [tugilganlik-guvohnomasi, id-karta-olish, nikohdan-ajralish]
@@ -15,6 +15,7 @@ sources:
   - Advice.uz: familiya, ism va ota ismini o'zgartirish tartibi | https://www.advice.uz/oz/document/1476
   - Yagona interaktiv davlat xizmatlari portali | https://my.gov.uz/
   - Daryo.uz: ism-familiyani o'zgartirish bo'yicha yangi qoidalar | https://daryo.uz/99uCbsx1
+  - Lex.uz: O'RQ-1164-son qonun (13.08.2026) — bolaga otasining ismi familiya sifatida | https://lex.uz/acts/8472495
   - Anhor.uz: bolaga otasining ismini familiya qilib berish (2026) | https://anhor.uz/uzl/yangiliklar/bola-otasining-ismi-familiya
 ---
 ## Kimga kerak
@@ -32,7 +33,7 @@ Nikohda familiyani o'zgartirish yoki ajralganda eski familiyaga qaytish bu tarti
 
 ## Qadamma-qadam
 
-1. Voyaga yetmagan farzandingiz bo'lmasa, my.gov.uz da familiya, ism va ota ismini o'zgartirish xizmatiga ariza bering (qidiruvga «familiya» deb yozing). Aks holda yashash joyingizdagi FHDYo bo'limiga navbatga yoziling: [[FHDYo rahbari qabuliga yozilish|https://my.gov.uz/uz/service/120]]
+1. Voyaga yetmagan farzandingiz bo'lmasa, my.gov.uz ga kirib, qidiruvga "familiya, ism va ota ismini o'zgartirish" deb yozing va shu nomdagi ariza xizmatini oching. (Diqqat: "Familiya, ism, ota ismini o'zgartirganlik haqida ma'lumotnoma" — boshqa xizmat, u faqat oldin qilingan o'zgarish haqida ma'lumot beradi.) Farzandingiz bo'lsa yoki onlayn xizmat ochilmasa, yashash joyingizdagi FHDYo bo'limiga boring yoki qabulga yoziling: [[FHDYo rahbari qabuliga yozilish|https://my.gov.uz/uz/service/120]]
 2. Arizada yangi ism yoki familiyani va o'zgartirish asosini ko'rsating, hujjatlarni ilova qiling, xizmat haqini to'lang.
 3. FHDYo hujjatlarni ichki ishlar organiga yuboradi. U 30 kun ichida tekshiruv o'tkazib, xulosa beradi.
 4. FHDYo arizani berilgan kundan boshlab 2 oy ichida ko'rib chiqadi. Uzrli sabab bo'lsa, muddat yana 1 oygacha uzaytiriladi.
@@ -57,4 +58,4 @@ My.gov.uz yoki Davlat xizmatlari markazida "Familiya, ism, ota ismini o'zgartirg
 
 ### Bolaga otasining ismini familiya qilib bersa bo'ladimi?
 
-Ha. 2026-yil avgustdagi qonunga ko'ra, bolaga familiya sifatida otasining ismi yoki milliy an'anaga ko'ra bobosining ismi berilishi mumkin.
+Ha. 2026-yil 13-avgustdagi O'RQ-1164-son qonun bilan Oila kodeksiga o'zgartirish kiritildi: bolaga familiya sifatida otasining ismi yoki milliy an'anaga ko'ra bobosining ismi berilishi mumkin.

@@ -6,7 +6,7 @@ short: O'zbekiston SIM-kartasi bilan ishlaydigan har bir telefonning IMEI kodi U
 price: 30 kun ichida — 88 000 so'm, keyin — 110 000 so'm (har bir IMEI uchun); limitdan oshsa bojxona to'lovi alohida
 duration: Onlayn ro'yxatdan o'tkazish — bir necha daqiqa; aloqa telefon qayta yoqilgandan keyin tiklanadi
 where: uzimei.uz, my.gov.uz yoki aeroportdagi bojxona shoxobchasi
-checked: 2026-12-07
+checked: 2026-12-22
 draft: false
 keywords: [imei, uzimei, telefon ro'yxatdan o'tkazish, регистрация imei, telefon bloklandi, chetdan olib kelingan telefon, bojxona telefon]
 related: [my-gov-uz-dan-foydalanish, oneid-royxatdan-otish, myid-orqali-tasdiqlash]
@@ -58,3 +58,7 @@ O'z mamlakati SIM-kartasida rouming bilan ishlasa, ro'yxatdan o'tkazish bepul. O
 ### To'lov bekor qilinadimi?
 
 2026-yil noyabr holatiga ko'ra UzIMEI to'lovini bekor qilish rejalashtirilmagan. Tariflar o'zgarishi mumkin, shuning uchun to'lashdan oldin uzimei.uz saytidagi narxlarni tekshiring.
+
+### Telefon noto'g'ri bloklangan yoki to'lov o'tmagan bo'lsa-chi?
+
+Avval uzimei.uz saytida IMEI holatini tekshiring va to'lov chekini saqlang. Muammo qolsa, uzimei.uz dagi murojaat shakli orqali chek va IMEI kodni yuboring. Bojxona deklaratsiyasi yoki boj summasi bo'yicha kelishmovchilik bo'lsa — Bojxona qo'mitasiga yozma shikoyat bering. Limitdan oshgan telefonlar uchun boj odatda oshgan qismning 30 foizi miqdorida hisoblanadi; aniq summani bojxona aytadi.

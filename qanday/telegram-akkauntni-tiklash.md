@@ -6,12 +6,13 @@ short: telegram.org/restore formasini oching va raqamingizni kiriting. Akkauntga
 price: Bepul
 duration: Bir necha daqiqa
 where: telegram.org/restore va Telegram sozlamalari
-checked: 2026-12-09
+checked: 2026-12-22
 new_until: 2026-12-23
 draft: false
 keywords: [telegram buzildi, telegram akkaunt o'g'irlandi, telegram tiklash, telegram restore, взломали телеграм, восстановить аккаунт телеграм, telegram hacked, begona qurilma, ikki bosqichli tasdiqlash]
 related: [firibgarlikdan-himoyalanish, telefon-imei-royxatdan-otkazish]
 sources:
+  - Kaspersky: Telegram akkaunti buzilsa nima qilish kerak (inglizcha) | https://www.kaspersky.com/blog/telegram-account-hacked/52775/
   - Telegram: akkauntni tiklash formasi | https://telegram.org/restore
   - Telegram FAQ: telefon o'g'irlansa nima qilish kerak, ikki bosqichli tasdiqlash | https://telegram.org/faq
 ---
@@ -55,4 +56,8 @@ Hech kimga aytmang va kiritmang. Kimdir sizning raqamingiz bilan kirishga urinmo
 
 ### Ikki bosqichli parolni unutib qo'ysam-chi?
 
-Parolni yoqishda qo'shgan elektron pochtangiz orqali tiklaysiz. Shuning uchun pochtani albatta ko'rsating va unga o'zingiz kira olishingizni tekshiring.
+Parolni yoqishda qo'shgan elektron pochtangiz orqali darhol tiklaysiz. Pochta qo'shilmagan bo'lsa, parolni o'chirish so'rovi 7 kunlik kutishdan keyin bajariladi (chatlar saqlanadi). Shuning uchun pochtani albatta ko'rsating va unga o'zingiz kira olishingizni tekshiring.
+
+### Formadan javob kelmasa yoki tiklash rad etilsa-chi?
+
+Telegram har bir murojaatga javob yozmaydi. Formani bir necha marta qayta yubormang — o'z telefon va internetingizdan bir marta, to'liq to'ldiring. Raqam sizniki ekanini isbotlash uchun avval mobil operatorda SIM-kartani o'z nomingizga tiklang: shunda kirish kodi sizga keladi. Akkaunt orqali pul so'ralgan yoki yo'qotilgan bo'lsa, 102 ga yoki ichki ishlar organlariga ariza bering.

@@ -6,18 +6,20 @@ short: You install the "Soliq" app on your phone, sign in with your PINFL (JShSh
 price: Free
 duration: 10–15 minutes
 where: Online — "Soliq" mobile app or my.soliq.uz
-checked: 2026-11-28
+checked: 2026-12-22
 draft: false
 keywords: [self-employed, self-employment, register as self-employed, tax app, Soliq app, sole proprietor, type of activity, self-employed certificate]
 related: [eri-olish, mol-mulk-solig-ini-tolash]
 sources:
+  - Lex.uz: Tax Code | https://lex.uz/en/docs/4674902
   - Gov.uz: self-employed persons | https://gov.uz/oz/pj/sections/view/2080
-  - Gov.uz: registration guide | https://gov.uz/oz/advice/NaN/document/3101
+  - Kun.uz: activity types cut from 104 to 72 (from 1 January 2026) | https://www.kun.uz/news/2025/03/27/ozini-ozini-band-qilgan-shaxslar-shugullanishi-mumkin-bolgan-faoliyat-turlari-qisqaradi
+  - Spot.uz: tax changes from 1 January 2026 | https://www.spot.uz/oz/2025/12/30/1st-january-changes/
   - Tax Committee: how to register | https://gov.uz/oz/soliq/news/view/36075
 ---
 ## Who needs it
 
-Citizens who independently provide services from the permitted list (tutoring, repairs, tailoring, courier work and others) without hired employees. A registered person receives a certificate for official income, work record and bank loans.
+Citizens who carry out an activity from the permitted list on their own, without hired employees. From 1 January 2026 the list was cut from 104 to 72 types: retail, hairdressing, cosmetology, photo/video, tutoring, car repair and real-estate agency were removed; selling on e-marketplaces, intangible cultural heritage (dorboz, askiya, lapar) and raising poultry at home were added. A registered person gets a certificate for official income, work record and bank loans.
 
 ## What you need
 
@@ -37,7 +39,7 @@ Citizens who independently provide services from the permitted list (tutoring, r
 
 ## Common mistakes
 
-- **Activity type is not on the list** — from 2026 the list of permitted types was shortened. If your work is not on the list, you will need to register as a sole proprietor (YaTT).
+- **Activity type is not on the list** — from 1 January 2026 the permitted types fell from 104 to 72. If your work is not on the list, register as a sole proprietor (YaTT). Since 1 May 2025 a self-employed person pays no state fee when registering as a YaTT or a company.
 - **Exceeding the income limit** — if your annual income exceeds the set limit, you move to paying tax as an individual entrepreneur. Check the current limit on soliq.uz.
 - **Hiring employees** — a self-employed person cannot use hired employees.
 
@@ -49,7 +51,7 @@ It is unlimited in time. If you want to stop your activity, you deregister in th
 
 ### Do I pay tax?
 
-A favorable regime applies to income up to a certain limit; above the limit, tax is paid. The rules change from time to time — check the current rate on soliq.uz or in the app.
+This changed on 1 January 2026: the turnover-tax exemption for self-employed people with income up to 100 million so'm was abolished. Sole proprietors and self-employed people with annual turnover up to 1 billion so'm pay a 1% turnover tax. Check the current rate on soliq.uz or in the app.
 
 ### Does it count toward my work record?
 

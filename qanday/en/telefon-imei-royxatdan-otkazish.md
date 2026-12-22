@@ -6,7 +6,7 @@ short: Every phone used with an Uzbek SIM card must have its IMEI registered in 
 price: Within 30 days — 88,000 soum, later — 110,000 soum (per IMEI); customs duty above the limit is separate
 duration: Online registration — a few minutes; service returns after restarting the phone
 where: uzimei.uz, my.gov.uz or the customs desk at the airport
-checked: 2026-12-07
+checked: 2026-12-22
 draft: false
 keywords: [imei, uzimei, imei registration, phone blocked, phone from abroad, customs phone, imei ro'yxatdan o'tkazish]
 related: [my-gov-uz-dan-foydalanish, oneid-royxatdan-otish, myid-orqali-tasdiqlash]
@@ -58,3 +58,7 @@ If they use their home SIM card in roaming, registration is free. If they insert
 ### Will the fee be abolished?
 
 As of November 2026, there are no plans to abolish the UzIMEI fee. Fees can change, so check the prices on uzimei.uz before paying.
+
+### What if the phone was blocked by mistake or the payment failed?
+
+First check the IMEI status on uzimei.uz and keep the receipt. If the problem remains, send the receipt and IMEI through the contact form on uzimei.uz. For a dispute about the customs declaration or duty amount, file a written complaint with the Customs Committee. For phones over the limit, duty is usually 30% of the excess; customs gives the exact amount.

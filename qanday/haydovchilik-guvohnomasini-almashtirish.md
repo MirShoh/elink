@@ -3,10 +3,10 @@ title: Haydovchilik guvohnomasini almashtirish (muddati tugaganda)
 description: Muddati tugagan yoki yo'qolgan haydovchilik guvohnomasini my.gov.uz orqali almashtirish: kerakli hujjatlar, tibbiy ma'lumotnoma, davlat boji va yangi guvohnomani olish.
 cluster: Transport
 short: Guvohnoma 10 yilga beriladi. Muddati tugasa, my.gov.uz da OneID bilan kirib, "Haydovchilik guvohnomasini almashtirish" xizmatiga ariza berasiz, davlat bojini to'laysiz va tayyor guvohnomani YHXBB bo'limidan olasiz yoki pochta orqali buyurtma qilasiz.
-price: Davlat boji portalda ko'rsatiladi
+price: Guvohnomani rasmiylashtirish to'lovi my.gov.uz orqali 1,4 BHM (616 000 so'm); aniq summa to'lov sahifasida chiqadi
 duration: Ariza — 10–15 daqiqa, tayyorlanishi — bir necha ish kuni
 where: Onlayn (my.gov.uz) + YHXBB bo'limi yoki pochta orqali olish
-checked: 2026-11-28
+checked: 2026-12-22
 draft: false
 keywords: [prava, права, haydovchilik guvohnomasi, водительское удостоверение, almashtirish, yangilash, muddati tugagan, yo'qolgan, 083]
 related: [yhxbb-jarimalarini-tekshirish, oneid-royxatdan-otish]
@@ -31,7 +31,7 @@ Guvohnomasi muddati tugagan, yaroqsiz holga kelgan, yo'qolgan yoki ism-familiyas
 ## Qadamma-qadam
 
 1. My.gov.uz ga OneID orqali kiring: [[My.gov.uz|https://my.gov.uz/uz/service/255]]
-2. Qidiruvga "haydovchilik guvohnomasi" deb yozing va almashtirish xizmatini tanlang.
+2. Qidiruvga "haydovchilik guvohnomasi" deb yozing. Almashtirish alohida xizmat emas: "Haydovchilik guvohnomasini rasmiylashtirish" xizmatini ochib, sabab sifatida almashtirishni tanlaysiz (1-qadamdagi havola aynan shu xizmat).
 3. Almashtirish sababini belgilang: muddati tugagan, yo'qolgan, yaroqsiz yoki ma'lumot o'zgargan.
 4. Shaxsiy ma'lumotlar va eski guvohnoma raqamini tekshiring; kerak bo'lsa tibbiy ma'lumotnoma ma'lumotini kiriting.
 5. Guvohnomani qayerdan olishni tanlang — YHXBB bo'limi yoki pochta orqali yetkazish.
@@ -40,7 +40,7 @@ Guvohnomasi muddati tugagan, yaroqsiz holga kelgan, yo'qolgan yoki ism-familiyas
 
 ## Ko'p uchraydigan xatolar
 
-- **Muddati tugagan guvohnoma bilan haydash** — guvohnoma muddati o'tgan bo'lsa, rulga o'tirmang: inspektor to'xtatsa jarima solinishi mumkin. Muddat tugashidan oldinroq ariza bering.
+- **Muddati tugagan guvohnoma bilan haydash** — bu guvohnomasiz haydashga tenglashtirilishi va katta jarima (bir necha BHM) hamda mashinani jarima maydonchasiga olib ketish bilan tugashi mumkin. Muddati tugab, rulga o'tirmagan bo'lsangiz, almashtirishda jarima olinmaydi. Muddat tugashidan oldinroq ariza bering.
 - **Tibbiy ma'lumotnoma muddati o'tgan** — ma'lumotnomaning ham amal qilish muddati bor. Ariza berishdan oldin yangilang.
 - **Telefon raqami o'zgargan** — SMS kelmasa, avval OneID dagi telefon raqamingizni yangilang.
 

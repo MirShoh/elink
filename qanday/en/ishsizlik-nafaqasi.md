@@ -6,14 +6,15 @@ short: If you lose your job, register as a job seeker at the employment assistan
 price: Free
 duration: Registration — 1 day
 where: Employment assistance center / online (my.gov.uz)
-checked: 2026-11-28
+checked: 2026-12-22
 draft: false
 keywords: [unemployment benefit, unemployed, job search, employment center, labor exchange, vocational courses, vacancies, how to find a job, Uzbekistan]
 related: [ish-stajini-tekshirish, xorijda-ishlash]
 sources:
+  - Lex.uz: Law on Employment of the Population (No. 642) | https://lex.uz/en/docs/5055690
   - Gov.uz: social payments for the unemployed | https://gov.uz/oz/advice/554/document/2202
   - Unified Interactive Public Services Portal | https://my.gov.uz/
-  - Kun.uz: who is unemployed and who works informally — neighborhood survey (2026) | https://kun.uz/news/2026/10/02/kim-ishsiz-kim-norasmiy-ishlayapti-mahallalarda-xatlov-otkaziladi
+  - Norma.uz: unemployment benefit — what changes | https://www.norma.uz/oz/qonunchilikda_yangi/ishsizlik_nafaqasi_nimalar_uzgaradi
 ---
 ## Who needs it
 
@@ -45,7 +46,7 @@ Citizens who have left their job and are looking for a new one, and who have no 
 
 ### How long is the benefit paid?
 
-For at most 26 calendar weeks within a 12-month period. Payment starts from the day you are registered as a job seeker.
+For at most 26 calendar weeks within a 12-month period (gov.uz). Payment starts from the day you are recognised as unemployed. The rules change (there are reports that since late 2025 the benefit goes only to people whose employment contract was terminated), so check the current conditions with the employment centre.
 
 ### Is the benefit paid to every unemployed person?
 
@@ -53,4 +54,4 @@ No, only to those recognized as unemployed under the established procedure and w
 
 ### How much is the benefit?
 
-The amount is set based on factors such as your previous salary and work experience. The employment authority will calculate the exact sum.
+According to gov.uz: people who lost their job get 50% of their average monthly wage at the previous job, but not less than the minimum wage (1,360,000 so'm from 1 September 2026); first-time job seekers get at least 75% of the minimum wage. The employment authority calculates the exact amount.

@@ -6,13 +6,15 @@ short: Since 1 March 2025, the old-age pension is granted automatically, without
 price: Free
 duration: Automatic; early retirement — usually reviewed in about 10 days
 where: Automatic / online — my.gov.uz "Pensiya" section
-checked: 2026-11-28
+checked: 2026-12-22
 draft: false
 keywords: [pension, retirement, how to retire, old-age pension, retirement age, work record, pension fund, early retirement, preferential pension]
 related: [ish-stajini-tekshirish, my-gov-uz-dan-foydalanish]
 sources:
   - Unified Interactive Public Services Portal — Pension | https://my.gov.uz/uz/spheres/32
-  - Hukumat.uz: granting an old-age pension | https://hukumat.uz/oz/advice/NaN/document/205
+  - UzA: old-age pensions granted without an application from 1 March 2025 | https://uza.uz/posts/579188
+  - Resolution PQ-355 (28.09.2026): preferential pensions proactive and online | https://lex.uz/docs/-8515075
+  - Pension Fund: new rules under PQ-355 | https://gov.uz/oz/pj/news/view/226187
   - Kun.uz: from 1 November you can apply online for a preferential pension (2026) | https://kun.uz/news/2026/10/30/1-noyabrdan-imtiyozli-pensiyaga-onlayn-ariza-berish-mumkin-boladi-58597
 ---
 ## Who needs it
@@ -22,7 +24,7 @@ Anyone approaching retirement age (especially those with 2–3 years left) and t
 ## What you need
 
 - A OneID account (to view your work record and application status)
-- A paper work record book (for periods worked before 2019)
+- A paper work record book (for periods worked before 1 January 2020 — later service is kept in the electronic record book)
 - For early retirement — a document confirming the right (for example, the reason for dismissal)
 
 ## Step by step
@@ -32,7 +34,7 @@ Anyone approaching retirement age (especially those with 2–3 years left) and t
 3. When you reach retirement age, the pension is granted automatically based on the data — a notification arrives in your my.gov.uz account: [[My.gov.uz|https://my.gov.uz/en/service/1354]]
 4. Check the pension amount and the work record counted in the notification. If there is an error, contact the district office of the Pension Fund.
 5. Specify (or check) the bank card to which the pension will be paid.
-6. If you have the right to early retirement, apply through the relevant service in the "Pensiya" section of my.gov.uz and track its status in your account.
+6. If you have the right to early (preferential) retirement: under Resolution PQ-355 of 28 September 2026, from 1 November certain categories get it without applying (proactively) 2 years before the general retirement age. If that does not happen, apply online in the "Pensiya" section of my.gov.uz or at a public service centre, and track the status in your account.
 
 ## Common mistakes
 
@@ -48,7 +50,7 @@ Not for the old-age pension — it is granted automatically. For early (preferen
 
 ### How long a work record is required?
 
-For a full pension, men usually need 25 years and women 20 years of work record. If the record is short, the pension is calculated lower. Check the exact rules with the Pension Fund or on my.gov.uz.
+For a full pension, men need 25 years and women 20 years of service (Law "On State Pension Provision of Citizens"). With less service the pension is lower. Check the counted service on my.gov.uz or at the Pension Fund office.
 
 ### Can I work while receiving a pension?
 

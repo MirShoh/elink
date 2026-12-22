@@ -6,11 +6,13 @@ short: STIR (ruscha INN) — soliq to'lovchining 9 xonali raqami. Uni soliq.uz s
 price: Bepul
 duration: 2–5 daqiqa
 where: Onlayn (soliq.uz, my.soliq.uz)
-checked: 2026-11-30
+checked: 2026-12-22
 draft: false
 keywords: [stir, inn, инн, soliq raqami, identifikatsiya raqami, stirni bilish, inn bilish, узнать инн]
 related: [ozini-ozi-band-qilish, yatt-ochish, mol-mulk-solig-ini-tolash]
 sources:
+  - Lex.uz: Soliq kodeksi | https://lex.uz/docs/4674902
+  - Soliq qo'mitasi: ishonch telefoni 1198 | https://gov.uz/oz/soliq/sections/view/16393
   - Davlat soliq qo'mitasi — rasmiy sayt | https://soliq.uz/
   - Soliq to'lovchining shaxsiy kabineti | https://my.soliq.uz/
 ---
@@ -51,3 +53,7 @@ Kerak bo'lsa, my.soliq.uz kabinetidan STIR berilganligi haqidagi ma'lumotnomani 
 ### Chet el fuqarosi STIR olishi mumkinmi?
 
 Ha, O'zbekistonda daromad oladigan chet elliklar ham soliq organida ro'yxatdan o'tib STIR oladi. Tartibni soliq.uz da yoki inspeksiyada aniqlashtiring.
+
+### STIR topilmasa yoki ma'lumotlar mos kelmasa-chi?
+
+Pasport almashgan yoki familiya o'zgargan bo'lsa, soliq bazasi hali yangilanmagan bo'lishi mumkin. Davlat soliq qo'mitasining 1198 qo'ng'iroq markaziga qo'ng'iroq qiling yoki yashash joyingizdagi tuman soliq inspeksiyasiga pasport bilan boring — ma'lumot tuzatiladi va STIR shu yerda beriladi.

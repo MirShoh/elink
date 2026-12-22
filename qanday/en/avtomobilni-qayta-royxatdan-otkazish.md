@@ -3,14 +3,16 @@ title: Registering a purchased car in your name
 description: Buying a used car: sales contract at a notary, re-registration with the traffic police (YHXBB) via my.gov.uz, the 10-day deadline and costs.
 cluster: Transport
 short: When you buy a car from a private individual, you sign a sales contract with the seller at a notary, then within 10 days submit a re-registration application to the traffic police (YHXBB) through my.gov.uz. You visit the YHXBB only for the inspection and to collect your documents. For cars no more than 10 years old, payment since 1 April 2026 goes only through a bank escrow account.
-price: Escrow commission at a state bank up to 25% BHM + notary + state fee + YHXBB payments — shown on the portal
-duration: 1–2 days
+price: Escrow commission (at state banks at most 25% of the BHM ≈ 110,000 so'm — this is only the bank's fee) + notary + state fee + YHXBB payments (separately)
+duration: Notary and bank — usually 1 day; the YHXBB application is filed within 10 days of the contract, inspection on the appointed day
 where: Notary + online application (my.gov.uz) + YHXBB registration office
-checked: 2026-12-07
+checked: 2026-12-22
 draft: false
 keywords: [selling a car, buying a car, car re-registration, sales contract, notary, vehicle registration certificate, power of attorney, vehicle registration, traffic police, license plate]
 related: [yhxbb-jarimalarini-tekshirish, haydovchilik-guvohnomasini-almashtirish]
 sources:
+  - Lex.uz: Law on Road Traffic (No. 900) | https://lex.uz/en/docs/6764454
+  - Lex.uz: Civil Code (Part One) | https://lex.uz/en/docs/111189
   - Unified Interactive Public Services Portal — Transport | https://my.gov.uz/uz/spheres/3
   - Kun.uz: how to formalize and register a car in Uzbekistan (2026) | https://kun.uz/news/2026/05/04/ozbekistonda-avtomobilni-qanday-rasmiylashtirish-va-royxatdan-otkazish-mumkin
   - Advice.uz: costs of formalizing a car at the YHXBB and a notary | https://advice.uz/oz/document/3998
@@ -32,7 +34,7 @@ Anyone buying or selling a used car to another citizen. When you buy a new car f
 
 ## Step by step
 
-1. Before buying, check that the car has no fines, liens or bans: [[My.gov.uz|https://my.gov.uz/en/service/654]]
+1. Before buying, check that the car has no lien or ban: [[Ban check|https://my.gov.uz/en/service/654]] This service shows only bans and liens — check fines separately: [Checking YHXBB fines](/how-to/yhxbb-jarimalarini-tekshirish/)
 2. If the car was made no more than 10 years ago, first open an escrow account at a bank: the buyer (or a representative) applies in writing or electronically and deposits the agreed amount into the escrow account. A bank card, a demand account or an e-wallet may be used for this.
 3. Go to a notary together with the seller. The notary electronically checks with the bank that the money is in the escrow account, draws up the sales contract and enters it into the database.
 4. Once the contract is certified, the bank transfers the money to the seller: the same day if the notary's confirmation arrives during business hours, otherwise the next business day.
@@ -44,7 +46,7 @@ Anyone buying or selling a used car to another citizen. When you buy a new car f
 
 ## Common mistakes
 
-- **Missing the 10-day deadline** — a fine is imposed for late re-registration.
+- **Missing the 10-day deadline** — an administrative fine may be imposed for a car not re-registered on time. File the application in the first days after the contract.
 - **"Buying" with a power of attorney** — a power of attorney does not transfer ownership; the car officially stays the seller's, and fines and taxes are charged to them. Always formalize with a sales contract only.
 - **Paying in cash** — for cars made no more than 10 years ago, cash settlement has not been allowed since 1 April 2026. Do not hand the seller cash; use the escrow account.
 - **Paying without checking** — a car under lien or ban cannot be re-registered. Check before handing over money.

@@ -6,7 +6,7 @@ short: Citizens with no home and a modest income apply on my.gov.uz. With at lea
 price: The subsidy is not repaid; mortgage rate and terms depend on the bank
 duration: Application — online; intake rounds open on dates announced by the ministry
 where: Online (my.gov.uz, myGov app), Public Service Center + bank
-checked: 2026-12-07
+checked: 2026-12-22
 draft: false
 keywords: [mortgage subsidy, subsidised mortgage, down payment, home loan, 30 points, ministry of economy and finance, ipoteka subsidiyasi]
 related: [kredit-tarixini-tekshirish, ijtimoiy-reestrga-kirish, my-gov-uz-dan-foydalanish]
@@ -15,6 +15,7 @@ sources:
   - Ministry of Economy and Finance: targeted mortgage deposit | https://gov.uz/oz/imv/news/view/185471
   - Gov.uz: 30 points and social criteria for the subsidy | https://gov.uz/oz/shahrixon/news/view/198033
   - Spot.uz: mortgage subsidy, primary market and 30 million soum (2026) | https://www.spot.uz/oz/2026/03/16/mortgage-subsidy/
+  - Spot.uz: subsidy applications from 25 November — income limits and banks (24.11.2026) | https://www.spot.uz/oz/2026/11/24/subsidy/
   - Yuz.uz: 2026 subsidy programme (Decree PF-29) | https://yuz.uz/uz/news/ipoteka-kreditlari-uchun-davlat-subsidiyasiga-arizalar-qabul-qilish-boshlandi
   - Unified Interactive Public Services Portal | https://my.gov.uz/
 ---
@@ -23,9 +24,9 @@ sources:
 Citizens buying their first home with a mortgage. The main conditions:
 
 - neither the applicant nor their spouse owns a home anywhere in the country
-- average monthly income is within the set social criteria
+- average monthly income: in Karakalpakstan and the regions 2.7–8 times the minimum wage (3.67–10.88 million so'm), in Tashkent city 2.7–9.2 times (3.67–12.51 million so'm) — per the November 2026 round
 - at least 30 points on the social criteria assessment
-- a credit history that meets the requirements of at least one participating bank
+- a credit history that meets the internal requirements of at least one participating bank; you must allow access to your data via OneID, and there must be no temporary restriction (self-ban) on your credit history
 
 The subsidy applies only to homes bought on the primary market (new builds).
 
@@ -60,7 +61,7 @@ Up to 30 million soum for the down payment. In addition, during the first 5 year
 
 ### What is the maximum loan?
 
-Under the subsidised programme, up to 480 million soum for Tashkent city. Ask the bank about the regional limit and the exact rate.
+The maximum loan under the subsidised programme is set by the bank and the programme terms; the November 2026 round announcement gave no exact cap. Ask a participating bank for the exact amount and rate for your region.
 
 ### When are applications accepted?
 

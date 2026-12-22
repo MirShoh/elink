@@ -3,14 +3,16 @@ title: Getting or replacing an ID card
 description: Getting and replacing an ID card in 2026: online application on my.gov.uz, state fee, biometric data, processing time and validity period.
 cluster: Shaxsiy hujjatlar
 short: You apply on my.gov.uz, pay the state fee online, then go to the migration office or Public Services Center to provide a photo and fingerprints. For adults, an ID card is issued for 10 years.
-price: About 0.8 BHM via the portal (the exact amount is shown on the portal)
-duration: A short time after biometric data is provided (shown on the portal)
+price: Via my.gov.uz 0.801 BHM (352,440 so'm), at a Public Services Center 0.89 BHM (~391,600 so'm); the amount changes with the BHM
+duration: Application — 10 minutes; the centre tells you by SMS or in your account when the card is ready
 where: Online application (my.gov.uz) + one visit to a center
-checked: 2026-11-27
+checked: 2026-12-22
 draft: false
 keywords: [id card, ID card, passport replacement, personal identity card, get an ID card, internal passport, passport]
 related: [biometrik-pasport-olish, my-gov-uz-dan-foydalanish, oneid-royxatdan-otish]
 sources:
+  - NChPL: ID-kartani rasmiylashtirish tartibi va davlat boji (80,1% / 89% BHM) | https://www.nchpl.uz/uz/posts/id-karta
+  - Advice.uz: how to get an ID card and validity periods | https://www.advice.uz/oz/document/1628
   - my.gov.uz — application for getting or replacing an ID card | https://my.gov.uz/ru/service/378
   - Lex.uz — explanation of the ID card issuing procedure | https://lex.uz/ru/explanation/375
 ---
@@ -37,8 +39,8 @@ Citizens of Uzbekistan — the ID card is the main internal identity document. I
 
 | Age | Period |
 |---|---|
-| Adults | 10 years |
-| Children | shorter (depending on age) |
+| Over 16 | 10 years |
+| From 1 to 16 | 5 years |
 
 ## Common mistakes
 
@@ -59,3 +61,7 @@ In such cases staff may come to your home to provide the service, but it takes l
 ### What should I do if my ID card is lost?
 
 Report it to the internal affairs authorities immediately and apply for a new one through my.gov.uz.
+
+### Is getting an ID card at 16 mandatory?
+
+Yes. A citizen without an ID card must apply within one month after turning 16. For children under 16 the card is issued at the parents' or guardian's request.

@@ -6,11 +6,14 @@ short: Uy, kvartira va yer uchun soliq summasini "Soliq" ilovasida yoki my.soliq
 price: Soliq summasi kabinetda hisoblangan bo'ladi
 duration: 5 daqiqa
 where: Onlayn — "Soliq" ilovasi, my.soliq.uz, my.gov.uz
-checked: 2026-11-28
+checked: 2026-12-22
 draft: false
 keywords: [mol-mulk solig'i, yer solig'i, налог на имущество, земельный налог, uy solig'i, kvartira solig'i, soliq qarzi, penya]
 related: [ozini-ozi-band-qilish, my-gov-uz-dan-foydalanish]
 sources:
+  - Lex.uz: Soliq kodeksi | https://lex.uz/docs/4674902
+  - Soliq qo'mitasi: mol-mulk va yer solig'ini to'lash haqida SMS (2026) | https://gov.uz/oz/soliq/news/view/215512
+  - Buxgalter.uz: jismoniy shaxslar mol-mulk solig'ini to'lash muddatlari | https://buxgalter.uz/oz/publish/doc/text189367_jismoniy_shahslardan_olinadigan_mol-mulk_soligini_tulash_muddatlari_yaqinlashmoqda
   - Soliq qo'mitasi — shaxsiy kabinet | https://my.soliq.uz/
   - Yagona interaktiv davlat xizmatlari portali | https://my.gov.uz/
   - Soliq qo'mitasi: mol-mulk va yer solig'i bo'yicha muhim ma'lumotlar | https://gov.uz/oz/soliq/news/view/40850
@@ -32,7 +35,7 @@ Nomida uy, kvartira, dala hovli, garaj yoki yer uchastkasi bo'lgan har bir fuqar
 2. "Mol-mulk va yer solig'i" bo'limini oching — ro'yxatda nomingizdagi barcha obyektlar va har biri uchun hisoblangan soliq chiqadi.
 3. Obyekt ma'lumotlarini (manzil, maydon) tekshiring. Xato bo'lsa, kabinet orqali murojaat yuboring.
 4. "Qarzdorlik" qismida o'tgan yillar qoldig'i va penya bormi — ko'rib chiqing.
-5. To'lash tugmasini bosib karta orqali to'lang. Muqobil yo'l — my.gov.uz dagi "Mol-mulk va yer soliqlari" xizmati: [[My.gov.uz|https://my.gov.uz/uz/service/64]]
+5. To'lash tugmasini bosib karta orqali to'lang. Soliq qo'mitasi yuboradigan SMS'dagi "To'lash" tugmasi ham shu sahifaga olib boradi. Click, Payme yoki bank ilovasida "Soliqlar" → "Mol-mulk solig'i" bo'limida JShShIR bilan ham to'lash mumkin. My.gov.uz da soliq hisobini ko'rish xizmati: [[My.gov.uz|https://my.gov.uz/uz/service/64]]
 6. To'lovdan keyin bir-ikki kun o'tib kabinetda qarz nolga tushganini tekshiring.
 
 ## Ko'p uchraydigan xatolar
@@ -53,4 +56,4 @@ Obyektning kadastr qiymati va hududga qarab belgilangan stavka asosida. Summa ka
 
 ### To'lamasam nima bo'ladi?
 
-Qarzga penya qo'shiladi, keyinchalik undirish choralari ko'riladi. Vaqtida to'lab qo'yish eng arzon yo'l.
+Har bir kechikkan kun uchun penya qo'shiladi — Markaziy bank stavkasining 1/300 qismi. Uzoq to'lanmasa, qarz MIB orqali undirilishi va chet elga chiqish cheklanishi mumkin. Vaqtida to'lab qo'yish eng arzon yo'l.

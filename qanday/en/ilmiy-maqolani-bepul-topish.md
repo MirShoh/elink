@@ -6,12 +6,14 @@ short: Start with Google Scholar and click the [PDF] link next to a result. Cybe
 price: Free
 duration: 5–10 minutes
 where: Online — scholar.google.com, cyberleninka.ru, arxiv.org
-checked: 2026-12-18
+checked: 2026-12-22
 new_until: 2027-01-08
 draft: false
 keywords: [research paper, scientific article, find a paper, download paper, paper pdf, free research papers, google scholar, cyberleninka, arxiv, doaj, unpaywall, thesis, dissertation, coursework, bibliography, ilmiy maqola, научная статья]
 related: [research4life-dan-foydalanish, otmga-hujjat-topshirish]
 sources:
+  - Scopus — source list | https://www.scopus.com/sources
+  - Research4Life — content portal | https://portal.research4life.org/
   - Google Scholar — help | https://scholar.google.com/intl/en/scholar/help.html
   - CyberLeninka — open science library | https://cyberleninka.ru/
   - arXiv — preprint archive | https://arxiv.org/
@@ -36,7 +38,7 @@ Students, teachers and researchers writing coursework, a thesis, a master's diss
 4. **Physics, maths, IT, economics.** On [[arXiv|https://arxiv.org/]] papers are posted for free before they appear in a journal (preprints).
 5. **Open-access journals.** [[DOAJ|https://doaj.org/]] lists 20,000+ fully free journals. It also helps you pick a trustworthy journal to publish in.
 6. **A free copy of a paywalled paper.** Paste the paper's DOI (10.xxxx/...) into [[Unpaywall|https://unpaywall.org/]] or install the Unpaywall browser extension: a green button appears when a legal free copy exists.
-7. **Through your university.** If your university is connected to Research4Life, download Elsevier, Springer and Wiley journals there (we have a separate guide).
+7. **Through your university.** If your university is connected to Research4Life, download Elsevier, Springer and Wiley journals there: [[Research4Life|https://portal.research4life.org/]]. Details: [Using Research4Life](/how-to/research4life-dan-foydalanish/)
 8. **Save the citation.** In Google Scholar click the **quote (Cite)** icon under a result to get a ready-made reference (APA, GOST and others) for your bibliography.
 
 ## Common mistakes

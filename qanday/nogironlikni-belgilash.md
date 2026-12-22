@@ -3,10 +3,10 @@ title: Nogironlikni belgilash (TIEK)
 description: Nogironlikni belgilash tartibi: my.gov.uz, "Inson" markazi yoki oilaviy shifokor orqali ariza, TIEK ko'rigi, uyda baholash, natijadan norozi bo'lsa qayerga murojaat qilish.
 cluster: Ijtimoiy yordam
 short: My.gov.uz, "Inson" markazi, ijtimoiy xodim yoki oilaviy shifokor orqali ariza berasiz. Oilaviy shifokor hujjatlarni ko'rib, tibbiy-ijtimoiy ekspert komissiyasiga (TIEK) elektron yo'llanma yuboradi. TIEK sog'lig'ingiz va funksionalligingizni baholab, nogironlikni belgilaydi.
-price: To'lov manbalarda ko'rsatilmagan — portalda tekshiring
+price: Ariza va TIEK ko'rigi uchun davlat boji olinmaydi
 duration: Yo'llanma — 1 ish kuni, my.gov.uz arizasini TIEK — 2 ish kuni ichida ko'radi
 where: Onlayn (my.gov.uz), "Inson" markazi, oilaviy poliklinika, TIEK
-checked: 2026-12-07
+checked: 2026-12-22
 draft: false
 keywords: [nogironlik, nogironlik guruhi, инвалидность, tiek, tmek, vtek, tibbiy-ijtimoiy ekspertiza, nogironlik pensiyasi, inson markazi]
 related: [pensiyaga-chiqish, ijtimoiy-reestrga-kirish, poliklinikaga-biriktirish]
@@ -47,8 +47,12 @@ Uzoq davom etgan kasallik yoki jarohat tufayli sog'lig'i va kundalik faoliyati c
 
 ### TIEK xulosasiga rozi bo'lmasam-chi?
 
-Tuman yoki tumanlararo komissiya xulosasidan norozi bo'lsangiz, bosh komissiyaga murojaat qilasiz. Undan ham norozi bo'lsangiz — Respublika tibbiy-ijtimoiy ekspertiza inspeksiyasiga yoki sudga.
+Tuman yoki tumanlararo komissiya xulosasidan norozi bo'lsangiz, bosh komissiyaga yozma shikoyat berasiz. Undan ham norozi bo'lsangiz — Respublika tibbiy-ijtimoiy ekspertiza inspeksiyasiga yoki sudga. Shikoyatni kechiktirmang: xulosa qo'lingizga tekkach, muddat va manzilni shu TIEK dan so'rab oling hamda shikoyat nusxasini saqlang.
 
 ### Uydan chiqa olmayman. Komissiyaga borish shartmi?
 
 Yo'q. Baholash uyda yoki davolanayotgan statsionarda o'tkazilishi mumkin.
+
+### Nogironlik pensiyasi qancha bo'ladi?
+
+Miqdor nogironlik guruhi va ish stajiga qarab hisoblanadi. Eng kam pensiya miqdori 2026-yilda 1 083 000 so'm; ish stajiga ega bo'lmaganlarga nafaqa tayinlanadi. Aniq summani TIEK xulosasidan keyin Ijtimoiy fond (pensiya bo'limi) hisoblab beradi.

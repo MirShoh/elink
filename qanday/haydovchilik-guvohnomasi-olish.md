@@ -6,16 +6,17 @@ short: Avval tibbiy ma'lumotnoma (083/h) va ikkita dispanser ma'lumotnomasini ol
 price: Imtihonlar 1,5 + 1,5 mln so'm, guvohnoma ≈1,4 BHM; avtomaktab alohida
 duration: Odatda 2–3 oy (avtomaktab taxminan 2–2,5 oy)
 where: Onlayn (my.gov.uz, yim.uz) + avtomaktab, klinika, imtihon maydonchasi
-checked: 2026-12-07
+checked: 2026-12-22
 draft: false
 keywords: [prava, права, haydovchilik guvohnomasi olish, водительское удостоверение, birinchi marta, avtomaktab, imtihon, B toifa, 083, yim.uz]
 related: [haydovchilik-guvohnomasini-almashtirish, oneid-royxatdan-otish, yhxbb-jarimalarini-tekshirish]
 sources:
+  - Lex.uz: "Yo'l harakati to'g'risida"gi qonun (O'RQ-900) | https://lex.uz/docs/6764454
   - Yagona interaktiv davlat xizmatlari portali | https://my.gov.uz/
   - Yagona imtihon markazi | https://yim.uz/
   - Spot.uz: haydovchilik guvohnomasini olish, bosqichlar va narxlar (2026) | https://www.spot.uz/oz/2026/11/10/driver-license/
   - Gov.uz: haydovchilik guvohnomasini olish tartibi | https://gov.uz/oz/advice/727/document/3388
-  - Kun.uz: 083/y tibbiy ma'lumotnoma va guvohnoma olish (2025) | https://kun.uz/ru/news/2025/12/10/kak-poluchit-voditelskiye-prava
+  - Kun.uz: 083/y tibbiy ma'lumotnoma va guvohnoma olish (2025) (ruscha) | https://kun.uz/ru/news/2025/12/10/kak-poluchit-voditelskiye-prava
   - Afisha.uz: avtomaktabda o'qish tartibi (676-son qaror) | https://www.afisha.uz/uz/gorod/2025/10/27/driving-schools
 ---
 ## Kimga kerak
@@ -26,7 +27,7 @@ Birinchi marta guvohnoma olmoqchi bo'lganlarga yoki yangi toifa (masalan, B ga q
 
 - Pasport yoki ID karta va OneID akkaunti
 - Yoshingiz toifaga mos bo'lsin: A1 va A — 16, B va C — 18, D — 21 yosh. BE va CE uchun 19, DE uchun 22 yosh (tegishli toifada 12 oylik tajriba bilan)
-- Tibbiy ma'lumotnoma (083/h shakl)
+- Tibbiy ma'lumotnoma (083/h shakl; ruscha manbalarda «083/у» deb yoziladi — bu bitta hujjat)
 - Narkologik va psixonevrologik dispanser ma'lumotnomalari
 - Avtomaktabga: pasport yoki ID nusxasi va 3x4 o'lchamdagi 2 ta rasm
 
@@ -37,7 +38,7 @@ Birinchi marta guvohnoma olmoqchi bo'lganlarga yoki yangi toifa (masalan, B ga q
 3. Avtomaktabni tanlang. A1 uchun o'qish shart emas. A va B toifada nazariyani o'zingiz o'rganishingiz mumkin, lekin amaliy mashg'ulot avtomaktabda majburiy. C va D toifada nazariya ham, amaliyot ham avtomaktabda. O'qishni tugatgani haqidagi guvohnoma elektron yuboriladi, imtihonga qog'oz olib borish shart emas.
 4. Nazariy imtihonga onlayn yoziling: [[Yagona imtihon markazi|https://yim.uz/]]. Imtihon 20 ta test savoli, 25 daqiqa. O'tish uchun 18 ta to'g'ri javob kerak (A1 uchun 16). Natija test tugashi bilan ekranda chiqadi.
 5. Amaliy imtihonni topshiring. U sensorlar va videokuzatuv bilan jihozlangan avtomatlashtirilgan maydonchada o'tadi, ballarni tizim hisoblaydi. Jarima ballari yig'indisi 99 va undan kam bo'lsa, imtihondan o'tasiz.
-6. My.gov.uz ga OneID bilan kiring va "Haydovchilik guvohnomasini rasmiylashtirish" xizmatini tanlang. Rasmingizni ishlatishga rozilik bering (yoki markazda yangi rasm oling), arizani elektron imzolang va to'lovni qiling.
+6. My.gov.uz ga OneID bilan kiring va "Haydovchilik guvohnomasini rasmiylashtirish" xizmatini tanlang. Rasmingizni ishlatishga rozilik bering (yoki markazda yangi rasm oling), arizani elektron imzolang va to'lovni qiling. [[Guvohnomani rasmiylashtirish|https://my.gov.uz/uz/service/255]]
 7. Tayyor guvohnomani arizada ko'rsatgan YHXBB bo'limidan oling yoki qo'shimcha haq evaziga pochta orqali buyurtma qiling.
 
 ## Ko'p uchraydigan xatolar
@@ -60,7 +61,7 @@ Qayta topshirish pullik: har bir imtihon uchun 1,6 mln so'm. Amaliy imtihonni qa
 
 ### Avtomaktabsiz guvohnoma olsa bo'ladimi?
 
-Faqat A1 toifa uchun. A va B da nazariyani mustaqil o'rganish mumkin, lekin amaliy mashg'ulot avtomaktabda majburiy.
+To'liq avtomaktabsiz — faqat A1 toifada (yengil mototsikl). A va B toifada nazariyani o'zingiz o'rganib, nazariy imtihonni topshirishingiz mumkin, lekin amaliy haydash mashg'ulotlari baribir avtomaktabda bo'lishi shart. C va D toifada nazariya ham, amaliyot ham faqat avtomaktabda.
 
 ### Skuter va moped uchun ham guvohnoma kerakmi?
 

@@ -6,11 +6,12 @@ short: Avval poliklinikada kerakli shifokorlar ko'rigidan o'tasiz. Shifokorlar x
 price: my.gov.uz orqali olish — bepul
 duration: Ko'rik — poliklinikaga bog'liq; yuklab olish — ma'lumotlar kiritilgach bir necha daqiqa
 where: Biriktirilgan poliklinika (ko'rik) + my.gov.uz (ma'lumotnoma)
-checked: 2026-12-07
+checked: 2026-12-22
 draft: false
 keywords: [086, 086 shakl, справка 086, tibbiy ma'lumotnoma, медсправка, abituriyent tibbiy ma'lumotnoma, ishga kirish uchun spravka]
 related: [poliklinikaga-biriktirish, shifokor-qabuliga-yozilish, otmga-hujjat-topshirish, my-gov-uz-dan-foydalanish]
 sources:
+  - Lex.uz: "Fuqarolar sog'lig'ini saqlash to'g'risida"gi qonun | https://lex.uz/docs/26013
   - Anhor.uz: 086-shakldagi tibbiy ma'lumotnoma my.gov.uz orqali (2026) | https://anhor.uz/uzl/news/endi-086-shakldagi-tibbiy-ma-lumotnomani-my-gov-uz-orqali-olish-mumkin/
   - Zamin.uz: 086-shakldagi ma'lumotnoma onlayn va bepul (2026) | https://zamin.uz/uz/jamiyat/199185-086-shakldagi-tibbiy-malumotnoma-endi-onlayn-va-bepul.html
   - Gov.uz (Sog'liqni saqlash vazirligi): my.gov.uz dagi 44 ta tibbiy xizmat (2026) | https://gov.uz/uz/ssv/news/view/248180
@@ -54,3 +55,7 @@ Amal qilish muddati ma'lumotnomani so'ragan tashkilot talabiga bog'liq. Qabul ko
 ### Elektron ma'lumotnoma qabul qilinadimi?
 
 Xizmat aynan qog'oz uchun poliklinikaga qayta bormaslik uchun raqamlashtirilgan. Tashkilot qog'oz nusxa so'rasa, yuklab olingan faylni chop etib bering; shubha bo'lsa, qabul qiluvchi tashkilotdan oldindan so'rang.
+
+### Ko'rikdan o'tdim, lekin ma'lumotnoma portalda chiqmayapti?
+
+Demak, shifokorlardan biri xulosasini hali tizimga kiritmagan. Poliklinika registraturasi yoki bosh shifokor o'rinbosaridan qaysi xulosa yetishmayotganini so'rang. Bir necha kundan keyin ham chiqmasa, my.gov.uz ning 1242 qo'ng'iroq markaziga murojaat qiling.

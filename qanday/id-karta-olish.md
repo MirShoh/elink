@@ -3,16 +3,18 @@ title: ID karta olish yoki almashtirish
 description: ID karta olish va almashtirish 2026: my.gov.uz da onlayn ariza, davlat boji, biometrika topshirish, tayyor bo'lish muddati va amal qilish muddati.
 cluster: Shaxsiy hujjatlar
 short: my.gov.uz da ariza berib, davlat bojini onlayn to'laysiz, keyin migratsiya bo'limi yoki Davlat xizmatlari markaziga borib rasm va barmoq izini topshirasiz. Kattalar uchun ID karta 10 yilga beriladi.
-price: Portal orqali ~0,8 BHM (aniq summa portalda)
-duration: Biometrika topshirilgandan keyin qisqa muddatda (portalda ko'rsatiladi)
+price: My.gov.uz orqali 0,801 BHM (352 440 so'm), Davlat xizmatlari markazida 0,89 BHM (~391 600 so'm); BHM o'zgarsa summa ham o'zgaradi
+duration: Ariza — 10 daqiqa; karta tayyor bo'lgach markaz SMS yoki kabinet orqali xabar beradi
 where: Onlayn ariza (my.gov.uz) + markazga bir marta borish
-checked: 2026-11-27
+checked: 2026-12-22
 draft: false
 keywords: [id karta, id-karta, pasport almashtirish, shaxsiy guvohnoma, айди карта, id-карта, паспорт]
 related: [biometrik-pasport-olish, my-gov-uz-dan-foydalanish, oneid-royxatdan-otish]
 sources:
-  - my.gov.uz — ID karta olish yoki almashtirish uchun ariza | https://my.gov.uz/ru/service/378
-  - Lex.uz — ID karta rasmiylashtirish tartibi bo'yicha tushuntirish | https://lex.uz/ru/explanation/375
+  - NChPL: ID-kartani rasmiylashtirish tartibi va davlat boji (80,1% / 89% BHM) | https://www.nchpl.uz/uz/posts/id-karta
+  - Advice.uz: ID karta olish tartibi va amal qilish muddatlari | https://www.advice.uz/oz/document/1628
+  - my.gov.uz — ID karta olish yoki almashtirish uchun ariza | https://my.gov.uz/uz/service/378
+  - Lex.uz — ID karta rasmiylashtirish tartibi bo'yicha tushuntirish | https://lex.uz/explanation/375
 ---
 ## Kimga kerak
 
@@ -37,8 +39,8 @@ O'zbekiston fuqarolariga — ID karta ichki shaxsni tasdiqlovchi asosiy hujjat. 
 
 | Yosh | Muddat |
 |---|---|
-| Kattalar | 10 yil |
-| Bolalar | qisqaroq (yoshga qarab) |
+| 16 yoshdan katta | 10 yil |
+| 1 yoshdan 16 yoshgacha | 5 yil |
 
 ## Ko'p uchraydigan xatolar
 
@@ -59,3 +61,7 @@ Bunday hollarda xodimlar uyga kelib xizmat ko'rsatishi mumkin, muddat uzoqroq bo
 ### ID karta yo'qolsa nima qilish kerak?
 
 Darhol ichki ishlar organlariga xabar bering va my.gov.uz orqali yangisiga ariza bering.
+
+### 16 yoshda ID karta olish majburiymi?
+
+Ha. 16 yoshga to'lgan, hali ID kartasi bo'lmagan fuqaro 16 yoshga to'lgan kundan boshlab bir oy ichida ariza berishi kerak. 16 yoshgacha bo'lgan bolalarga ID karta ota-ona yoki vasiy xohishiga ko'ra beriladi.

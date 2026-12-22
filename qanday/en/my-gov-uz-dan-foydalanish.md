@@ -3,14 +3,17 @@ title: Using government services on my.gov.uz
 description: How to submit an application on the Unified Interactive Public Services Portal my.gov.uz, step by step: logging in, finding a service, paying and tracking the result.
 cluster: Raqamli kirish
 short: You log in to my.gov.uz through OneID, find the service you need via search, fill in and submit the application and (if the service is paid) pay online. The application status is visible in your personal account. For many services, paying through the portal is cheaper than at a service center.
-price: Depends on the service (most are cheaper through the portal)
+price: Depends on the service; some fees are lower through the portal (e.g. ERI: 6.3% of BHM online, 7% at a centre)
 duration: Submitting the application takes 10–20 minutes; review time depends on the service
 where: Online — my.gov.uz
-checked: 2026-11-27
+checked: 2026-12-22
 draft: false
 keywords: [government services, unified portal, application, e-government, my.gov.uz, how to apply online]
 related: [oneid-royxatdan-otish, id-karta-olish, biometrik-pasport-olish]
 sources:
+  - Official MyGov app: tracking applications and paying online | https://apps.apple.com/uz/app/mygov/id1544175166
+  - Gov.uz: Single Portal of Interactive Public Services — 1242 call centre and @MyGovRasmiyBot (in Uzbek) | https://gov.uz/oz/shakhrisabzgov/pages/yagona-interaktiv-davlat-xizmatlari-portali
+  - Lex.uz: Law on E-Government (No. 395) | https://lex.uz/en/docs/2833860
   - Unified Interactive Public Services Portal | https://my.gov.uz/
 ---
 ## Who needs it
@@ -46,8 +49,8 @@ In the list of applications in your personal account. An SMS usually arrives whe
 
 ### Is paying online different from paying at a center?
 
-For many services, paying through the portal costs less (the state fee is discounted). The exact amount is shown on the service page.
+For some services, yes: an ERI key costs 6.3% of BHM on the portal and 7% at a Public Services Center. The exact amount for each service is on its page and in the payment window.
 
 ### Where do I turn if there is a problem?
 
-The support section on the portal, or the nearest Public Services Center.
+The my.gov.uz call centre is 1242; you can also use the portal support section or the nearest Public Services Center. Many services ask for identity confirmation by MyID or ERI: [Confirming with MyID](/how-to/myid-orqali-tasdiqlash/), [Getting an ERI](/how-to/eri-olish/).

@@ -4,13 +4,15 @@ description: Jami yillik daromad deklaratsiyasini kim topshiradi, qachon (1-apre
 cluster: Soliq va biznes
 short: Asosiy ish joyidan boshqa daromadingiz bo'lsa (uy sotish, ijara, chet eldan daromad va boshqalar), keyingi yilning 1-aprelgacha my3.soliq.uz shaxsiy kabinetida deklaratsiya topshirasiz, 1-iyungacha soliqni to'laysiz. Soliq stavkasi 12%.
 price: Soliq stavkasi 12%; deklaratsiya topshirish bepul
-duration: Deklaratsiya — taxminan 20–40 daqiqa
+duration: Topshirish — keyingi yilning 1-apreligacha, soliqni to'lash — 1-iyunigacha; to'ldirishga 20–40 daqiqa ketadi
 where: Onlayn (my3.soliq.uz) yoki soliq inspeksiyasi
-checked: 2026-12-07
+checked: 2026-12-22
 draft: false
 keywords: [deklaratsiya, daromad deklaratsiyasi, декларация о доходах, jami yillik daromad, daromad solig'i, jshds, 1-aprel, my3.soliq.uz, uy sotish solig'i, ijara daromadi]
 related: [eri-olish, yatt-ochish, mol-mulk-solig-ini-tolash, stir-raqamini-bilish]
 sources:
+  - Lex.uz: Soliq kodeksi | https://lex.uz/docs/4674902
+  - Daryo.uz: deklaratsiya taqdim etmaganlik uchun jarima 5–10 BHM | https://daryo.uz/YH5F-s2vR/
   - Soliq qo'mitasi: 1-aprel — deklaratsiya topshirishning oxirgi kuni (2026) | https://gov.uz/oz/soliq/news/view/144996
   - Soliq qo'mitasi: 1-iyun — daromad solig'ini to'lashning oxirgi kuni (2026) | https://gov.uz/oz/soliq/news/view/171258
   - Gov.uz: jismoniy shaxsning jami yillik daromadi to'g'risidagi deklaratsiyasi | https://gov.uz/oz/advice/70/document/1336
@@ -48,9 +50,9 @@ O'zbekiston rezidenti bo'lgan chet ellik jismoniy shaxslar ham topshiradi. Ish h
 
 ## Ko'p uchraydigan xatolar
 
-- **Muddatni o'tkazish** — topshirish muddati 1-aprel, to'lov muddati 1-iyun. Ikkalasi alohida. Kechiksangiz jarima solinishi mumkin, aniq summani soliq.uz da tekshiring.
+- **Muddatni o'tkazish** — topshirish muddati 1-aprel, to'lov muddati 1-iyun; ikkalasi alohida. Deklaratsiyani topshirmaslik yoki kechiktirish uchun Ma'muriy javobgarlik kodeksining 175-moddasi bo'yicha BHM ning 5 baravaridan 10 baravarigacha (2,2–4,4 mln so'm) jarima, soliqni kechiktirib to'lash uchun esa har bir kunga penya (Markaziy bank stavkasining 1/300 qismi) bor.
 - **Uy-joy savdosini deklaratsiyaga kiritmaslik** — 36 oydan kam egalik qilingan turar joyni sotish deklaratsiya talab qiladi.
-- **Noto'g'ri to'lov kodi** — daromad turiga mos kodni tanlang: deklaratsiya asosidagi soliq uchun 172, ijara daromadi uchun 182. To'lashdan oldin kodni ikki marta tekshiring.
+- **Noto'g'ri to'lov kodi** — deklaratsiya asosidagi daromad solig'i uchun kod 172 (Soliq qo'mitasi xabari). Ijara daromadi uchun alohida kod qo'llanadi — uni Soliq ilovasi yoki kabinetdagi to'lov oynasi o'zi ko'rsatadi; to'lashdan oldin tekshiring.
 - **ERI muddati tugagan** — kabinetga kirolmay qolmaslik uchun kalitni oldindan yangilang.
 
 ## Tez-tez beriladigan savollar

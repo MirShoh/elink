@@ -6,11 +6,13 @@ short: The landlord registers the lease for free on ijara.soliq.uz. Rental incom
 price: Registration is free; tax — 12% of rental income
 duration: Registration — 10–15 minutes
 where: ijara.soliq.uz (with an e-signature key)
-checked: 2026-12-07
+checked: 2026-12-22
 draft: false
 keywords: [renting out apartment, lease agreement, rental income tax, e-ijara, ijara.soliq.uz, rent to students, ijara]
 related: [mol-mulk-solig-ini-tolash, eri-olish, stir-raqamini-bilish, kadastr-hujjatini-olish]
 sources:
+  - Lex.uz: Tax Code | https://lex.uz/en/docs/4674902
+  - Lex.uz: Civil Code (Part One) | https://lex.uz/en/docs/111189
   - Gov.uz: concluding a residential lease | https://gov.uz/oz/advice/645/document/2778
   - Gov.uz: taxation of rental income | https://gov.uz/oz/advice/70/document/1338
   - UzA: main tax rates for 2026 | https://uza.uz/ar/posts/2026-yilda-jismoniy-shaxslar-daromad-soligi-yuridik-shaxslar-mol-mulkiga-solinadigan-soliq-stavkasi-qancha-boladi_797216
@@ -41,7 +43,7 @@ People who rent out an apartment, house, room or non-residential space. It also 
 
 ## Common mistakes
 
-- **Not registering the contract** — the fine is 5 to 10 BHM.
+- **Not registering the contract** — this can bring an administrative fine and back tax with penalties on the hidden income. The Tax Committee checks rental data against the e-ijara database.
 - **Understating the rent** — tax is still calculated from the minimum rate (per square meter).
 - **Not closing the contract when the lease ends** — the system keeps charging tax, which is hard to fix later. Even if you sell the home, deregister the lease.
 
@@ -53,8 +55,8 @@ No, income from renting housing to students is tax-exempt. But you still need to
 
 ### What is the minimum rate?
 
-It is set each year in the state budget law, depends on the region and type of space (residential or not), and is a monthly amount per square meter. Local councils can raise it up to 2 times. Check the exact rate with the tax office or on the portal.
+It is set each year by the state budget law (for 2026 — law O'RQ-1105 of 25.12.2025), depends on the region and the type of premises (residential or not) and is a monthly amount per square metre. Local councils may raise it up to 2 times. The 2027 rates change once the new budget law is adopted — check the portal.
 
 ### Do I have to file an annual return?
 
-If a real estate lease is registered with the tax authority, no preliminary declaration is needed. The difference between tax paid during the year and the annual tax is settled by 1 June of the following year.
+No separate return is needed for a registered lease: you pay the tax monthly (by the 15th of the next month). At year end the tax paid is compared with the annual tax; any difference is paid by 1 June of the next year. So 1 June is only the deadline for the final difference, not a replacement for the monthly payments.

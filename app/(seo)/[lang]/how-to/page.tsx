@@ -50,8 +50,11 @@ export default async function GuidesHubPage({ params, searchParams }: Props) {
   // "Yangi" qo'llanmalar (md: new_until) — bo'limlar va bo'lim ichida eng oldinda
   const today = tashkentToday();
   const isNew = (t: Guide) => !!t.meta.new_until && String(t.meta.new_until).slice(0, 10) >= today;
-  by.forEach((ts, c) => by.set(c, [...ts.filter(isNew), ...ts.filter(t => !isNew(t))]));
-  const groups: HubGroup[] = [...by].sort((a, b) => Number(b[1].some(isNew)) - Number(a[1].some(isNew))).map(([c, ts]) => ({
+  // top: true — "Yangi" bo'lib turganda bo'limi bilan birga eng boshida
+  const isTop = (t: Guide) => isNew(t) && !!t.meta.top;
+  by.forEach((ts, c) => by.set(c, [...ts.filter(isTop), ...ts.filter(t => isNew(t) && !isTop(t)), ...ts.filter(t => !isNew(t))]));
+  const rank = (ts: Guide[]) => ts.some(isTop) ? 2 : ts.some(isNew) ? 1 : 0;
+  const groups: HubGroup[] = [...by].sort((a, b) => rank(b[1]) - rank(a[1])).map(([c, ts]) => ({
     c: L(c), label: X(c), chip: L(c), icon: CLUSTER_ICONS[c] || 'fa-bookmark',
     items: ts.map(t => {
       const pr = t.meta.price || '';

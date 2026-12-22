@@ -6,11 +6,13 @@ short: You can see the tax amount for your house, apartment and land in the "Sol
 price: The tax amount is already calculated in your account
 duration: 5 minutes
 where: Online — "Soliq" app, my.soliq.uz, my.gov.uz
-checked: 2026-11-28
+checked: 2026-12-22
 draft: false
 keywords: [property tax, land tax, house tax, apartment tax, tax debt, late fee, pay tax online]
 related: [ozini-ozi-band-qilish, my-gov-uz-dan-foydalanish]
 sources:
+  - Lex.uz: Tax Code | https://lex.uz/en/docs/4674902
+  - Tax Committee: SMS about paying property and land tax (2026) | https://gov.uz/oz/soliq/news/view/215512
   - Tax Committee — personal account | https://my.soliq.uz/
   - Unified Interactive Public Services Portal | https://my.gov.uz/
   - Tax Committee: important information on property and land tax | https://gov.uz/oz/soliq/news/view/40850
@@ -32,7 +34,7 @@ Every citizen who owns a house, apartment, country house, garage or land plot. T
 2. Open the "Property and land tax" section — the list shows all properties in your name and the tax calculated for each.
 3. Check the property details (address, area). If there is an error, submit a request through your account.
 4. In the "Debt" section, see whether there is a balance from previous years or a late fee.
-5. Press the pay button and pay by card. Alternative route — the "Property and land taxes" service on my.gov.uz: [[My.gov.uz|https://my.gov.uz/en/service/64]]
+5. Press the pay button and pay by card. The "Pay" button in the Tax Committee SMS leads to the same page. You can also pay in Click, Payme or a bank app under "Taxes" → "Property tax" using your JShShIR. Viewing the calculation on my.gov.uz: [[My.gov.uz|https://my.gov.uz/en/service/64]]
 6. A day or two after paying, check in your account that the debt has dropped to zero.
 
 ## Common mistakes

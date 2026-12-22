@@ -6,12 +6,13 @@ short: Telegram — Settings → Privacy and Security → Two-Step Verification.
 price: Free
 duration: 2–5 minutes per app
 where: App settings
-checked: 2026-12-18
+checked: 2026-12-22
 new_until: 2027-01-08
 draft: false
 keywords: [two-step verification, two-factor authentication, 2fa, telegram password, telegram cloud password, protect account, secure telegram, account hacked prevention, gmail security, instagram security, ikki bosqichli himoya, двухэтапная аутентификация]
 related: [telegram-akkauntni-tiklash, firibgarlikdan-himoyalanish]
 sources:
+  - Tginfo: forgot your Telegram 2FA password (7-day reset) | https://tginfo.me/2fa-password-reset-en
   - Telegram FAQ — two-step verification | https://telegram.org/faq#q-how-does-2-step-verification-work
   - Google — turn on 2-Step Verification | https://support.google.com/accounts/answer/185839
   - Instagram — two-factor authentication | https://help.instagram.com/566810106808145
@@ -37,7 +38,7 @@ Everyone. Even if scammers trick you out of an SMS code or reissue your SIM card
 
 ## Common mistakes
 
-- **Forgetting the password.** If no recovery email is set in Telegram and the password is forgotten, the account can only be reset after a 7-day wait, losing all chats and contacts. Always add an email.
+- **Forgetting the password.** Without a recovery email, Telegram does not reset the password at once: a password-removal request completes after a 7-day wait (chats are kept, but an intruder signed in to the account can cancel the request in that time). The other way is to delete the account fully and start over, which loses all chats and contacts. Always add an email.
 - **The same password everywhere.** One leaked site exposes them all. Use a separate password for each account.
 - **Giving the code to someone.** Two-step verification cannot help if you hand over the code yourself. Official services never ask for it.
 - **SMS-only protection.** SMS can be intercepted by reissuing your SIM. Choose an authentication app when you can.

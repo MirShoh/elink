@@ -5,12 +5,14 @@ cluster: Moliya va to'lovlar
 short: Never share an SMS code, PIN, CVV or password — neither banks nor the police ask for them. Set the free "Credit ban" on my.gov.uz so no loan can be taken in your name without you. If you were scammed, block the card at once, press "Report fraud" in your bank app and call 102.
 price: Free
 duration: Credit ban — 5 minutes, takes effect immediately
-where: my.gov.uz, your bank app, the credit bureau website, the police
-checked: 2026-12-07
+where: my.gov.uz, your bank app, the KATM credit bureau website (portal.infokredit.uz), the police
+checked: 2026-12-22
 draft: false
 keywords: [fraud, scam, sms code, money taken from card, credit ban, loan in my name, apk file, firibgarlik]
 related: [kredit-tarixini-tekshirish, bank-kartasini-onlayn-ochish, myid-orqali-tasdiqlash, my-gov-uz-dan-foydalanish]
 sources:
+  - Lex.uz: Law on Credit Information Exchange (No. 301) | https://lex.uz/en/docs/1878083
+  - Lex.uz: Law on Payments and Payment Systems (No. 578) | https://lex.uz/en/docs/4575786
   - Central Bank: analysis of fraud cases via Cardblock (2026) | https://cbu.uz/uz/press_center/releases/4911201/
   - Kun.uz: how to set a credit ban | https://kun.uz/news/2025/12/26/kredit-olishga-taqiqni-qanday-rasmiylashtirish-mumkin
   - Spot.uz: new rules for banking apps (2026) | https://www.spot.uz/oz/2026/04/23/mobile-banking/

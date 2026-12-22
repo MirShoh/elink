@@ -6,11 +6,12 @@ short: You search for jobs on the official vacancies portal: log in with OneID, 
 price: Free
 duration: Posting a resume — 15–20 minutes
 where: Online or an employment assistance center
-checked: 2026-11-30
+checked: 2026-12-22
 draft: false
 keywords: [job search, vacancies, find a job, employment center, jobs and vacancies, resume, unemployed register]
 related: [ishsizlik-nafaqasi, ish-stajini-tekshirish, xorijda-ishlash]
 sources:
+  - Lex.uz: Law on Employment of the Population (No. 642) | https://lex.uz/en/docs/5055690
   - Ministry of Poverty Reduction and Employment | https://mehnat.uz/
   - Unified Interactive Public Services Portal | https://my.gov.uz/
 ---
@@ -29,8 +30,8 @@ People who are looking for a job, want to change profession, or have become unem
 1. Open the vacancies section on the Employment Ministry website: [[Mehnat.uz|https://mehnat.uz/]]
 2. Log in with OneID and fill in your resume.
 3. Filter vacancies by region, profession and salary, and send an application to suitable ones.
-4. Also search on the private job sites in the catalog — you will have more opportunities.
-5. If you do not find a job, register as unemployed at the employment center: [unemployment benefit](/how-to/ishsizlik-nafaqasi/).
+4. Also search private job sites: for example hh.uz, olx.uz (the "Jobs" section) and other job sites in our catalog — you will have more opportunities.
+5. If you do not find a job, register as unemployed at the employment center: [unemployment benefit](/how-to/ishsizlik-nafaqasi/). Register online: [[Job seeker registration|https://my.gov.uz/en/service/903]]
 
 ## Common mistakes
 

@@ -6,12 +6,14 @@ short: Начните с Google Scholar и нажмите ссылку [PDF] с�
 price: Бесплатно
 duration: 5–10 минут
 where: Онлайн — scholar.google.com, cyberleninka.ru, arxiv.org
-checked: 2026-12-18
+checked: 2026-12-22
 new_until: 2027-01-08
 draft: false
 keywords: [научная статья, найти статью, скачать статью, статья pdf, научная статья бесплатно, google scholar, google академия, киберленинка, cyberleninka, arxiv, doaj, unpaywall, диссертация, курсовая, дипломная работа, список литературы, ilmiy maqola, maqola yuklab olish, research paper]
 related: [research4life-dan-foydalanish, otmga-hujjat-topshirish]
 sources:
+  - Scopus — список источников | https://www.scopus.com/sources
+  - Research4Life — портал контента | https://portal.research4life.org/
   - Google Scholar — справка | https://scholar.google.com/intl/ru/scholar/help.html
   - CyberLeninka — открытая научная библиотека | https://cyberleninka.ru/
   - arXiv — архив препринтов | https://arxiv.org/
@@ -36,7 +38,7 @@ sources:
 4. **Физика, математика, IT, экономика.** На [[arXiv|https://arxiv.org/]] статьи бесплатно публикуются ещё до выхода в журнале (препринты).
 5. **Журналы открытого доступа.** [[DOAJ|https://doaj.org/]] — каталог более 20 тысяч полностью бесплатных журналов. Полезен и для выбора надёжного журнала для публикации.
 6. **Бесплатная копия платной статьи.** Если статья платная, вставьте её DOI (вида 10.xxxx/...) в [[Unpaywall|https://unpaywall.org/]] или установите расширение Unpaywall в браузер: при наличии законной бесплатной копии появится зелёная кнопка.
-7. **Через подписку вуза.** Если ваш вуз подключён к Research4Life, скачивайте журналы Elsevier, Springer, Wiley через него (у нас есть отдельная инструкция).
+7. **Через подписку вуза.** Если ваш вуз подключён к Research4Life, скачивайте журналы Elsevier, Springer, Wiley через него: [[Research4Life|https://portal.research4life.org/]]. Подробно: [Как пользоваться Research4Life](/how-to/research4life-dan-foydalanish/)
 8. **Сохраните ссылку на источник.** В Google Scholar нажмите значок **кавычек (Цитировать)** под результатом — появится готовая ссылка (ГОСТ, APA и др.) для списка литературы.
 
 ## Частые ошибки

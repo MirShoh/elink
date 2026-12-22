@@ -2,15 +2,16 @@
 title: How to pass a vehicle technical inspection
 description: Vehicle technical inspection: when it is required, where to get it (authorized inspection stations), which documents you need and how to check the result.
 cluster: Transport
-short: Technical inspection is done at authorized stations: you bring the car and your documents, the vehicle is checked, you pay, and the result is entered into the electronic database. You can check the deadline and the result on my.gov.uz. The deadline depends on the age and type of the vehicle.
-price: Shown at the inspection station
+short: Technical inspection is done at authorised stations: you bring the car and documents, it is checked, you pay, and the result goes into the electronic database. For a private passenger car it is usually: not required under 3 years old, every 2 years at 3–10 years, every year over 10 years (Cabinet Resolution No. 125). Check your deadline on my.gov.uz.
+price: No single official tariff is published; for a passenger car stations usually charge about 80,000–120,000 so'm (2026) — ask before paying
 duration: 30–60 minutes
 where: Authorized technical inspection station
-checked: 2026-11-30
+checked: 2026-12-22
 draft: false
 keywords: [technical inspection, vehicle inspection, car inspection, inspection deadline, texnik korik, техосмотр]
 related: [avtosugurta-osgo, avtomobilni-qayta-royxatdan-otkazish, yhxbb-jarimalarini-tekshirish]
 sources:
+  - Lex.uz: Cabinet Resolution No. 125 of 09.03.2021 (technical inspection rules) | https://lex.uz/docs/5324826
   - Unified Interactive Public Services Portal | https://my.gov.uz/
 ---
 ## Who needs it
@@ -27,7 +28,7 @@ Owners of registered vehicles. Driving a vehicle that has not passed technical i
 ## Step by step
 
 1. Check the inspection deadline and your vehicle's details: [[My.gov.uz]]
-2. Choose the nearest authorized inspection station.
+2. Choose the nearest authorised inspection station — only results from licensed stations connected to the electronic database are valid. Ask the YHXBB office or the station for addresses, and check the price in advance.
 3. Go to the station with the vehicle and your documents, and pay the fee.
 4. Specialists will check the brakes, steering, lights, tires and other systems.
 5. If you pass, the result is entered into the electronic database; if defects are found, fix them and come back.
@@ -42,7 +43,7 @@ Owners of registered vehicles. Driving a vehicle that has not passed technical i
 
 ### How often is a technical inspection required?
 
-The interval depends on the age and type of the vehicle (passenger car, truck, taxi). You can find the exact interval on my.gov.uz or at the station.
+For a private passenger car it is usually: not required under 3 years old; every 2 years from 3 to 10 years; every year over 10 years. Trucks, buses and taxis are inspected more often (usually yearly or every 6 months). Check your exact deadline on my.gov.uz from your vehicle details.
 
 ### Do new cars need a technical inspection too?
 

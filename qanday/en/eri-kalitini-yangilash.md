@@ -1,54 +1,57 @@
 ---
 title: Renewing your e-signature (ERI) key
-description: How to renew an electronic digital signature (ERI) key when it expires: when it is needed, where to renew it, and how to install it on a flash card or computer.
+description: How to get a new e-signature (ERI) key when the old one expires: online (my.gov.uz, e-imzo.soliq.uz) or at a public service centre, with the fee and validity period.
 cluster: Raqamli kirish
-short: An e-signature (ERI) key is issued for a limited period (usually 2 years). Before it expires you get a new key at the Public Services Center or an ERI issuing center and install it in the E-IMZO program or on a token. Documents signed with the old key remain valid.
-price: Fixed fee — shown at the center or on the portal
-duration: 15–30 minutes
-where: Public Services Center or ERI issuing center
-checked: 2026-11-30
+short: An ERI key is valid for 24 months (2 years). "Renewing" means getting a new key: online, the same way as the first time — on my.gov.uz or e-imzo.soliq.uz with a QR code and Face ID — or at a public service centre. Documents signed with the old key stay valid.
+price: Individual: ~27,720 so'm via my.gov.uz (6.3% of BHM), ~30,800 so'm at a centre (7% of BHM)
+duration: Online — 15–30 minutes
+where: Online (my.gov.uz, e-imzo.soliq.uz) or a public service centre
+checked: 2026-12-22
 draft: false
 keywords: [renew ERI, renew e-signature, ERI expired, electronic signature renewal, E-IMZO, key expiry date]
 related: [eri-olish, my-gov-uz-dan-foydalanish, myid-orqali-tasdiqlash]
 sources:
-  - E-IMZO — electronic digital signature | https://e-imzo.uz/
-  - Unified Interactive Public Services Portal | https://my.gov.uz/
+  - Lex.uz: Law on Electronic Digital Signature (No. 793) | https://lex.uz/en/docs/6234904
+  - E-IMZO keys (Tax Committee) | https://e-imzo.soliq.uz/
+  - My.gov.uz: e-signature for individuals | https://my.gov.uz/en/service/1091
+  - Kun.uz: how to get an e-signature — fees and 24-month validity (07.09.2026) | https://kun.uz/news/2026/09/07/elektron-raqamli-imzo-qanday-olinadi
 ---
 ## Who needs it
 
-Anyone who logs in with an e-signature (ERI) to tax reporting, my.gov.uz, banks and other systems. Once the key expires, systems no longer accept it.
+Anyone who uses an ERI for tax reports, my.gov.uz, banks and other systems. Once the key expires, systems stop accepting it.
 
 ## What you need
 
-- Passport or ID card
-- The flash card or token where your ERI is stored (if you have one)
-- For a legal entity — the ERI of the head of the organization or a power of attorney
-- A bank card for payment
+- Your JShShIR and a phone number in your name
+- The Soliq Mobile app (for e-imzo.soliq.uz) or MyID (for my.gov.uz) on your phone
+- An up-to-date E-IMZO program on your computer
+- A bank card for the fee
+- If online does not work: a passport or ID card and a public service centre
 
 ## Step by step
 
-1. Check your key's expiry date: in the E-IMZO program the list of keys shows the validity date.
-2. As the expiry date approaches, go to the Public Services Center or an ERI issuing center (in some cases an online application is also possible).
-3. Confirm your identity, apply for a new key and pay.
-4. The new key is written to the flash card or token; install the E-IMZO program on your computer: [[E-IMZO|https://e-imzo.uz/]]
-5. Try logging in to any site with ERI — the new key should appear in the list.
+1. Check your key's expiry: E-IMZO shows the valid-until date in the key list.
+2. Before it expires, get a new key — online, the same way as in the [Getting an ERI](/how-to/eri-olish/) guide: [[My.gov.uz|https://my.gov.uz/en/service/1091]] or [[E-IMZO|https://e-imzo.soliq.uz/]]
+3. Enter your JShShIR and phone number, pay, scan the QR code on screen in the app and confirm with Face ID.
+4. In the E-IMZO window, save the new key file (PFX) and set a password.
+5. Try logging in to a site with your ERI — the new key should appear in the list. You can delete the old key afterwards.
 
 ## Common mistakes
 
-- **Finding out on the last day that the key has expired** — the key may stop working on the day you file your tax report. Renew a month in advance.
-- **Forgetting the password** — only you know the new key's password; keep it somewhere safe.
-- **Giving the key to others** — ERI is equal to a handwritten signature; never give it to anyone.
+- **Finding out on the last day** — the key may stop working on the day your tax report is due. Renew a month early.
+- **Forgetting the password** — it cannot be recovered; keep it somewhere safe.
+- **Giving the key to others** — an ERI equals your handwritten signature; never share it.
 
 ## FAQ
 
+### Do I have to go to a centre?
+
+No. An individual can get a new key fully online. You only go to a centre if online does not work, or if someone other than the head applies on behalf of a company.
+
 ### Do documents signed with the old key become invalid?
 
-No. Signatures made while the key was valid remain valid.
-
-### What if I forget my ERI password?
-
-The password cannot be recovered — you need to get a new key. That is why you should keep the password in a reliable place.
+No. Signatures made while the key was valid remain in force.
 
 ### Can I use it on several computers?
 
-Yes, if the key is on a flash card or token, you can use it on any computer with the E-IMZO program installed.
+Yes, copy the key file to a flash drive and use it on any computer with E-IMZO installed.

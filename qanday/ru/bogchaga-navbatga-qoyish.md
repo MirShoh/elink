@@ -6,11 +6,15 @@ short: Через my.gov.uz или приложение MyGov вы беспла�
 price: Бесплатно
 duration: 5–10 минут
 where: Онлайн — my.gov.uz или приложение MyGov
-checked: 2026-11-28
+checked: 2026-12-22
 draft: false
 keywords: [детский сад, очередь в детский сад, путёвка в детский сад, запись в детсад, дошкольное образование, очередь онлайн, my.gov.uz детский сад]
 related: [birinchi-sinfga-ariza-berish, my-gov-uz-dan-foydalanish]
 sources:
+  - Lex.uz: Закон «О дошкольном образовании и воспитании» (ЗРУ-595) | https://lex.uz/ru/docs/4646908
+  - Advice.uz: Korrupsiyaga qarshi kurashish agentligi aloqa kanallari (1253) | https://www.advice.uz/oz/document/2842
+  - Talimxabarlari.uz: инструкция по очереди в госсадик | https://talimxabarlari.uz/82188/
+  - Kursiv: льготная очередь в детсад переведена в онлайн (2026) | https://uz.kursiv.media/uz/2026-07-08/bogchaga-imtiyozli-navbat-olish-onlayn-shaklga-otkazildi/amp/
   - Единый портал интерактивных государственных услуг | https://my.gov.uz/
   - Проверка очереди в детский сад | https://navbat.uzedu.uz/
   - Advice.uz: об очереди в детский сад (2026) | https://advice.uz/oz/news/3416
@@ -53,4 +57,4 @@ sources:
 
 ### А если попросят взятку?
 
-Очередь ведётся автоматически — никто не может «ускорить очередь». В таком случае сообщите на телефон доверия или в прокуратуру.
+Очередь ведётся автоматически — никто не может её «ускорить». Если просят взятку, сообщите на колл-центр Агентства по противодействию коррупции 1253 (anticorruption.uz), в прокуратуру или через раздел обращений на my.gov.uz.

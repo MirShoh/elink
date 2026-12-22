@@ -6,11 +6,13 @@ short: STIR (INN in Russian) is the 9-digit taxpayer number. You can look it up 
 price: Free
 duration: 2–5 minutes
 where: Online (soliq.uz, my.soliq.uz)
-checked: 2026-11-30
+checked: 2026-12-22
 draft: false
 keywords: [stir, inn, find my stir, taxpayer number, taxpayer identification number, find inn by passport, get a stir]
 related: [ozini-ozi-band-qilish, yatt-ochish, mol-mulk-solig-ini-tolash]
 sources:
+  - Lex.uz: Tax Code | https://lex.uz/en/docs/4674902
+  - Tax Committee: hotline 1198 | https://gov.uz/oz/soliq/sections/view/16393
   - State Tax Committee — official website | https://soliq.uz/
   - Taxpayer's personal account | https://my.soliq.uz/
 ---
@@ -51,3 +53,7 @@ If needed, you can download a certificate confirming your STIR from your my.soli
 ### Can a foreign citizen get a STIR?
 
 Yes, foreigners who earn income in Uzbekistan also register with the tax authority and get a STIR. Check the procedure on soliq.uz or at the inspectorate.
+
+### What if the STIR is not found or the details do not match?
+
+If you changed your passport or surname, the tax database may not be updated yet. Call the Tax Committee call centre 1198 or go to your district tax inspectorate with your passport — they fix the data and issue the STIR there.

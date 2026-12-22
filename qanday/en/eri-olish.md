@@ -3,18 +3,19 @@ title: Getting an electronic digital signature (e-signature, ERI)
 description: How an individual can get an electronic digital signature (e-signature (ERI), E-IMZO key) online: via my.gov.uz or e-imzo.soliq.uz, confirmation with a QR code and Face ID in the Soliq Mobile app, and key creation.
 cluster: Raqamli kirish
 short: An e-signature (ERI, E-IMZO key) can be obtained online: on my.gov.uz or e-imzo.soliq.uz you enter your JShShIR (personal ID number) and phone number, scan the QR code on the screen with the Soliq Mobile app and confirm with Face ID, then create the key file on your computer and set a password. If online does not work — at the Public Services Center.
-price: Shown on the portal
+price: Individual: ~27,720 so'm via my.gov.uz (6.3% of BHM), ~30,800 so'm at a public service centre (7% of BHM); legal entity: ~39,600 / 44,000 so'm
 duration: Online — about 15–30 minutes
 where: Online (my.gov.uz, e-imzo.soliq.uz) or the Public Services Center
-checked: 2026-12-02
+checked: 2026-12-22
 draft: false
 keywords: [get ERI, electronic signature Uzbekistan, e-signature online, E-IMZO key, digital signature for individuals, Soliq Mobile, Face ID, PFX key]
 related: [oneid-royxatdan-otish, my-gov-uz-dan-foydalanish]
 sources:
+  - Lex.uz: Law on Electronic Digital Signature (No. 793) | https://lex.uz/en/docs/6234904
   - E-IMZO keys (Tax Committee) | https://e-imzo.soliq.uz/
   - Soliq Mobile app (Google Play) | https://play.google.com/store/apps/details?id=uz.soliq.mobile
   - Unified Interactive Public Services Portal | https://my.gov.uz/
-  - Kun.uz: how to get an electronic digital signature (2026) | https://kun.uz/kr/news/2026/09/07/elektron-raqamli-imzo-qanday-olinadi
+  - Kun.uz: how to get an electronic digital signature (2026) | https://kun.uz/news/2026/09/07/elektron-raqamli-imzo-qanday-olinadi
 ---
 ## Who needs it
 
@@ -52,7 +53,11 @@ In everyday speech, yes: E-IMZO is the system of electronic digital signature ke
 
 ### How long is an ERI valid?
 
-The key's validity period is shown when you apply and in the key details. Get a new one before it expires.
+The key is valid for 24 months (2 years) from registration; the exact date is on the certificate. Get a new one before it expires — the steps are the same as in this guide.
+
+### How is the price calculated?
+
+The fee is tied to the BHM: for individuals 6.3% via my.gov.uz and 7% at a centre; for legal entities 9% and 10%. From 1 September 2026 the BHM is 440,000 so'm, so the fee is ~27,720 / 30,800 so'm (legal entity ~39,600 / 44,000 so'm). If the BHM changes, so does the fee.
 
 ### What if I cannot get it online?
 

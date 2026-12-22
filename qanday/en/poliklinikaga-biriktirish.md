@@ -6,11 +6,13 @@ short: In my.gov.uz or the DMED app you can see which polyclinic you are registe
 price: Free
 duration: 5–10 minutes
 where: Online — my.gov.uz, DMED app
-checked: 2026-11-28
+checked: 2026-12-22
 draft: false
 keywords: [polyclinic, register with polyclinic, family doctor, dmed, book a doctor appointment, change polyclinic, healthcare]
 related: [doimiy-propiska-qilish, my-gov-uz-dan-foydalanish]
 sources:
+  - Lex.uz: Law on Protection of Citizens' Health | https://lex.uz/en/docs/26013
+  - DMED — e-health app | https://dmed.uz/
   - Unified Portal of Interactive Public Services | https://my.gov.uz/
   - Kun.uz: how to change your polyclinic or family doctor (2026) | https://kun.uz/news/2026/04/01/poliklinika-yoki-oilaviy-shifokorni-qanday-ozgartirish-mumkin
   - Ministry of Health: medical services on my.gov.uz | https://gov.uz/uz/ssv/news/view/248180
@@ -32,7 +34,7 @@ People who have moved to a new place, are unhappy with their polyclinic or docto
 3. Check which polyclinic and doctor you are currently registered with.
 4. If you want to change, choose a new polyclinic and family doctor and submit the application.
 5. Once the application is approved you will get a notification — from then on you go to the new polyclinic.
-6. To book an appointment, select your doctor in the DMED app or on the portal and pick a free time slot. If online booking does not work, call the polyclinic's reception desk.
+6. There are two equal ways to book: the "Doctor's appointment" service on my.gov.uz or the DMED app (dmed.uz). Details: [Booking a doctor](/how-to/shifokor-qabuliga-yozilish/). If online booking does not work, call the polyclinic reception.
 
 ## Common mistakes
 
@@ -48,7 +50,7 @@ Yes, you can choose a polyclinic close to where you actually live.
 
 ### How many times can I change it?
 
-There may be limits — the portal shows them when you submit the application.
+When you apply, the portal shows whether the request is accepted and the reason if not. If it is refused or stays unconfirmed for long, write to the head doctor of the chosen polyclinic or call the 1242 call centre.
 
 ### How do I book a specialist?
 

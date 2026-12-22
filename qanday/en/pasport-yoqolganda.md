@@ -6,11 +6,13 @@ short: Report it right away to the passport desk or a Public Service Center. For
 price: Via my.gov.uz 0.801 BHM (≈352,440 soum), at a center 0.89 BHM; a fine for the loss may also apply
 duration: Application — 10 minutes, card — about 1 working day after documents are accepted
 where: Online application (my.gov.uz) + passport desk or Public Service Center
-checked: 2026-12-07
+checked: 2026-12-22
 draft: false
 keywords: [lost passport, lost id card, stolen passport, new id card, fine for losing passport, pasport yo'qoldi]
 related: [id-karta-olish, biometrik-pasport-olish, kredit-tarixini-tekshirish]
 sources:
+  - Lex.uz: Law on Citizenship of the Republic of Uzbekistan (No. 610) | https://lex.uz/en/docs/4761984
+  - NChPL: ID-kartani rasmiylashtirish tartibi va davlat boji (80,1% / 89% BHM) | https://www.nchpl.uz/uz/posts/id-karta
   - Kun.uz: what to do if you lose your passport or ID card (2026) | https://kun.uz/news/2026/09/26/pasport-yoki-id-karta-yoqolganda-nima-qilish-kerak
   - Kun.uz (ru): what to do if you lose your passport or ID card (2026) | https://kun.uz/ru/14350048
   - Gov.uz: what to do if you lose a biometric passport | https://gov.uz/oz/advice/61/document/1630
@@ -48,7 +50,7 @@ Citizens whose passport or ID card has been lost, stolen or damaged. An old-styl
 
 ### Is there a fine for losing it?
 
-For now, yes: as of September 2026 it is 1 BHM the first time and 5 BHM for a repeat within a year. A presidential decree of 15 July 2026 plans to abolish this fine and replace it with an extra state fee, but this has not taken effect yet. Check the current rules before paying.
+For now, yes: under the Code of Administrative Liability, losing or damaging an ID card or passport carries a fine from half to 3 times the BHM (0.5–3 BHM, i.e. 220,000 – 1,320,000 so'm). A presidential resolution of 15 July 2026 ordered this fine to be abolished and replaced with an extra state fee for the new document (proposals were due by October 2026). As of December 2026 there is no official news that the change has taken effect, so the fine still applies. Ask the passport desk about the current rules before paying.
 
 ### What if the document turns up before the new one is issued?
 

@@ -6,12 +6,13 @@ short: В течение 3 дней после выдачи медицинско
 price: Бесплатно
 duration: В день обращения
 where: ЗАГС (FHDYo); справка — my.gov.uz
-checked: 2026-12-07
+checked: 2026-12-22
 draft: false
 keywords: [свидетельство о смерти, регистрация смерти, загс, похороны, умерший, o'lim haqida guvohnoma]
 related: [my-gov-uz-dan-foydalanish, pensiyaga-chiqish]
 sources:
   - Gov.uz: регистрация смерти | https://gov.uz/oz/advice/58/document/1472
+  - Lex.uz: постановление Кабмина № 735 от 21.11.2025 | https://lex.uz/ru/docs/7851758
   - Anhor.uz: цифровизация учёта захоронений (постановление № 735) | https://anhor.uz/uzl/news/dafn-etish-ishlarini-royxatga-olish/
   - Kursiv: бесплатная справка с QR-кодом | https://uz.kursiv.media/uz/2025-11-21/dafn-etish-ishlarini-raqamlashtirish-joriy-qilinadi/amp/
   - Единый интерактивный портал государственных услуг | https://my.gov.uz/
