@@ -11,6 +11,7 @@ import { parseBy, PLANNER_EVENT, PLANNER_HABITS, PLANNER_KEY, PLANNER_REMOTE } f
 import { check, getState, leave, start, subscribe, type SyncState } from '@/lib/planner/sync';
 import Login from './Login';
 import Remind, { getPrefs } from './Remind';
+import Tour, { TOUR_KEY } from './Tour';
 import { PREFIX } from '@/lib/i18n/core';
 
 const KEY = PLANNER_KEY, KEY_H = PLANNER_HABITS, KEY_V = 'el_planner_view';
@@ -147,7 +148,7 @@ function Board() {
     await check();
     // Birinchi kirish: eslatma sozlamasi darhol ko'rinadi (o'chiq turadi, odam o'zi yoqadi). Keyingi safar oyna yopiladi
     const p = await getPrefs();
-    if (!p || p.set || !p.tg) setAcc(false);
+    if (!p || p.set || !p.tg) { setAcc(false); setPick(false); }
   }, []);
   const [tasks, setTasks] = useState<Task[] | null>(null);
   const [habits, setHabits] = useState<Habit[]>([]);
@@ -187,6 +188,15 @@ function Board() {
   }, []);
   useEffect(() => { if (!toast) return; const x = setTimeout(() => setToast(null), 6000); return () => clearTimeout(x); }, [toast]);
   const ready = !!tasks;
+  const [tour, setTour] = useState<'' | 'first' | 'again'>(''), [pick, setPick] = useState(false);   // pick — yo'riqnomadan keyingi tanlov
+  useEffect(() => {   // birinchi marta kirgan odamga yo'riqnoma; sahifa chizilib, akkaunt holati bilinguncha biroz kutiladi
+    try { if (localStorage.getItem(TOUR_KEY)) return; } catch { return; }
+    const x = setTimeout(() => { if (!document.querySelector('dialog[open]')) setTour('first'); }, 900);
+    return () => clearTimeout(x);
+  }, []);
+  const write = () => { setTimeout(() => box.current?.querySelector<HTMLInputElement>('.pl-new .pl-title')?.focus(), 50); };
+  const choice = tour === 'first' && sync.on && !sync.user;
+  const endTour = () => { setTour(''); if (choice) { setPick(true); setAcc(true); } try { localStorage.setItem(TOUR_KEY, '1'); } catch { /* xotira yopiq */ } };
   useEffect(() => {   // telefonda ish ushlab turilganda sahifa aylanib ketmasin
     const el = box.current;
     if (!el) return;
@@ -303,6 +313,7 @@ function Board() {
       <header className="pl-hi">
         <div><h1>{L('Kun tartibim')}</h1><p className="lead">{ready ? `${WDS[lang][wday(today)]}, ${dayMonth(now, lang)}` : '\u00a0'}</p></div>
         <div className="acts">
+          <button type="button" className="pl-btn hp" aria-label={L('Qanday ishlaydi?')} title={L('Qanday ishlaydi?')} onClick={() => setTour('again')}><i className="fa-solid fa-circle-question" aria-hidden="true" /></button>
           <button type="button" className={'pl-btn' + (fo.end ? ' run' : '')} onClick={() => setFo({ ...fo, open: true })}><i className="fa-solid fa-stopwatch" aria-hidden="true" />{fo.end ? mmss : L('Fokus')}</button>
           {sync.on ? sync.user ? <button type="button" className="pl-btn who" onClick={() => setAcc(true)}><i className={'fa-solid ' + (sync.st === 'wait' || sync.st === 'full' ? 'fa-triangle-exclamation' : 'fa-circle-user')} aria-hidden="true" /><span>{sync.user}</span></button>
             : <button type="button" className="pl-btn" onClick={() => setAcc(true)}><i className="fa-solid fa-circle-user" aria-hidden="true" />{L('Kirish')}</button> : null}
@@ -368,7 +379,10 @@ function Board() {
             <button type="button" className="pl-btn main" onClick={() => { if (fo.end) return setFo({ ...fo, end: 0, left: sec }); try { audio.current ||= new AudioContext(); void audio.current.resume(); } catch { /* ovozsiz */ } setFo({ ...fo, end: Date.now() + sec * 1000 }); }}>{fo.end ? L("To'xtatish") : L('Boshlash')}</button></div>
           <p>{L('Oynani yopsangiz ham vaqt davom etadi.')}</p>
         </div></Dialog> : null}
-      {acc ? sync.user ? <Account s={sync} onClose={() => setAcc(false)} /> : <Dialog label={L('Telegram orqali kirish')} onClose={() => setAcc(false)}><Login login={sync.login} prefix={PREFIX[lang]} onDone={signedIn} /></Dialog> : null}
+      {tour ? <Dialog label={L('Qanday ishlaydi?')} onClose={endTour}><Tour bell={sync.on} choice={choice} onLogin={sync.on && !sync.user ? () => { endTour(); setAcc(true); } : undefined}
+        onEnd={() => { endTour(); if (!choice) write(); }} /></Dialog> : null}
+      {acc ? sync.user ? <Account s={sync} onClose={() => { setAcc(false); setPick(false); }} /> : <Dialog label={L(pick ? 'Qanday davom etasiz?' : 'Telegram orqali kirish')} onClose={() => { setAcc(false); setPick(false); }}><Login login={sync.login} prefix={PREFIX[lang]} onDone={signedIn}
+        onLocal={pick ? () => { setAcc(false); setPick(false); write(); } : undefined} /></Dialog> : null}
       {toast ? <div className="pl-toast" role="status"><span>{toast.msg}</span>{toast.undo ? <button type="button" onClick={toast.undo}>{L('Qaytarish')}</button> : null}</div> : null}
     </div>
   );

@@ -185,3 +185,64 @@
 .pl-rm b{display:block;font-size:15px;font-weight:600;line-height:1.4}.pl-rm small{display:block;font-size:13.5px;line-height:1.4;color:var(--muted)}
 .pl-rm input{appearance:none;flex:none;position:relative;width:46px;height:27px;margin:0;border-radius:99px;background:#8b95a7;cursor:pointer;transition:background .15s}.pl-rm input::after{content:"";position:absolute;top:3px;left:3px;width:21px;height:21px;border-radius:50%;background:#fff;transition:transform .15s}.pl-rm input:checked{background:#7c3aed}.pl-rm input:checked::after{transform:translateX(19px)}.pl-rm input:disabled{opacity:.5}
 .pl-rm .opt{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:2px 0 12px}.pl-rm .opt button{min-height:42px;padding:4px;border:1px solid var(--line-2);border-radius:11px;background:var(--card);color:var(--text);font:inherit;font-size:13.5px;font-weight:600;line-height:1.2}.pl-rm .opt [aria-checked=true]{border-color:#7c3aed;background:#7c3aed;color:#fff}
+
+/* yo'riqnoma: bitta ishning yo'li. Har sahna 5 soniyalik, qayta-qayta aylanadi */
+.pl .pl-btn.hp{width:44px;padding:0;color:var(--muted)}
+.pl-dlg:has(.pl-tr){width:min(440px,calc(100vw - 20px))}
+.pl-tr{touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.pl-tr .st{position:relative;height:226px;overflow:hidden;border-radius:18px;border:1px solid var(--line);background:var(--card-2)}
+.pl-tr .st *{animation-duration:5s;animation-iteration-count:infinite;animation-timing-function:ease-in-out}
+.pl-tr .cd{position:absolute;left:22px;right:22px;display:flex;align-items:center;gap:12px;height:64px;padding:0 14px;border-radius:15px;border:1px solid var(--line-2);background:var(--card);box-shadow:0 6px 18px rgba(15,23,42,.12)}
+.pl-tr .cd b{position:relative;font-size:16px;font-weight:600}.pl-tr .cd small{display:flex;align-items:center;margin-top:3px;font-size:13.5px;color:var(--muted)}.pl-tr .cd small>i{margin-right:7px;font-size:12px;opacity:.75}
+.pl-tr .ck{flex:none;display:grid;place-items:center;width:27px;height:27px;border-radius:50%;border:2px solid var(--line-2);font-size:12px;color:transparent}
+.pl-tr .hd{position:absolute;z-index:3;left:0;top:0;font-size:27px;color:var(--brand);filter:drop-shadow(0 0 1px var(--card)) drop-shadow(0 3px 5px rgba(15,23,42,.3))}
+.pl-tr .tx{min-height:116px;padding:18px 6px 0;text-align:center}.pl-tr h3{font-size:19px;font-weight:800}.pl-tr .tx p{margin-top:5px;font-size:15px;line-height:1.45;color:var(--muted)}
+.pl-tr .tg{min-height:40px;margin-top:2px;border:0;background:none;font-size:15px;font-weight:700;color:var(--brand-ink);text-decoration:underline;text-underline-offset:3px}
+.pl-tr .dt{display:flex;justify-content:center}.pl-tr .dt button{display:grid;place-items:center;width:30px;height:36px;border:0;background:none}.pl-tr .dt i{width:8px;height:8px;border-radius:9px;background:var(--line-2);transition:width .2s}.pl-tr .dt [aria-current]{width:44px}.pl-tr .dt [aria-current] i{width:26px;background:#7c3aed}
+.pl-tr .pl-end{margin-top:10px}
+/* 1: yoziladi, "+" bosiladi, karta tushadi */
+.pl-tr .inp{position:absolute;left:22px;right:22px;top:30px;display:flex;align-items:center;justify-content:space-between;height:56px;padding:0 8px 0 15px;border-radius:15px;border:1.5px solid var(--brand);background:var(--card);font-size:15.5px;font-weight:600;white-space:nowrap}
+.pl-tr .ty{animation-name:trType;animation-timing-function:steps(24)!important}.pl-tr mark{padding:2px 5px;border-radius:7px;background:none;color:inherit;animation-name:trMark}
+.pl-tr .inp .ad{display:grid;place-items:center;width:40px;height:40px;padding:0;border-radius:12px;background:#7c3aed;color:#fff;animation-name:trPress}
+.pl-tr .write .cd{top:124px;animation-name:trDrop}.pl-tr .write .hd{left:auto;right:18px;top:66px;animation-name:trTap}
+@keyframes trType{0%,4%{clip-path:inset(0 100% 0 0)}36%,100%{clip-path:inset(0 0 0 0)}}
+@keyframes trMark{0%,38%{background:transparent;color:inherit}44%,100%{background:var(--brand-soft);color:var(--brand-ink)}}
+@keyframes trPress{0%,53%,60%,100%{transform:none}56%{transform:scale(.84)}}
+@keyframes trTap{0%,42%{opacity:0;transform:translate(26px,44px)}51%,54%{opacity:1;transform:none}56%{transform:scale(.88)}60%{opacity:1;transform:none}68%,100%{opacity:0;transform:translate(16px,30px)}}
+@keyframes trDrop{0%,58%{opacity:0;transform:translateY(-46px) scale(.94)}67%{opacity:1;transform:translateY(5px)}71%,97%{opacity:1;transform:none}100%{opacity:0}}
+/* 2: ertangi ish bugunga suriladi */
+.pl-tr .ln{position:absolute;left:12px;right:12px;height:97px;padding:8px 10px;border-radius:16px;border:2px dashed transparent}.pl-tr .ln:first-child{top:10px;animation-name:trOver}.pl-tr .ln+.ln{top:113px}
+.pl-tr h4{margin:0;font-size:13.5px;font-weight:700;color:var(--muted)}.pl-tr h4 i{margin-right:7px;color:var(--brand)}
+.pl-tr .move .cd{top:145px;animation-name:trMove}.pl-tr .move .hd{left:62%;top:172px;animation-name:trCarry}
+.pl-tr .sw{display:inline-grid}.pl-tr .sw span{grid-area:1/1;justify-self:end;animation-name:trOut}.pl-tr .sw span+span{animation-name:trIn}
+@keyframes trOver{0%,34%,62%,100%{border-color:transparent;background:transparent}42%,56%{border-color:var(--brand);background:var(--brand-soft)}}
+@keyframes trMove{0%,20%{transform:none}26%{transform:rotate(1.4deg) scale(1.03)}52%{transform:translateY(-103px) rotate(1.4deg) scale(1.03)}58%,95%{transform:translateY(-103px);opacity:1}100%{transform:translateY(-103px);opacity:0}}
+@keyframes trCarry{0%{opacity:0;transform:translate(30px,34px)}14%,20%{opacity:1;transform:none}26%{opacity:1;transform:scale(.88)}52%{opacity:1;transform:translateY(-103px) scale(.88)}58%{opacity:1;transform:translateY(-103px)}68%,100%{opacity:0;transform:translate(26px,-76px)}}
+@keyframes trOut{0%,55%{opacity:1}58%,100%{opacity:0}}@keyframes trIn{0%,55%{opacity:0}58%,100%{opacity:1}}
+/* 3: telefon va eslatma */
+.pl-tr .ph{position:absolute;left:50%;top:20px;width:270px;height:250px;margin-left:-135px;padding:14px;border-radius:30px 30px 0 0;border:5px solid var(--line-2);border-bottom:0;background:var(--card);animation-name:trShake}
+.pl-tr .ph p{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700}.pl-tr .ph p i{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#1c7fb0;color:#fff;font-size:12px}.pl-tr time{margin-left:auto;font-weight:600;color:var(--muted)}
+.pl-tr .ms{display:flex;align-items:center;gap:11px;margin-top:14px;padding:12px;border-radius:14px;background:var(--card-2);animation-name:trPop}.pl-tr .ms b{display:block;font-size:15px}.pl-tr .ms small{font-size:13.5px;color:var(--muted)}
+.pl-tr .bl{flex:none;font-size:21px;color:var(--brand);transform-origin:50% 0;animation-name:trRing}
+.pl-tr .bt{display:grid;grid-template-columns:1fr 1.25fr;gap:7px;margin-top:8px;animation-name:trPop2}.pl-tr .bt span{display:grid;place-items:center;min-height:40px;padding:2px 4px;border-radius:11px;background:var(--brand-soft);text-align:center;font-size:13px;font-weight:700;line-height:1.2;color:var(--brand-ink)}
+@keyframes trShake{0%,12%,24%,100%{transform:none}14%,18%,22%{transform:translateX(-3px)}16%,20%{transform:translateX(3px)}}
+@keyframes trPop{0%,12%{opacity:0;transform:translateY(22px) scale(.94)}20%,97%{opacity:1;transform:none}100%{opacity:0}}
+@keyframes trPop2{0%,28%{opacity:0;transform:translateY(12px)}36%,97%{opacity:1;transform:none}100%{opacity:0}}
+@keyframes trRing{0%,22%,46%,100%{transform:none}26%,34%,42%{transform:rotate(16deg)}30%,38%{transform:rotate(-16deg)}}
+/* 4: belgilandi, natija to'ldi */
+.pl-tr .done .cd{top:34px}.pl-tr .done .ck{animation-name:trCk}.pl-tr .done .cd b::after{content:"";position:absolute;left:0;right:0;top:54%;height:2px;background:var(--soft);transform-origin:0 50%;animation:trLine 5s ease-in-out infinite}
+.pl-tr .done .hd{left:44px;top:70px;animation-name:trTick}
+.pl-tr .pr{position:absolute;left:24px;right:24px;top:138px}.pl-tr .pr p{display:flex;justify-content:space-between;margin-bottom:8px;font-size:15px;font-weight:600}.pl-tr .pr b{display:grid;justify-items:end}.pl-tr .pr b span{grid-area:1/1;animation-name:trOut4}.pl-tr .pr b span+span{animation-name:trIn4}
+.pl-tr .pr div{height:11px;border-radius:9px;background:var(--line-2);overflow:hidden}.pl-tr .pr div i{display:block;height:100%;border-radius:9px;background:var(--ok);transform-origin:0 50%;animation-name:trFill}
+@keyframes trCk{0%,30%{background:transparent;border-color:var(--line-2);color:transparent;transform:none}34%{background:var(--ok);border-color:var(--ok);color:#fff;transform:scale(1.25)}40%,100%{background:var(--ok);border-color:var(--ok);color:#fff;transform:none}}
+@keyframes trLine{0%,36%{transform:scaleX(0)}48%,100%{transform:none}}
+@keyframes trFill{0%,42%{transform:scaleX(0)}66%,100%{transform:none}}
+@keyframes trOut4{0%,56%{opacity:1}62%,100%{opacity:0}}@keyframes trIn4{0%,56%{opacity:0}62%,100%{opacity:1}}
+@keyframes trTick{0%{opacity:0;transform:translate(90px,60px)}22%,28%{opacity:1;transform:none}31%{opacity:1;transform:scale(.88)}36%{opacity:1;transform:none}48%,100%{opacity:0;transform:translate(40px,34px)}}
+/* harakat o'chirilgan qurilmada har sahnaning yakuni turadi */
+@media (prefers-reduced-motion:reduce){.pl-tr .st *,.pl-tr .done .cd b::after{animation:none!important}.pl-tr .hd,.pl-tr .sw span:first-child,.pl-tr .pr b span:first-child{display:none}.pl-tr mark{background:var(--brand-soft);color:var(--brand-ink)}.pl-tr .move .cd{transform:translateY(-103px)}.pl-tr .done .ck{background:var(--ok);border-color:var(--ok);color:#fff}}
+@media (max-width:640px){.pl-hi .acts .pl-btn.hp{flex:none;width:48px;padding:0}.pl-tr .cd,.pl-tr .inp{left:14px;right:14px}.pl-tr .inp{padding-left:12px;font-size:14px}.pl-tr mark{padding:2px 3px}}
+/* yo'riqnomadan keyingi tanlov: kirish yoki shu brauzerda qolish */
+.pl-lg .or{display:flex;align-items:center;gap:12px;margin:14px 0 12px;font-size:14px;color:var(--muted)}.pl-lg .or::before,.pl-lg .or::after{content:"";flex:1;height:1px;background:var(--line-2)}
+.pl-lg .lc{display:flex;align-items:center;gap:13px;width:100%;min-height:62px;padding:9px 14px;border-radius:14px;border:1px solid var(--line-2);background:none;text-align:left}.pl-lg .lc:hover{border-color:var(--brand)}
+.pl-lg .lc i{flex:none;font-size:19px;color:var(--brand-ink)}.pl-lg .lc i:last-child{font-size:12px;color:var(--soft)}.pl-lg .lc span{flex:1}.pl-lg .lc b{display:block;font-size:16px;font-weight:700}.pl-lg .lc small{display:block;margin-top:1px;font-size:13.5px;line-height:1.35;color:var(--muted)}

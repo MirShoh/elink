@@ -6,7 +6,7 @@ import { useL } from './pickers';
 
 type St = 'busy' | 'ready' | 'wait' | 'expired' | 'off' | 'error';
 
-export default function Login({ login, prefix, onDone }: { login: string; prefix: string; onDone: () => void }) {
+export default function Login({ login, prefix, onDone, onLocal }: { login: string; prefix: string; onDone: () => void; /** Yo'riqnomadan keyingi tanlov: kirmasdan davom etish */ onLocal?: () => void }) {
   const { L, lang } = useL();
   const [st, setSt] = useState<St>('busy'), [link, setLink] = useState(''), [ttl, setTtl] = useState(300), [n, setN] = useState(0);
 
@@ -53,6 +53,8 @@ export default function Login({ login, prefix, onDone }: { login: string; prefix
         : st === 'off' ? null : <button type="button" className="tg" disabled={st === 'busy'} onClick={() => setN(x => x + 1)}>{icon}{st === 'busy' ? L('Telegramni ochish') : L('Qayta urinish')}</button>}
       <p className="s" role="status">{st === 'wait' ? <><i className="fa-solid fa-spinner fa-spin" aria-hidden="true" />{L('Botda START tugmasini bosing, kutyapmiz')}</>
         : st === 'expired' ? L("Havola muddati tugadi. Qayta urinib ko'ring.") : st === 'off' ? L("Telegram orqali kirish hozircha yoqilmagan.") : st === 'error' ? L("Kirib bo'lmadi. Qayta urinib ko'ring.") : L("Botda START tugmasini bosasiz. Telefon raqami so'ralmaydi.")}</p>
+      {onLocal ? <><p className="or"><span>{L('yoki')}</span></p>
+        <button type="button" className="lc" onClick={onLocal}><i className="fa-solid fa-laptop" aria-hidden="true" /><span><b>{L('Shu brauzerda davom etish')}</b><small>{L("Kirmasdan, eslatmasiz. Keyin ham ulasa bo'ladi.")}</small></span><i className="fa-solid fa-chevron-right" aria-hidden="true" /></button></> : null}
       <p className="n">{rule[0]}<a href={login + prefix + '/terms/'} target="_blank" rel="noopener">{rule[1]}</a>{rule[2]}<a href={login + prefix + '/privacy/'} target="_blank" rel="noopener">{rule[3]}</a>{rule[4]}</p>
     </div>
   );

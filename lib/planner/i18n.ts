@@ -81,6 +81,16 @@ const D: Record<string, [string, string]> = {
   
   "Aloqa yo'q, oxirgi o'zgarishlar hali saqlanmadi. Keyinroq urinib ko'ring.": ['Нет связи, последние изменения ещё не сохранены. Попробуйте позже.', 'No connection, the latest changes are not saved yet. Try again later.'],
   // eslatma
+  // yo'riqnoma (Tour.tsx)
+  'Qanday ishlaydi?': ['Как это работает?', 'How does it work?'], 'Oddiy gap bilan yozing': ['Пишите обычной фразой', 'Just type a sentence'],
+  "Kun va vaqtni o'zi topib qo'yadi.": ['День и время подставятся сами.', 'The day and time are filled in for you.'],
+  'Kerakli kunga suring': ['Перетащите на нужный день', 'Drag it to the right day'], 'Telefonda ishni biroz bosib turib suring.': ['На телефоне сначала немного удержите дело.', 'On a phone, press and hold the task first.'],
+  'Telegram eslatadi': ['Telegram напомнит', 'Telegram reminds you'], 'Eslatmani yoqsangiz, bot oldindan yozadi.': ['Включите, и бот напишет заранее.', 'Turn it on, the bot writes ahead.'],
+  'Bajarilganini belgilang': ['Отметьте выполненное', 'Tick it off'], "Doirani bosing, kun natijasi to'lib boradi.": ['Нажмите на кружок, и итог дня растёт.', 'Tap the circle and watch the day fill up.'],
+  'Hisobot topshirish': ['Сдать отчёт', 'Send the report'], ertaga: ['завтра', 'tomorrow'], '15 daqiqadan keyin': ['Через 15 минут', 'In 15 minutes'], '1 soatga surish': ['Отложить на час', 'Postpone 1 hour'],
+  'Qanday davom etasiz?': ['Как продолжим?', 'How do you want to continue?'], yoki: ['или', 'or'], 'Shu brauzerda davom etish': ['Продолжить в этом браузере', 'Continue in this browser'],
+  "Kirmasdan, eslatmasiz. Keyin ham ulasa bo'ladi.": ['Без входа и напоминаний. Подключить можно позже.', 'No sign-in, no reminders. You can connect later.'], 'Davom etish': ['Продолжить', 'Continue'],
+  'Telegramni ulash': ['Подключить Telegram', 'Connect Telegram'], Qadamlar: ['Шаги', 'Steps'], '{n}-qadam': ['Шаг {n}', 'Step {n}'], Orqaga: ['Назад', 'Back'], Keyingi: ['Далее', 'Next'], 'Birinchi ishni yozish': ['Записать первое дело', 'Write my first task'],
   'Telegram eslatmasi': ['Напоминания в Telegram', 'Telegram reminders'], 'Bu akkauntga Telegram ulanmagan.': ['К этому аккаунту не подключён Telegram.', 'Telegram is not connected to this account.'], 'Ulash': ['Подключить', 'Connect'],
   'Ish vaqtidan oldin': ['Перед началом дела', 'Before a task'], 'Vaqti yozilgan ishlar uchun': ['Для дел с указанным временем', 'For tasks with a time'], "Har kuni 08:00 da ro'yxat": ['Список каждый день в 08:00', 'Daily list at 08:00'], "Ish bo'lmagan kuni kelmaydi": ['Если дел нет, не приходит', 'Not sent on days without tasks'],
   '15 daqiqa': ['15 минут', '15 min'], '30 daqiqa': ['30 минут', '30 min'], '1 soat': ['1 час', '1 hour'], "O'z vaqtida": ['Вовремя', 'On time'], "Saqlab bo'lmadi. Qayta urinib ko'ring.": ['Не удалось сохранить. Попробуйте снова.', 'Could not save. Try again.'],
