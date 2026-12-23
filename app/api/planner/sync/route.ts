@@ -2,7 +2,7 @@
 // Egasi doim sessiyadan olinadi, so'rovdagi hech narsaga ishonilmaydi.
 import { readBody } from '@/lib/server/http';
 import { rpc } from '@/lib/server/db';
-import { accountsOn, plannerUser } from '@/lib/server/planner-user';
+import { accountsOn, plannerUser, sameOrigin } from '@/lib/server/planner-user';
 
 export const dynamic = 'force-dynamic';
 const J = (b: object, status = 200) => Response.json(b, { status, headers: { 'Cache-Control': 'private, no-store' } });
@@ -20,10 +20,7 @@ function clean(x: Raw) {
 
 export async function POST(req: Request) {
   if (!accountsOn()) return J({ error: 'off' }, 404);
-  // Boshqa saytdan yuborib bo'lmaydi: Origin shu saytning o'zi bo'lishi shart
-  const host = String(req.headers.get('x-forwarded-host') || req.headers.get('host') || '').split(',')[0].trim();
-  let from = ''; try { from = new URL(req.headers.get('origin') || '').host; } catch { /* yo'q */ }
-  if (!from || from !== host) return J({ error: 'forbidden' }, 403);
+  if (!sameOrigin(req)) return J({ error: 'forbidden' }, 403);
   const user = await plannerUser();
   if (user === undefined) return J({ error: 'busy' }, 503);
   if (!user) return J({ error: 'login' }, 401);

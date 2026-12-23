@@ -80,6 +80,10 @@ const D: Record<string, [string, string]> = {
   
   
   "Aloqa yo'q, oxirgi o'zgarishlar hali saqlanmadi. Keyinroq urinib ko'ring.": ['Нет связи, последние изменения ещё не сохранены. Попробуйте позже.', 'No connection, the latest changes are not saved yet. Try again later.'],
+  // eslatma
+  'Telegram eslatmasi': ['Напоминания в Telegram', 'Telegram reminders'], 'Bu akkauntga Telegram ulanmagan.': ['К этому аккаунту не подключён Telegram.', 'Telegram is not connected to this account.'], 'Ulash': ['Подключить', 'Connect'],
+  'Ish vaqtidan oldin': ['Перед началом дела', 'Before a task'], 'Vaqti yozilgan ishlar uchun': ['Для дел с указанным временем', 'For tasks with a time'], "Har kuni 08:00 da ro'yxat": ['Список каждый день в 08:00', 'Daily list at 08:00'], "Ish bo'lmagan kuni kelmaydi": ['Если дел нет, не приходит', 'Not sent on days without tasks'],
+  '15 daqiqa': ['15 минут', '15 min'], '30 daqiqa': ['30 минут', '30 min'], '1 soat': ['1 час', '1 hour'], "O'z vaqtida": ['Вовремя', 'On time'], "Saqlab bo'lmadi. Qayta urinib ko'ring.": ['Не удалось сохранить. Попробуйте снова.', 'Could not save. Try again.'],
   // fokus
   Fokus: ['Фокус', 'Focus'], 'Fokus taymeri': ['Таймер фокуса', 'Focus timer'], Rejim: ['Режим', 'Mode'], 'Ishlash, 25 daqiqa': ['Работа, 25 минут', 'Work, 25 minutes'], 'Dam olish, 5 daqiqa': ['Отдых, 5 минут', 'Break, 5 minutes'],
   Boshidan: ['Сначала', 'Reset'], "To'xtatish": ['Пауза', 'Pause'], 'Oynani yopsangiz ham vaqt davom etadi.': ['Таймер идёт, даже если закрыть окно.', 'The timer keeps running if you close this window.'],

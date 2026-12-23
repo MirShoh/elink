@@ -10,6 +10,7 @@ import type { Lang } from '@/lib/i18n/core';
 import { parseBy, PLANNER_EVENT, PLANNER_HABITS, PLANNER_KEY, PLANNER_REMOTE } from '@/lib/planner/use-today';
 import { check, getState, leave, start, subscribe, type SyncState } from '@/lib/planner/sync';
 import Login from './Login';
+import Remind, { getPrefs } from './Remind';
 import { PREFIX } from '@/lib/i18n/core';
 
 const KEY = PLANNER_KEY, KEY_H = PLANNER_HABITS, KEY_V = 'el_planner_view';
@@ -114,7 +115,7 @@ function Dialog({ label, onClose, children }: { label: string; onClose: () => vo
 
 /** Akkaunt oynasi: holat va chiqish */
 function Account({ s, onClose }: { s: SyncState; onClose: () => void }) {
-  const { L } = useL();
+  const { L, lang } = useL();
   const [err, setErr] = useState(false), [wait, setWait] = useState(false), [wipe, setWipe] = useState(false);
   const out = async () => { setWait(true); setErr(false); if (!(await leave(!wipe))) { setErr(true); setWait(false); } };
   const bad = s.st === 'wait' || s.st === 'full';
@@ -123,6 +124,7 @@ function Account({ s, onClose }: { s: SyncState; onClose: () => void }) {
       <div className="pl-ac">
         <div className="me"><span className="av" aria-hidden="true">{(s.user || '?').trim().slice(0, 1).toUpperCase()}</span>
           <div><b>{s.user}</b><p className={bad ? 'bad' : ''}><i className={'fa-solid ' + (bad ? 'fa-triangle-exclamation' : 'fa-circle-check')} aria-hidden="true" />{bad ? syncText(s, L) : L('Ishlaringiz saqlangan')}</p></div></div>
+        <Remind link={`${s.login}${PREFIX[lang]}/login/?next=${encodeURIComponent(location.origin + location.pathname)}`} />
         <label className="ck"><input type="checkbox" checked={wipe} onChange={e => setWipe(e.target.checked)} /><span><b>{L("Chiqqanda ishlarni bu qurilmadan o'chirish")}</b><small>{L("Umumiy kompyuter uchun. Akkauntingizda saqlanib qoladi.")}</small></span></label>
         {err ? <p className="late" role="alert">{L("Aloqa yo'q, oxirgi o'zgarishlar hali saqlanmadi. Keyinroq urinib ko'ring.")}</p> : null}
         <button type="button" className="pl-btn" disabled={wait} onClick={() => void out()}><i className="fa-solid fa-arrow-right-from-bracket" aria-hidden="true" />{L('Akkauntdan chiqish')}</button>
@@ -141,7 +143,12 @@ export default function Planner({ lang }: { lang: Lang }) {
 function Board() {
   const { lang, L } = useL();
   const sync = useSyncExternalStore(subscribe, getState, () => OFF), [acc, setAcc] = useState(false);
-  const signedIn = useCallback(() => { setAcc(false); void check(); }, []);
+  const signedIn = useCallback(async () => {
+    await check();
+    // Birinchi kirish: eslatma sozlamasi darhol ko'rinadi (o'chiq turadi, odam o'zi yoqadi). Keyingi safar oyna yopiladi
+    const p = await getPrefs();
+    if (!p || p.set || !p.tg) setAcc(false);
+  }, []);
   const [tasks, setTasks] = useState<Task[] | null>(null);
   const [habits, setHabits] = useState<Habit[]>([]);
   const [now, setNow] = useState(() => new Date());
