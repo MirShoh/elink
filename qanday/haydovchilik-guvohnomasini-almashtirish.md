@@ -5,6 +5,7 @@ cluster: Transport
 short: Guvohnoma 10 yilga beriladi. Muddati tugasa, my.gov.uz da OneID bilan kirib, "Haydovchilik guvohnomasini almashtirish" xizmatiga ariza berasiz, davlat bojini to'laysiz va tayyor guvohnomani YHXBB bo'limidan olasiz yoki pochta orqali buyurtma qilasiz.
 price: Guvohnomani rasmiylashtirish to'lovi my.gov.uz orqali 1,4 BHM (616 000 so'm); aniq summa to'lov sahifasida chiqadi
 duration: Ariza — 10–15 daqiqa, tayyorlanishi — bir necha ish kuni
+time: Ariza 10–15 daqiqa
 where: Onlayn (my.gov.uz) + YHXBB bo'limi yoki pochta orqali olish
 checked: 2026-12-22
 draft: false

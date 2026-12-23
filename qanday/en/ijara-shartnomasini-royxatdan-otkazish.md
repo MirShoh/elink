@@ -5,6 +5,7 @@ cluster: Soliq va biznes
 short: The landlord registers the lease for free on ijara.soliq.uz. Rental income is taxed at 12%, but never below the minimum rent rate. Income from renting housing to students is tax-exempt. Renting without a contract or without registering it can bring a fine of 5–10 BHM.
 price: Registration is free; tax — 12% of rental income
 duration: Registration — 10–15 minutes
+time: 10–15 minutes
 where: ijara.soliq.uz (with an e-signature key)
 checked: 2026-12-22
 draft: false

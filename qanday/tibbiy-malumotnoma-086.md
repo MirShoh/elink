@@ -5,6 +5,7 @@ cluster: Sog'liq
 short: Avval poliklinikada kerakli shifokorlar ko'rigidan o'tasiz. Shifokorlar xulosani elektron tizimga kiritgach, 086-shakldagi ma'lumotnoma my.gov.uz ning "Sog'liqni saqlash" bo'limida shakllanadi va uni bepul yuklab olasiz. Qog'oz uchun poliklinikaga qayta borish shart emas.
 price: my.gov.uz orqali olish — bepul
 duration: Ko'rik — poliklinikaga bog'liq; yuklab olish — ma'lumotlar kiritilgach bir necha daqiqa
+time: Poliklinikaga bog'liq
 where: Biriktirilgan poliklinika (ko'rik) + my.gov.uz (ma'lumotnoma)
 checked: 2026-12-22
 draft: false

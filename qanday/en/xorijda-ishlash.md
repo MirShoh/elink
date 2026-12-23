@@ -5,6 +5,7 @@ cluster: Xorij va migratsiya
 short: The safest way to work abroad officially is through the Migration Agency or licensed private agencies. You choose a vacancy on the agency's website or official Telegram channel and apply; for some programs, language course and exam costs are reimbursed.
 price: Depends on the program — some are free, the price is shown in the vacancy
 duration: From a few weeks to several months
+time: Up to several months
 where: Migration Agency (migration.uz) and its regional offices
 checked: 2026-12-22
 draft: false

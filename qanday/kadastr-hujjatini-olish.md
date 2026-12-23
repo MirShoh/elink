@@ -5,6 +5,7 @@ cluster: Shaxsiy hujjatlar
 short: Ko'chmas mulkka egalik haqidagi ko'chirmani my.gov.uz dagi kadastr xizmati orqali onlayn buyurtma qilasiz: mulkning kadastr raqami yoki manzilini kiritib, to'lovni qilasiz va tayyor elektron hujjatni kabinetdan yuklab olasiz. Hujjat QR-kod bilan tasdiqlanadi.
 price: To'lov BHM ga bog'liq, mulk turi va maydoniga qarab farq qiladi — summa ariza yuborishda to'lov sahifasida chiqadi
 duration: Ariza — 10 daqiqa; elektron ko'chirma ariza ko'rib chiqilgach kabinetga keladi (muddat xizmat sahifasida yoziladi)
+time: Ariza 10 daqiqa
 where: Onlayn (my.gov.uz) yoki Davlat xizmatlari markazi
 checked: 2026-12-22
 draft: false

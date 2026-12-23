@@ -1913,6 +1913,14 @@
    "Ресурс можно перетащить мышкой в папку",
    "Drag a resource onto a folder with the mouse"
   ],
+  "Bu yerda papkaga solinmagan resurslar turadi.": [
+   "Здесь будут ресурсы, не разложенные по папкам.",
+   "Resources that are not in a folder appear here."
+  ],
+  "Izoh qo'shish": [
+   "Добавить описание",
+   "Add a description"
+  ],
   "Yangi resurs qo’shish": [
    "Добавить ресурс",
    "Add a resource"

@@ -5,6 +5,7 @@ cluster: Ta'lim
 short: Full-time students get a preferential education loan for contract fees: interest-free for women, and at the Central Bank's key rate for men (currently 14%). You apply online through the "Ta'lim krediti" system or my.gov.uz, the review takes 5 working days, and the money goes straight to the university. Repayment starts in the 7th month after graduation and lasts 7 years.
 price: Interest-free for women; the Central Bank key rate for men (14% in autumn 2026)
 duration: Application — 15–30 minutes, review — 5 working days
+time: 5 working days
 where: Online — the "Ta'lim krediti" system or my.gov.uz; a bank (NBU and others)
 checked: 2026-12-22
 draft: false

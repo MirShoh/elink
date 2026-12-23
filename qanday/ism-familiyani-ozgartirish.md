@@ -5,6 +5,7 @@ cluster: Shaxsiy hujjatlar
 short: 16 yoshdan oshgan fuqaro yashash joyidagi FHDYo ga ariza beradi (voyaga yetmagan farzandi bo'lmasa, my.gov.uz orqali ham). Ichki ishlar organi tekshiradi, ariza 2 oy ichida ko'riladi. Ruxsat berilsa, yangi guvohnoma va ID karta olasiz.
 price: Davlat boji to'lanadi — summa ariza yuborishda to'lov sahifasida chiqadi
 duration: 2 oygacha (uzrli sabab bilan yana 1 oyga uzaytirilishi mumkin)
+time: 2 oygacha
 where: FHDYo bo'limi yoki my.gov.uz
 checked: 2026-12-22
 draft: false

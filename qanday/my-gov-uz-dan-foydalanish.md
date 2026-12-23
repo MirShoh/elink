@@ -5,6 +5,7 @@ cluster: Raqamli kirish
 short: my.gov.uz ga OneID orqali kirasiz, qidiruvdan kerakli xizmatni topasiz, arizani to'ldirib yuborasiz va (agar pullik bo'lsa) onlayn to'laysiz. Ariza holati shaxsiy kabinetda ko'rinadi. Portal orqali to'lov ko'p xizmatlarda markazdagidan arzonroq.
 price: Xizmatga qarab; ayrim xizmatlarda portal orqali boj arzonroq (masalan, ERI: portal orqali 6,3% BHM, markazda 7% BHM)
 duration: Ariza berish 10–20 daqiqa; ko'rib chiqish xizmatga qarab
+time: Ariza 10–20 daqiqa
 where: Onlayn — my.gov.uz
 checked: 2026-12-22
 draft: false

@@ -5,6 +5,7 @@ cluster: Shaxsiy hujjatlar
 short: If there are no minor children and no property dispute, the spouses apply together at the civil registry (FHDYo) or on my.gov.uz. If there are children, a property dispute, or one spouse does not agree, a court handles it (state fee 2 BHM).
 price: Court route: 2 BHM claim fee (≈880,000 so'm), repeat claim 4 BHM. Registry route: a separate state fee, shown on the payment page
 duration: Registry route: the divorce is recorded 3 months after the application; a court may give up to 6 months for reconciliation
+time: 3 months via registry
 where: Civil registry (FHDYo), my.gov.uz, or the district (city) civil court
 checked: 2026-12-22
 draft: false

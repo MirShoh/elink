@@ -1,10 +1,10 @@
 'use client';
 // eLink Community e'loni: bir martalik oyna (har brauzerda bir marta, localStorage 'el_cm_promo').
 // Birinchi tashrifda chiqmaydi (u yerda tanishtiruv oynasi bor) — tanishtiruvni ko'rganlarga keyingi tashrifda.
-// Faqat community sayti bor hostlarda (CommunityLink.useCommunityUrl): elink.uz, test.elink.uz.
+// Faqat community sayti bor hostlarda (lib/community-url.ts): elink.uz, test.elink.uz.
 import { useCallback, useEffect, useState } from 'react';
 import { useCatalog } from '@/lib/catalog/store';
-import { useCommunityUrl } from './CommunityLink';
+import { useCommunityUrl } from '@/lib/community-url';
 
 const KEY = 'el_cm_promo';
 

@@ -5,6 +5,7 @@ cluster: Raqamli kirish
 short: Every phone used with an Uzbek SIM card must have its IMEI registered in UzIMEI. Within 30 days of first connecting to the network it costs 88,000 soum, later 110,000 soum, and after 30 days the phone loses service. A phone bought in a shop is registered by the seller.
 price: Within 30 days — 88,000 soum, later — 110,000 soum (per IMEI); customs duty above the limit is separate
 duration: Online registration — a few minutes; service returns after restarting the phone
+time: A few minutes
 where: uzimei.uz, my.gov.uz or the customs desk at the airport
 checked: 2026-12-22
 draft: false

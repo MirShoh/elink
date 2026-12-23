@@ -5,6 +5,7 @@ cluster: Ta'lim
 short: Research4Life is a platform of UN agencies and up to 200 publishers with over 30,000 journals, books and databases. Sign in via research4life.org → ACCESS CONTENT → LOG IN with your university's username and password, search in English and open the PDF via "Full Text Online". Free for students and staff.
 price: Free for students and staff (the university arranges access)
 duration: 2–3 minutes to sign in
+time: 2–3 minutes
 where: Online — research4life.org
 checked: 2026-12-22
 draft: false

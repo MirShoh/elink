@@ -5,6 +5,7 @@ cluster: Raqamli kirish
 short: Telegram'da Sozlamalar → Maxfiylik va xavfsizlik → Ikki bosqichli tasdiqlash. Google'da myaccount.google.com → Xavfsizlik → 2 bosqichli tasdiqlash. Instagram'da Hisoblar markazi → Parol va xavfsizlik → Ikki faktorli autentifikatsiya. Parolni va zaxira kodlarni xavfsiz joyga yozib qo'ying.
 price: Bepul
 duration: Har bir ilova uchun 2–5 daqiqa
+time: 2–5 daqiqa
 where: Ilovalar sozlamalari
 checked: 2026-12-22
 new_until: 2027-01-08

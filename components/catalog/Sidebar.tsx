@@ -2,6 +2,8 @@
 // Chap menyu (kompyuter) va telefon sarlavhasidagi bo'limlar qatori (asl render.js → renderNav)
 import SbToggle from '@/components/SbToggle';
 import { PINNED, PINNED_CATS } from '@/lib/nav-menu';
+import { useToday } from '@/lib/planner/use-today';
+import { langOf, pt } from '@/lib/planner/i18n';
 import { useEffect, useMemo } from 'react';
 import { create } from 'zustand';
 import { guidesHref, useCatalog, useCatalogApi, type CatalogState } from '@/lib/catalog/store';
@@ -14,6 +16,19 @@ import { DEFAULT_COLLECTIONS_COUNT } from './collections/count';
 
 /** Telefonda chap menyu — ☰ tugmasi bilan ochiladigan yon panel (qo'llanma sahifalaridagidek) */
 export const useMobMenu = create<{ open: boolean; setOpen: (v: boolean) => void }>(set => ({ open: false, setOpen: v => set({ open: v }) }));
+
+/** Logo va nom: istalgan bo'limdan bosh sahifaga (sahifa qayta yuklanmaydi; Ctrl/⌘ bilan havola odatdagidek yangi oynada) */
+export function useGoHome() {
+  const api = useCatalogApi();
+  return (e: React.MouseEvent) => {
+    if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault();
+    const s = api.getState();
+    if (s.filters.length) s.clearAll();
+    s.setCat('home');
+    useMobMenu.getState().setOpen(false);
+  };
+}
 
 const IDLE = 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/50';
 
@@ -48,7 +63,7 @@ function NavBtn({ onClick, icon, label, count, extraClass = '', countClass = '' 
 }
 
 const TONES = {
-  violet: { on: 'bg-violet-100 dark:bg-violet-500/20 text-violet-600 dark:text-violet-400 font-bold', icon: '', cnt: 'bg-slate-200 dark:bg-slate-700/80 text-slate-500', cntOn: 'bg-violet-200 dark:bg-violet-500/30 text-violet-600 dark:text-violet-300' },
+  violet: { on: 'nav-active font-bold', icon: '', cnt: 'bg-slate-200 dark:bg-slate-700/80 text-slate-500', cntOn: 'bg-violet-200 dark:bg-violet-500/30 text-violet-600 dark:text-violet-300' },
   rose: { on: 'bg-rose-50 dark:bg-rose-500/15 text-rose-600 font-bold', icon: '', cnt: 'bg-rose-100 dark:bg-rose-500/20 text-rose-500', cntOn: 'bg-rose-200 dark:bg-rose-500/30 text-rose-600' },
   amber: { on: 'bg-amber-50 dark:bg-amber-500/15 text-amber-700 dark:text-amber-400 font-bold', icon: 'text-amber-500', cnt: 'bg-amber-100 dark:bg-amber-500/20 text-amber-700 dark:text-amber-300', cntOn: 'bg-amber-200 dark:bg-amber-500/30 text-amber-700' },
 };
@@ -60,6 +75,7 @@ export function Sidebar() {
   const guideDrafts = useCatalog(s => s.guideDrafts);
   const data = useCatalog(s => s.data);
   const activeCat = useCatalog(s => s.activeCat);
+  const planN = useToday().left;
   const myCount = useCatalog(s => s.customApps.length);
   const favCount = useCatalog(s => s.favorites.length);
   const collCount = useCatalog(s => s.collectionsCount ?? DEFAULT_COLLECTIONS_COUNT);
@@ -68,6 +84,7 @@ export function Sidebar() {
   const total = totalOf(data);
   const setCat = (id: string) => () => api.getState().setCat(id);
 
+  const goHome = useGoHome();
   const allActive = activeCat === 'all';
   const mob = useMobMenu(s => s.open);
   const closeMob = () => useMobMenu.getState().setOpen(false);
@@ -86,11 +103,11 @@ export function Sidebar() {
     <aside id="mainSidebar" role="navigation" aria-label={t('Asosiy menyu')} className={`w-[17rem] ${mob ? 'mob-open flex fixed inset-y-0 left-0 z-[90] shadow-2xl max-w-[85vw] md:static md:z-20 md:shadow-none' : 'hidden'} md:flex flex-col border-r border-slate-200/60 dark:border-slate-800/60 glass z-20 shrink-0 h-screen`}>
       <div className="p-4 pb-1.5 shrink-0">
         <div className="sb-brand flex items-center gap-3 mb-4">
-          <a href={localHref(prefix, 'https://elink.uz')} title={t('Bosh sahifa')} className="w-9 h-9 rounded-xl shrink-0 hover:scale-105 transition-transform active:scale-95 overflow-hidden">
+          <a href={localHref(prefix, '/')} onClick={goHome} title={t('Bosh sahifa')} className="w-9 h-9 rounded-xl shrink-0 hover:scale-105 transition-transform active:scale-95 overflow-hidden">
             <img src="/images/eLink_Logo-128.png" width={128} height={128} alt={t('eLink logotipi')} className="w-full h-full object-cover" />
           </a>
           <div className="sb-logo-label min-w-0 flex-1">
-            <h1 onClick={() => location.reload()} title={t('Sahifani yangilash')} className="text-[17px] font-black text-slate-900 dark:text-white leading-tight tracking-tight cursor-pointer hover:text-violet-600 dark:hover:text-violet-400 transition-colors select-none">e<span className="text-violet-500">Link</span> <span className="sr-only">{t("— O'zbekiston onlayn resurslar katalogi")}</span></h1>
+            <h1 onClick={goHome} title={t('Bosh sahifa')} className="text-[17px] font-black text-slate-900 dark:text-white leading-tight tracking-tight cursor-pointer hover:text-violet-600 dark:hover:text-violet-400 transition-colors select-none">e<span className="text-violet-500">Link</span> <span className="sr-only">{t("— O'zbekiston onlayn resurslar katalogi")}</span></h1>
             <p className="text-[9px] font-bold text-slate-400 uppercase tracking-widest" id="sidebarCount">{t(`${total} ta resurs`)}</p>
           </div>
           <span className="hidden md:contents"><SbToggle label={t("Menyuni yig'ish / ochish")} /></span>
@@ -105,16 +122,17 @@ export function Sidebar() {
         {/* Tepa bandlar — umumiy ro'yxatdan (lib/nav-menu.ts), statik sahifalar menyusi bilan bir xil */}
         {PINNED.map(p => {
           const n = p.count === 'my' ? myCount : p.count === 'fav' ? favCount : p.count === 'picks' ? collCount
-            : p.count === 'cat' ? (data.find(c => c.id === p.cat)?.items || []).length : p.count === 'guides' ? guidesN : 0;
+            : p.count === 'cat' ? (data.find(c => c.id === p.cat)?.items || []).length : p.count === 'guides' ? guidesN : p.count === 'plan' ? planN : 0;
           if (p.hideEmpty && !n) return null;
           const on = p.cat ? activeCat === p.cat : false;
           const newB = p.isNew ? <span className="guide-new" aria-hidden="true">{t('Yangi')}</span> : null;
-          if (p.id === 'guides') return (
-            <a key={p.id} href={guidesHref({ prefix, guideDrafts })} aria-label={t("Qanday qilinadi? — qadamma-qadam qo'llanmalar")} title={t(p.label)}
+          const name = p.page ? pt(langOf(prefix), p.label) : t(p.label);
+          if (p.page || p.id === 'guides') return (
+            <a key={p.id} href={p.page ? prefix + p.page : guidesHref({ prefix, guideDrafts })} aria-label={p.page ? name + (n ? ` (${pt(langOf(prefix), 'Bugun {n} ta ish qoldi', { n })})` : '') : t("Qanday qilinadi? — qadamma-qadam qo'llanmalar")} title={name}
               className={`sb-nav-item w-full flex items-center justify-between px-3 py-1 rounded-xl transition-all text-sm group ${IDLE}`}>
               <div className="flex items-center gap-2.5 min-w-0 overflow-hidden">
                 <i className={`fa-solid ${p.icon} w-4 text-center text-xs opacity-55 group-hover:opacity-100 transition-opacity shrink-0`} aria-hidden="true" />
-                <span className="truncate text-left">{t(p.label)}</span>
+                <span className="truncate text-left">{name}</span>
               </div>
               <span className="flex items-center gap-1 shrink-0">
                 {n ? <span className="text-[9px] px-1.5 py-0.5 rounded-full font-bold bg-slate-200 dark:bg-slate-700/80 text-slate-500" aria-hidden="true">{n}</span> : null}{newB}
@@ -156,6 +174,7 @@ export function Sidebar() {
       </div>
 
       <div className="shrink-0 p-3 border-t border-slate-200/60 dark:border-slate-800/60 space-y-2">
+        <div data-stats-slot className="md:hidden" />
         <div className="sb-bottom-btns flex flex-col gap-2">
           <CommunityLink variant="sidebar" />
           <button onClick={() => api.getState().openSuggestModal()} aria-label={t('Yangi resurs taklif qilish')} className="sb-bottom-btn w-full flex items-center justify-center gap-2 py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:opacity-90 transition-all text-white text-xs font-bold shadow-md shadow-emerald-500/20">

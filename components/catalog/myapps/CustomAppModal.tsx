@@ -12,7 +12,7 @@ import { listsUi, nextN, useLists, USER_COLS_KEY, type Collection } from '@/lib/
 import type { Item } from '@/lib/types';
 import { DEFAULT_COLLECTIONS } from '../collections/data';
 import { DeleteConfirm } from './dialogs';
-import { folderById, folderOf, moveApp, openItemUrls, openMoveFolder, openNewFolder, openUrls } from './actions';
+import { deleteMyFolder, folderById, folderItems, folderOf, moveApp, openItemUrls, openMoveFolder, openMyFolder, openNewFolder, openUrls, renameMyFolder, shareMyFolder } from './actions';
 
 const CA_MAX_URLS = 10;
 const TOG_BASE = 'flex-1 flex items-center justify-center gap-1.5 py-2 rounded-xl border-2 text-xs font-bold transition-all ';
@@ -413,7 +413,13 @@ function McMenu() {
   }, [mc, ref]);
   if (!mc) return null;
   const n = mc.name, btn = mc.anchor;
-  const items: [string, string, () => void, string?][] = [
+  const fid = mc.folder;
+  const items: [string, string, () => void, string?][] = fid ? [
+    ['fa-solid fa-folder-open', 'Papkani ochish', () => openMyFolder(api, fid)],
+    ...(folderItems(api.getState(), fid).length ? [['fa-solid fa-share-nodes', 'Papkani ulashish', () => shareMyFolder(api, fid)] as [string, string, () => void]] : []),
+    ['fa-solid fa-pen', "Nomini o'zgartirish", () => renameMyFolder(api, fid)],
+    ['fa-solid fa-trash', "Papkani o'chirish", () => deleteMyFolder(api, fid), 'mc-mi-del'],
+  ] : [
     ['fa-' + (isFav ? 'solid' : 'regular') + ' fa-heart', isFav ? 'Sevimlilardan olib tashlash' : 'Sevimlilarga qo’shish', () => api.getState().toggleFav(n)],
     ['fa-solid fa-folder-open', 'Papkaga ko’chirish', () => openMoveFolder(api, n, btn)],
     ['fa-solid fa-pen', 'Tahrirlash', () => api.getState().ext.openEditModal?.(n)],

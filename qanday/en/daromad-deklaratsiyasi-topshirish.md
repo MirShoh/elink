@@ -5,6 +5,7 @@ cluster: Soliq va biznes
 short: If you have income apart from your main workplace (selling property, rent, income from abroad, etc.), you file a declaration in your my3.soliq.uz personal account by 1 April of the following year and pay the tax by 1 June. The tax rate is 12%.
 price: Tax rate 12%; filing the declaration is free
 duration: File by 1 April of the following year, pay the tax by 1 June; filling in takes 20–40 minutes
+time: By 1 April
 where: Online (my3.soliq.uz) or the tax inspectorate
 checked: 2026-12-22
 draft: false

@@ -5,6 +5,7 @@ cluster: Shaxsiy hujjatlar
 short: A citizen aged 16 or over applies to the civil registry (FHDYo) where they live (or on my.gov.uz if they have no minor children). The internal affairs bodies run a check and the application is decided within 2 months. If approved, you get a new certificate and ID card.
 price: A state fee is charged — the amount is shown on the payment page when you apply
 duration: Up to 2 months (may be extended by up to 1 more month for a valid reason)
+time: Up to 2 months
 where: Civil registry (FHDYo) or my.gov.uz
 checked: 2026-12-22
 draft: false

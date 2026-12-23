@@ -5,6 +5,7 @@ cluster: Ijtimoiy yordam
 short: My.gov.uz, "Inson" markazi, ijtimoiy xodim yoki oilaviy shifokor orqali ariza berasiz. Oilaviy shifokor hujjatlarni ko'rib, tibbiy-ijtimoiy ekspert komissiyasiga (TIEK) elektron yo'llanma yuboradi. TIEK sog'lig'ingiz va funksionalligingizni baholab, nogironlikni belgilaydi.
 price: Ariza va TIEK ko'rigi uchun davlat boji olinmaydi
 duration: Yo'llanma — 1 ish kuni, my.gov.uz arizasini TIEK — 2 ish kuni ichida ko'radi
+time: Bir necha ish kuni
 where: Onlayn (my.gov.uz), "Inson" markazi, oilaviy poliklinika, TIEK
 checked: 2026-12-22
 draft: false

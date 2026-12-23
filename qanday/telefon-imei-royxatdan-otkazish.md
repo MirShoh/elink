@@ -5,6 +5,7 @@ cluster: Raqamli kirish
 short: O'zbekiston SIM-kartasi bilan ishlaydigan har bir telefonning IMEI kodi UzIMEI tizimida ro'yxatda bo'lishi shart. Tarmoqqa birinchi ulangandan 30 kun ichida ro'yxatdan o'tkazsangiz 88 000 so'm, kechiksangiz 110 000 so'm, 30 kundan keyin aloqa bloklanadi. Do'kondan olingan telefonni sotuvchi ro'yxatdan o'tkazadi.
 price: 30 kun ichida — 88 000 so'm, keyin — 110 000 so'm (har bir IMEI uchun); limitdan oshsa bojxona to'lovi alohida
 duration: Onlayn ro'yxatdan o'tkazish — bir necha daqiqa; aloqa telefon qayta yoqilgandan keyin tiklanadi
+time: Bir necha daqiqa
 where: uzimei.uz, my.gov.uz yoki aeroportdagi bojxona shoxobchasi
 checked: 2026-12-22
 draft: false

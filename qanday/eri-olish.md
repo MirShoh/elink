@@ -5,6 +5,7 @@ cluster: Raqamli kirish
 short: ERI (E-IMZO kaliti) ni onlayn olish mumkin: my.gov.uz yoki e-imzo.soliq.uz da JShShIR va telefon raqamini kiritasiz, ekrandagi QR kodni Soliq Mobile ilovasida skanerlab, Face ID (yuz) bilan tasdiqlaysiz va kompyuterda kalit faylini yaratib, parol qo'yasiz. Onlayn bo'lmasa — Davlat xizmatlari markazida.
 price: Jismoniy shaxs: my.gov.uz orqali ~27 720 so'm (6,3% BHM), DXMda ~30 800 so'm (7% BHM); yuridik shaxs: ~39 600 / 44 000 so'm
 duration: Onlayn — taxminan 15–30 daqiqa; kalit 2 yil (24 oy) amal qiladi
+time: 15–30 daqiqa
 where: Onlayn (my.gov.uz, e-imzo.soliq.uz) yoki Davlat xizmatlari markazi
 checked: 2026-12-22
 draft: false

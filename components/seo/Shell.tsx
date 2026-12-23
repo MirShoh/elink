@@ -3,9 +3,10 @@
 import type { ReactNode } from 'react';
 import { LANGS, LABEL, UI, P, catName, type Lang } from '@/lib/i18n/core';
 import { catSlug } from '@/lib/catalog-meta';
-import { CountBadge, MenuButton, QandayLink, SuggestButton, ThemeButton } from './ShellClient';
+import { CommunityButton, CountBadge, MenuButton, PlanBadge, QandayLink, SuggestButton, ThemeButton } from './ShellClient';
 import { SbCats, type SbRow } from './Compact';
 import { PINNED, PINNED_CATS } from '@/lib/nav-menu';
+import { pt } from '@/lib/planner/i18n';
 import SbToggle from '@/components/SbToggle';
 import { getGuideList } from '@/lib/server/guides';
 import SiteFooter from '@/components/SiteFooter';
@@ -44,6 +45,7 @@ async function Sidebar({ active, lang, nav }: { active: string; lang: Lang; nav:
         {PINNED.map(p => {
           const cnt = p.count === 'cat' ? (nav.cats.find(c => c.id === p.cat)?.count || 0) : p.count === 'guides' ? guidesN : 0;
           if (p.hideEmpty && !cnt) return null;
+          if (p.page) return <Item key={p.id} href={P(lang, p.page)} icon={p.icon} label={pt(lang, p.label)} extra={<PlanBadge />} on={active === p.id} />;
           const label = p.ui ? u[p.ui] : catName(p.cat as string, nav.cats.find(c => c.id === p.cat)?.name || p.label, lang);
           const href = p.id === 'guides' ? P(lang, '/how-to/') : p.id === 'home' ? home : home + '?url=' + encodeURIComponent(catSlug(p.cat as string));
           const on = p.id === 'guides' ? active === 'qanday' : active === 'cat:' + p.cat;
@@ -58,7 +60,7 @@ async function Sidebar({ active, lang, nav }: { active: string; lang: Lang; nav:
         <Item href={home + '?url=barchasi'} icon="fa-border-all" label={u.all} extra={<em className="all">{nav.total}</em>} />
         <SbCats home={home} active={active} rows={nav.cats.filter(c => !PINNED_CATS.has(c.id)).map((c): SbRow => [c.id, encodeURIComponent(catSlug(c.id)), c.icon || 'fa-folder', catName(c.id, c.name, lang), c.count])} />
       </nav>
-      <div className="sb-bottom"><SuggestButton className="sb-cta"><i className="fa-solid fa-lightbulb" aria-hidden="true" />{u.suggest}</SuggestButton></div>
+      <div className="sb-bottom"><div data-stats-slot /><CommunityButton label={{ uz: "Community'ga kirish", ru: 'Войти в Community', en: 'Go to Community' }[lang]} /><SuggestButton className="sb-cta"><i className="fa-solid fa-lightbulb" aria-hidden="true" />{u.suggest}</SuggestButton></div>
     </aside>
   );
 }
@@ -76,7 +78,7 @@ function Crumbs({ crumbs }: { crumbs: Crumb[] }) {
   return <nav className="crumbs" aria-label="breadcrumb">{out}</nav>;
 }
 
-export default function Shell({ lang, active, crumbs, alt, nav, children }: { lang: Lang; active: string; crumbs?: Crumb[]; alt: Alt; nav: Nav; children: ReactNode }) {
+export default function Shell({ lang, active, crumbs, alt, nav, children, noFooter }: { lang: Lang; active: string; crumbs?: Crumb[]; alt: Alt; nav: Nav; children: ReactNode; noFooter?: boolean }) {
   const u = UI[lang];
   return (
     <div className="shell">
@@ -85,7 +87,7 @@ export default function Shell({ lang, active, crumbs, alt, nav, children }: { la
       <div className="col">
         <header className="topbar glass">
           <MenuButton label={u.openMenu} />
-          <a className="tb-logo" href={P(lang, '/')}><img src="/images/eLink_Logo-128.png" alt="" width={30} height={30} /><b>e<span>Link</span></b></a>
+          <a className="tb-logo" href={P(lang, '/')}><img src="/images/eLink_Logo-128.png" alt="" width={32} height={32} /><span><b>e<span>Link</span></b><small>{nav.total} {u.resources}</small></span></a>
           {crumbs ? <Crumbs crumbs={crumbs} /> : null}
           <span className="spacer" />
           <nav className="lang-sw" aria-label={u.lang}>
@@ -96,7 +98,7 @@ export default function Shell({ lang, active, crumbs, alt, nav, children }: { la
           <ThemeButton dark={u.dark} light={u.light} toDark={u.toDark} toLight={u.toLight} />
         </header>
         <main>{children}</main>
-        <SiteFooter lang={lang} total={nav.total} suggest={<SuggestButton className="ft-link">{u.suggest}</SuggestButton>} guides={<A href={P(lang, '/how-to/')}>{u.guides}</A>} />
+        {noFooter ? null : <SiteFooter lang={lang} total={nav.total} suggest={<SuggestButton className="ft-link">{u.suggest}</SuggestButton>} guides={<A href={P(lang, '/how-to/')}>{u.guides}</A>} />}
       </div>
     </div>
   );

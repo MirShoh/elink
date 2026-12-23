@@ -5,6 +5,7 @@ cluster: Moliya va to'lovlar
 short: SMS-kod, PIN, CVV va parolni hech kimga aytmang — bank xodimi yoki ichki ishlar organi xodimi ham so'ramaydi. my.gov.uz da bepul "Kreditga taqiq" qo'ying, shunda sizsiz nomingizga kredit rasmiylashtirib bo'lmaydi. Firibgarlik bo'lsa, darhol kartani bloklang, bank ilovasidagi "Firibgarlik haqida xabar berish" tugmasini bosing va 102 ga murojaat qiling.
 price: Bepul
 duration: Kreditga taqiq — 5 daqiqa, darhol kuchga kiradi
+time: 5 daqiqa
 where: my.gov.uz, bank ilovasi, kredit byurosi KATM sayti (portal.infokredit.uz), ichki ishlar organlari
 checked: 2026-12-22
 draft: false

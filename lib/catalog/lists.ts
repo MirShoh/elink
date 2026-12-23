@@ -51,7 +51,7 @@ export type ListsUi = {
   /** "Qaysi papkaga?" menyusi (asl openMoveFolder) */
   move: { name: string; anchor: HTMLElement } | null;
   /** Shaxsiy kartochka "⋯" menyusi (asl _mcMenu) */
-  mc: { name: string; anchor: HTMLElement } | null;
+  mc: { name: string; anchor: HTMLElement; /** papka menyusi: papka id */ folder?: string } | null;
   /** "O'chirib tashlaysizmi?" (asl deleteCustomApp) */
   delApp: { name: string; n: number } | null;
   /** Brauzer bloklagan havolalar (asl _multiBlocked) */

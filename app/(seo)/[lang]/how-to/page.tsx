@@ -4,7 +4,7 @@ import { notFound } from 'next/navigation';
 import { isLang, P, PREFIX, UI, type Lang } from '@/lib/i18n/core';
 import { SITE, favicon } from '@/lib/catalog-meta';
 import { getSeo } from '@/lib/server/seo-data';
-import { CLUSTER_ICONS, getGuideSet, searchNorm, type Guide } from '@/lib/server/guides';
+import { cardTime, CLUSTER_ICONS, getGuideSet, searchNorm, type Guide } from '@/lib/server/guides';
 import { altOf, catLinksOf, navOf, pageMeta } from '@/lib/server/seo-page';
 import Shell from '@/components/seo/Shell';
 import { CatLinks, JsonLd } from '@/components/seo/common';
@@ -61,7 +61,7 @@ export default async function GuidesHubPage({ params, searchParams }: Props) {
       const pr = t.meta.price || '';
       return {
         slug: t.slug, href: P(lang, `/how-to/${t.slug}/`), q: L(searchText(t)), free: isFree(t), title: L(t.meta.title),
-        short: L(short(t.meta.short || t.meta.description)), duration: L(t.meta.duration || ''), price: L(pr.length > 28 ? pr.slice(0, 26) + '…' : pr),
+        short: L(short(t.meta.short || t.meta.description)), duration: L(cardTime(t.meta)), price: L(pr.length > 28 ? pr.slice(0, 26) + '…' : pr),
         draft: !!t.meta.draft, nw: isNew(t), logos: (t.hosts || []).slice(0, 3).map(h => favicon(h)), view: 'qanday/' + t.slug,
       };
     }),

@@ -5,6 +5,7 @@ cluster: Shaxsiy hujjatlar
 short: Report it right away to the passport desk or a Public Service Center. For a new ID card, apply on my.gov.uz, pay the fee (≈0.8 BHM via the portal) and on the chosen day go in for fingerprints and a photo. A lost biometric passport is also replaced with an ID card.
 price: Via my.gov.uz 0.801 BHM (≈352,440 soum), at a center 0.89 BHM; a fine for the loss may also apply
 duration: Application — 10 minutes, card — about 1 working day after documents are accepted
+time: About 1 working day
 where: Online application (my.gov.uz) + passport desk or Public Service Center
 checked: 2026-12-22
 draft: false

@@ -2,9 +2,16 @@
 // Katalog menyusi (components/catalog/Sidebar.tsx) ham, statik sahifalar menyusi (components/seo/Shell.tsx) ham shundan chiziladi:
 // band qo'shish, olib tashlash, tartibini yoki "Yangi" belgisini o'zgartirish faqat shu yerda qilinadi.
 
-export type PinId = 'home' | 'my_apps' | 'favorites' | 'collections' | 'guides' | 'suggested';
+/** "Kun tartibim" (/planner/) hali tayyorlanmoqda: lokalda ko'rinadi, serverda PLANNER=1 sozlamasi bilan ochiladi.
+ *  Yig'ishda emas, ishga tushganda o'qiladi: test saytdagi yig'maning o'zi elink.uz ga chiqadi, u yerda sozlama yo'q — yopiq qoladi.
+ *  Brauzerda qiymat <html data-planner> dan olinadi (ikkala asosiy layout qo'yadi) */
+export const PLANNER_ON = typeof document === 'undefined'
+  ? process.env.NODE_ENV !== 'production' || process.env.PLANNER === '1'
+  : document.documentElement.dataset.planner === '1';
+
+export type PinId = 'home' | 'planner' | 'my_apps' | 'favorites' | 'collections' | 'guides' | 'suggested';
 /** Sanoq qayerdan: shaxsiy ro'yxat, saqlanganlar, tavsiyalar (brauzer xotirasi) yoki kategoriya resurslari soni */
-export type PinCount = 'my' | 'fav' | 'picks' | 'cat' | 'guides';
+export type PinCount = 'my' | 'fav' | 'picks' | 'cat' | 'guides' | 'plan';
 
 export type Pin = {
   id: PinId;
@@ -13,6 +20,8 @@ export type Pin = {
   label: string;
   /** Statik sahifalarda nom: UI[lang] kaliti; yo'q bo'lsa — kategoriya nomi (catName) */
   ui?: 'home' | 'myList' | 'saved' | 'picks' | 'guides';
+  /** Alohida sahifa manzili (til qo'shimchasisiz); nomi — lib/planner/i18n.ts da */
+  page?: string;
   /** Katalogda ochiladigan bo'lim (?url=<slug>); guides — alohida sahifa /how-to/ */
   cat?: string;
   count?: PinCount;
@@ -27,6 +36,7 @@ export type Pin = {
 export const PINNED: Pin[] = [
   { id: 'home', icon: 'fa-house', label: 'Bosh sahifa', ui: 'home', cat: 'home' },
   { id: 'my_apps', icon: 'fa-folder-open', label: "Shaxsiy ro'yxat", ui: 'myList', cat: 'my_apps', count: 'my' },
+  ...(PLANNER_ON ? [{ id: 'planner', icon: 'fa-list-check', label: 'Kun tartibim', page: '/planner/', count: 'plan' } as Pin] : []),
   { id: 'favorites', icon: 'fa-heart', label: 'Saqlanganlar', ui: 'saved', cat: 'favorites', count: 'fav', tone: 'rose' },
   { id: 'collections', icon: 'fa-star', label: 'Tavsiyalar', ui: 'picks', cat: 'collections', count: 'picks' },
   { id: 'guides', icon: 'fa-book-open', label: 'Qanday qilinadi?', ui: 'guides', count: 'guides' },

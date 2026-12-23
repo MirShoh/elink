@@ -71,7 +71,7 @@ export function proxy(req: NextRequest) {
   }
   const old = legacyPath(p);
   if (old) return redirect(req, old);
-  if (/^(\/(ru|en))?\/(category|r|how-to|terms|sponsor|advertise)(\/|$)/.test(p) && !p.endsWith('/')) return redirect(req, p + '/');
+  if (/^(\/(ru|en))?\/(category|r|how-to|terms|sponsor|advertise|planner)(\/|$)/.test(p) && !p.endsWith('/')) return redirect(req, p + '/');
 
   const pl = /^\/(ru|en)\//.exec(p);
   if (pl) return rewrite(req, p, pl[1]);

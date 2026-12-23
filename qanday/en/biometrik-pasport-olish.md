@@ -5,6 +5,7 @@ cluster: Shaxsiy hujjatlar
 short: You fill in the form on my.gov.uz and pay the state fee online (cheaper through the portal), then go to the chosen Public Services Center or migration office to submit your photo and fingerprints. The passport is usually ready within 10 working days.
 price: State fee about 1 BHM (440,000 so'm), cheaper via the portal (~0.9 BHM); less for under-16s. The exact amount is shown on the payment page
 duration: up to 10 working days (after biometric data is submitted)
+time: Up to 10 working days
 where: Online form (my.gov.uz) + one visit to a center
 checked: 2026-12-22
 draft: false

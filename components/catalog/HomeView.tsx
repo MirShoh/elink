@@ -13,9 +13,53 @@ import ItemIcon from './ItemIcon';
 import { hl } from './bits';
 import { isHomeSponsored, isSponsored, splitSponsored } from '@/lib/sponsored';
 import { countSponsorViews } from '@/lib/sponsor-views';
+import { PLANNER_ON } from '@/lib/nav-menu';
+import { quickAdd, quickDone, useToday } from '@/lib/planner/use-today';
+import { langOf, lowDay, MONS, pt } from '@/lib/planner/i18n';
 
 /** Bosh sahifada ko'pi bilan nechta homiy ("Bosh sahifa" tarifi; ko'p bo'lsa — har kirishda tasodifiy 4 tasi) */
 const HOME_SPONSORS = 4;
+
+/** "Kun tartibim" kartasi (bosh blokning o'ng tomoni): bugungi varaq. Shu yerning o'zida ish yoziladi va bajarildi deb belgilanadi.
+ *  Brauzer xotirasidan o'qiladi; sana ham faqat brauzerda yoziladi (statik sahifadagi sana eskirib qoladi) */
+const PLAN_IDEAS = ['Hisobot 18:00', 'Ertaga shifokorga'];
+function HomePlan({ prefix }: { prefix: string }) {
+  const lang = langOf(prefix), L = (uz: string, v?: Record<string, string | number>) => pt(lang, uz, v);
+  const { left, late, done, list } = useToday();
+  const [now, setNow] = useState<Date | null>(null);
+  const [v, setV] = useState('');
+  const [msg, setMsg] = useState<{ t: string; undo?: () => void } | null>(null);
+  const inp = useRef<HTMLInputElement>(null);
+  useEffect(() => { setNow(new Date()); }, [left]);
+  useEffect(() => { if (!msg) return; const id = setTimeout(() => setMsg(null), 6000); return () => clearTimeout(id); }, [msg]);
+  const add = () => {
+    if (!v.trim()) { inp.current?.focus(); return; }
+    const when = quickAdd(v, lang);
+    setMsg({ t: when ? L('Yozildi: {d}', { d: lowDay(when, lang) }) : L("Saqlab bo'lmadi, brauzer xotirasi yopiq") });
+    if (when) setV('');
+  };
+  return (
+    <section className="hm-plan" aria-label={L('Kun tartibim')}>
+      <a className="hp-h" href={prefix + '/planner/'}>
+        <span className="hp-d" aria-hidden="true"><small>{now ? MONS[lang][now.getMonth()].slice(0, 3) : '\u00a0'}</small><b>{now ? now.getDate() : '\u00a0'}</b></span>
+        <span className="hp-n"><b>{L('Kun tartibim')}</b>
+          <small>{left ? <>{L('Bugun {n} ta ish qoldi', { n: left })}{late ? <em>{late === left ? L('kechikdi') : L('{n} tasi kechikdi', { n: late })}</em> : null}</> : done ? L('Bugungi ishlar bajarildi') : L('Bugungi ishlar bir joyda')}</small></span>
+        <i className="fa-solid fa-arrow-right" aria-hidden="true" />
+      </a>
+      {left ? <ul className="hp-l">{list.map(x => (
+        <li key={x.id} className={x.late ? 'late' : undefined}>
+          <button type="button" aria-label={L('{n}: bajarildi', { n: x.title })} onClick={() => { const undo = quickDone(x.id); setMsg({ t: L('Bajarildi'), undo }); }}><i className="fa-solid fa-check" aria-hidden="true" /></button>
+          <span>{x.title}</span>{x.time || x.late ? <time>{x.time || L('kechikdi')}</time> : null}
+        </li>))}</ul>
+        : <div className="hp-i">{PLAN_IDEAS.map(q => <button key={q} type="button" onClick={() => { setV(L(q)); inp.current?.focus(); }}>{L(q)}</button>)}</div>}
+      <p className="hp-m" role="status">{msg ? <>{msg.t}{msg.undo ? <button type="button" onClick={() => { msg.undo?.(); setMsg(null); }}>{L('Qaytarish')}</button> : null}</> : null}</p>
+      <form className="hp-f" onSubmit={e => { e.preventDefault(); add(); }}>
+        <input ref={inp} value={v} onChange={e => setV(e.target.value)} maxLength={160} autoComplete="off" enterKeyHint="done" aria-label={L('Yangi ish')} placeholder={L('Bugun nima qilasiz?')} />
+        <button type="submit" aria-label={L("Ish qo'shish")}><i className="fa-solid fa-plus" aria-hidden="true" /></button>
+      </form>
+    </section>
+  );
+}
 
 /** "Homiy" qatori: barcha bo'limlardagi faol homiy resurslar. Ro'yxat brauzerda tuziladi (tasodifiy tartib server
  *  bilan to'qnashmasin), shuning uchun birinchi chizishda bo'sh — qidiruv qismi ostida, sahifa sakramaydi */
@@ -229,11 +273,11 @@ export default function HomeView() {
           </div>
           <div className="hm-quick"><span>{t("Ko'p qidiriladi:")}</span>{HOME_QUICK.map(q => <button key={q} type="button" onClick={() => homeSearch(q)}>{t(q)}</button>)}</div>
         </div>
-        <ol className="hm-how" aria-label={t('Qanday foydalaniladi')}>
+        {PLANNER_ON ? <HomePlan prefix={prefix} /> : <ol className="hm-how" aria-label={t('Qanday foydalaniladi')}>
           <li><span className="hm-n">1</span><span><b>{t('Qidiring')}</b>{t(" yoki menyudan bo'lim tanlang")}</span></li>
           <li><span className="hm-n">2</span><span><b>{t('Oching')}</b>{t(" — sayt yoki ilovaga bir bosishda o'tasiz")}</span></li>
           <li><span className="hm-n">3</span><span><i className="fa-regular fa-heart" aria-hidden="true" /> <b>{t('Saqlang')}</b>{t(' — "Shaxsiy ro\'yxat"da papkalarga ajrating')}</span></li>
-        </ol>
+        </ol>}
       </div>
 
       <HomeSponsors />

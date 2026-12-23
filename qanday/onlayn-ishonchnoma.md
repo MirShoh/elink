@@ -5,6 +5,7 @@ cluster: Shaxsiy hujjatlar
 short: Faqat mashina haydash uchun bo'lsa, my.gov.uz da elektron ishonchnoma rasmiylashtiriladi (1 oy, 6 oy yoki 3 yil). Sotish, garovga qo'yish yoki chet elga olib chiqish uchun notarial ishonchnoma kerak, uni e-notarius.uz orqali videoqo'ng'iroqda ham olish mumkin. Davlat xizmatlarini boshqa odam orqali olish uchun Vakolat.uz bepul.
 price: Haydash uchun my.gov.uz: 0,18 / 0,9 / 1,8 BHM (1 oy / 6 oy / 3 yil); notarial: yaqin qarindoshga 0,5 BHM, boshqa shaxsga 2 BHM + notarius xizmatlari; Vakolat.uz — bepul
 duration: Elektron ishonchnoma — to'lovdan keyin darhol; notarial — notarius bilan kelishilgan vaqtda
+time: Elektron — darhol
 where: my.gov.uz, SafeRoad YHXX ilovasi, vakolat.uz, e-notarius.uz yoki notarius idorasi
 checked: 2026-12-22
 draft: false

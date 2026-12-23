@@ -5,6 +5,7 @@ cluster: Ta'lim
 short: Kunduzgi bo'limda o'qiyotgan talabalar kontrakt to'lovi uchun imtiyozli ta'lim krediti oladi: qizlarga foizsiz, yigitlarga Markaziy bankning asosiy stavkasi darajasida (hozir 14%). Ariza "Ta'lim krediti" axborot tizimi yoki my.gov.uz orqali onlayn beriladi va 5 ish kunida ko'riladi; pul to'g'ridan-to'g'ri OTM hisobiga tushadi. Qaytarish o'qish tugagandan keyingi 7-oydan boshlanib, 7 yil davom etadi.
 price: Qizlarga foizsiz; yigitlarga MB asosiy stavkasi darajasida (2026-yil kuzida 14%)
 duration: Ariza — 15–30 daqiqa, ko'rib chiqish — 5 ish kuni
+time: 5 ish kuni
 where: Onlayn — "Ta'lim krediti" axborot tizimi yoki my.gov.uz; bank (NBU va boshqa banklar)
 checked: 2026-12-22
 draft: false

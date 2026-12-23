@@ -5,6 +5,7 @@ cluster: Transport
 short: Jismoniy shaxsdan mashina olganda sotuvchi bilan notariusda oldi-sotdi shartnomasini tuzasiz, so'ng 10 kun ichida my.gov.uz orqali YHXBB ga qayta ro'yxatdan o'tkazish arizasini berasiz. YHXBB ga faqat ko'rik va hujjatlarni olish uchun borasiz. Ishlab chiqarilganiga 10 yildan oshmagan avtomobillar uchun pul 2026-yil 1-apreldan faqat bank eskrou hisobi orqali to'lanadi.
 price: Eskrou komissiyasi (davlat banklarida ko'pi bilan 25% BHM ≈ 110 000 so'm — bu faqat bank komissiyasi) + notarius xizmati + davlat boji + YHXBB to'lovlari (alohida)
 duration: Notarius va bank — odatda 1 kun; YHXBB arizasi shartnomadan keyin 10 kun ichida beriladi, ko'rik belgilangan kuni
+time: Ariza 10 kun ichida
 where: Notarius + onlayn ariza (my.gov.uz) + YHXBB bo'limi
 checked: 2026-12-22
 draft: false

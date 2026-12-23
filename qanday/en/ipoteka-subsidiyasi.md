@@ -5,6 +5,7 @@ cluster: Moliya va to'lovlar
 short: Citizens with no home and a modest income apply on my.gov.uz. With at least 30 points on the social criteria, you get up to 30 million soum toward the down payment and help with part of the interest for the first 5 years. New-build (primary market) homes only.
 price: The subsidy is not repaid; mortgage rate and terms depend on the bank
 duration: Application — online; intake rounds open on dates announced by the ministry
+time: On announced dates
 where: Online (my.gov.uz, myGov app), Public Service Center + bank
 checked: 2026-12-22
 draft: false

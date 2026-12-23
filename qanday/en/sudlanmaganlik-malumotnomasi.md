@@ -5,6 +5,7 @@ cluster: Shaxsiy hujjatlar
 short: You get the no-criminal-record certificate that is requested for work, a visa or study by logging in to my.gov.uz with OneID and submitting an application. A small state fee is paid, and the finished certificate with a QR code arrives in your personal account.
 price: State fee about 10% of BHM (~44,000 so'm at 440,000); getting it the same day at a centre costs the same again; the exact amount is on the payment page
 duration: Application — 5 minutes, processing — usually a few working days
+time: Apply in 5 min
 where: Online — my.gov.uz or the Public Services Center
 checked: 2026-12-22
 draft: false

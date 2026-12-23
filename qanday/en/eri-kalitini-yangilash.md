@@ -5,6 +5,7 @@ cluster: Raqamli kirish
 short: An ERI key is valid for 24 months (2 years). "Renewing" means getting a new key: online, the same way as the first time — on my.gov.uz or e-imzo.soliq.uz with a QR code and Face ID — or at a public service centre. Documents signed with the old key stay valid.
 price: Individual: ~27,720 so'm via my.gov.uz (6.3% of BHM), ~30,800 so'm at a centre (7% of BHM)
 duration: Online — 15–30 minutes
+time: 15–30 minutes
 where: Online (my.gov.uz, e-imzo.soliq.uz) or a public service centre
 checked: 2026-12-22
 draft: false

@@ -5,6 +5,7 @@ cluster: Moliya va to'lovlar
 short: Uy-joyi yo'q va daromadi yuqori bo'lmagan fuqarolar my.gov.uz orqali ariza beradi. Ijtimoiy mezonlar bo'yicha kamida 30 ball to'plansa, boshlang'ich badal uchun 30 mln so'mgacha va dastlabki 5 yil foizning bir qismi uchun subsidiya beriladi. Faqat birlamchi bozordagi uy-joyga.
 price: Subsidiya qaytarilmaydi; ipoteka foizi va shartlari bankka bog'liq
 duration: Ariza — onlayn; qabul bosqichlari vazirlik e'lon qilgan sanalarda ochiladi
+time: E'lon qilingan kunlarda
 where: Onlayn (my.gov.uz, myGov ilovasi), Davlat xizmatlari markazi + bank
 checked: 2026-12-22
 draft: false

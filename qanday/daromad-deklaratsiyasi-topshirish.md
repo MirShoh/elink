@@ -5,6 +5,7 @@ cluster: Soliq va biznes
 short: Asosiy ish joyidan boshqa daromadingiz bo'lsa (uy sotish, ijara, chet eldan daromad va boshqalar), keyingi yilning 1-aprelgacha my3.soliq.uz shaxsiy kabinetida deklaratsiya topshirasiz, 1-iyungacha soliqni to'laysiz. Soliq stavkasi 12%.
 price: Soliq stavkasi 12%; deklaratsiya topshirish bepul
 duration: Topshirish — keyingi yilning 1-apreligacha, soliqni to'lash — 1-iyunigacha; to'ldirishga 20–40 daqiqa ketadi
+time: 1-aprelgacha
 where: Onlayn (my3.soliq.uz) yoki soliq inspeksiyasi
 checked: 2026-12-22
 draft: false

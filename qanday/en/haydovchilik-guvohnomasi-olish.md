@@ -5,6 +5,7 @@ cluster: Transport
 short: First you get a medical certificate (083/h) and two dispensary certificates, study at a driving school, pass the theory and practical exams at the Unified Examination Center, then apply for the license on my.gov.uz. For category B the total is roughly 9.6–10.6 million soum plus the medical exam fee.
 price: Exams 1.5 + 1.5 million soum, license ≈1.4 BHM; driving school extra
 duration: Usually 2–3 months (driving school takes about 2–2.5 months)
+time: 2–3 months
 where: Online (my.gov.uz, yim.uz) + driving school, clinic, exam track
 checked: 2026-12-22
 draft: false

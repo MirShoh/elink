@@ -5,6 +5,7 @@ cluster: Ish va pensiya
 short: Since 1 March 2025, the old-age pension is granted automatically, without an application, when you reach retirement age, based on interagency data. Retirement age is 60 for men and 55 for women. For early (preferential) retirement, you apply through my.gov.uz. Most important is to check your work record in advance.
 price: Free
 duration: Automatic; early retirement — usually reviewed in about 10 days
+time: Automatic
 where: Automatic / online — my.gov.uz "Pensiya" section
 checked: 2026-12-22
 draft: false

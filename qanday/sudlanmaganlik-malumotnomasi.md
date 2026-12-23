@@ -5,6 +5,7 @@ cluster: Shaxsiy hujjatlar
 short: Ish, viza yoki o'qish uchun so'raladigan sudlanmaganlik ma'lumotnomasini my.gov.uz da OneID bilan kirib, ariza berib olasiz. Kichik davlat boji to'lanadi, tayyor ma'lumotnoma QR kod bilan shaxsiy kabinetga keladi.
 price: Davlat boji BHM ning 10 foizi atrofida (440 000 so'mda ~44 000 so'm); markazda shu kuni olish uchun yana shuncha qo'shimcha to'lanadi; aniq summa to'lov sahifasida
 duration: Ariza — 5 daqiqa, tayyorlanishi — odatda bir necha ish kuni
+time: Ariza 5 daqiqa
 where: Onlayn — my.gov.uz yoki Davlat xizmatlari markazi
 checked: 2026-12-22
 draft: false

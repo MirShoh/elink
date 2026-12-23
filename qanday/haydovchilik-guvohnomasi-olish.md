@@ -5,6 +5,7 @@ cluster: Transport
 short: Avval tibbiy ma'lumotnoma (083/h) va ikkita dispanser ma'lumotnomasini olasiz, avtomaktabda o'qiysiz, Yagona imtihon markazida nazariy va amaliy imtihon topshirasiz, so'ng my.gov.uz da guvohnomani rasmiylashtirasiz. B toifa uchun jami taxminan 9,6–10,6 mln so'm va ko'rik puli ketadi.
 price: Imtihonlar 1,5 + 1,5 mln so'm, guvohnoma ≈1,4 BHM; avtomaktab alohida
 duration: Odatda 2–3 oy (avtomaktab taxminan 2–2,5 oy)
+time: 2–3 oy
 where: Onlayn (my.gov.uz, yim.uz) + avtomaktab, klinika, imtihon maydonchasi
 checked: 2026-12-22
 draft: false

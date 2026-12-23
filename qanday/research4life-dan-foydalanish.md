@@ -5,6 +5,7 @@ cluster: Ta'lim
 short: Research4Life — BMT tashkilotlari va 200 gacha nashriyotning platformasi. Unda 30 mingdan ortiq ilmiy jurnal, kitob va bazalar bor. research4life.org → ACCESS CONTENT → LOG IN orqali universitet bergan login-parol bilan kirasiz, inglizcha qidirasiz va "Full Text Online" orqali PDF olasiz. Talaba va xodim uchun bepul.
 price: Talaba va xodim uchun bepul (obunani universitet rasmiylashtiradi)
 duration: Kirish 2–3 daqiqa
+time: 2–3 daqiqa
 where: Onlayn — research4life.org
 checked: 2026-12-22
 draft: false

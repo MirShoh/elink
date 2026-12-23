@@ -5,6 +5,7 @@ cluster: Ish va pensiya
 short: Ishni rasmiy vakansiyalar portalida qidirasiz: OneID orqali kirib rezyume joylaysiz va mos vakansiyalarga ariza yuborasiz. Ish topilmasa, bandlikka ko'maklashish markazida (onlayn ham) ishsiz sifatida ro'yxatga turib, kasbga o'qish va nafaqa imkoniyatlaridan foydalanasiz.
 price: Bepul
 duration: Rezyume joylash — 15–20 daqiqa
+time: 15–20 daqiqa
 where: Onlayn yoki bandlikka ko'maklashish markazi
 checked: 2026-12-22
 draft: false

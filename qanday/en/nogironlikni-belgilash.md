@@ -5,6 +5,7 @@ cluster: Ijtimoiy yordam
 short: You apply through my.gov.uz, an "Inson" center, a social worker or your family doctor. The doctor reviews the records and sends an electronic referral to the medical-social expert commission (TIEK). The commission assesses your health and functioning and determines disability.
 price: No state fee for the application or the TIEK assessment
 duration: Referral — 1 working day; TIEK reviews a my.gov.uz application within 2 working days
+time: A few working days
 where: Online (my.gov.uz), "Inson" center, family clinic, TIEK
 checked: 2026-12-22
 draft: false

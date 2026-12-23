@@ -8,7 +8,7 @@ import path from 'path';
 import { catIntro, catName, type Lang } from '@/lib/i18n/core';
 import { descFor } from './catalog';
 import { getSeo, type SeoCat } from './seo-data';
-import { extractStructured, getGuideIndex, getGuideSet, type Guide } from './guides';
+import { cardTime, extractStructured, getGuideIndex, getGuideSet, type Guide } from './guides';
 import { smallTalk, type TalkAnswer } from './assistant-talk';
 
 // Matnni bir xil ko'rinishga keltirish (asl assistant.js norm()). guides.ts dagi searchNorm'dan farqi: ь/ъ
@@ -113,7 +113,7 @@ function buildIndex({ cats, tasks, lang = 'uz', prefix = '' }: { cats: SeoCat[];
     }
   }
   const guides = tasks.map(t => ({
-    slug: t.slug, title: t.meta.title, short: t.meta.short || '', duration: t.meta.duration || '', draft: !!t.meta.draft,
+    slug: t.slug, title: t.meta.title, short: t.meta.short || '', duration: cardTime(t.meta), draft: !!t.meta.draft,
     doc: makeDoc([[t.meta.title, 6], [(t.meta.keywords || []).join(' '), 5], [t.meta.cluster, 2], [(t.hosts || []).join(' '), 3],
       [t.meta.short, 1.5], [t.meta.description, 1]]),
   }));

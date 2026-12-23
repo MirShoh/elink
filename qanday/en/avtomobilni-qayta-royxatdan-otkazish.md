@@ -5,6 +5,7 @@ cluster: Transport
 short: When you buy a car from a private individual, you sign a sales contract with the seller at a notary, then within 10 days submit a re-registration application to the traffic police (YHXBB) through my.gov.uz. You visit the YHXBB only for the inspection and to collect your documents. For cars no more than 10 years old, payment since 1 April 2026 goes only through a bank escrow account.
 price: Escrow commission (at state banks at most 25% of the BHM ≈ 110,000 so'm — this is only the bank's fee) + notary + state fee + YHXBB payments (separately)
 duration: Notary and bank — usually 1 day; the YHXBB application is filed within 10 days of the contract, inspection on the appointed day
+time: Apply within 10 days
 where: Notary + online application (my.gov.uz) + YHXBB registration office
 checked: 2026-12-22
 draft: false

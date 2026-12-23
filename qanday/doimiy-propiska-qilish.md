@@ -5,6 +5,7 @@ cluster: Shaxsiy hujjatlar
 short: Propiskani my.gov.uz da OneID bilan kirib, "Doimiy yashash joyi bo'yicha ro'yxatga olish" yoki "Vaqtinchalik ro'yxatga olish" xizmatidan onlayn qilasiz. Uy egasi roziligini tizim orqali tasdiqlaydi, tayyor ma'lumotnoma QR kod bilan kabinetga keladi.
 price: Davlat boji kichik (BHM ning ulushi) — aniq summa to'lov sahifasida chiqadi
 duration: Ariza — 10 daqiqa, ko'rib chiqish — bir necha ish kuni
+time: Ariza 10 daqiqa
 where: Onlayn — my.gov.uz yoki Davlat xizmatlari markazi
 checked: 2026-12-22
 draft: false

@@ -5,6 +5,7 @@ cluster: Ish va pensiya
 short: You search for jobs on the official vacancies portal: log in with OneID, post a resume and send applications to suitable vacancies. If you do not find a job, you register as unemployed at an employment assistance center (also possible online) and can use vocational training and benefit opportunities.
 price: Free
 duration: Posting a resume — 15–20 minutes
+time: 15–20 minutes
 where: Online or an employment assistance center
 checked: 2026-12-22
 draft: false

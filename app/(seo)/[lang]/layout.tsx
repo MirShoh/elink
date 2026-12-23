@@ -5,6 +5,7 @@ import '@fortawesome/fontawesome-free/css/fontawesome.min.css';
 import '@fortawesome/fontawesome-free/css/solid.min.css';
 import '@/styles/seo.css';
 import { jakarta } from '@/lib/fonts';
+import { PLANNER_ON } from '@/lib/nav-menu';
 import { isLang, LANGS, UI } from '@/lib/i18n/core';
 import SeoBody from '@/components/seo/SeoBody';
 import SuggestDialog from '@/components/seo/SuggestDialog';
@@ -41,7 +42,7 @@ export default async function SeoLayout({ children, params }: { children: React.
     sgDescPh: u.sgDescPh, sgContact: u.sgContact, optional: u.optional, sgContactPh: u.sgContactPh, send: u.send, sending: u.sending,
     sgNeed: u.sgNeed, sgOk: u.sgOk, sgFail: u.sgFail };
   return (
-    <html lang={lang} className={jakarta.variable} suppressHydrationWarning>
+    <html lang={lang} className={jakarta.variable} data-planner={PLANNER_ON ? '1' : undefined} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_HEAD }} />
         <script type="speculationrules" dangerouslySetInnerHTML={{ __html: SPECULATION }} />

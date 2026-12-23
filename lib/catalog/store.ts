@@ -286,7 +286,7 @@ export function createCatalogStore(init: CatalogInit): StoreApi<CatalogState> {
           activeCat: id, query: '', cq: '', myFolderOpen: null, dropOpen: false,
           pageTitle: catTitle,
           // Barcha qidiruv inputlari placeholder ni yangilash
-          searchPh: catTitle ? `${catTitle} ichida qidirish...` : 'Qidirish...',
+          searchPh: catTitle && id !== 'home' ? `${catTitle} ichida qidirish...` : 'Qidirish...',
         });
         document.getElementById('mainContent')?.scrollTo({ top: 0, behavior: 'smooth' });
       },

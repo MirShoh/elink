@@ -5,6 +5,7 @@ cluster: Tanlovlar
 short: Specialists aged 20–40 working in Kashkadarya region sign in to my.bsa.uz with OneID, choose their nomination and apply. Applications close at 23:59 on 24 December 2026; then come a test, an essay and an interview.
 price: Free
 duration: Application — 15–20 minutes; competition — December 2026 to January 2027
+time: Apply in 15–20 min
 where: my.bsa.uz (via OneID)
 checked: 2026-12-22
 new_until: 2026-12-24

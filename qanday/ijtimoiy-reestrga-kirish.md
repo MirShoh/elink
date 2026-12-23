@@ -5,6 +5,7 @@ cluster: Ijtimoiy yordam
 short: Kam ta'minlangan oilalar uchun nafaqa va moddiy yordam Ijtimoiy himoya yagona reyestri orqali tayinlanadi. Arizani my.gov.uz orqali yoki mahalla/ijtimoiy xizmatlar orqali berasiz; oila daromadi va tarkibi tizimda tekshiriladi, natija SMS yoki kabinetda bildiriladi.
 price: Bepul
 duration: Ariza — 15 daqiqa, ko'rib chiqish — taxminan 1 oy ichida
+time: Taxminan 1 oy
 where: Onlayn (my.gov.uz) yoki mahalla / ijtimoiy xizmatlar
 checked: 2026-12-22
 draft: false

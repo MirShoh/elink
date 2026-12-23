@@ -5,6 +5,7 @@ cluster: Shaxsiy hujjatlar
 short: Voyaga yetmagan farzandlar va mulkiy nizo bo'lmasa, er-xotin birgalikda FHDYo ga yoki my.gov.uz orqali ariza beradi. Farzand bo'lsa, mulk bo'yicha kelishmovchilik bo'lsa yoki biri rozi bo'lmasa, ish sudda ko'riladi (davlat boji 2 BHM).
 price: Sud yo'li: da'vo uchun davlat boji 2 BHM (≈880 000 so'm), takroriy da'vo 4 BHM. FHDYo yo'li: alohida davlat boji, summasi to'lov sahifasida chiqadi
 duration: FHDYo yo'li: ariza berilgandan 3 oy o'tgach qayd etiladi; sudda yarashtirish uchun 6 oygacha muddat berilishi mumkin
+time: FHDYoda 3 oy
 where: FHDYo, my.gov.uz yoki tuman (shahar) fuqarolik ishlari sudi
 checked: 2026-12-22
 draft: false

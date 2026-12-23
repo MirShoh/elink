@@ -5,6 +5,7 @@ cluster: Soliq va biznes
 short: Uyni ijaraga beruvchi shartnomani ijara.soliq.uz da bepul ro'yxatdan o'tkazadi. Ijaradan olingan daromadga 12% soliq to'lanadi, lekin hisob eng kam ijara stavkasidan past bo'lmaydi. Talabalarga ijaraga berilgan uy daromadi soliqdan ozod. Shartnomasiz yoki ro'yxatdan o'tkazmasdan ijaraga berish 5–10 BHM jarimaga olib keladi.
 price: Ro'yxatdan o'tkazish bepul; soliq — ijara daromadining 12 foizi
 duration: Ro'yxatdan o'tkazish — 10–15 daqiqa
+time: 10–15 daqiqa
 where: ijara.soliq.uz (ERI kaliti bilan)
 checked: 2026-12-22
 draft: false

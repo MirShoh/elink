@@ -5,6 +5,7 @@ cluster: Raqamli kirish
 short: You log in to my.gov.uz through OneID, find the service you need via search, fill in and submit the application and (if the service is paid) pay online. The application status is visible in your personal account. For many services, paying through the portal is cheaper than at a service center.
 price: Depends on the service; some fees are lower through the portal (e.g. ERI: 6.3% of BHM online, 7% at a centre)
 duration: Submitting the application takes 10–20 minutes; review time depends on the service
+time: Apply in 10–20 min
 where: Online — my.gov.uz
 checked: 2026-12-22
 draft: false

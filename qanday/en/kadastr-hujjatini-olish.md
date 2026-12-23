@@ -5,6 +5,7 @@ cluster: Shaxsiy hujjatlar
 short: You order the extract confirming ownership of real estate online through the cadastre service on my.gov.uz: enter the property's cadastral number or address, pay, and download the finished electronic document from your account. The document is verified by a QR code.
 price: The fee is tied to the BHM and depends on the property type and area — the amount appears on the payment page when you apply
 duration: Application — 10 minutes; the electronic extract arrives in your account after review (the term is shown on the service page)
+time: Apply in 10 min
 where: Online (my.gov.uz) or Public Services Center
 checked: 2026-12-22
 draft: false

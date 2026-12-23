@@ -5,6 +5,7 @@ cluster: Shaxsiy hujjatlar
 short: One of the future spouses fills in the application in the "Nikohni qayd etish" service on my.gov.uz, and the other confirms it from their own account. Applying is free; the state fee and certificate cost about 35 percent of BHM (the base calculation amount) in total. The marriage is usually registered one month after the application.
 price: State fee + certificate ≈ 35% of BHM
 duration: Application — 10 minutes, registration — usually after 1 month
+time: Usually 1 month
 where: Online application (my.gov.uz) + wedding ceremony at the civil registry office (FHDYO)
 checked: 2026-12-22
 draft: false

@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation';
 import { isLang, LANGS, P, PREFIX, type Lang } from '@/lib/i18n/core';
 import { SITE, favicon, host } from '@/lib/catalog-meta';
 import { getSeo } from '@/lib/server/seo-data';
-import { BHM, CALC_NAMES, CLUSTER_ICONS, getGuideSet, getGuideView, som, staleDays, uzDate } from '@/lib/server/guides';
+import { BHM, CALC_NAMES, cardTime, CLUSTER_ICONS, getGuideSet, getGuideView, som, staleDays, uzDate } from '@/lib/server/guides';
 import { altOf, catLinksOf, navOf, pageMeta } from '@/lib/server/seo-page';
 import Shell, { A } from '@/components/seo/Shell';
 import { CatLinks, JsonLd } from '@/components/seo/common';
@@ -99,7 +99,7 @@ export default async function GuidePage({ params }: Props) {
         <p className="note"><i className="fa-solid fa-circle-info" aria-hidden="true" /><span>{L("eLink rasmiy davlat organi emas. Narx, muddat va talablar o'zgarishi mumkin — ariza berishdan oldin rasmiy saytda tekshiring.")}</span></p>
         <Feedback lang={lang} name={viewName} q={L("Bu qo'llanma foydali bo'ldimi?")} yes={X('Ha')} no={X("Yo'q")} old={X("Ma'lumot eskirgan")} />
         {v.related.length ? <><h2>{L("O'xshash qo'llanmalar")}</h2><ul className="rel">{v.related.map(r => (
-          <li key={r.slug}><a className="card" href={Q(`/how-to/${r.slug}/`)}><span className="ic-box" aria-hidden="true"><i className={'fa-solid ' + (CLUSTER_ICONS[r.meta.cluster] || 'fa-book-open')} /></span><span>{L(r.meta.title)}{r.meta.duration ? <small><i className="fa-solid fa-clock" aria-hidden="true" /> {L(r.meta.duration)}</small> : null}</span><i className="fa-solid fa-arrow-right ar" aria-hidden="true" /></a></li>
+          <li key={r.slug}><a className="card" href={Q(`/how-to/${r.slug}/`)}><span className="ic-box" aria-hidden="true"><i className={'fa-solid ' + (CLUSTER_ICONS[r.meta.cluster] || 'fa-book-open')} /></span><span>{L(r.meta.title)}{cardTime(r.meta) ? <small><i className="fa-solid fa-clock" aria-hidden="true" /> {L(cardTime(r.meta))}</small> : null}</span><i className="fa-solid fa-arrow-right ar" aria-hidden="true" /></a></li>
         ))}</ul></> : null}
         <h2>{L("Katalog bo'limlari")}</h2>
         <CatLinks lang={lang} cats={catLinksOf(seo)} />

@@ -5,6 +5,7 @@ cluster: Transport
 short: A license is issued for 10 years. When it expires, you log in to my.gov.uz with OneID, apply for the "Driver's license replacement" service, pay the state fee and collect the finished license at the traffic police (YHXBB) office or order delivery by mail.
 price: Licence issuance fee via my.gov.uz is 1.4 BHM (616,000 so'm); the exact amount appears on the payment page
 duration: Application — 10–15 minutes, production — a few working days
+time: Apply in 10–15 min
 where: Online (my.gov.uz) + pickup at the traffic police (YHXBB) office or by mail
 checked: 2026-12-22
 draft: false

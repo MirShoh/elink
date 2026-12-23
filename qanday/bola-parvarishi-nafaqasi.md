@@ -5,6 +5,7 @@ cluster: Ijtimoiy yordam
 short: Ishlaydigan onaga (byudjetdan tashqari tashkilotda) nafaqani ish beruvchi to'laydi, ariza ish joyida beriladi. Ishlamaydigan yoki daromadi past oilalar esa Ijtimoiy reyestr orqali, my.gov.uz da yoki mahallada ariza beradi. 2027-yil 1-yanvardan mehnat shartnomasi bilan ishlaydigan onalarga nafaqani farzandi 1 yoshga to'lguncha Ijtimoiy sug'urta jamg'armasi to'laydi.
 price: Bepul (nafaqa olish uchun to'lov yo'q)
 duration: Ish joyida — ariza berilgan oydan; reyestr orqali — bir necha ish kuni, 12 oyga tayinlanadi
+time: Bir necha ish kuni
 where: Ish beruvchi (buxgalteriya/kadrlar), my.gov.uz yoki mahalla / ijtimoiy himoya bo'limi
 checked: 2026-12-22
 draft: false

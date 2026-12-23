@@ -5,6 +5,7 @@ cluster: Shaxsiy hujjatlar
 short: If you only need to let someone drive your car, issue an electronic power of attorney on my.gov.uz (1 month, 6 months or 3 years). To sell, pledge or take the car abroad you need a notarized one, which you can also get over video call via e-notarius.uz. To use public services through another person, Vakolat.uz is free.
 price: Driving via my.gov.uz: 0.18 / 0.9 / 1.8 BHM (1 mo / 6 mo / 3 yrs); notarized: 0.5 BHM for a close relative, 2 BHM for anyone else + notary fees; Vakolat.uz — free
 duration: Electronic — immediately after payment; notarized — at the time agreed with the notary
+time: Electronic — at once
 where: my.gov.uz, SafeRoad YHXX app, Vakolat.uz platform, e-notarius.uz or a notary office
 checked: 2026-12-22
 draft: false

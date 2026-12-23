@@ -2,7 +2,7 @@
 //
 // Fayl tuzilishi (namuna: qanday/_namuna.md):
 //   ---                                  ← sarlavha qismi (frontmatter)
-//   title, description, cluster, short, price, duration, where, checked, draft, related: [..], sources: (- Nomi | https://..)
+//   title, description, cluster, short, price, duration, time (kartochka uchun qisqa muddat), where, checked, draft, related: [..], sources: (- Nomi | https://..)
 //   ---
 //   Markdown matn. "## Qadamma-qadam" ichidagi raqamli ro'yxat → HowTo qadamlari; "## Tez-tez beriladigan savollar" → FAQ.
 //   [[My.gov.uz]] → katalogdagi resursga tugma;  [[OneID|https://id.egov.uz/]] → istalgan saytga tugma.
@@ -24,10 +24,12 @@ const ROOT = process.cwd();
 const QDIR = path.join(ROOT, 'qanday');
 
 export type GuideMeta = {
-  title?: string; description?: string; cluster?: string; short?: string; price?: string; duration?: string; where?: string;
+  title?: string; description?: string; cluster?: string; short?: string; price?: string; duration?: string; time?: string; where?: string;
   checked?: string; published?: string; draft?: boolean; related?: string[]; sources?: string[]; keywords?: string[];
   [k: string]: unknown;
 };
+/** Kartochkalardagi qisqa muddat (time); bo'lmasa — to'liq duration. To'liq matn faqat qo'llanma ichida */
+export const cardTime = (m: GuideMeta) => String(m.time || m.duration || '');
 export type Guide = { slug: string; meta: GuideMeta; body: string; hosts: string[] };
 export type GuideSet = { lang: Lang; tasks: Guide[]; published: Guide[]; drafts: Guide[]; bySlug: Map<string, Guide> };
 
@@ -205,7 +207,7 @@ export async function getGuideIndex(lang: Lang): Promise<GuideSet> {
 }
 
 const listItem = (lang: Lang, t: Guide): GuideListItem => ({
-  slug: t.slug, title: t.meta.title, cluster: t.meta.cluster || '', duration: t.meta.duration || '', href: P(lang, `/how-to/${t.slug}/`),
+  slug: t.slug, title: t.meta.title, cluster: t.meta.cluster || '', duration: cardTime(t.meta), href: P(lang, `/how-to/${t.slug}/`),
   hosts: t.hosts, draft: !!t.meta.draft, checked: t.meta.checked || '',
   ...(t.meta.new_until ? { nw: String(t.meta.new_until).slice(0, 10) } : {}),
   ...(t.meta.top ? { top: true } : {}),

@@ -5,6 +5,7 @@ cluster: Shaxsiy hujjatlar
 short: Anketani my.gov.uz da to'ldirib, davlat bojini onlayn to'laysiz (portal orqali arzonroq), keyin tanlangan Davlat xizmatlari markazi yoki migratsiya bo'limiga borib, rasm va barmoq izini topshirasiz. Pasport odatda 10 ish kunigacha tayyorlanadi.
 price: Davlat boji 1 BHM atrofida (440 000 so'm), portal orqali arzonroq (~0,9 BHM); 16 yoshgacha kamroq. Aniq summa to'lov sahifasida chiqadi
 duration: 10 ish kunigacha (biometrika topshirilgandan keyin)
+time: 10 ish kunigacha
 where: Onlayn anketa (my.gov.uz) + markazga bir marta borish
 checked: 2026-12-22
 draft: false

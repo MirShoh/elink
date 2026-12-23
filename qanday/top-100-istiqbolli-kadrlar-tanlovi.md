@@ -5,6 +5,7 @@ cluster: Tanlovlar
 short: Qashqadaryoda ishlaydigan 20–40 yoshli mutaxassislar my.bsa.uz saytida OneID orqali kirib, o'z nominatsiyasini tanlab ariza beradi. Ariza 2026-yil 24-dekabr soat 23:59 gacha qabul qilinadi; keyin test, esse va suhbat bo'ladi.
 price: Bepul
 duration: Ariza — 15–20 daqiqa; tanlov — 2026-yil dekabr – 2027-yil yanvar
+time: Ariza 15–20 daqiqa
 where: my.bsa.uz (OneID orqali)
 checked: 2026-12-22
 new_until: 2026-12-24

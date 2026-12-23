@@ -1,21 +1,8 @@
 'use client';
 // "Community'ga kirish" havolasi. Faqat community sayti bor hostlarda ko'rinadi: elink.uz -> community.elink.uz, test.elink.uz -> test-community.
 // Bir xil image production'ga ham chiqadi, shuning uchun manzil build'da emas, brauzerdagi hostdan aniqlanadi.
-import { useEffect, useState } from 'react';
 import { useCatalog } from '@/lib/catalog/store';
-
-const COMMUNITY: Record<string, string> = {
-  'elink.uz': 'https://community.elink.uz/',
-  'www.elink.uz': 'https://community.elink.uz/',
-  'test.elink.uz': 'https://test-community.elink.uz/',
-  localhost: 'http://localhost:4000/',   // lokal dev (elink-community-dev)
-};
-
-export function useCommunityUrl() {
-  const [url, setUrl] = useState<string | null>(null);
-  useEffect(() => { setUrl(COMMUNITY[window.location.hostname] || null); }, []);
-  return url;
-}
+import { useCommunityUrl } from '@/lib/community-url';
 
 export default function CommunityLink({ variant }: { variant: 'sidebar' | 'pill' }) {
   const t = useCatalog(s => s.t);

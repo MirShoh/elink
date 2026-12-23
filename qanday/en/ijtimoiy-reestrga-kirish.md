@@ -5,6 +5,7 @@ cluster: Ijtimoiy yordam
 short: Benefits and financial assistance for low-income families are assigned through the Unified Social Protection Register. You apply through my.gov.uz or through the mahalla / social services; the family's income and composition are checked in the system, and the result is sent by SMS or shown in your account.
 price: Free
 duration: Application — 15 minutes, review — within about 1 month
+time: About 1 month
 where: Online (my.gov.uz) or mahalla / social services
 checked: 2026-12-22
 draft: false

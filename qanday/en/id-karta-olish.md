@@ -5,6 +5,7 @@ cluster: Shaxsiy hujjatlar
 short: You apply on my.gov.uz, pay the state fee online, then go to the migration office or Public Services Center to provide a photo and fingerprints. For adults, an ID card is issued for 10 years.
 price: Via my.gov.uz 0.801 BHM (352,440 so'm), at a Public Services Center 0.89 BHM (~391,600 so'm); the amount changes with the BHM
 duration: Application — 10 minutes; the centre tells you by SMS or in your account when the card is ready
+time: Apply in 10 min
 where: Online application (my.gov.uz) + one visit to a center
 checked: 2026-12-22
 draft: false

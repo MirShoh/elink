@@ -5,6 +5,7 @@ cluster: Raqamli kirish
 short: ERI kaliti 24 oy (2 yil) amal qiladi. "Yangilash" aslida yangi kalit olish demak: uni ERI olishdagi kabi onlayn — my.gov.uz yoki e-imzo.soliq.uz da QR kod va Face ID bilan — yoki Davlat xizmatlari markazida olasiz. Eski kalit bilan imzolangan hujjatlar kuchida qoladi.
 price: Jismoniy shaxs: my.gov.uz orqali ~27 720 so'm (6,3% BHM), DXMda ~30 800 so'm (7% BHM)
 duration: Onlayn — 15–30 daqiqa
+time: 15–30 daqiqa
 where: Onlayn (my.gov.uz, e-imzo.soliq.uz) yoki Davlat xizmatlari markazi
 checked: 2026-12-22
 draft: false

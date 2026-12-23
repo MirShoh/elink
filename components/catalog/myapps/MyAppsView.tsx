@@ -12,14 +12,13 @@ import { hl } from '../bits';
 import { matchItem, sortItems } from '../Content';
 import { getShareHistory } from '../share/lib';
 import {
-  closeMyFolder, deleteMyFolder, folderById, folderItems, folderOf, itemUrls, moveApp, openItemUrls, openMyFolder,
+  closeMyFolder, deleteMyFolder, folderById, folderItems, folderOf, itemUrls, moveApp, openItemUrls, openMoveFolder, openMyFolder,
   openNewFolder, renameMyFolder, shareMyFolder, slOpen,
 } from './actions';
 
 function Banner() {
   const api = useCatalogApi();
   const t = useCatalog(s => s.t);
-  const showNewFolder = useCatalog(s => s.customApps.length > 0 && s.myFolders.length === 0);
   useLists(s => s.histVer);
   const histCount = getShareHistory().length;
   return (
@@ -32,12 +31,21 @@ function Banner() {
         </div>
         <div className="fd-banner-btns">
           {histCount > 0 && <button onClick={() => listsUi.setState({ shareHist: nextN() })} className="fd-btn fd-btn-ghost"><i className="fa-solid fa-share-nodes" aria-hidden="true" />{t(' Ulashganlar ')}<span className="fd-pill">{histCount}</span></button>}
-          {/* "Yangi papka" faqat boshqa joyda papka yaratish tugmasi bo'lmaganda: ro'yxat bo'sh bo'lsa pastda "Papka yaratish",
-              papkalar bo'lsa ular orasida "+ Yangi papka" kartasi bor — takrorlanmasin */}
-          {showNewFolder && <button onClick={() => openNewFolder(api)} className="fd-btn fd-btn-ghost"><i className="fa-solid fa-folder-plus" aria-hidden="true" />{t(' Yangi papka')}</button>}
           <button onClick={() => api.getState().ext.openListBuilderModal?.()} className="fd-btn fd-btn-main"><i className="fa-solid fa-wand-magic-sparkles" aria-hidden="true" />{t(' Ro’yxat tuzish')}</button>
         </div>
       </div>
+    </div>
+  );
+}
+
+// Amallar qatori: resurs qo'shish va yangi papka (ulashish — yuqoridagi bannerda)
+function Toolbar() {
+  const api = useCatalogApi();
+  const t = useCatalog(s => s.t);
+  return (
+    <div className="pl-bar">
+      <button onClick={() => api.getState().ext.openCustomModal?.()} className="pl-btn pl-btn-main"><i className="fa-solid fa-plus" aria-hidden="true" />{t("Resurs qo'shish")}</button>
+      <button onClick={() => openNewFolder(api)} className="pl-btn"><i className="fa-solid fa-folder-plus" aria-hidden="true" />{t('Yangi papka')}</button>
     </div>
   );
 }
@@ -66,22 +74,22 @@ function FolderTile({ f, drop }: { f: { id: string; name: string; src?: string }
   const customApps = useCatalog(s => s.customApps);
   const items = customApps.filter(a => a.f === f.id);
   return (
-    <div className={`fd-tile${drop.key === f.id ? ' fd-drop-on' : ''}`} role="button" tabIndex={0} onClick={() => openMyFolder(api, f.id)} onKeyDown={e => { if (e.key === 'Enter') openMyFolder(api, f.id); }}
+    <div className={`pl-fold${drop.key === f.id ? ' fd-drop-on' : ''}`} role="button" tabIndex={0} onClick={() => openMyFolder(api, f.id)}
+      onKeyDown={e => { if (e.key === 'Enter' && e.target === e.currentTarget) openMyFolder(api, f.id); }}
       aria-label={t(`${f.name} papkasi, ${items.length} ta resurs`)} data-folder={f.id} {...dropProps(api, drop, f.id, f.id)}>
-      <div className="fd-tile-ic" aria-hidden="true"><i className="fa-solid fa-folder" /></div>
-      <div className="fd-tile-body">
+      <span className="pl-fold-ic" aria-hidden="true"><i className="fa-solid fa-folder" /></span>
+      <span className="pl-fold-b">
         <b title={f.name}>{f.name}</b>
-        <span className="fd-tile-meta">
-          {items.length ? <span className="fd-tile-logos" aria-hidden="true">{items.slice(0, 4).map((i, k) => <span key={k} className="fd-logo"><ItemIcon item={i} cls="w-full h-full object-contain" /></span>)}</span> : null}
-          <small>{t(`${items.length} ta resurs`)}</small>
-          {f.src ? <i className="fa-solid fa-link fd-tile-src" title={t('Ulashilgan ro’yxatdan olingan')} aria-label={t('Ulashilgan ro’yxatdan olingan')} /> : null}
-        </span>
-      </div>
+        <small>{items.length ? <span className="fd-tile-logos" aria-hidden="true">{items.slice(0, 3).map((i, k) => <span key={k} className="fd-logo"><ItemIcon item={i} cls="w-full h-full object-contain" /></span>)}</span> : null}{t(`${items.length} ta resurs`)}{f.src ? <i className="fa-solid fa-link" title={t('Ulashilgan ro’yxatdan olingan')} aria-label={t('Ulashilgan ro’yxatdan olingan')} /> : null}</small>
+      </span>
+      <button className="mc-more" onClick={e => { e.stopPropagation(); listsUi.setState({ mc: { name: f.name, folder: f.id, anchor: e.currentTarget } }); }}
+        title={t('Amallar')} aria-label={t(`${f.name} — amallar`)} aria-haspopup="menu"><i className="fa-solid fa-ellipsis-vertical" aria-hidden="true" /></button>
     </div>
   );
 }
 
-// Shaxsiy ro'yxat kartasi — ixcham bir qator: logo, nom, sayt manzili; amallar "⋯" menyusida
+// Shaxsiy ro'yxat kartasi: nom va izoh, pastda sayt manzili + papka va yurakcha. Butun karta bosiladi (saytni ochadi).
+// Tahrirlash va o'chirish — "⋯" menyusida; izoh yo'q bo'lsa o'rnida "Izoh qo'shish"
 function MyCard({ item, q2 }: { item: Item; q2: string }) {
   const api = useCatalogApi();
   const t = useCatalog(s => s.t);
@@ -89,19 +97,30 @@ function MyCard({ item, q2 }: { item: Item; q2: string }) {
   const url = [item.u, item.androidUrl, item.iosUrl].map(u => String(u || '').trim()).find(u => /^https?:\/\//i.test(u)) || '';
   const name = unEnt(item.n || '');
   const nUrls = itemUrls(item).length;
-  const sub = url ? getDomain(url) : unEnt(item.d || '');
+  const desc = unEnt(item.d || '').trim();
   const click = () => {
     if (!url) { api.getState().ext.openEditModal?.(item.n); return; }
     if (!openItemUrls(api, item.n)) window.open(url, '_blank', 'noopener,noreferrer');
     slOpen(api, item.n);
   };
   return (
-    <article className="mc" onClick={click} aria-label={name} title={unEnt(item.d || name)}>
-      <span className="mc-logo card-logo-wrap"><ItemIcon item={item} cls="w-full h-full object-contain" /></span>
-      <span className="mc-b"><b>{hl(name, q2)}</b><small>{nUrls > 1 ? <><i className="fa-solid fa-layer-group mc-multi" aria-hidden="true" />{t(` ${nUrls} ta havola · ${sub}`)}</> : sub}</small></span>
-      {isFav ? <i className="fa-solid fa-heart mc-favdot" title={t('Sevimli')} aria-hidden="true" /> : null}
-      <button className="mc-more" data-n={name} onClick={e => { e.stopPropagation(); listsUi.setState({ mc: { name: item.n, anchor: e.currentTarget } }); }}
-        title={t('Amallar')} aria-label={t(`${name} — amallar`)} aria-haspopup="menu"><i className="fa-solid fa-ellipsis-vertical" aria-hidden="true" /></button>
+    <article className="mc mc-lg" onClick={click} title={url ? t('Ochish') : undefined}>
+      <div className="mc-top">
+        <span className="mc-logo card-logo-wrap"><ItemIcon item={item} cls="w-full h-full object-contain" /></span>
+        <div className="mc-b">
+          <b>{url ? <a href={url} target="_blank" rel="noopener noreferrer" onClick={e => { e.preventDefault(); e.stopPropagation(); click(); }}>{hl(name, q2)}</a> : hl(name, q2)}</b>
+          {desc
+            ? <p className="mc-d" title={desc}>{hl(desc, q2)}</p>
+            : <button className="mc-d mc-d-add" onClick={e => { e.stopPropagation(); api.getState().ext.openEditModal?.(item.n); }}>{t("Izoh qo'shish")}</button>}
+        </div>
+        <button className="mc-more" data-n={name} onClick={e => { e.stopPropagation(); listsUi.setState({ mc: { name: item.n, anchor: e.currentTarget } }); }}
+          title={t('Amallar')} aria-label={t(`${name} — amallar`)} aria-haspopup="menu"><i className="fa-solid fa-ellipsis-vertical" aria-hidden="true" /></button>
+      </div>
+      <div className="mc-foot">
+        <span className="mc-url">{url ? <>{nUrls > 1 ? t(`${nUrls} ta havola · ${getDomain(url)}`) : getDomain(url)}<i className="fa-solid fa-arrow-up-right-from-square" aria-hidden="true" /></> : null}</span>
+        <button className="mc-ib" onClick={e => { e.stopPropagation(); openMoveFolder(api, item.n, e.currentTarget); }} title={t('Papkaga ko’chirish')} aria-label={t('Papkaga ko’chirish')} aria-haspopup="menu"><i className="fa-solid fa-folder-open" aria-hidden="true" /></button>
+        <button className={`mc-ib${isFav ? ' on' : ''}`} onClick={e => { e.stopPropagation(); api.getState().toggleFav(item.n); }} aria-pressed={isFav} title={t(isFav ? 'Sevimlilardan olib tashlash' : 'Sevimlilarga qo’shish')} aria-label={t(isFav ? 'Sevimlilardan olib tashlash' : 'Sevimlilarga qo’shish')}><i className="fa-solid fa-heart" aria-hidden="true" /></button>
+      </div>
     </article>
   );
 }
@@ -212,52 +231,34 @@ export default function MyAppsView() {
 
   return (
     <div className="animate-fade-up space-y-3">
-      {!folder && <Banner />}
+      {!folder && <><Banner /><Toolbar /></>}
       {folder ? (
         <div>
-          <div className="fd-head">
-            <button onClick={() => closeMyFolder(api)} className={`fd-back${dropKey === 'main' ? ' fd-drop-on' : ''}`} data-drop-main="1" aria-label={t("Shaxsiy ro'yxatga qaytish")} title={t('Resursni shu yerga sudrab tashlasangiz, asosiy ro\'yxatga o\'tadi')}
-              {...dropProps(api, drop, 'main', null)}><i className="fa-solid fa-arrow-left" aria-hidden="true" />{t(" Shaxsiy ro'yxat")}</button>
-            <div className="fd-head-main">
-              <div className="fd-tile-ic" aria-hidden="true"><i className="fa-solid fa-folder-open" /></div>
-              <div className="min-w-0">
-                <h3 className="fd-head-t">{folder.name}</h3>
-                <p className="fd-head-s">{t(`${all.length} ta resurs`)}</p>
-              </div>
-            </div>
-            {/* Kam ishlatiladigan amallar — o'ng yuqori burchakda, ixcham */}
-            <div className="fd-head-btns fd-head-corner">
-              {all.length ? <button onClick={() => shareMyFolder(api, folder.id)} className="fd-cbtn fd-cbtn-share" title={t('Papkani ulashish')}><i className="fa-solid fa-share-nodes" aria-hidden="true" />{t(' Ulashish')}</button> : null}
-              <button onClick={() => renameMyFolder(api, folder.id)} className="fd-cbtn" title={t("Nomini o'zgartirish")} aria-label={t("Nomini o'zgartirish")}><i className="fa-solid fa-pen" aria-hidden="true" /></button>
-              <button onClick={() => deleteMyFolder(api, folder.id)} className="fd-cbtn fd-cbtn-del" title={t("Papkani o'chirish")} aria-label={t("Papkani o'chirish")}><i className="fa-solid fa-trash" aria-hidden="true" /></button>
-            </div>
+          <div className="pl-bar pl-bar-f">
+            <button onClick={() => closeMyFolder(api)} className={`pl-back${dropKey === 'main' ? ' fd-drop-on' : ''}`} data-drop-main="1" aria-label={t("Shaxsiy ro'yxatga qaytish")} title={t('Resursni shu yerga sudrab tashlasangiz, asosiy ro\'yxatga o\'tadi')}
+              {...dropProps(api, drop, 'main', null)}><i className="fa-solid fa-arrow-left" aria-hidden="true" />{t("Shaxsiy ro'yxat")}</button>
+            <span className="pl-fold-ic" aria-hidden="true"><i className="fa-solid fa-folder-open" /></span>
+            <div className="pl-fold-b pl-head-b"><b>{folder.name}</b><small>{t(`${all.length} ta resurs`)}</small></div>
+            <button onClick={() => api.getState().ext.openCustomModal?.()} className="pl-btn pl-btn-main"><i className="fa-solid fa-plus" aria-hidden="true" />{t("Resurs qo'shish")}</button>
+            {all.length ? <button onClick={() => shareMyFolder(api, folder.id)} className="pl-btn"><i className="fa-solid fa-share-nodes" aria-hidden="true" />{t('Ulashish')}</button> : null}
+            <button onClick={() => renameMyFolder(api, folder.id)} className="pl-btn pl-btn-ic" title={t("Nomini o'zgartirish")} aria-label={t("Nomini o'zgartirish")}><i className="fa-solid fa-pen" aria-hidden="true" /></button>
+            <button onClick={() => deleteMyFolder(api, folder.id)} className="pl-btn pl-btn-ic pl-btn-del" title={t("Papkani o'chirish")} aria-label={t("Papkani o'chirish")}><i className="fa-solid fa-trash" aria-hidden="true" /></button>
           </div>
         </div>
       ) : !q && myFolders.length ? (
         <>
           <div>
-            <div className="fd-sub"><i className="fa-solid fa-folder" aria-hidden="true" />{t(' Papkalar ')}<span className="fd-pill">{myFolders.length}</span><span className="fd-dnd-hint"><i className="fa-solid fa-hand-pointer" aria-hidden="true" />{t(' Resursni sichqoncha bilan papkaga sudrab tashlash mumkin')}</span></div>
-            <div className="fd-tiles">
-              {myFolders.map(f => <FolderTile key={f.id} f={f} drop={drop} />)}
-              <div className="fd-tile fd-tile-new" role="button" tabIndex={0} onClick={() => openNewFolder(api)} onKeyDown={e => { if (e.key === 'Enter') openNewFolder(api); }}>
-                <div className="fd-tile-ic" aria-hidden="true"><i className="fa-solid fa-folder-plus" /></div>
-                <div className="fd-tile-body"><b>{t('Yangi papka')}</b><small>{t("Mavzu bo'yicha ajrating")}</small></div>
-              </div>
-            </div>
+            <div className="fd-sub">{t('Papkalar')}<span className="fd-pill">{myFolders.length}</span></div>
+            <div className="pl-folds">{myFolders.map(f => <FolderTile key={f.id} f={f} drop={drop} />)}</div>
           </div>
           <div>
-            <div className="fd-sub"><i className="fa-solid fa-bars-staggered" aria-hidden="true" />{t(" Asosiy ro'yxat ")}<span className="fd-pill">{customApps.filter(a => !folderOf(s, a)).length}</span></div>
+            <div className="fd-sub">{t("Asosiy ro'yxat")}<span className="fd-pill">{customApps.filter(a => !folderOf(s, a)).length}</span>{items.length ? <span className="fd-dnd-hint">{t('Resursni sichqoncha bilan papkaga sudrab tashlash mumkin')}</span> : null}</div>
+            {!items.length && <p className="fd-hint">{t('Bu yerda papkaga solinmagan resurslar turadi.')}</p>}
           </div>
         </>
       ) : null}
 
-      <div id="myAppsGrid" className="mc-grid">
-        {!q && (
-          <div className="mc mc-add" data-addcard="1" role="button" tabIndex={0} onClick={() => api.getState().ext.openCustomModal?.()} onKeyDown={e => { if (e.key === 'Enter') api.getState().ext.openCustomModal?.(); }}>
-            <span className="mc-logo mc-add-ic" aria-hidden="true"><i className="fa-solid fa-plus" /></span>
-            <span className="mc-b"><b>{t(folder ? 'Shu papkaga qo’shish' : 'Yangi resurs qo’shish')}</b><small>{t('Sayt yoki ilova havolasi')}</small></span>
-          </div>
-        )}
+      <div id="myAppsGrid" className="mc-grid mc-grid-lg">
         {items.map(i => (
           <div key={i.n} data-appname={i.n} {...dnd(i.n)}
             className={[dragging === i.n ? 'opacity-30 scale-95 ring-2 ring-violet-400/50' : '', pop === i.n ? 'scale-105' : ''].filter(Boolean).join(' ') || undefined}

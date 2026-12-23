@@ -5,6 +5,7 @@ cluster: Ijtimoiy yordam
 short: Daromadi past oilalar 18 yoshgacha bolalar nafaqasi (12 oyga) va moddiy yordam (6 oyga) uchun my.gov.uz orqali bepul ariza beradi. Avval oila "Ijtimoiy himoya yagona reyestri"ga kiritilgan bo'lishi kerak. 2027-yil 1-yanvardan reyestrga kiritish yangi ball tizimi bilan baholanadi (PF-193).
 price: Bepul
 duration: Ariza — 10–15 daqiqa, ko'rib chiqish — bir necha ish kuni
+time: Ariza 10–15 daqiqa
 where: Onlayn — my.gov.uz yoki mahalla/ijtimoiy himoya bo'limi
 checked: 2026-12-22
 draft: false

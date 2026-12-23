@@ -5,6 +5,7 @@ cluster: Shaxsiy hujjatlar
 short: Bola tug'ilgach, tibbiy ma'lumot tug'ruqxonadan tizimga avtomatik o'tadi, lekin bolaning ismi va ota-ona ma'lumotlarini siz tasdiqlaysiz — my.gov.uz orqali yoki FHDYo da. Qayd etilgach, onaning kabinetiga QR kodli ma'lumotnoma keladi — u gerbli guvohnoma bilan teng kuchga ega. O'z vaqtida qayd etish bepul.
 price: O'z vaqtida qayd etish bepul; qog'oz guvohnomaning takroriy nusxasi uchun kichik boj olinadi
 duration: FHDYo ma'lumotni olgach — 3 ish soati ichida qayd etiladi; yuklab olish — 2 daqiqa
+time: 3 ish soati ichida
 where: Onlayn (my.gov.uz) yoki FHDYO bo'limi
 checked: 2026-12-22
 draft: false

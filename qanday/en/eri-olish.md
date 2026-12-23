@@ -5,6 +5,7 @@ cluster: Raqamli kirish
 short: An e-signature (ERI, E-IMZO key) can be obtained online: on my.gov.uz or e-imzo.soliq.uz you enter your JShShIR (personal ID number) and phone number, scan the QR code on the screen with the Soliq Mobile app and confirm with Face ID, then create the key file on your computer and set a password. If online does not work — at the Public Services Center.
 price: Individual: ~27,720 so'm via my.gov.uz (6.3% of BHM), ~30,800 so'm at a public service centre (7% of BHM); legal entity: ~39,600 / 44,000 so'm
 duration: Online — about 15–30 minutes
+time: 15–30 minutes
 where: Online (my.gov.uz, e-imzo.soliq.uz) or the Public Services Center
 checked: 2026-12-22
 draft: false

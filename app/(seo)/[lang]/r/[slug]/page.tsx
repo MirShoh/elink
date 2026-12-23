@@ -6,7 +6,7 @@ import { isLang, LANGS, P, TAGS, UI, catName, type Lang } from '@/lib/i18n/core'
 import { SITE, catSlug, cut, favicon, host, safeUrl } from '@/lib/catalog-meta';
 import { descFor, hasDescFor } from '@/lib/server/catalog';
 import { getSeo } from '@/lib/server/seo-data';
-import { getGuideIndex, guidesByHost } from '@/lib/server/guides';
+import { cardTime, getGuideIndex, guidesByHost } from '@/lib/server/guides';
 import { resourceGraph } from '@/lib/server/jsonld';
 import { getResourceText } from '@/lib/server/resource-text';
 import '@/styles/resource-text.css';
@@ -130,7 +130,7 @@ export default async function ResourcePage({ params }: Props) {
       {g.length ? <>
         <h2><i className="fa-solid fa-book-open" style={{ color: 'var(--brand)', fontSize: 18, marginRight: 8 }} aria-hidden="true" />{ui.guidesFor(i.n)}{ui.guideNote}</h2>
         <ul className="rel">{g.map(t0 => { const t = gTitle(t0); return (
-          <li key={t.slug}><A className="card" href={P(lang, `/how-to/${t.slug}/`)}><span>{t.meta.title}{t.meta.duration ? <small>{t.meta.duration}</small> : null}</span><i className="fa-solid fa-arrow-right ar" aria-hidden="true" /></A></li>
+          <li key={t.slug}><A className="card" href={P(lang, `/how-to/${t.slug}/`)}><span>{t.meta.title}{cardTime(t.meta) ? <small>{cardTime(t.meta)}</small> : null}</span><i className="fa-solid fa-arrow-right ar" aria-hidden="true" /></A></li>
         ); })}</ul>
       </> : null}
       {nearShown.length ? <>

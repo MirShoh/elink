@@ -1,6 +1,8 @@
 'use client';
 // Statik sahifalar qobig'ining brauzer qismi (asl seo-shell.js → SHELL_JS): menyu, tungi rejim, menyudagi sonlar,
 // til va tekshiruv rejimini eslab qolish
+import { useCommunityUrl } from '@/lib/community-url';
+import { useToday } from '@/lib/planner/use-today';
 import { useEffect, useState, type ReactNode } from 'react';
 import { useShell } from './shell-store';
 
@@ -73,6 +75,12 @@ export function CountBadge({ kind, className }: { kind: 'my' | 'fav' | 'picks'; 
   return <em className={className} data-cnt={kind} hidden={!n}>{n || null}</em>;
 }
 
+/** "Kun tartibim" yonidagi son: bugun qolgan ishlar */
+export function PlanBadge() {
+  const { left } = useToday();
+  return <em hidden={!left}>{left || null}</em>;
+}
+
 export function SuggestButton({ children, className }: { children: ReactNode; className: string }) {
   return <button className={className} type="button" data-suggest onClick={() => useShell.getState().setSg(true)}>{children}</button>;
 }
@@ -80,4 +88,10 @@ export function SuggestButton({ children, className }: { children: ReactNode; cl
 export function Toast() {
   const msg = useShell(s => s.toast);
   return <div className="sg-toast" id="sgToast" role="status" hidden={!msg}><i className="fa-solid fa-circle-check" aria-hidden="true" /><span>{msg}</span></div>;
+}
+
+/** Community tugmasi — katalog menyusidagi bilan bir xil; community sayti yo'q hostlarda ko'rinmaydi */
+export function CommunityButton({ label }: { label: string }) {
+  const url = useCommunityUrl();
+  return url ? <a className="sb-cta cm" href={url} aria-label={label} title={label}><i className="fa-solid fa-users" aria-hidden="true" />{label}</a> : null;
 }

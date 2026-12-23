@@ -5,6 +5,7 @@ cluster: Shaxsiy hujjatlar
 short: my.gov.uz da ariza berib, davlat bojini onlayn to'laysiz, keyin migratsiya bo'limi yoki Davlat xizmatlari markaziga borib rasm va barmoq izini topshirasiz. Kattalar uchun ID karta 10 yilga beriladi.
 price: My.gov.uz orqali 0,801 BHM (352 440 so'm), Davlat xizmatlari markazida 0,89 BHM (~391 600 so'm); BHM o'zgarsa summa ham o'zgaradi
 duration: Ariza — 10 daqiqa; karta tayyor bo'lgach markaz SMS yoki kabinet orqali xabar beradi
+time: Ariza 10 daqiqa
 where: Onlayn ariza (my.gov.uz) + markazga bir marta borish
 checked: 2026-12-22
 draft: false

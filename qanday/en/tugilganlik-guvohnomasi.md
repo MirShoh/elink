@@ -5,6 +5,7 @@ cluster: Shaxsiy hujjatlar
 short: After a child is born, the data goes into the system automatically from the maternity hospital. Once the birth is registered at the civil registry office (FHDYO), a notification arrives in the mother's my.gov.uz account and you can download a QR-coded certificate, which has the same legal force as the certificate with the coat of arms. If you need a paper certificate, you get it from the FHDYO.
 price: Registering on time is free; a duplicate paper certificate costs a small fee
 duration: Once the registry gets the data, it registers within 3 working hours; download — 2 minutes
+time: Within 3 working hours
 where: Online (my.gov.uz) or FHDYO office
 checked: 2026-12-22
 draft: false

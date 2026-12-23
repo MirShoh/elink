@@ -5,6 +5,7 @@ cluster: Ijtimoiy yordam
 short: Low-income families apply free of charge via my.gov.uz for child benefit up to age 18 (for 12 months) and financial assistance (for 6 months). The family must first be entered in the "Unified Social Protection Registry". From 1 January 2027, inclusion in the registry is assessed with a new points system (PF-193).
 price: Free
 duration: Application — 10–15 minutes, review — a few working days
+time: Apply in 10–15 min
 where: Online — my.gov.uz or the mahalla / social protection office
 checked: 2026-12-22
 draft: false

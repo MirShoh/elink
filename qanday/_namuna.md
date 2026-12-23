@@ -8,6 +8,7 @@ cluster: Shaxsiy hujjatlar
 short: Qisqa javob — 2–3 gapda eng muhimi: qayerda, qancha, qancha vaqt.
 price: Masalan, 0,8 BHM (portalda aniq summa ko'rsatiladi)
 duration: Masalan, 1 ish kuni
+time: 1 ish kuni
 where: Onlayn (my.gov.uz) + markazga bir marta borish
 checked: 2026-11-27
 # Faktlar rasmiy manba bilan tekshirilgach draft: false qiling — sahifa Google'ga chiqadi.

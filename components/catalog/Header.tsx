@@ -8,7 +8,7 @@ import { localHref } from '@/lib/i18n/spa';
 import { FILTERS, totalOf } from '@/lib/catalog/util';
 import { LangSwitch } from './bits';
 import SearchBox from './SearchBox';
-import { MobileNav, SortSelect, useMobMenu } from './Sidebar';
+import { MobileNav, SortSelect, useGoHome, useMobMenu } from './Sidebar';
 
 /** html.dark holati (bosh skript qo'ygan) — o'zgarishini kuzatadi */
 function useDark() {
@@ -29,6 +29,7 @@ export function toggleTheme() {
 }
 
 export function MobileHeader() {
+  const goHome = useGoHome();
   const t = useCatalog(s => s.t);
   const lang = useCatalog(s => s.lang);
   const prefix = useCatalog(s => s.prefix);
@@ -42,11 +43,11 @@ export function MobileHeader() {
             className="w-8 h-8 rounded-xl border border-slate-200 dark:border-slate-700 bg-white/70 dark:bg-slate-800/70 flex items-center justify-center text-slate-600 dark:text-slate-300 shrink-0 active:scale-95 transition-transform">
             <i className="fa-solid fa-bars text-sm" aria-hidden="true" />
           </button>
-          <a href={localHref(prefix, 'https://elink.uz')} aria-label={t('eLink - Bosh sahifa')} className="ny-hat relative w-8 h-8 rounded-xl shrink-0 shadow-md">
+          <a href={localHref(prefix, '/')} onClick={goHome} aria-label={t('eLink - Bosh sahifa')} className="ny-hat relative w-8 h-8 rounded-xl shrink-0 shadow-md">
             <img src="/images/eLink_Logo-128.png" width={128} height={128} alt={t('eLink logotipi')} className="w-full h-full object-cover rounded-xl" />
           </a>
           <div>
-            <span onClick={() => location.reload()} onKeyDown={e => { if (e.key === 'Enter') location.reload(); }} role="button" tabIndex={0} aria-label={t('Sahifani yangilash')} className="font-black text-slate-900 dark:text-white text-[15px] cursor-pointer hover:text-violet-600 dark:hover:text-violet-400 transition-colors select-none">eLink <span className="text-violet-500">UZ</span></span>
+            <a href={localHref(prefix, '/')} onClick={goHome} className="font-black text-slate-900 dark:text-white cursor-pointer hover:text-violet-600 dark:hover:text-violet-400 transition-colors select-none" style={{ display: 'block', fontSize: 16, lineHeight: 1.25, letterSpacing: '-.025em' }}>e<span className="text-violet-500">Link</span></a>
             <p id="mobResCount" className="text-[9px] font-bold text-slate-400 uppercase tracking-widest leading-none" aria-live="polite">{t(total + ' ta resurs')}</p>
           </div>
         </div>
@@ -138,6 +139,7 @@ function CatSearch() {
 }
 
 export function TopBar() {
+  const goHome = useGoHome();
   const api = useCatalogApi();
   const t = useCatalog(s => s.t);
   const lang = useCatalog(s => s.lang);
@@ -146,18 +148,23 @@ export function TopBar() {
   const storedTitle = useCatalog(s => s.pageTitle);
   const resultCount = useCatalog(s => s.resultCount);
   const filters = useCatalog(s => s.filters);
+  const prefix = useCatalog(s => s.prefix);
+  const home = activeCat === 'home' && !(cq || '').trim() && !filters.length;   // bosh sahifada saralaydigan ro'yxat yo'q
   const dark = useDark();
   // Bosh sahifa / Barchasi'da qidirilganda sarlavha "Bosh sahifa" bo'lib qolmasin (asl _setSearchTitle)
   const title = activeCat === 'home' || activeCat === 'all'
     ? ((cq || '').trim() ? 'Qidiruv natijalari' : (activeCat === 'home' ? 'Bosh sahifa' : 'Barcha resurslar'))
     : storedTitle;
   return (
-    <div className="hidden md:flex items-center justify-between gap-4 sticky top-0 z-40 -mx-4 md:-mx-6 px-4 md:px-6 py-2.5 mb-1 bg-white/92 dark:bg-slate-900/92 backdrop-blur-xl border-b border-slate-200/60 dark:border-slate-700/40 shadow-sm">
-      <div className="min-w-0">
-        <h2 id="pageTitle" className="text-2xl font-black text-slate-900 dark:text-white mb-1 truncate">{t(title)}</h2>
-        <div className="flex items-center gap-2 flex-wrap">
-          <span id="resultCount" className="text-sm text-slate-400 font-medium">{resultCount ? t(resultCount) : ''}</span>
-          <div id="activeBadges" className="flex gap-1.5 flex-wrap">
+    // Ko'rinishi statik sahifalar tepa paneli (components/seo/Shell.tsx, .topbar) bilan bir xil: "eLink › bo'lim nomi"
+    <div className="ct-bar glass hidden md:flex">
+      <div className="ct-crumbs">
+        <a href={localHref(prefix, '/')} onClick={goHome}><i className="fa-solid fa-house" aria-hidden="true" /><span>eLink</span></a>
+        <i className="fa-solid fa-chevron-right sep" aria-hidden="true" />
+        <h2 id="pageTitle">{t(title)}</h2>
+        <div className="flex items-center gap-2 min-w-0">
+          <span id="resultCount">{resultCount ? t(resultCount) : ''}</span>
+          <div id="activeBadges" className="flex gap-1.5">
             {filters.map(f => {
               const fo = FILTERS.find(x => x.id === f);
               const label = fo?.label || f;
@@ -172,12 +179,12 @@ export function TopBar() {
       </div>
       <div className="flex items-center gap-2 shrink-0">
         <LangSwitch lang={lang} />
-        <button id="themeBtnTop" onClick={toggleTheme} aria-label={t('Tungi/Kunduzgi rejim')} className={`ew-theme-btn${dark ? ' ew-theme-dark' : ''}`}>
-          <i id="themeIcoTop" className={dark ? 'fa-solid fa-sun text-sm' : 'fa-solid fa-moon text-sm'} aria-hidden="true" />
-          <span className="hidden sm:inline text-xs font-bold">{t(dark ? 'Kunduzgi rejim' : 'Tungi rejim')}</span>
+        <button id="themeBtnTop" onClick={toggleTheme} aria-label={t('Tungi/Kunduzgi rejim')} className="ct-btn">
+          <i id="themeIcoTop" className={dark ? 'fa-solid fa-sun' : 'fa-solid fa-moon'} aria-hidden="true" />
+          <span className="hidden lg:inline">{t(dark ? 'Kunduzgi rejim' : 'Tungi rejim')}</span>
         </button>
         <CatSearch />
-        <SortDrop />
+        {home ? null : <SortDrop />}
       </div>
     </div>
   );

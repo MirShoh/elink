@@ -5,6 +5,7 @@ cluster: Sog'liq
 short: First get examined by the required doctors at your clinic. Once the doctors enter their findings into the electronic system, the Form 086 certificate is generated in the "Healthcare" section of my.gov.uz and you download it for free. No need to go back to the clinic for a paper copy.
 price: Getting it via my.gov.uz — free
 duration: Check-up — depends on the clinic; download — a few minutes once the data is entered
+time: Depends on the clinic
 where: Your assigned clinic (check-up) + my.gov.uz (certificate)
 checked: 2026-12-22
 draft: false

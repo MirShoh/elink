@@ -5,6 +5,7 @@ cluster: Ish va pensiya
 short: Ishsiz qolganda yashash joyingizdagi bandlikka ko'maklashish markaziga (yoki onlayn) ish qidiruvchi sifatida ro'yxatdan o'tasiz. Ishsiz deb e'tirof etilsangiz, 12 oy ichida 26 haftagacha nafaqa olasiz, bepul kasb-hunar kurslariga yozilishingiz mumkin. Har 2 haftada bandlik organiga uchrashish shart.
 price: Bepul
 duration: Ro'yxatdan o'tish — 1 kun
+time: 1 kun
 where: Bandlikka ko'maklashish markazi / onlayn (my.gov.uz)
 checked: 2026-12-22
 draft: false

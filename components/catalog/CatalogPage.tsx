@@ -14,7 +14,7 @@ import SeoHomeBlock from './SeoHomeBlock';
 // ko'rinmaydi, o'rnida skelet (asl sahifa ham render.js ishlaguncha skelet kartalarni ko'rsatardi).
 // JS ishlamasa ham 4 soniyadan keyin kontent ochiladi.
 const PENDING_SCRIPT = `(function(){try{if(/[?&](url|bolim|cat|q|f)=[^&]/.test(location.search)){var d=document.documentElement;d.classList.add('el-pending');setTimeout(function(){d.classList.remove('el-pending')},4000)}}catch(e){}})();`;
-const PENDING_CSS = `div.el-skel{display:none}.el-pending div.el-skel{display:grid}.el-pending #appsContainer,.el-pending #noResults,.el-pending .seo-cats{display:none!important}`;
+const PENDING_CSS = `div.el-skel{display:none}.el-pending div.el-skel{display:grid}.el-pending #appsContainer,.el-pending #noResults,.el-pending .seo-cats,.el-pending main footer.ft{display:none!important}`;
 
 export default async function CatalogPage({ lang, shareId = null, pending = true }: { lang: Lang; shareId?: string | null; pending?: boolean }) {
   const [st, guides] = await Promise.all([getCatalog(), getGuideList(lang).catch(() => [])]);

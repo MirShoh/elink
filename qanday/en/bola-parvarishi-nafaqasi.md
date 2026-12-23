@@ -5,6 +5,7 @@ cluster: Ijtimoiy yordam
 short: For a mother working at a non-budget organization, the employer pays the allowance and you apply at work. Non-working mothers and low-income families apply through the Social Registry, on my.gov.uz or at the mahalla. From 1 January 2027, mothers working under an employment contract will get the allowance until the child is 1 from the State Social Insurance Fund.
 price: Free (nothing to pay to receive the allowance)
 duration: At work — from the month you apply; via the registry — a few working days, assigned for 12 months
+time: A few working days
 where: Employer (accounting/HR), my.gov.uz or the mahalla / social protection office
 checked: 2026-12-22
 draft: false

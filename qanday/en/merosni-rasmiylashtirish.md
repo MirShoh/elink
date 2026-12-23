@@ -5,6 +5,7 @@ cluster: Shaxsiy hujjatlar
 short: Within 6 months, apply to the notary at the deceased person's last place of residence. The inheritance certificate is usually issued 6 months after the death. State duty is 0.5 BHM for each house or vehicle and 0.3 BHM for other property. Then you register the property in your name.
 price: 0.5 BHM (220,000 soum) for each property or vehicle, 0.3 BHM (132,000 soum) for other property; the notary tells you whether a fee exemption applies (e.g. for people with disabilities); notary services extra
 duration: Application — within 6 months of the death; certificate — usually after 6 months
+time: Apply within 6 months
 where: The notary where the inheritance opens (the deceased's last residence); booking and applications — e-notarius.uz
 checked: 2026-12-22
 draft: false

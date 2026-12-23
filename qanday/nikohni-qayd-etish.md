@@ -5,6 +5,7 @@ cluster: Shaxsiy hujjatlar
 short: Nikoh arizasini my.gov.uz dagi "Nikohni qayd etish" xizmatida bo'lajak er-xotindan biri to'ldiradi, ikkinchisi o'z kabinetidan tasdiqlaydi. Ariza bepul; davlat boji va guvohnoma uchun jami BHM ning taxminan 35 foizi to'lanadi. Nikoh odatda ariza berilganidan bir oy o'tib qayd etiladi.
 price: Davlat boji + guvohnoma ≈ 35% BHM
 duration: Ariza — 10 daqiqa, qayd etish — odatda 1 oydan keyin
+time: Odatda 1 oy
 where: Onlayn ariza (my.gov.uz) + FHDYO da nikoh marosimi
 checked: 2026-12-22
 draft: false

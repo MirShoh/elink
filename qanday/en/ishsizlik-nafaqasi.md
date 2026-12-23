@@ -5,6 +5,7 @@ cluster: Ish va pensiya
 short: If you lose your job, register as a job seeker at the employment assistance center where you live (or online). If you are recognized as unemployed, you receive a benefit for up to 26 weeks within 12 months and can sign up for free vocational courses. You must report to the employment authority every 2 weeks.
 price: Free
 duration: Registration — 1 day
+time: 1 day
 where: Employment assistance center / online (my.gov.uz)
 checked: 2026-12-22
 draft: false

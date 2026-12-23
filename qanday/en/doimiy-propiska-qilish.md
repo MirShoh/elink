@@ -5,6 +5,7 @@ cluster: Shaxsiy hujjatlar
 short: You do the propiska online on my.gov.uz: log in with OneID and use the service "Registration at the place of permanent residence" or "Temporary registration". The homeowner confirms consent through the system, and the finished certificate with a QR code arrives in your account.
 price: A small state fee (a fraction of BHM) — the exact amount is on the payment page
 duration: Application — 10 minutes, review — a few working days
+time: Apply in 10 min
 where: Online — my.gov.uz or the Public Services Center
 checked: 2026-12-22
 draft: false

@@ -5,6 +5,7 @@ cluster: Xorij va migratsiya
 short: Chet elda rasmiy ishlashning eng xavfsiz yo'li — Migratsiya agentligi yoki litsenziyasi bor xususiy agentliklar. Vakansiyani agentlik saytidan yoki rasmiy Telegram kanalidan tanlab, ariza berasiz; ba'zi yo'nalishlarda til kursi va imtihon xarajatlari qoplanadi.
 price: Yo'nalishga qarab — ayrimlari bepul, narx vakansiyada ko'rsatiladi
 duration: Bir necha haftadan bir necha oygacha
+time: Bir necha oygacha
 where: Migratsiya agentligi (migration.uz) va uning hududiy bo'limlari
 checked: 2026-12-22
 draft: false

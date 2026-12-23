@@ -5,6 +5,7 @@ cluster: Raqamli kirish
 short: Telegram — Settings → Privacy and Security → Two-Step Verification. Google — myaccount.google.com → Security → 2-Step Verification. Instagram — Accounts Center → Password and security → Two-factor authentication. Write your password and backup codes down somewhere safe.
 price: Free
 duration: 2–5 minutes per app
+time: 2–5 minutes
 where: App settings
 checked: 2026-12-22
 new_until: 2027-01-08

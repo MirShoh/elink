@@ -8,6 +8,7 @@ import '@fortawesome/fontawesome-free/css/solid.min.css';
 import '@fortawesome/fontawesome-free/css/brands.min.css';
 import '@/styles/catalog.css';
 import { jakarta } from '@/lib/fonts';
+import { PLANNER_ON } from '@/lib/nav-menu';
 import { catName, isLang, LANGS, UI } from '@/lib/i18n/core';
 import NewYear from '@/components/widgets/NewYear';
 import { homeJsonLd, homeMetadata, ldJson } from '@/lib/server/home-meta';
@@ -69,7 +70,7 @@ export default async function CatalogLayout({ children, params }: { children: Re
   // Katalog alohida, bir yilga keshlanadigan faylda (asl data.js kabi) — gidratsiyadan oldin yuklanadi
   const [cat, total, cats] = await Promise.all([catalogAsset(lang), catalogTotal(), catalogCats(lang)]);
   return (
-    <html lang={lang} prefix="og: https://ogp.me/ns#" className={jakarta.variable} suppressHydrationWarning>
+    <html lang={lang} prefix="og: https://ogp.me/ns#" className={jakarta.variable} data-planner={PLANNER_ON ? '1' : undefined} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: LANG_SCRIPT }} />
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />

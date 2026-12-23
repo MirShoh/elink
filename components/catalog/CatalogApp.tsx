@@ -151,6 +151,8 @@ function SkipLink() {
 }
 function Main({ seo }: { seo?: ReactNode }) {
   const t = useCatalog(s => s.t);
+  // Shaxsiy ro'yxat, Saqlanganlar va Tavsiyalar — ish oynasi, ularda footer ko'rsatilmaydi (olib tashlanmaydi, faqat yashiriladi)
+  const noFooter = useCatalog(s => ['my_apps', 'collections', 'favorites'].includes(s.activeCat));
   return (
     <main className="flex-1 overflow-y-auto scroll-smooth" id="mainContent" tabIndex={-1} aria-label={t('Asosiy kontent')}>
       {/* Sticky trending */}
@@ -167,7 +169,7 @@ function Main({ seo }: { seo?: ReactNode }) {
         <SkelGrid footer={false} className="el-skel" />
         <Content />
       </div>
-      {seo}
+      <div hidden={noFooter}>{seo}</div>
     </main>
   );
 }

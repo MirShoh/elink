@@ -5,6 +5,7 @@ cluster: Moliya va to'lovlar
 short: Never share an SMS code, PIN, CVV or password — neither banks nor the police ask for them. Set the free "Credit ban" on my.gov.uz so no loan can be taken in your name without you. If you were scammed, block the card at once, press "Report fraud" in your bank app and call 102.
 price: Free
 duration: Credit ban — 5 minutes, takes effect immediately
+time: 5 minutes
 where: my.gov.uz, your bank app, the KATM credit bureau website (portal.infokredit.uz), the police
 checked: 2026-12-22
 draft: false

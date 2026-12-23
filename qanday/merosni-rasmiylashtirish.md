@@ -5,6 +5,7 @@ cluster: Shaxsiy hujjatlar
 short: Meros qoldiruvchining oxirgi yashash joyidagi notariusga 6 oy ichida ariza bering. Merosga bo'lgan huquq guvohnomasi odatda vafotdan 6 oy o'tgach beriladi. Davlat boji har bir uy yoki mashina uchun 0,5 BHM, boshqa mulk uchun 0,3 BHM. Keyin mulkni o'z nomingizga ro'yxatdan o'tkazasiz.
 price: Uy-joy yoki transport vositasi uchun har biriga 0,5 BHM (220 000 so'm), boshqa mulk uchun 0,3 BHM (132 000 so'm); boj imtiyozlari (masalan, nogironligi borlar uchun) bor-yo'qligini notarius aytadi; notarius xizmatlari alohida
 duration: Ariza — vafotdan keyin 6 oy ichida; guvohnoma — odatda 6 oy o'tgach
+time: Ariza 6 oy ichida
 where: Meros ochilgan joydagi (marhumning oxirgi yashash joyi) notarius; navbat va ariza — e-notarius.uz
 checked: 2026-12-22
 draft: false

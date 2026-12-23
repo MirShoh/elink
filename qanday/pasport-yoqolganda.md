@@ -5,6 +5,7 @@ cluster: Shaxsiy hujjatlar
 short: Darhol pasport stoli yoki Davlat xizmatlari markaziga xabar bering. Yangi ID karta uchun my.gov.uz da ariza berib, xizmat haqini to'laysiz (portal orqali ≈0,8 BHM) va tanlangan kuni barmoq izi hamda rasm uchun borasiz. Eski biometrik pasport yo'qolsa ham o'rniga ID karta beriladi.
 price: my.gov.uz orqali 0,801 BHM (≈352 440 so'm), markazda 0,89 BHM; yo'qotganlik uchun jarima ham bo'lishi mumkin
 duration: Ariza — 10 daqiqa, karta — hujjatlar qabul qilingach taxminan 1 ish kuni
+time: Taxminan 1 ish kuni
 where: Onlayn ariza (my.gov.uz) + pasport stoli yoki Davlat xizmatlari markazi
 checked: 2026-12-22
 draft: false

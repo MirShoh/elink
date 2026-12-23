@@ -5,6 +5,7 @@ cluster: Ish va pensiya
 short: 2025 yil 1-martdan yoshga doir pensiya ariza berilmasdan, pensiya yoshiga yetganda idoralararo ma'lumotlar asosida avtomatik tayinlanadi. Pensiya yoshi — erkaklar uchun 60, ayollar uchun 55. Muddatidan oldin (imtiyozli) pensiya uchun esa my.gov.uz orqali ariza beriladi. Eng muhimi — stajingizni oldindan tekshirib qo'yish.
 price: Bepul
 duration: Avtomatik; muddatidan oldin pensiya — odatda 10 kun atrofida ko'rib chiqiladi
+time: Avtomatik
 where: Avtomatik / onlayn — my.gov.uz "Pensiya" bo'limi
 checked: 2026-12-22
 draft: false
