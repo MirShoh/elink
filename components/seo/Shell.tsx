@@ -45,7 +45,7 @@ async function Sidebar({ active, lang, nav }: { active: string; lang: Lang; nav:
         {PINNED.map(p => {
           const cnt = p.count === 'cat' ? (nav.cats.find(c => c.id === p.cat)?.count || 0) : p.count === 'guides' ? guidesN : 0;
           if (p.hideEmpty && !cnt) return null;
-          if (p.page) return <Item key={p.id} href={P(lang, p.page)} icon={p.icon} label={pt(lang, p.label)} extra={<PlanBadge />} on={active === p.id} />;
+          if (p.page) return <Item key={p.id} href={P(lang, p.page)} icon={p.icon} label={pt(lang, p.label)} extra={<><PlanBadge />{p.isNew ? <b className="new">{u.isNew}</b> : null}</>} on={active === p.id} />;
           const label = p.ui ? u[p.ui] : catName(p.cat as string, nav.cats.find(c => c.id === p.cat)?.name || p.label, lang);
           const href = p.id === 'guides' ? P(lang, '/how-to/') : p.id === 'home' ? home : home + '?url=' + encodeURIComponent(catSlug(p.cat as string));
           const on = p.id === 'guides' ? active === 'qanday' : active === 'cat:' + p.cat;
