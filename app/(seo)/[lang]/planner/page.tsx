@@ -16,7 +16,7 @@ type Props = { params: Promise<{ lang: string }> };
 export async function generateMetadata({ params }: Props) {
   const { lang } = await params;
   if (!isLang(lang) || !PLANNER_ON) return {};
-  return pageMeta({ title: pt(lang, 'Kun tartibim') + ' | eLink.uz', description: pt(lang, "Ishlaringizni tartiblang va o'z vaqtida bajaring"), canonical: SITE + PREFIX[lang] + '/planner/', alt: altOf('/planner/'), robots: 'noindex, nofollow', lang });
+  return pageMeta({ title: pt(lang, 'Kun tartibim') + ' | eLink.uz', description: pt(lang, "Ishlaringizni tartiblang va o'z vaqtida bajaring"), canonical: SITE + PREFIX[lang] + '/planner/', alt: altOf('/planner/'), lang });
 }
 
 export default async function PlannerPage({ params }: Props) {

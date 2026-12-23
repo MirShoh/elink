@@ -9,6 +9,7 @@ import { SITE } from '@/lib/catalog-meta';
 import { hasDescFor } from '@/lib/server/catalog';
 import { getSeo } from '@/lib/server/seo-data';
 import { getGuideIndex } from '@/lib/server/guides';
+import { PLANNER_ON } from '@/lib/nav-menu';
 import type { Item } from '@/lib/types';
 
 export const dynamic = 'force-dynamic';
@@ -26,6 +27,7 @@ export async function GET() {
   for (const lang of LANGS) {
     sm.push(url(P(lang, '/'), today));
     sm.push(url(P(lang, '/category/'), newest([...catDay.values()])));
+    if (PLANNER_ON) sm.push(url(P(lang, '/planner/')));
     seo.cats.forEach(c => sm.push(url(P(lang, `/category/${c.slug}/`), catDay.get(c.slug))));
   }
   for (const lang of LANGS) {
