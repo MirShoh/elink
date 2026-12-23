@@ -51,33 +51,39 @@ const D: Record<string, [string, string]> = {
   "Qo'shildi": ['Добавлено', 'Added'], "O'chirildi": ['Удалено', 'Deleted'], Saqlandi: ['Сохранено', 'Saved'], Qaytarish: ['Отменить', 'Undo'], Bajardim: ['Готово', 'Mark as done'],
   '{n}: bajarildi': ['{n}: готово', '{n}: done'], "O'zgartirish": ['Изменить', 'Edit'], "To'xtatib qo'yish": ['Приостановить', 'Pause'], Boshlash: ['Начать', 'Start'], kechikdi: ['просрочено', 'overdue'],
   'Bugungi rejam, {d}': ['Мой план на сегодня, {d}', 'My plan for today, {d}'], 'Hamma ish bajarilgan': ['Все дела выполнены', 'All tasks are done'],
-  "Bugungi ishlar nusxalandi. Kerakli joyga qo'ying.": ['Дела на сегодня скопированы. Вставьте их куда нужно.', "Today's tasks are copied. Paste them anywhere."], "Nusxalab bo'lmadi": ['Не удалось скопировать', 'Could not copy'],
+  
   // odatlar
   'Kunlik odatlar': ['Ежедневные привычки', 'Daily habits'], '{n} kun ketma-ket': ['Дней подряд: {n}', '{n}-day streak'], 'Bugun boshlang': ['Начните сегодня', 'Start today'],
   "{n}: odatni o'chirish": ['{n}: удалить привычку', '{n}: delete habit'], "Odat o'chirildi": ['Привычка удалена', 'Habit deleted'], "Odat qo'shish": ['Добавить привычку', 'Add a habit'], 'Yangi odat': ['Новая привычка', 'New habit'], "Masalan: kitob o'qish": ['Например: чтение книги', 'For example: read a book'],
   // sahifa
   'Bugungi {a} ishdan {n} tasi bajarildi': ['Сегодня готово: {n} из {a}', '{n} of {a} done today'], 'Bugunga ish yozilmagan': ['На сегодня дел нет', 'Nothing planned for today'], 'Bugungi natija': ['Результат за сегодня', "Today's progress"],
   "Ko'rinish": ['Вид', 'View'], "Ro'yxat": ['Список', 'List'], Doska: ['Доска', 'Board'], 'Ish turi': ['Тип дела', 'Task type'], Turlar: ['Типы', 'Types'],
-  "Hozircha ish yo'q": ['Пока нет дел', 'No tasks yet'], 'Yuqoridagi maydonga birinchi ishingizni yozing.': ['Напишите первое дело в поле выше.', 'Write your first task in the field above.'], "Namunani ko'rish": ['Посмотреть пример', 'See an example'], 'Namunani yopish': ['Закрыть пример', 'Close the example'],
+  "Hozircha ish yo'q": ['Пока нет дел', 'No tasks yet'], 'Yuqoridagi maydonga birinchi ishingizni yozing.': ['Напишите первое дело в поле выше.', 'Write your first task in the field above.'], 
   "Bu bo'limda ish yo'q.": ['В этом разделе дел нет.', 'No tasks here.'], "Bugunga ish yo'q": ['На сегодня дел нет', 'Nothing for today'], 'Keyingi kunlar': ['Следующие дни', 'Coming days'], "Keyingi kunlarga ish yo'q": ['На следующие дни дел нет', 'Nothing for the coming days'],
-  'Bu namuna, hech narsa saqlanmaydi.': ['Это пример, ничего не сохраняется.', 'This is an example, nothing is saved.'], 'Reja hozircha faqat shu brauzerda saqlanadi.': ['Пока план хранится только в этом браузере.', 'For now your plan is kept only in this browser.'],
+  'Reja hozircha faqat shu brauzerda saqlanadi.': ['Пока план хранится только в этом браузере.', 'For now your plan is kept only in this browser.'],
   // akkaunt
+  'Eslatma faqat sizga keladi': ['Напоминания только для вас', 'Reminders only for you'], "Telegram ishlaringizni o'zingizga eslatish uchun kerak.": ['Telegram нужен, чтобы напоминать вам о ваших делах.', 'Telegram is used to remind you of your own tasks.'],
+  'Hamma qurilmada bir xil': ['Одинаково на всех устройствах', 'Same on every device'], 'Ishlaringiz telefon va kompyuterda birga turadi.': ['Дела будут и на телефоне, и на компьютере.', 'Your tasks are on both phone and computer.'],
+  'Telegramni ochish': ['Открыть Telegram', 'Open Telegram'], "Botda START tugmasini bosasiz. Telefon raqami so'ralmaydi.": ['В боте нажмите START. Номер телефона не нужен.', 'Press START in the bot. No phone number needed.'], 'Botda START tugmasini bosing, kutyapmiz': ['Нажмите START в боте, ждём', 'Press START in the bot, waiting'],
+  'Kirish orqali |foydalanish shartlari| va |maxfiylik qoidalari|ga rozilik bildirasiz.': ['Входя, вы принимаете |условия использования| и |правила конфиденциальности|.', 'By signing in you accept the |terms of use| and |privacy policy|.'],
+  'Ishlaringiz saqlangan': ['Ваши дела сохранены', 'Your tasks are saved'], "Chiqqanda ishlarni bu qurilmadan o'chirish": ['Удалить дела с этого устройства при выходе', 'Remove tasks from this device when I sign out'], 'Umumiy kompyuter uchun. Akkauntingizda saqlanib qoladi.': ['Для чужого компьютера. В аккаунте они останутся.', 'For shared computers. Your account keeps them.'], 'Akkauntdan chiqish': ['Выйти из аккаунта', 'Sign out'],
+  'Telegram orqali kirish': ['Войти через Telegram', 'Sign in with Telegram'], 'Qayta urinish': ['Попробовать снова', 'Try again'],
+  
+  "Havola muddati tugadi. Qayta urinib ko'ring.": ['Ссылка устарела. Попробуйте снова.', 'The link has expired. Try again.'],
+  'Telegram orqali kirish hozircha yoqilmagan.': ['Вход через Telegram пока не включён.', 'Telegram sign-in is not switched on yet.'], "Kirib bo'lmadi. Qayta urinib ko'ring.": ['Не удалось войти. Попробуйте снова.', 'Could not sign in. Try again.'],
+  
   Kirish: ['Войти', 'Sign in'], Akkaunt: ['Аккаунт', 'Account'],
   "Reja faqat shu brauzerda. Kirsangiz, telefon va kompyuterda bir xil ko'rinadi.": ['План хранится только в этом браузере. Войдите, и он будет одинаковым на телефоне и компьютере.', 'Your plan is kept only in this browser. Sign in to see it on both your phone and computer.'],
   'Reja akkauntingizda saqlanadi.': ['План сохраняется в вашем аккаунте.', 'Your plan is saved to your account.'], 'Saqlanmoqda': ['Сохраняется', 'Saving'],
   "Aloqa yo'q. O'zgarishlar shu brauzerda turibdi, keyin o'zi yuboriladi.": ['Нет связи. Изменения сохранены в этом браузере и отправятся позже.', 'No connection. Changes are kept in this browser and will be sent later.'],
   "Ishlar soni juda ko'p, ba'zilari akkauntga saqlanmadi.": ['Слишком много дел, часть не сохранена в аккаунте.', 'Too many tasks, some were not saved to your account.'],
-  "Chiqsangiz, ishlar shu brauzerda ham qolsinmi?": ['Оставить дела в этом браузере после выхода?', 'Keep the tasks in this browser after you sign out?'],
-  'Qoldirib chiqish': ['Выйти и оставить', 'Sign out, keep'], "O'chirib chiqish": ['Выйти и удалить', 'Sign out, remove'], "Umumiy kompyuterda o'chirib chiqing. Akkauntdagi ishlar o'chmaydi.": ['На чужом компьютере выбирайте удаление. В аккаунте дела останутся.', 'On a shared computer choose remove. Your account keeps the tasks.'],
+  
+  
   "Aloqa yo'q, oxirgi o'zgarishlar hali saqlanmadi. Keyinroq urinib ko'ring.": ['Нет связи, последние изменения ещё не сохранены. Попробуйте позже.', 'No connection, the latest changes are not saved yet. Try again later.'],
   // fokus
-  Fokus: ['Фокус', 'Focus'], Ulashish: ['Поделиться', 'Share'], 'Fokus taymeri': ['Таймер фокуса', 'Focus timer'], Rejim: ['Режим', 'Mode'], 'Ishlash, 25 daqiqa': ['Работа, 25 минут', 'Work, 25 minutes'], 'Dam olish, 5 daqiqa': ['Отдых, 5 минут', 'Break, 5 minutes'],
+  Fokus: ['Фокус', 'Focus'], 'Fokus taymeri': ['Таймер фокуса', 'Focus timer'], Rejim: ['Режим', 'Mode'], 'Ishlash, 25 daqiqa': ['Работа, 25 минут', 'Work, 25 minutes'], 'Dam olish, 5 daqiqa': ['Отдых, 5 минут', 'Break, 5 minutes'],
   Boshidan: ['Сначала', 'Reset'], "To'xtatish": ['Пауза', 'Pause'], 'Oynani yopsangiz ham vaqt davom etadi.': ['Таймер идёт, даже если закрыть окно.', 'The timer keeps running if you close this window.'],
   'Fokus tugadi. 5 daqiqa dam oling.': ['Фокус завершён. Отдохните 5 минут.', 'Focus is over. Take a 5-minute break.'], 'Dam olish tugadi. Ishga qaytamiz.': ['Отдых закончился. Возвращаемся к работе.', 'The break is over. Back to work.'],
-  // namuna
-  'Oylik hisobotni topshirish': ['Сдать месячный отчёт', 'Submit the monthly report'], 'Hamkorga shartnoma yuborish': ['Отправить договор партнёру', 'Send the contract to a partner'], "Mijozga qo'ng'iroq qilish": ['Позвонить клиенту', 'Call a client'],
-  'Ingliz tili darsi': ['Урок английского', 'English lesson'], "Uyga sovg'a olish": ['Купить подарок домой', 'Buy a gift for home'], 'Pochtadagi xatlarga javob berish': ['Ответить на письма', 'Reply to emails'], 'Shifokorga yozilish': ['Записаться к врачу', 'Book a doctor'],
-  "Kitob o'qish": ['Читать книгу', 'Read a book'], '2 litr suv ichish': ['Пить 2 литра воды', 'Drink 2 litres of water'], 'Kunni rejalashtirish': ['Планировать день', 'Plan the day'],
   // bosh sahifadagi karta va menyu
   'Bugun {n} ta ish qoldi': ['Осталось на сегодня: {n}', '{n} left today'], '{n} tasi kechikdi': ['просрочено: {n}', '{n} overdue'], 'Bugungi ishlar bajarildi': ['Дела на сегодня выполнены', "Today's tasks are done"], 'Bugungi ishlar bir joyda': ['Все дела дня в одном месте', "Today's tasks in one place"],
   'Yozildi: {d}': ['Записано: {d}', 'Added: {d}'], "Saqlab bo'lmadi, brauzer xotirasi yopiq": ['Не удалось сохранить: память браузера закрыта', 'Could not save: browser storage is blocked'], Bajarildi: ['Готово', 'Done'],

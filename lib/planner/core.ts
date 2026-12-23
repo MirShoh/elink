@@ -26,7 +26,6 @@ export type Task = {
   doneAt?: string;
   /** Takroriy ish bajarilganda yaratilgan keyingi nusxa (bekor qilinsa o'chirish uchun) */
   nextId?: string;
-  demo?: boolean;
 };
 
 const p2 = (n: number) => String(n).padStart(2, '0');

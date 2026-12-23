@@ -8,7 +8,8 @@ import { CATS, guess } from '@/lib/planner/cats';
 import { dayMonth, lowDay, pt, WDS } from '@/lib/planner/i18n';
 import type { Lang } from '@/lib/i18n/core';
 import { parseBy, PLANNER_EVENT, PLANNER_HABITS, PLANNER_KEY, PLANNER_REMOTE } from '@/lib/planner/use-today';
-import { getState, leave, start, subscribe, type SyncState } from '@/lib/planner/sync';
+import { check, getState, leave, start, subscribe, type SyncState } from '@/lib/planner/sync';
+import Login from './Login';
 import { PREFIX } from '@/lib/i18n/core';
 
 const KEY = PLANNER_KEY, KEY_H = PLANNER_HABITS, KEY_V = 'el_planner_view';
@@ -24,22 +25,6 @@ const stOf = (t: Task): St => t.st === 'done' || t.st === 'doing' ? t.st : 'new'
 
 const catOf = (t: Task) => t.proj && CATS[t.proj] ? t.proj : 'Boshqa';
 
-const samples = (today: string, lang: Lang): { t: Task[]; h: Habit[] } => {
-  const s = (title: string, proj: string, st: St, n?: number, time?: string, x: Partial<Task> = {}): Task => ({ id: uid(), title: pt(lang, title), proj, st, date: n === undefined ? undefined : addDays(today, n), time, doneAt: st === 'done' ? today : undefined, ...x });
-  const back = (n: number, from: number) => Array.from({ length: n }, (_, i) => addDays(today, -i - from));
-  return {
-    t: [
-      s('Oylik hisobotni topshirish', 'Ish', 'doing', 0, '18:00', { rep: 'month', repDay: toDate(today).getDate(), link: { n: 'Soliq.uz', u: 'https://gov.uz/oz/soliq' } }),
-      s('Hamkorga shartnoma yuborish', 'Ish', 'new', -1),
-      s("Mijozga qo'ng'iroq qilish", 'Ish', 'new', 0, '23:00'),
-      s('Ingliz tili darsi', "O'qish", 'new', 1, '19:00', { rep: 'week' }),
-      s('Uyga sovg\'a olish', 'Xarid', 'new', 3),
-      s('Pochtadagi xatlarga javob berish', 'Ish', 'done', 0),
-      s('Shifokorga yozilish', "Sog'liq", 'done', 0),
-    ],
-    h: [{ id: uid(), text: pt(lang, "Kitob o'qish"), days: back(4, 0) }, { id: uid(), text: pt(lang, '2 litr suv ichish'), days: back(6, 1) }, { id: uid(), text: pt(lang, 'Kunni rejalashtirish'), days: [] }],
-  };
-};
 /** Necha kundan beri ketma-ket (bugun hali qilinmagan bo'lsa, kechagacha) */
 const streak = (h: Habit, today: string) => { let d = h.days.includes(today) ? today : addDays(today, -1), n = 0; while (h.days.includes(d)) { n++; d = addDays(d, -1); } return n; };
 
@@ -130,13 +115,18 @@ function Dialog({ label, onClose, children }: { label: string; onClose: () => vo
 /** Akkaunt oynasi: holat va chiqish */
 function Account({ s, onClose }: { s: SyncState; onClose: () => void }) {
   const { L } = useL();
-  const [err, setErr] = useState(false), [wait, setWait] = useState(false);
-  const out = async (keep: boolean) => { setWait(true); setErr(false); if (!(await leave(keep))) { setErr(true); setWait(false); } };
+  const [err, setErr] = useState(false), [wait, setWait] = useState(false), [wipe, setWipe] = useState(false);
+  const out = async () => { setWait(true); setErr(false); if (!(await leave(!wipe))) { setErr(true); setWait(false); } };
+  const bad = s.st === 'wait' || s.st === 'full';
   return (
-    <Dialog label={s.user || L('Akkaunt')} onClose={onClose}>
-      <div className="pl-ac"><p>{syncText(s, L)}</p><p><b>{L('Chiqsangiz, ishlar shu brauzerda ham qolsinmi?')}</b></p><p className="n">{L("Umumiy kompyuterda o'chirib chiqing. Akkauntdagi ishlar o'chmaydi.")}</p>
+    <Dialog label={L('Akkaunt')} onClose={onClose}>
+      <div className="pl-ac">
+        <div className="me"><span className="av" aria-hidden="true">{(s.user || '?').trim().slice(0, 1).toUpperCase()}</span>
+          <div><b>{s.user}</b><p className={bad ? 'bad' : ''}><i className={'fa-solid ' + (bad ? 'fa-triangle-exclamation' : 'fa-circle-check')} aria-hidden="true" />{bad ? syncText(s, L) : L('Ishlaringiz saqlangan')}</p></div></div>
+        <label className="ck"><input type="checkbox" checked={wipe} onChange={e => setWipe(e.target.checked)} /><span><b>{L("Chiqqanda ishlarni bu qurilmadan o'chirish")}</b><small>{L("Umumiy kompyuter uchun. Akkauntingizda saqlanib qoladi.")}</small></span></label>
         {err ? <p className="late" role="alert">{L("Aloqa yo'q, oxirgi o'zgarishlar hali saqlanmadi. Keyinroq urinib ko'ring.")}</p> : null}
-        <div className="pl-end"><button type="button" className="pl-btn" disabled={wait} onClick={() => void out(false)}>{L("O'chirib chiqish")}</button><button type="button" className="pl-btn" disabled={wait} onClick={() => void out(true)}>{L('Qoldirib chiqish')}</button></div></div>
+        <button type="button" className="pl-btn" disabled={wait} onClick={() => void out()}><i className="fa-solid fa-arrow-right-from-bracket" aria-hidden="true" />{L('Akkauntdan chiqish')}</button>
+      </div>
     </Dialog>
   );
 }
@@ -151,9 +141,9 @@ export default function Planner({ lang }: { lang: Lang }) {
 function Board() {
   const { lang, L } = useL();
   const sync = useSyncExternalStore(subscribe, getState, () => OFF), [acc, setAcc] = useState(false);
+  const signedIn = useCallback(() => { setAcc(false); void check(); }, []);
   const [tasks, setTasks] = useState<Task[] | null>(null);
   const [habits, setHabits] = useState<Habit[]>([]);
-  const [demo, setDemo] = useState(false);
   const [now, setNow] = useState(() => new Date());
   const [view, setView] = useState<'list' | 'board'>('list');
   const [showDone, setShowDone] = useState(false);
@@ -172,15 +162,13 @@ function Board() {
   const today = ymd(now), clock = `${p2(now.getHours())}:${p2(now.getMinutes())}`;
   const get = <T,>(k: string): T[] => { try { const v = JSON.parse(localStorage.getItem(k) || '[]'); return Array.isArray(v) ? v : []; } catch { return []; } };
   const load = () => { setTasks(get<Task>(KEY)); setHabits(get<Habit>(KEY_H)); };
-  const startDemo = () => { const s = samples(ymd(new Date()), lang); setDemo(true); setTasks(s.t); setHabits(s.h); };
   useEffect(() => {
-    if (new URLSearchParams(location.search).has('namuna')) startDemo(); else load();
+    load();
     try { if (localStorage.getItem(KEY_V) === 'board') setView('board'); } catch { /* xotira yopiq */ }
     const tm = setInterval(() => setNow(new Date()), 30_000);
     return () => { clearInterval(tm); stop.current?.(); };
   }, []);
   useEffect(() => {
-    if (demo) return;
     const onSt = (e: StorageEvent) => { if (e.key === KEY || e.key === KEY_H) load(); };   // boshqa tabdagi o'zgarish
     // "Orqaga" bilan qaytilganda (bfcache) bosh sahifada qo'shilgan ish ustidan yozib yuborilmasin
     const onShow = (e: PageTransitionEvent) => { if (e.persisted) location.reload(); };
@@ -189,7 +177,7 @@ function Board() {
     window.addEventListener('storage', onSt); window.addEventListener('pageshow', onShow); window.addEventListener(PLANNER_REMOTE, onRemote);
     start(true);
     return () => { window.removeEventListener(PLANNER_REMOTE, onRemote); window.removeEventListener('storage', onSt); window.removeEventListener('pageshow', onShow); };
-  }, [demo]);
+  }, []);
   useEffect(() => { if (!toast) return; const x = setTimeout(() => setToast(null), 6000); return () => clearTimeout(x); }, [toast]);
   const ready = !!tasks;
   useEffect(() => {   // telefonda ish ushlab turilganda sahifa aylanib ketmasin
@@ -213,12 +201,11 @@ function Board() {
   const sec = fo.end ? Math.max(0, Math.ceil((fo.end - Math.max(tick, Date.now())) / 1000)) : fo.left, mmss = `${p2(Math.floor(sec / 60))}:${p2(sec % 60)}`;
 
   const list = useMemo(() => tasks || [], [tasks]);
-  const put = useCallback((k: string, v: unknown) => { if (!demo) try { localStorage.setItem(k, JSON.stringify(v)); window.dispatchEvent(new Event(PLANNER_EVENT)); } catch { setToast({ msg: pt(lang, "Brauzer xotirasi to'lgan, saqlanmadi") }); } }, [demo, lang]);
+  const put = useCallback((k: string, v: unknown) => { try { localStorage.setItem(k, JSON.stringify(v)); window.dispatchEvent(new Event(PLANNER_EVENT)); } catch { setToast({ msg: pt(lang, "Brauzer xotirasi to'lgan, saqlanmadi") }); } }, [lang]);
   const save = useCallback((next: Task[], msg?: string, prev?: Task[]) => {
     setTasks(next); setToast(msg ? { msg, undo: prev && (() => { setTasks(prev); put(KEY, prev); setToast(null); }) } : null); put(KEY, next);
   }, [put]);
   const saveH = (next: Habit[], msg?: string) => { const prev = habits; setHabits(next); setToast(msg ? { msg, undo: () => { setHabits(prev); put(KEY_H, prev); setToast(null); } } : null); put(KEY_H, next); };
-  const endDemo = () => { setDemo(false); load(); if (location.search) history.replaceState(null, '', location.pathname); };
   const pickView = (v: 'list' | 'board') => { setView(v); try { localStorage.setItem(KEY_V, v); } catch { /* xotira yopiq */ } };
 
   const status = (t: Task, st: St) => {
@@ -283,12 +270,6 @@ function Board() {
     stop.current = end;
   };
 
-  const share = async () => {
-    const rows = list.filter(t => t.st !== 'done' && t.date && t.date <= today);
-    const text = L('Bugungi rejam, {d}', { d: dayMonth(now, lang) }) + '\n\n' + (rows.length ? rows.map(t => `• ${t.time ? t.time + ' ' : ''}${t.title}`).join('\n') : L('Hamma ish bajarilgan'));
-    try { if (navigator.share && matchMedia('(pointer:coarse)').matches) return await navigator.share({ text }); await navigator.clipboard.writeText(text); setToast({ msg: L("Bugungi ishlar nusxalandi. Kerakli joyga qo'ying.") }); }
-    catch (e) { if ((e as Error).name !== 'AbortError') setToast({ msg: L("Nusxalab bo'lmadi") }); }
-  };
 
   // Server chizgan birinchi ko'rinish to'liq tuzilishda: xotira o'qilguncha ro'yxat o'rnida kulrang qatorlar (sahifa sakramaydi).
   // Sana ham faqat brauzerda yoziladi — statik sahifadagi sana eskirib qoladi
@@ -316,10 +297,8 @@ function Board() {
         <div><h1>{L('Kun tartibim')}</h1><p className="lead">{ready ? `${WDS[lang][wday(today)]}, ${dayMonth(now, lang)}` : '\u00a0'}</p></div>
         <div className="acts">
           <button type="button" className={'pl-btn' + (fo.end ? ' run' : '')} onClick={() => setFo({ ...fo, open: true })}><i className="fa-solid fa-stopwatch" aria-hidden="true" />{fo.end ? mmss : L('Fokus')}</button>
-          <button type="button" className="pl-btn" onClick={share}><i className="fa-solid fa-share-nodes" aria-hidden="true" />{L('Ulashish')}</button>
-          {!demo && sync.on ? sync.user ? <button type="button" className="pl-btn who" onClick={() => setAcc(true)}><i className={'fa-solid ' + (sync.st === 'wait' || sync.st === 'full' ? 'fa-triangle-exclamation' : 'fa-circle-user')} aria-hidden="true" /><span>{sync.user}</span></button>
-            : <a className="pl-btn" href={`${sync.login}${PREFIX[lang]}/login/?next=${encodeURIComponent(typeof location === 'undefined' ? '' : location.origin + location.pathname)}`} data-no-prerender><i className="fa-solid fa-circle-user" aria-hidden="true" />{L('Kirish')}</a> : null}
-          {demo ? <button type="button" className="pl-btn" onClick={endDemo}>{L('Namunani yopish')}</button> : null}
+          {sync.on ? sync.user ? <button type="button" className="pl-btn who" onClick={() => setAcc(true)}><i className={'fa-solid ' + (sync.st === 'wait' || sync.st === 'full' ? 'fa-triangle-exclamation' : 'fa-circle-user')} aria-hidden="true" /><span>{sync.user}</span></button>
+            : <button type="button" className="pl-btn" onClick={() => setAcc(true)}><i className="fa-solid fa-circle-user" aria-hidden="true" />{L('Kirish')}</button> : null}
         </div>
       </header>
 
@@ -352,7 +331,7 @@ function Board() {
       </div>
 
       {!ready ? <div className="pl-list" aria-hidden="true"><div className="pl-grp"><h2><i className="ic-box fa-solid fa-sun" />{L('Bugun')}</h2>{[0, 1, 2].map(i => <div key={i} className="pl-it pl-sk" />)}</div></div> : !list.length ? (
-        <div className="pl-none card"><h3>{L("Hozircha ish yo'q")}</h3><p>{L('Yuqoridagi maydonga birinchi ishingizni yozing.')}</p><button type="button" className="pl-btn" onClick={startDemo}>{L("Namunani ko'rish")}</button></div>
+        <div className="pl-none card"><h3>{L("Hozircha ish yo'q")}</h3><p>{L('Yuqoridagi maydonga birinchi ishingizni yozing.')}</p></div>
       ) : view === 'list' ? (
         filter !== 'all' ? (rows.length ? <ul className={'pl-list' + (drag ? ' drag' : '')}>{rows.map(item)}</ul> : <p className="pl-none card">{L("Bu bo'limda ish yo'q.")}</p>) : (
           <div className={'pl-list' + (drag ? ' drag' : '')}>{([['today', L('Bugun'), L("Bugunga ish yo'q")], ['next', L('Keyingi kunlar'), L("Keyingi kunlarga ish yo'q")], ['done', L('Bajarilgan'), '']] as [Drop, string, string][]).map(([g, name, empty]) => {
@@ -366,7 +345,7 @@ function Board() {
           <section key={c} data-col={c} className={`pl-col c-${c}` + (drag?.col === c && stOf(drag.t) !== c ? ' over' : '')} aria-label={L(name)}><h2><i aria-hidden="true" />{L(name)}<span>{r.length}</span></h2>{r.length ? <ul>{r.map(item)}</ul> : <p>{L(empty)}</p>}</section>); })}</div>
       )}
 
-      <p className="pl-note">{!ready ? '\u00a0' : demo ? L('Bu namuna, hech narsa saqlanmaydi.') : syncText(sync, L)}</p>
+      <p className="pl-note">{!ready ? '\u00a0' : syncText(sync, L)}</p>
 
       {drag ? <>
         <div className="pl-ghost" style={{ width: drag.w, left: drag.x, top: drag.y }}><b>{drag.t.title}</b></div>
@@ -382,7 +361,7 @@ function Board() {
             <button type="button" className="pl-btn main" onClick={() => { if (fo.end) return setFo({ ...fo, end: 0, left: sec }); try { audio.current ||= new AudioContext(); void audio.current.resume(); } catch { /* ovozsiz */ } setFo({ ...fo, end: Date.now() + sec * 1000 }); }}>{fo.end ? L("To'xtatish") : L('Boshlash')}</button></div>
           <p>{L('Oynani yopsangiz ham vaqt davom etadi.')}</p>
         </div></Dialog> : null}
-      {acc ? <Account s={sync} onClose={() => setAcc(false)} /> : null}
+      {acc ? sync.user ? <Account s={sync} onClose={() => setAcc(false)} /> : <Dialog label={L('Telegram orqali kirish')} onClose={() => setAcc(false)}><Login login={sync.login} prefix={PREFIX[lang]} onDone={signedIn} /></Dialog> : null}
       {toast ? <div className="pl-toast" role="status"><span>{toast.msg}</span>{toast.undo ? <button type="button" onClick={toast.undo}>{L('Qaytarish')}</button> : null}</div> : null}
     </div>
   );
