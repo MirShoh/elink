@@ -1,0 +1,50 @@
+{
+  "checked": "2026-12-24",
+  "alts": [
+    "my-gov-uz",
+    "payme",
+    "click"
+  ],
+  "uz": {
+    "title": "Hududgaz (hududgaz.uz): gaz hisobi, qarzdorlik va to'lov",
+    "about": "Hududgazta'minot — O'zbekistonda aholi va korxonalarga tabiiy gaz yetkazib beruvchi aksiyadorlik jamiyati. Uning xizmatlari gaz hisobi, to'lov va hisoblagich bilan bog'liq. Gaz uchun to'lovni to'lov ilovalari orqali ham qilish mumkin.",
+    "for": [
+      "Uyida tabiiy gaz bor xonadonlar",
+      "Korxona va tadbirkorlar"
+    ],
+    "can": [
+      "Gaz ta'minoti bo'yicha rasmiy ma'lumot olish",
+      "Hisob va qarzdorlikni aniqlash yo'lini bilish",
+      "Hisoblagich bo'yicha murojaat qilish"
+    ],
+    "tip": "To'lovdan oldin shaxsiy hisob raqamingizni kvitansiyadagi raqam bilan solishtiring."
+  },
+  "ru": {
+    "title": "Hududgaz (hududgaz.uz): счёт за газ, задолженность, оплата",
+    "about": "Hududgazta'minot — акционерное общество, которое поставляет природный газ населению и предприятиям Узбекистана. Его услуги связаны со счётом за газ, оплатой и счётчиком. Оплатить газ можно и через платёжные приложения.",
+    "for": [
+      "Семьи, у которых дома есть природный газ",
+      "Предприятия и предприниматели"
+    ],
+    "can": [
+      "Получить официальную информацию о газоснабжении",
+      "Узнать, как проверить счёт и задолженность",
+      "Обратиться по вопросам счётчика"
+    ],
+    "tip": "Перед оплатой сверьте номер лицевого счёта с номером на квитанции."
+  },
+  "en": {
+    "title": "Hududgaz (hududgaz.uz): gas account, debt and payment",
+    "about": "Hududgazta'minot is the joint-stock company that supplies natural gas to homes and businesses in Uzbekistan. Its services cover gas accounts, payments and meters. You can also pay for gas through payment apps.",
+    "for": [
+      "Homes with natural gas",
+      "Companies and entrepreneurs"
+    ],
+    "can": [
+      "Get official information about gas supply",
+      "Find out how to check your account and debt",
+      "Contact the company about a meter"
+    ],
+    "tip": "Before paying, compare your account number with the one on your bill."
+  }
+}

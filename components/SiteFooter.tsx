@@ -28,7 +28,7 @@ export default function SiteFooter({ lang, total, suggest, guides, more }: { lan
           <a href={P(lang, '/')}>{t.home}</a><a href={P(lang, '/category/')}>{u.allCats}</a>{guides ?? <a href={P(lang, '/how-to/')}>{u.guides}</a>}
         </nav>
         <nav className="ft-col" aria-label={t.part}><b>{t.part}</b>
-          <a href={P(lang, '/advertise/')}>{u.advertise}</a>{suggest}<a href={P(lang, '/sponsor/')}>{t.report}</a>
+          <a href={P(lang, '/advertise/')}>{u.advertise}</a>{suggest}<a href={P(lang, '/sponsor/')} rel="nofollow">{t.report}</a>
         </nav>
         <nav className="ft-col" aria-label={t.contact}><b>{t.contact}</b>
           <a href="mailto:support@elink.uz"><i className="fa-regular fa-envelope" aria-hidden="true" />support@elink.uz</a>

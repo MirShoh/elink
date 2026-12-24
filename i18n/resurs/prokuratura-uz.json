@@ -1,0 +1,53 @@
+{
+  "checked": "2026-12-24",
+  "alts": [
+    "my-gov-uz",
+    "sud-uz",
+    "adliya-uz"
+  ],
+  "uz": {
+    "title": "Prokuratura.uz: Bosh prokuratura sayti va murojaat yuborish",
+    "about": "Prokuratura.uz — O'zbekiston Respublikasi Bosh prokuraturasining rasmiy sayti. Unda prokuratura organlari haqida ma'lumot, yangiliklar va murojaat yo'llari beriladi.",
+    "for": [
+      "Huquqi buzilgan deb hisoblagan fuqarolar",
+      "Tadbirkorlar",
+      "Jurnalist va huquqshunoslar"
+    ],
+    "can": [
+      "Prokuratura yangiliklarini o'qish",
+      "Hududiy prokuraturalar aloqa ma'lumotini topish",
+      "Murojaat qilish tartibini bilish"
+    ],
+    "tip": "Murojaatda voqea sanasi, joyi va dalillarni aniq yozing hamda nusxasini o'zingizda saqlang."
+  },
+  "ru": {
+    "title": "Prokuratura.uz: сайт Генпрокуратуры и подача обращения",
+    "about": "Prokuratura.uz — официальный сайт Генеральной прокуратуры Республики Узбекистан. На нём есть сведения об органах прокуратуры, новости и способы подать обращение.",
+    "for": [
+      "Граждане, которые считают свои права нарушенными",
+      "Предприниматели",
+      "Журналисты и юристы"
+    ],
+    "can": [
+      "Читать новости прокуратуры",
+      "Найти контакты территориальных прокуратур",
+      "Узнать порядок подачи обращения"
+    ],
+    "tip": "В обращении точно укажите дату, место и доказательства и сохраните у себя копию."
+  },
+  "en": {
+    "title": "Prokuratura.uz: Prosecutor General's Office and appeals",
+    "about": "Prokuratura.uz is the official website of the Prosecutor General's Office of the Republic of Uzbekistan. It has information about the prosecution service, news and ways to submit an appeal.",
+    "for": [
+      "Citizens who believe their rights were violated",
+      "Entrepreneurs",
+      "Journalists and lawyers"
+    ],
+    "can": [
+      "Read news from the prosecution service",
+      "Find contacts of regional offices",
+      "Learn how to submit an appeal"
+    ],
+    "tip": "State the date, place and evidence clearly in your appeal and keep a copy."
+  }
+}

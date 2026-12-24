@@ -10,7 +10,8 @@ import fs from 'fs';
 import path from 'path';
 import type { Lang } from '@/lib/i18n/core';
 
-export type ResourceTextLang = { about: string; for: string[]; can: string[]; tip?: string };
+/** title — Google'dagi sarlavha (ixtiyoriy, 65 belgigacha); bo'lmasa nom va tavsifdan yasaladi */
+export type ResourceTextLang = { title?: string; about: string; for: string[]; can: string[]; tip?: string };
 export type ResourceText = { checked?: string; alts?: string[] } & Partial<Record<Lang, ResourceTextLang>>;
 
 const DIR = path.join(process.cwd(), 'i18n', 'resurs');

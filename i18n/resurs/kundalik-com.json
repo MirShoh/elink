@@ -1,0 +1,50 @@
+{
+  "checked": "2026-12-24",
+  "alts": [
+    "emaktab",
+    "my-edu-uz",
+    "maktab-uz"
+  ],
+  "uz": {
+    "title": "Kundalik.com va eMaktab: elektron kundalikka qayerdan kiriladi",
+    "about": "Kundalik — maktab elektron kundaligini yaratgan kompaniya va platforma. O'zbekistonda bu tizim eMaktab nomi bilan ishlaydi: ota-ona va o'quvchilar emaktab.uz saytidan kiradi. Kundalik.com saytida kompaniya va uning loyihalari haqida ma'lumot bor.",
+    "for": [
+      "Kundalik nomi bilan qidirgan ota-ona va o'quvchilar",
+      "Maktab xodimlari"
+    ],
+    "can": [
+      "Loyihalar ro'yxatidan eMaktab'ga o'tish",
+      "Platforma imkoniyatlari bilan tanishish",
+      "Kompaniya bilan bog'lanish"
+    ],
+    "tip": "Baholarni ko'rish uchun to'g'ridan-to'g'ri emaktab.uz ga kiring."
+  },
+  "ru": {
+    "title": "Kundalik.com и eMaktab: где вход в электронный дневник",
+    "about": "Kundalik — компания и платформа, создавшая школьный электронный дневник. В Узбекистане эта система работает под названием eMaktab: родители и ученики входят на сайте emaktab.uz. На kundalik.com рассказано о компании и её проектах.",
+    "for": [
+      "Родители и ученики, которые ищут «Кундалик»",
+      "Сотрудники школ"
+    ],
+    "can": [
+      "Перейти к eMaktab из списка проектов",
+      "Узнать о возможностях платформы",
+      "Связаться с компанией"
+    ],
+    "tip": "Чтобы посмотреть оценки, заходите сразу на emaktab.uz."
+  },
+  "en": {
+    "title": "Kundalik.com and eMaktab: where to log in to the diary",
+    "about": "Kundalik is the company and platform behind the electronic school diary. In Uzbekistan the system runs under the name eMaktab, so parents and students log in at emaktab.uz. The kundalik.com site describes the company and its projects.",
+    "for": [
+      "Parents and students searching for Kundalik",
+      "School staff"
+    ],
+    "can": [
+      "Go to eMaktab from the project list",
+      "Learn what the platform offers",
+      "Contact the company"
+    ],
+    "tip": "To see grades, go straight to emaktab.uz."
+  }
+}

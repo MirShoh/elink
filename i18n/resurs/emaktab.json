@@ -1,0 +1,56 @@
+{
+  "checked": "2026-12-24",
+  "alts": [
+    "kundalik-com",
+    "my-edu-uz",
+    "maktab-uz"
+  ],
+  "uz": {
+    "title": "eMaktab (emaktab.uz): elektron kundalikka kirish va baholar",
+    "about": "eMaktab — O'zbekiston maktablarining elektron kundaligi va jurnali. Ota-ona va o'quvchi unda baholar, dars jadvali va uy vazifalarini ko'radi. Birinchi kirish uchun login va vaqtinchalik parolni maktab beradi.",
+    "for": [
+      "Ota-onalar",
+      "Maktab o'quvchilari",
+      "O'qituvchi va sinf rahbarlari"
+    ],
+    "can": [
+      "Baholar va davomatni ko'rish",
+      "Dars jadvali va uy vazifasini bilish",
+      "Bir profilda bir nechta farzandni kuzatish",
+      "Login va parolni telefon raqami orqali tiklash"
+    ],
+    "tip": "Profilingizda telefon raqamini tasdiqlab qo'ying: parol esdan chiqsa, uni o'zingiz tiklay olasiz."
+  },
+  "ru": {
+    "title": "eMaktab (emaktab.uz): вход в электронный дневник и оценки",
+    "about": "eMaktab — электронный дневник и журнал школ Узбекистана. Родители и ученики видят в нём оценки, расписание и домашние задания. Логин и временный пароль для первого входа выдаёт школа.",
+    "for": [
+      "Родители",
+      "Школьники",
+      "Учителя и классные руководители"
+    ],
+    "can": [
+      "Смотреть оценки и посещаемость",
+      "Узнавать расписание и домашнее задание",
+      "Следить за несколькими детьми в одном профиле",
+      "Восстановить логин и пароль по номеру телефона"
+    ],
+    "tip": "Подтвердите в профиле номер телефона: если забудете пароль, сможете восстановить его сами."
+  },
+  "en": {
+    "title": "eMaktab (emaktab.uz): school diary login and grades",
+    "about": "eMaktab is the electronic diary and class register used by schools in Uzbekistan. Parents and students see grades, the timetable and homework there. The school gives you the login and temporary password for the first sign-in.",
+    "for": [
+      "Parents",
+      "School students",
+      "Teachers and class teachers"
+    ],
+    "can": [
+      "See grades and attendance",
+      "Check the timetable and homework",
+      "Follow several children from one profile",
+      "Recover your login and password by phone number"
+    ],
+    "tip": "Confirm your phone number in the profile, so you can reset a forgotten password yourself."
+  }
+}

@@ -19,9 +19,9 @@ export type Nav = { cats: NavCat[]; total: number };
 export type Alt = Record<Lang, string>;
 
 /** href "/how-to/" bo'lsa — tekshiruv rejimini hisobga oluvchi havola */
-export function A({ href, className, children, current, title }: { href: string; className?: string; children: ReactNode; current?: boolean; title?: string }) {
+export function A({ href, className, children, current, title, rel }: { href: string; className?: string; children: ReactNode; current?: boolean; title?: string; rel?: string }) {
   if (href === '/how-to/') return <QandayLink className={className} aria-current={current ? 'page' : undefined} title={title}>{children}</QandayLink>;
-  return <a className={className} href={href} aria-current={current ? 'page' : undefined} title={title}>{children}</a>;
+  return <a className={className} href={href} rel={rel} aria-current={current ? 'page' : undefined} title={title}>{children}</a>;
 }
 
 // active: 'qanday' | 'kategoriyalar' | 'cat:<id>'
@@ -30,7 +30,7 @@ async function Sidebar({ active, lang, nav }: { active: string; lang: Lang; nav:
   const u = UI[lang];
   const home = P(lang, '/');
   const Item = ({ href, icon, label, extra, on = false, cls = '' }: { href: string; icon: string; label: string; extra?: ReactNode; on?: boolean; cls?: string }) => (
-    <A className={'sb-item' + (on ? ' on' : '') + (cls ? ' ' + cls : '')} href={href} current={on} title={label}>
+    <A className={'sb-item' + (on ? ' on' : '') + (cls ? ' ' + cls : '')} href={href} current={on} title={label} rel={href.includes('?url=') ? 'nofollow' : undefined}>
       <i className={'fa-solid ' + icon} aria-hidden="true" /><span>{label}</span>{extra}
     </A>
   );
@@ -47,7 +47,9 @@ async function Sidebar({ active, lang, nav }: { active: string; lang: Lang; nav:
           if (p.hideEmpty && !cnt) return null;
           if (p.page) return <Item key={p.id} href={P(lang, p.page)} icon={p.icon} label={pt(lang, p.label)} extra={<><PlanBadge />{p.isNew ? <b className="new">{u.isNew}</b> : null}</>} on={active === p.id} />;
           const label = p.ui ? u[p.ui] : catName(p.cat as string, nav.cats.find(c => c.id === p.cat)?.name || p.label, lang);
-          const href = p.id === 'guides' ? P(lang, '/how-to/') : p.id === 'home' ? home : home + '?url=' + encodeURIComponent(catSlug(p.cat as string));
+          // Haqiqiy kategoriya — o'z sahifasiga (/category/x/): "/?url=x" Google uchun bosh sahifaning nusxasi (canonical), bo'limga foydasi yo'q edi (2026-12-24).
+          // Shaxsiy bo'limlar (ro'yxatim, saqlanganlar, tavsiyalar) faqat katalog ilovasida bor.
+          const href = p.id === 'guides' ? P(lang, '/how-to/') : p.id === 'home' ? home : p.count === 'cat' ? P(lang, `/category/${encodeURIComponent(catSlug(p.cat as string))}/`) : home + '?url=' + encodeURIComponent(catSlug(p.cat as string));
           const on = p.id === 'guides' ? active === 'qanday' : active === 'cat:' + p.cat;
           const extra = <>{p.count === 'my' || p.count === 'fav' || p.count === 'picks' ? <CountBadge kind={p.count} className={p.tone === 'rose' ? 'fav' : undefined} /> : null}
             {cnt ? <em className={p.tone === 'amber' ? 'sug' : undefined}>{cnt}</em> : null}{p.isNew ? <b className="new">{u.isNew}</b> : null}</>;
@@ -58,7 +60,7 @@ async function Sidebar({ active, lang, nav }: { active: string; lang: Lang; nav:
       <div className="sb-label">{u.cats}</div>
       <nav className="sb-nav" aria-label={u.cats}>
         <Item href={home + '?url=barchasi'} icon="fa-border-all" label={u.all} extra={<em className="all">{nav.total}</em>} />
-        <SbCats home={home} active={active} rows={nav.cats.filter(c => !PINNED_CATS.has(c.id)).map((c): SbRow => [c.id, encodeURIComponent(catSlug(c.id)), c.icon || 'fa-folder', catName(c.id, c.name, lang), c.count])} />
+        <SbCats base={P(lang, '/category/')} active={active} rows={nav.cats.filter(c => !PINNED_CATS.has(c.id)).map((c): SbRow => [c.id, encodeURIComponent(catSlug(c.id)), c.icon || 'fa-folder', catName(c.id, c.name, lang), c.count])} />
       </nav>
       <div className="sb-bottom"><div data-stats-slot /><CommunityButton label={{ uz: "Community'ga kirish", ru: 'Войти в Community', en: 'Go to Community' }[lang]} /><SuggestButton className="sb-cta"><i className="fa-solid fa-lightbulb" aria-hidden="true" />{u.suggest}</SuggestButton></div>
     </aside>

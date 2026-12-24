@@ -1,0 +1,50 @@
+{
+  "checked": "2026-12-24",
+  "alts": [
+    "tempfastmail",
+    "bitwarden",
+    "duckduckgo"
+  ],
+  "uz": {
+    "title": "BugMeNot yopildi: nega ishlamayapti va o'rniga nima bor",
+    "about": "BugMeNot 2026-yil noyabrda yopildi, bugmenot.com sayti endi ochilmaydi. U foydalanuvchilar ulashgan umumiy login va parollar ro'yxati edi. O'rniga vaqtinchalik pochta bilan bir martalik ro'yxatdan o'tish mumkin.",
+    "for": [
+      "BugMeNot nega ochilmayotganini bilmoqchi bo'lganlar",
+      "Bir martalik ro'yxatdan o'tish uchun boshqa yo'l qidirayotganlar"
+    ],
+    "can": [
+      "Vaqtinchalik pochta (masalan, TempFastMail) bilan ro'yxatdan o'tish",
+      "Parol menejerida har sayt uchun alohida parol saqlash",
+      "Sayt taklif qilsa, mehmon sifatida kirish"
+    ],
+    "tip": "O'zini «yangi BugMeNot» deb ataydigan saytlarga ehtiyot bo'ling: BugMeNot rasmiy davomchisini e'lon qilmagan. Vaqtinchalik pochtani muhim akkauntlar uchun ishlatmang."
+  },
+  "ru": {
+    "title": "BugMeNot закрылся: почему не работает и чем заменить",
+    "about": "BugMeNot закрылся в ноябре 2026 года, сайт bugmenot.com больше не открывается. Это был список общих логинов и паролей, которыми делились пользователи. Вместо него для разовой регистрации можно взять временную почту.",
+    "for": [
+      "Тем, кто хочет понять, почему BugMeNot не открывается",
+      "Тем, кто ищет другой способ для разовой регистрации"
+    ],
+    "can": [
+      "Зарегистрироваться с временной почтой (например, TempFastMail)",
+      "Хранить отдельный пароль для каждого сайта в менеджере паролей",
+      "Войти как гость, если сайт это предлагает"
+    ],
+    "tip": "Осторожно с сайтами, которые называют себя «новым BugMeNot»: официального преемника не объявляли. Не используйте временную почту для важных аккаунтов."
+  },
+  "en": {
+    "title": "BugMeNot has shut down: why it's not working, alternatives",
+    "about": "BugMeNot closed in November 2026, and bugmenot.com no longer opens. It was a list of shared logins and passwords submitted by users. For a one-time sign-up you can use a temporary email address instead.",
+    "for": [
+      "People wondering why BugMeNot is not working",
+      "Anyone looking for another way to handle a one-time sign-up"
+    ],
+    "can": [
+      "Sign up with a temporary email address (for example, TempFastMail)",
+      "Keep a separate password for every site in a password manager",
+      "Continue as a guest when a website offers it"
+    ],
+    "tip": "Be careful with sites that call themselves the “new BugMeNot”: no official successor was announced. Do not use temporary email for important accounts."
+  }
+}

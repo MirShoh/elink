@@ -1,5 +1,6 @@
 ---
 title: Majburiy ijro (MIB) bo'yicha qarzdorlikni tekshirish
+seo_title: MIB (mib.uz): qarzdorlik va chiqish taqiqini tekshirish
 description: Chet elga chiqishdan oldin yoki kredit olishda MIB (majburiy ijro byurosi) bo'yicha qarzdorlik va chiqish cheklovi bor-yo'qligini onlayn tekshirish va to'lash.
 cluster: Xorij va migratsiya
 short: Sud qarori bo'yicha undiriladigan qarz (aliment, jarima, kredit va boshqalar) bo'lsa, MIB chet elga chiqishni cheklashi mumkin. Qarzdorlikni my.gov.uz dagi MIB xizmati orqali pasport yoki JShShIR bilan tekshirasiz va shu yerning o'zida to'lab, cheklov olib tashlanishini kutasiz.

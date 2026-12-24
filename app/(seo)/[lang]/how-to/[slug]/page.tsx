@@ -31,9 +31,9 @@ export async function generateMetadata({ params }: Props) {
   if (!v) return {};
   const m = v.guide.meta, p = `/how-to/${slug}/`;
   return pageMeta({
-    title: Ls(lang, `${m.title} — qadamma-qadam qo'llanma | eLink.uz`),
+    title: m.seo_title ? `${m.seo_title} | eLink` : Ls(lang, `${m.title} — qadamma-qadam qo'llanma | eLink.uz`),
     description: Ls(lang, m.description || m.short || m.title),
-    canonical: SITE + PREFIX[lang] + p, alt: altOf(p), robots: m.draft ? 'noindex, nofollow' : undefined, lang,
+    canonical: SITE + PREFIX[lang] + p, alt: altOf(p), robots: m.draft ? 'noindex, nofollow' : undefined, lang, image: `/og/how-to/${lang}-${slug}.png`,
   });
 }
 

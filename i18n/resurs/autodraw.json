@@ -1,0 +1,56 @@
+{
+  "checked": "2026-12-24",
+  "alts": [
+    "quickdraw-google",
+    "canva",
+    "photopea"
+  ],
+  "uz": {
+    "title": "AutoDraw: chizmangizni tayyor rasmga aylantiruvchi AI",
+    "about": "AutoDraw — Google'ning brauzerda ishlaydigan bepul chizish vositasi. Siz taxminan chizasiz, sun'iy intellekt nimani chizganingizni topib, tayyor chiroyli rasmlarni taklif qiladi. Ro'yxatdan o'tish kerak emas.",
+    "for": [
+      "Rasm chizishni bilmaydiganlar",
+      "O'qituvchi va o'quvchilar",
+      "Tez belgi yoki sxema kerak bo'lganlar"
+    ],
+    "can": [
+      "Qo'lda chizib, tayyor rasmga almashtirish",
+      "Matn va shakl qo'shish",
+      "Rang berish",
+      "Natijani rasm qilib yuklab olish"
+    ],
+    "tip": "AutoDraw asbobi takliflarni tepada ko'rsatadi, Draw esa oddiy qo'lda chizish uchun."
+  },
+  "ru": {
+    "title": "AutoDraw: ИИ от Google превращает набросок в рисунок",
+    "about": "AutoDraw — бесплатный инструмент Google для рисования в браузере. Вы делаете примерный набросок, а искусственный интеллект угадывает, что это, и предлагает готовые рисунки. Регистрация не нужна.",
+    "for": [
+      "Те, кто не умеет рисовать",
+      "Учителя и школьники",
+      "Те, кому быстро нужен значок или схема"
+    ],
+    "can": [
+      "Заменить набросок готовым рисунком",
+      "Добавить текст и фигуры",
+      "Раскрасить",
+      "Скачать результат картинкой"
+    ],
+    "tip": "Инструмент AutoDraw показывает подсказки сверху, а Draw — это обычное рисование от руки."
+  },
+  "en": {
+    "title": "AutoDraw: Google AI that turns sketches into drawings",
+    "about": "AutoDraw is a free drawing tool from Google that runs in your browser. You make a rough sketch, and AI guesses what it is and suggests finished drawings. No sign-up is needed.",
+    "for": [
+      "People who cannot draw well",
+      "Teachers and students",
+      "Anyone who needs a quick icon or diagram"
+    ],
+    "can": [
+      "Swap a rough sketch for a finished drawing",
+      "Add text and shapes",
+      "Fill with colour",
+      "Download the result as an image"
+    ],
+    "tip": "The AutoDraw tool shows suggestions at the top, while Draw is plain freehand drawing."
+  }
+}

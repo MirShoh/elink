@@ -7,15 +7,15 @@ import { useEffect } from 'react';
 import { favicon } from '@/lib/catalog-meta';
 import { countSponsorViews } from '@/lib/sponsor-views';
 
-/** [kategoriya id, ?url= qiymati (kodlangan), ikonka, nomi, soni] */
+/** [kategoriya id, manzil so'zi (kodlangan), ikonka, nomi, soni] */
 export type SbRow = [string, string, string, string, number];
 
-/** Chap menyudagi kategoriyalar (Shell → Sidebar) */
-export function SbCats({ home, rows, active }: { home: string; rows: SbRow[]; active: string }) {
+/** Chap menyudagi kategoriyalar (Shell → Sidebar); base = P(lang, '/category/') */
+export function SbCats({ base, rows, active }: { base: string; rows: SbRow[]; active: string }) {
   return <>{rows.map(([id, slug, icon, label, count]) => {
     const on = active === 'cat:' + id;
     return (
-      <a key={id} className={'sb-item' + (on ? ' on' : '')} href={`${home}?url=${slug}`} aria-current={on ? 'page' : undefined} title={label}>
+      <a key={id} className={'sb-item' + (on ? ' on' : '')} href={`${base}${slug}/`} aria-current={on ? 'page' : undefined} title={label}>
         <i className={'fa-solid ' + icon} aria-hidden="true" /><span>{label}</span><em>{count}</em>
       </a>
     );

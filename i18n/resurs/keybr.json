@@ -1,0 +1,55 @@
+{
+  "checked": "2026-12-24",
+  "alts": [
+    "typingclub",
+    "monkeytype"
+  ],
+  "uz": {
+    "title": "Keybr (keybr.com): klaviaturada tez yozishni bepul o'rganish",
+    "about": "Keybr — klaviaturaga qaramay, o'n barmoqda tez yozishni o'rgatuvchi onlayn trenajyor. U avval oz harfdan boshlaydi va siz qiynalayotgan harflarni ko'proq beradi. Tezlik va xatolaringiz statistikada ko'rinadi.",
+    "for": [
+      "Tez yozishni o'rganmoqchi bo'lganlar",
+      "Talaba va ofis xodimlari",
+      "Dasturchilar"
+    ],
+    "can": [
+      "Harflarni bosqichma-bosqich o'rganish",
+      "Tezlik va aniqlikni kuzatish",
+      "Klaviatura tilini tanlash",
+      "Boshqalar bilan yozish poygasida qatnashish"
+    ],
+    "tip": "Avval aniqlikka e'tibor bering, tezlik keyin o'zi oshadi. Har kuni 10–15 daqiqa yetarli."
+  },
+  "ru": {
+    "title": "Keybr (keybr.com): тренажёр слепой печати онлайн",
+    "about": "Keybr — онлайн-тренажёр, который учит быстро печатать десятью пальцами, не глядя на клавиатуру. Он начинает с нескольких букв и чаще даёт те, что вам трудны. Скорость и ошибки видны в статистике.",
+    "for": [
+      "Те, кто хочет печатать быстро",
+      "Студенты и офисные сотрудники",
+      "Программисты"
+    ],
+    "can": [
+      "Осваивать буквы шаг за шагом",
+      "Следить за скоростью и точностью",
+      "Выбрать язык клавиатуры",
+      "Участвовать в гонках по печати"
+    ],
+    "tip": "Сначала следите за точностью, скорость придёт сама. Достаточно 10–15 минут в день."
+  },
+  "en": {
+    "title": "Keybr (keybr.com): free touch typing practice",
+    "about": "Keybr is an online trainer that teaches you to type quickly with ten fingers without looking at the keyboard. It starts with a few letters and repeats the ones you find hard. Your speed and mistakes appear in the statistics.",
+    "for": [
+      "People who want to type faster",
+      "Students and office workers",
+      "Programmers"
+    ],
+    "can": [
+      "Learn the letters step by step",
+      "Track speed and accuracy",
+      "Choose a keyboard language",
+      "Join typing races with other people"
+    ],
+    "tip": "Focus on accuracy first and speed will follow. 10–15 minutes a day is enough."
+  }
+}

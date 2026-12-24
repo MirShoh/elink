@@ -1,5 +1,6 @@
 ---
 title: Registering in the OneID system
+seo_title: OneID (id.egov.uz): registration and login
 description: How to register in OneID (id.egov.uz) step by step: what you need, how verification works and how to sign in to my.gov.uz and other government services.
 cluster: Raqamli kirish
 short: OneID is a single login for government services. On id.egov.uz you enter your PINFL (JShShIR) and passport (ID card) details and a phone number registered in your name, confirm the SMS code, and create a login and password. Free, 5–10 minutes.

@@ -1,4 +1,4 @@
-# eLink.uz — robots.txt (yangilangan: 2026-12-22)
+# eLink.uz — robots.txt (yangilangan: 2026-12-24)
 # Hamma qidiruv tizimlariga ruxsat. Faqat xizmat manzillari (API) va qoralama ko'rinishlari yopiq.
 # Eslatma: Google Crawl-delay qatorini e'tiborsiz qoldiradi, shuning uchun u yozilmadi.
 
@@ -6,6 +6,10 @@ User-agent: *
 Allow: /
 Disallow: /api/
 Disallow: /*?*qoralama
+# Qidiruv natijalari va Cloudflare'ning xizmat manzillari - alohida sahifa emas
+Disallow: /*?q=
+Disallow: /*&q=
+Disallow: /cdn-cgi/
 
 # Saytga foydasiz, faqat yuk beradigan botlar
 User-agent: AhrefsBot

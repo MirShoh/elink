@@ -24,7 +24,8 @@ const ROOT = process.cwd();
 const QDIR = path.join(ROOT, 'qanday');
 
 export type GuideMeta = {
-  title?: string; description?: string; cluster?: string; short?: string; price?: string; duration?: string; time?: string; where?: string;
+  /** seo_title — Google'dagi sarlavha (ixtiyoriy, 57 belgigacha): odamlar qidiradigan sayt manzili bilan */
+  title?: string; seo_title?: string; description?: string; cluster?: string; short?: string; price?: string; duration?: string; time?: string; where?: string;
   checked?: string; published?: string; draft?: boolean; related?: string[]; sources?: string[]; keywords?: string[];
   [k: string]: unknown;
 };

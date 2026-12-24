@@ -1,5 +1,6 @@
 ---
 title: OneID tizimida ro'yxatdan o'tish
+seo_title: OneID (id.egov.uz): ro'yxatdan o'tish va kirish
 description: OneID (id.egov.uz) da ro'yxatdan o'tish qadamma-qadam: nima kerak, qanday tasdiqlanadi va my.gov.uz hamda boshqa davlat xizmatlariga qanday kiriladi.
 cluster: Raqamli kirish
 short: OneID — davlat xizmatlariga yagona login. id.egov.uz saytida JShShIR va pasport (ID karta) ma'lumotlarini, o'z nomingizdagi telefon raqamini kiritasiz, SMS kodni tasdiqlab, login va parol o'ylab topasiz. Bepul, 5–10 daqiqa.

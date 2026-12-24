@@ -33,6 +33,8 @@ test("hamma tur va til: nom bor, bo'sh joy qolmagan, Gmail havolasi uzun emas", 
     assert.equal(new URL(gmailUrl('a@b.com', l.subject, l.body)).searchParams.get('su'), l.subject);
     assert.ok(!/undefined|null|\$\{/.test(l.subject + l.body));
     assert.equal(l.body.includes('$3.99'), kind === 'added' && promo);
+    // eLink'ni eslatish iltimosi faqat "qo'shildi" xatida va doim ixtiyoriy (Google: havola almashish bo'lmasin)
+    assert.equal(/ixtiyoriy, joylashuv|никак не влияет|does not affect your listing/.test(l.body), kind === 'added');
     const u = gmailUrl('a@b.com', l.subject, l.body);
     assert.ok(u.length < 8000, `${lang} ${kind} ${u.length}`);
     assert.equal(new URL(u).searchParams.get('body'), l.body);

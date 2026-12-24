@@ -28,9 +28,10 @@ export function fitTitle(t: string, max = 65) {
   return `${m[1]} — ${mid}${m[3]}`;
 }
 
-/** langs — sahifa qaysi tillarda indekslanadi (hreflang faqat shularga); berilmasa — uchala til */
-export function pageMeta({ title, description, canonical, alt, robots, lang, langs = LANGS }:
-  { title: string; description: string; canonical: string; alt: Alt; robots?: string; lang: Lang; langs?: readonly Lang[] }): Metadata {
+/** image — ulashilganda chiqadigan rasm manzili (app/og/...); berilmasa — umumiy rasm.
+ *  langs — sahifa qaysi tillarda indekslanadi (hreflang faqat shularga); berilmasa — uchala til */
+export function pageMeta({ title, description, canonical, alt, robots, lang, langs = LANGS, image = '/og-image.png' }:
+  { title: string; description: string; canonical: string; alt: Alt; robots?: string; lang: Lang; langs?: readonly Lang[]; image?: string }): Metadata {
   title = fitTitle(title);
   return {
     title: { absolute: title },
@@ -40,7 +41,7 @@ export function pageMeta({ title, description, canonical, alt, robots, lang, lan
       canonical,
       languages: { ...Object.fromEntries(langs.map(l => [l, SITE + alt[l]])), 'x-default': SITE + alt.uz },
     },
-    openGraph: { type: 'website', siteName: 'eLink', locale: LOCALE[lang], url: canonical, title, description, images: [SITE + '/og-image.png'] },
+    openGraph: { type: 'website', siteName: 'eLink', locale: LOCALE[lang], url: canonical, title, description, images: [{ url: SITE + image, width: 1200, height: 630 }] },
     twitter: { card: 'summary_large_image' },
   };
 }

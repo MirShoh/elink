@@ -1,5 +1,6 @@
 ---
 title: Check enforcement debt with the Compulsory Enforcement Bureau (MIB)
+seo_title: MIB (mib.uz): check your debt and travel ban
 description: How to check online whether you have debt with MIB (the compulsory enforcement bureau) or a travel ban before going abroad or applying for a loan, and how to pay it.
 cluster: Xorij va migratsiya
 short: If you have a court-ordered debt (alimony, a fine, a loan and so on), MIB may restrict you from leaving the country. You check the debt with your passport or PINFL in the MIB service on my.gov.uz, pay it right there, and then wait for the restriction to be lifted.

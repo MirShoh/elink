@@ -1,0 +1,56 @@
+{
+  "checked": "2026-12-24",
+  "alts": [
+    "fontjoy",
+    "canva",
+    "figma"
+  ],
+  "uz": {
+    "title": "Google Fonts: bepul shriftlar, yuklab olish va saytga ulash",
+    "about": "Google Fonts — ochiq litsenziyali bepul shriftlar kutubxonasi. Shriftni saytga ulash yoki kompyuterga yuklab olib, dizayn va hujjatlarda ishlatish mumkin. Kirill va lotin yozuvini qo'llaydigan shriftlarni alohida saralash mumkin.",
+    "for": [
+      "Dizaynerlar",
+      "Sayt yaratuvchilar",
+      "Hujjat va taqdimot tayyorlaydiganlar"
+    ],
+    "can": [
+      "Shriftni o'z matningizda sinab ko'rish",
+      "Til va uslub bo'yicha saralash",
+      "Shriftni kompyuterga yuklab olish",
+      "Tayyor kod bilan saytga ulash"
+    ],
+    "tip": "O'zbekcha matn uchun shriftni o', g' va kerak bo'lsa ў, қ, ғ, ҳ harflari bilan sinab ko'ring."
+  },
+  "ru": {
+    "title": "Google Fonts: бесплатные шрифты, скачать и подключить",
+    "about": "Google Fonts — библиотека бесплатных шрифтов с открытой лицензией. Шрифт можно подключить к сайту или скачать на компьютер и использовать в дизайне и документах. Шрифты с кириллицей можно отобрать отдельно.",
+    "for": [
+      "Дизайнеры",
+      "Создатели сайтов",
+      "Те, кто готовит документы и презентации"
+    ],
+    "can": [
+      "Проверить шрифт на своём тексте",
+      "Отобрать по языку и стилю",
+      "Скачать шрифт на компьютер",
+      "Подключить к сайту готовым кодом"
+    ],
+    "tip": "Чтобы увидеть только шрифты с русскими буквами, выберите в фильтре языка кириллицу."
+  },
+  "en": {
+    "title": "Google Fonts: free fonts to download or add to a website",
+    "about": "Google Fonts is a library of free fonts with open licences. You can add a font to a website or download it and use it in designs and documents. Filters let you show only fonts that support the script you need.",
+    "for": [
+      "Designers",
+      "Website builders",
+      "People preparing documents and slides"
+    ],
+    "can": [
+      "Preview a font with your own text",
+      "Filter by language and style",
+      "Download a font to your computer",
+      "Add it to a website with ready-made code"
+    ],
+    "tip": "Use two fonts at most on a page: it looks cleaner and loads faster."
+  }
+}

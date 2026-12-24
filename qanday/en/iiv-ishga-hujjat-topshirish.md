@@ -1,5 +1,6 @@
 ---
 title: Getting a job at the Interior Ministry
+seo_title: kb.iiv.uz: how to apply for an Interior Ministry job
 description: How to apply for Ministry of Internal Affairs vacancies from home: log in to kb.iiv.uz with OneID, check the vacancy requirements and send your documents.
 cluster: Ish va pensiya
 short: Log in to kb.iiv.uz with OneID, pick a matching vacancy and press "Hujjatlarni yuborish" (send documents). Each vacancy has its own requirements.

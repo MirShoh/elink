@@ -1,7 +1,8 @@
 // /r/<slug>/ — har bir resurs uchun alohida sahifa (asl seo.js → renderResource). So'ralganda chiziladi va keshlanadi.
 import OwnerCtaClient from '@/components/seo/OwnerCtaClient';
 import type { ReactNode } from 'react';
-import { notFound } from 'next/navigation';
+import { notFound, permanentRedirect } from 'next/navigation';
+import OLD_SLUGS from '@/lib/old-slugs.json';
 import { isLang, LANGS, P, TAGS, UI, catName, type Lang } from '@/lib/i18n/core';
 import { SITE, catSlug, cut, favicon, host, safeUrl } from '@/lib/catalog-meta';
 import { descFor, hasDescFor } from '@/lib/server/catalog';
@@ -9,6 +10,7 @@ import { getSeo } from '@/lib/server/seo-data';
 import { cardTime, getGuideIndex, guidesByHost } from '@/lib/server/guides';
 import { resourceGraph } from '@/lib/server/jsonld';
 import { getResourceText } from '@/lib/server/resource-text';
+import { firstSentences, resourceTitle } from '@/lib/seo-title';
 import '@/styles/resource-text.css';
 import { altOf, cardOf, catLinksOf, mainTags, navOf, pageMeta } from '@/lib/server/seo-page';
 import Shell, { A } from '@/components/seo/Shell';
@@ -35,14 +37,14 @@ async function data(lang: Lang, slug: string) {
   const seo = await getSeo();
   const r = seo.res.get(slug);
   if (!r) return null;
-  const { c, i } = r, ui = UI[lang];
+  const { c, i } = r, ui = UI[lang], rt = getResourceText(slug)?.[lang];
   const d = descFor(seo.st, i.d, lang) || i.n;
   const name = catName(c.id, c.name, lang);
   const p = `/r/${slug}/`;
   return {
     seo, r, d, name, p, url: SITE + P(lang, p),
-    title: ui.resTitle(i.n, cut(d, 70)),
-    description: cut(ui.resDesc(i.n, d.replace(/[.!]+$/, ''), name), 300),
+    title: rt?.title || resourceTitle(i.n, d),
+    description: rt ? firstSentences(rt.about) : cut(ui.resDesc(i.n, d.replace(/[.!]+$/, ''), name), 300),
     // Tavsifi hali tarjima qilinmagan ruscha/inglizcha sahifa — Google'ga ko'rsatilmaydi (o'zbekcha nusxa bilan takror bo'lmasin)
     robots: hasDescFor(seo.st, i.d, lang) ? undefined : 'noindex, follow',
     // hreflang faqat tavsifi tarjima qilingan (indekslanadigan) tillarga — noindex nusxaga ko'rsatilmasin
@@ -54,14 +56,19 @@ export async function generateMetadata({ params }: Props) {
   const { lang, slug } = await params;
   const x = isLang(lang) ? await data(lang, slug) : null;
   if (!x) return {};
-  return pageMeta({ title: x.title, description: x.description, canonical: x.url, alt: altOf(x.p), robots: x.robots, langs: x.langs, lang: lang as Lang });
+  return pageMeta({ title: x.title, description: x.description, canonical: x.url, alt: altOf(x.p), robots: x.robots, langs: x.langs, lang: lang as Lang, image: `/og/r/${slug}.png` });
 }
 
 export default async function ResourcePage({ params }: Props) {
   const { lang, slug } = await params;
   if (!isLang(lang)) notFound();
   const x = await data(lang, slug);
-  if (!x) notFound();
+  if (!x) {
+    // Nomi o'zgargan yoki takrori olib tashlangan resurs — yangi manziliga (scripts/old-slugs.mjs)
+    const to = (OLD_SLUGS as Record<string, string>)[slug];
+    if (to && (await getSeo()).res.has(to)) permanentRedirect(P(lang, `/r/${to}/`));
+    notFound();
+  }
   const { seo, r: { c, i, k }, d, name, p, url, title, description } = x;
   const ui = UI[lang];
   const u = safeUrl(i.u), h = host(u);
@@ -102,7 +109,7 @@ export default async function ResourcePage({ params }: Props) {
           {newsText(i, lang) ? <p className="rp-news"><span className="rc-new"><i className="fa-solid fa-bolt" aria-hidden="true" />{ui.newBadge}</span>{newsText(i, lang)}</p> : null}
           {tags.length ? <div className="rp-tags">{tags.map(t => <span key={t.k} className={'rp-tag' + (t.k === 'bepul' ? ' ok' : '')}>{t.label}</span>)}</div> : null}
           <div className="rp-btns"><a className="rp-go" href={u} target="_blank" rel="noopener">{ui.visit}<i className="fa-solid fa-arrow-up-right-from-square" aria-hidden="true" /></a>
-            <a className="g-act" href={`${P(lang, '/')}?url=${encodeURIComponent(catSlug(c.id))}&q=${encodeURIComponent(i.n)}`}><i className="fa-solid fa-border-all" aria-hidden="true" />{ui.openCatalog}</a>
+            <a className="g-act" rel="nofollow" href={`${P(lang, '/')}?url=${encodeURIComponent(catSlug(c.id))}&q=${encodeURIComponent(i.n)}`}><i className="fa-solid fa-border-all" aria-hidden="true" />{ui.openCatalog}</a>
             <ShareButton copied={ui.copied}><i className="fa-solid fa-share-nodes" aria-hidden="true" />{ui.share}</ShareButton></div>
         </div>
       </div>

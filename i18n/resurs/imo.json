@@ -1,0 +1,50 @@
+{
+  "checked": "2026-12-24",
+  "alts": [
+    "telegram",
+    "whatsapp",
+    "viber"
+  ],
+  "uz": {
+    "title": "IMO: bepul video qo'ng'iroq va xabarlar ilovasi",
+    "about": "IMO — internet orqali video qo'ng'iroq, ovozli qo'ng'iroq va yozishma uchun ilova. U telefon raqami bilan ochiladi va chet eldagi yaqinlar bilan gaplashishda ko'p ishlatiladi. Qo'ng'iroq internet trafigini sarflaydi.",
+    "for": [
+      "Yaqinlari chet elda bo'lganlar",
+      "Guruh bo'lib gaplashadiganlar"
+    ],
+    "can": [
+      "Video va ovozli qo'ng'iroq qilish",
+      "Yozishish, rasm va video yuborish",
+      "Guruh ochish"
+    ],
+    "tip": "SMS kodni hech kimga aytmang: u bilan akkauntingizni o'g'irlash mumkin."
+  },
+  "ru": {
+    "title": "IMO: приложение для видеозвонков и сообщений",
+    "about": "IMO — приложение для видео- и аудиозвонков и переписки через интернет. Аккаунт открывается по номеру телефона, его часто используют для разговоров с родными за границей. Звонки расходуют интернет-трафик.",
+    "for": [
+      "Те, у кого близкие живут за границей",
+      "Те, кто общается группой"
+    ],
+    "can": [
+      "Звонить по видео и аудио",
+      "Переписываться, отправлять фото и видео",
+      "Создавать группы"
+    ],
+    "tip": "Никому не сообщайте код из SMS: с ним могут украсть ваш аккаунт."
+  },
+  "en": {
+    "title": "IMO: free video calls and messages app",
+    "about": "IMO is an app for video calls, voice calls and messages over the internet. You sign up with a phone number, and many people use it to talk with family abroad. Calls use your internet data.",
+    "for": [
+      "People with family abroad",
+      "Groups that talk together"
+    ],
+    "can": [
+      "Make video and voice calls",
+      "Send messages, photos and videos",
+      "Create groups"
+    ],
+    "tip": "Never share the SMS code with anyone: it can be used to steal your account."
+  }
+}

@@ -3,6 +3,7 @@
 # Yangi qo'llanma: shu faylni nusxalab, nomini o'zgartiring (masalan: haydovchilik-guvohnomasi-olish.md).
 # Fayl nomi = sahifa manzili: elink.uz/qanday/haydovchilik-guvohnomasi-olish/
 title: Vazifa nomi (odamlar Google'da qanday qidirsa, shunday)
+# seo_title: ixtiyoriy — Google'dagi sarlavha, 57 belgigacha (sayt manzili bilan, masalan: OneID (id.egov.uz): ro'yxatdan o'tish)
 description: Google natijasida chiqadigan 1–2 gap, 150–160 belgi.
 cluster: Shaxsiy hujjatlar
 short: Qisqa javob — 2–3 gapda eng muhimi: qayerda, qancha, qancha vaqt.
