@@ -21,6 +21,7 @@ import Users from './Users';
 import CustomResources from './CustomResources';
 import LinkChecks from './LinkChecks';
 import Settings from './Settings';
+import Infarkt from './Infarkt';
 import TestSiteBanner from './TestSiteBanner';
 
 const TAB_TITLES: Record<string, string> = {
@@ -37,15 +38,16 @@ const TAB_TITLES: Record<string, string> = {
   custom: '📁 Shaxsiy resurslar',
   links: '🔗 Havolalar tekshiruvi',
   lists: "🔗 Ulashilgan ro'yxatlar",
+  infarkt: '❤️ Infarkt oʻyini',
   settings: '⚙️ Sozlamalar',
 };
 
 // Bo'lim komponentlari (visit — shu bo'limga har o'tishda oshadi: asl switchTab qayta chizardi)
 const PANELS: Record<string, React.ComponentType<{ visit: number }>> = {
   overview: Overview, resources: Resources, clicks: Clicks, lists: SharedLists, sections: Sections,
-  suggestions: Suggestions, sponsors: Sponsors, reports: Reports, searches: Searches, guides: Guides, users: Users, custom: CustomResources, links: LinkChecks, settings: Settings,
+  suggestions: Suggestions, sponsors: Sponsors, reports: Reports, searches: Searches, guides: Guides, users: Users, custom: CustomResources, links: LinkChecks, infarkt: Infarkt, settings: Settings,
 };
-const ORDER = ['overview', 'resources', 'clicks', 'lists', 'links', 'sections', 'suggestions', 'sponsors', 'reports', 'searches', 'guides', 'users', 'custom', 'settings'];
+const ORDER = ['overview', 'resources', 'clicks', 'lists', 'links', 'sections', 'suggestions', 'sponsors', 'reports', 'searches', 'guides', 'users', 'custom', 'infarkt', 'settings'];
 
 const NAV: (string | [string, string, string, string?])[] = [
   'Asosiy',
@@ -65,6 +67,7 @@ const NAV: (string | [string, string, string, string?])[] = [
   ['guides', 'fa-book-open', "Qo'llanmalar", 'gdBadge'],
   ['users', 'fa-users', 'Foydalanuvchilar'],
   ['custom', 'fa-folder-open', 'Shaxsiy resurslar'],
+  ['infarkt', 'fa-heart-pulse', 'Infarkt oʻyini'],
   'Tizim',
   ['settings', 'fa-gear', 'Sozlamalar'],
 ];

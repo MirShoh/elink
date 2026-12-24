@@ -39,3 +39,6 @@ out/
 *.tsbuildinfo
 next-env.d.ts
 AGENTS.md
+
+# Lokal sinov natijalari (hikoya-o'yin)
+.data/
