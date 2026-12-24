@@ -1,4 +1,4 @@
--- Hikoya-o'yin natijalari (/infarkt/). elink_staging'da qo'llangan (2026-12-24); elink (production) bazasida faqat alohida ruxsat bilan. elink_owner nomidan.
+-- Hikoya-o'yin natijalari (/game/infarkt/). elink_staging'da qo'llangan (2026-12-24); elink (production) bazasida faqat alohida ruxsat bilan. elink_owner nomidan.
 create table if not exists public.infarkt_results (
   id          text primary key check (id ~ '^[0-9a-f]{32}$'),
   ism         text not null check (char_length(ism) between 2 and 40),

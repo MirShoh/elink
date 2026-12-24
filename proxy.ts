@@ -7,6 +7,7 @@
 //   /qanday/... → /how-to/... (kalkulyator → calculator, royxat → checklist), /shartlar/ → /terms/
 //   /share-<id>               → ulashilgan ro'yxat (katalog ilovasi)
 //   /pentester.html           → admin panel
+//   /game/<nom>/              → o'yinlar (hozircha /game/infarkt/)
 //   /taqdimot/                → loyiha taqdimoti (public/taqdimot/index.html)
 import { NextResponse, type NextRequest } from 'next/server';
 import { LEGACY_SLUG } from '@/lib/catalog-meta';
@@ -71,10 +72,12 @@ export function proxy(req: NextRequest) {
   }
   const old = legacyPath(p);
   if (old) return redirect(req, old);
-  if (/^(\/(ru|en))?\/(category|r|how-to|terms|sponsor|advertise|planner|infarkt)(\/|$)/.test(p) && !p.endsWith('/')) return redirect(req, p + '/');
+  if (/^(\/(ru|en))?\/(category|r|how-to|terms|sponsor|advertise|planner|game)(\/|$)/.test(p) && !p.endsWith('/')) return redirect(req, p + '/');
 
   // Hikoya-o'yin: sahifa oldindan yig'ilgan, shuning uchun ochiq-yopiqligi shu yerda (lib/server/infarkt.ts infarktOn bilan bir xil shart)
-  if (p === '/infarkt/' && process.env.NODE_ENV === 'production' && process.env.INFARKT !== '1') return rewrite(req, '/uz/infarkt/yopiq/', 'uz');
+  if (p === '/game/infarkt/' && process.env.NODE_ENV === 'production' && process.env.INFARKT !== '1') return rewrite(req, '/uz/game/yopiq/', 'uz');
+  // O'yinning birinchi kundagi manzili (2026-12-24)
+  if (/^\/infarkt\/?$/.test(p)) return redirect(req, '/game/infarkt/');
 
   const pl = /^\/(ru|en)\//.exec(p);
   if (pl) return rewrite(req, p, pl[1]);

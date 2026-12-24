@@ -1,4 +1,4 @@
-// /infarkt/ — "Infarktga qizil kartochka" hikoya-o'yini (faqat o'zbekcha). Havola bilan tarqatiladi, qidiruvga chiqmaydi.
+// /game/infarkt/ — "Infarktga qizil kartochka" hikoya-o'yini (faqat o'zbekcha). Havola bilan tarqatiladi, qidiruvga chiqmaydi.
 import { notFound } from 'next/navigation';
 import Game from '@/components/infarkt/Game';
 import '@/components/infarkt/infarkt.css';
