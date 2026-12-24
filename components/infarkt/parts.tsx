@@ -1,7 +1,7 @@
 "use client";
 // Hikoya-o'yinning kichik bo'laklari: yurak, davom tugmasi (o'zi o'tadi), kartochka, reyting, natija rasmi
 import { type BtnIcon, Lbl } from "./deco";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { Board, Dir, Place } from "@/lib/infarkt/board";
 
 export const Heart = () => <svg viewBox="0 0 24 22" aria-hidden="true"><path d="M12 21C-6 9 4-3 12 5c8-8 18 4 0 16z" fill="currentColor" /></svg>;
@@ -50,9 +50,9 @@ export function Rating({ id, ready, fail, retry, onPlace }: { id: string; ready:
     return () => { on = false; clearTimeout(t); document.removeEventListener("visibilitychange", back); window.removeEventListener("online", back); };
   }, [id, ready, k]);   // eslint-disable-line react-hooks/exhaustive-deps
   const down = !b && (ready ? bad : fail);
-  return <div className="ig-rate"><h2>Reyting</h2>
-    {!b ? <div className="ig-wait" role="status">{down ? <><p>Internet yoki server javob bermayapti. Natijangiz telefoningizda saqlangan, aloqa tiklansa, reyting oʻzi ochiladi.</p><button className="ig-btn o" onClick={() => ready ? setK(k + 1) : retry()}><Lbl n="again" t="Qayta urinish" /></button></> : <p>Oʻrningiz aniqlanmoqda...</p>}</div>
-      : <>
+  return <div className="ig-rate"><h2>Reyting</h2>{!id && !!b?.total && <p className="ig-small">{b.total} talaba oʻyinni yakunladi.</p>}
+    {!b ? <div className="ig-wait" role="status">{down ? <><p>Internet yoki server javob bermayapti. {id ? "Natijangiz telefoningizda saqlangan, aloqa" : "Aloqa"} tiklansa, reyting oʻzi ochiladi.</p><button className="ig-btn o" onClick={() => ready ? setK(k + 1) : retry()}><Lbl n="again" t="Qayta urinish" /></button></> : <p>{id ? "Oʻrningiz aniqlanmoqda..." : "Reyting yuklanmoqda..."}</p>}</div>
+      : !b.total ? <p className="ig-wait">Hali hech kim yakunlamadi. Birinchi boʻling!</p> : <>
         <div className="ig-tabs" role="group" aria-label="Reyting turi">{["Talabalar", "Yoʻnalishlar"].map((t, j) => <button key={t} aria-pressed={tab === j} onClick={() => setTab(j)}><Lbl n={j ? "book" : "people"} t={t} /></button>)}</div>
         {tab === 0 ? <>
           <ol className="ig-pod">{[1, 0, 2].map(j => b.top[j]).map((p, j) => p ? <li key={p.n} data-n={p.n} className={p.me ? "me" : ""}><span>{p.name}</span><small>{p.yon}</small>{p.kurs && <small>{p.kurs}</small>}<div><b>{p.n}</b>{p.foiz}%</div></li> : <li key={"x" + j} aria-hidden="true" />)}</ol>
@@ -61,6 +61,16 @@ export function Rating({ id, ready, fail, retry, onPlace }: { id: string; ready:
         </> : <><ol className="ig-rows">{b.dirs.map(d => <DirRow key={d.name} d={d} />)}</ol><p className="ig-small">Yoʻnalish talabalarining oʻrtacha natijasi.</p></>}
       </>}
   </div>;
+}
+
+/** Bosh sahifadagi jonli reyting: qisqa qator, bosilsa to'liq reyting oynasi ochiladi (o'yin boshlanmaydi) */
+export function Peek() {
+  const [b, setB] = useState<Board | null>(null), [open, setOpen] = useState(false), d = useRef<HTMLDialogElement>(null);
+  useEffect(() => { const c = new AbortController(); fetch("/api/infarkt?id=", { signal: c.signal }).then(r => r.ok ? r.json() : null).then(x => x && setB(x), () => { /* qator umumiy yozuv bilan qoladi */ }); return () => c.abort(); }, []);
+  useEffect(() => { if (open) d.current?.showModal(); }, [open]);
+  const p = b?.top[0];
+  return <><button type="button" className="ig-peek" onClick={() => setOpen(true)}><Lbl n="cup" t="Reyting" /><span>{p ? <>1-oʻrin: <b>{p.name}</b></> : b ? "Birinchi boʻling!" : "Natijalarni koʻrish"}</span>{p && <strong>{p.foiz}%</strong>}<Lbl n="next" t="" /></button>
+    {open && <dialog ref={d} className="ig-dlg" aria-label="Reyting" onClose={() => setOpen(false)} onClick={e => { if (e.target === d.current) d.current?.close(); }}><button type="button" className="ig-x" aria-label="Yopish" onClick={() => d.current?.close()}><Lbl n="close" t="" /></button><Rating id="" ready fail={false} retry={() => {}} onPlace={setB} /></dialog>}</>;
 }
 
 export type ShareData = { name: string; yon: string; pct: number; n: number; total: number; hp: number; right: string; delay: number; prom: string };

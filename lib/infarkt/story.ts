@@ -90,9 +90,9 @@ export const WAIT: Scene[] = [
     { t: "Ukamni yuboraman, oʻzim nafasi va hushini kuzataman", ok: true, r: "Darvoza ochildi, otangiz ham nazoratda." }] },
 ];
 export const FAST: { t: string; ask: string; r: string }[] = [
-  { t: "Yuz", ask: "“Jilmayib koʻring”", r: "Yuzining bir tomoni osilib qoldi." },
-  { t: "Qoʻl", ask: "“Ikki qoʻlingizni koʻtaring”", r: "Bir qoʻli pastga tushib ketdi." },
-  { t: "Nutq", ask: "“Ismingizni ayting”", r: "Gapi tushunarsiz, soʻzlari chalkash." },
+  { t: "Yuzini tekshiring", ask: "“Jilmayib koʻring”", r: "Yuzining bir tomoni osilib qoldi." },
+  { t: "Qoʻlini tekshiring", ask: "“Ikki qoʻlingizni koʻtaring”", r: "Bir qoʻli pastga tushib ketdi." },
+  { t: "Nutqini tekshiring", ask: "“Ismingizni ayting”", r: "Gapi tushunarsiz, soʻzlari chalkash." },
 ];
 export const STROKE: Scene = { id: "f1", time: "", art: "granny", q: "Uchala belgi ham bor. Nima qilasiz?", opts: [
   { t: "Yotib dam olsin, ertaga koʻramiz", min: 0, r: "Insultda ham kutish mumkin emas. Bitta belgi boʻlsa ham, darhol 103 yoki 112." },

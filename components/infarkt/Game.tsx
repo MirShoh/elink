@@ -6,7 +6,7 @@ import { type Answers, type Art, CALL, DAY, dirOk, DISP, emptyAnswers, evaluate,
 import { type Board, kursText } from "@/lib/infarkt/board";
 import SceneArt from "./Scene";
 import { Confetti, Hero, Ico, type Icon, Lbl } from "./deco";
-import { Card, Hp, Lost, Next, Rating, shareImage } from "./parts";
+import { Card, Hp, Lost, Next, Peek, Rating, shareImage } from "./parts";
 
 const KEY = "lh_infarkt_v1";
 type User = { ism: string; familiya: string; yonalish: string; bosqich: string; kurs: number };
@@ -23,7 +23,7 @@ const STEPS: Step[] = [
   ...TEST.map((_, n): Step => ({ k: "test", ch: 4, w: "post", n })), { k: "result", ch: 4 },
 ];
 /** Tanlagandan keyin o'zi o'tish vaqti (ms): izohsiz savol, izohli javob, uzun eslatma */
-const AUTO = { quick: 2500, read: 3000, long: 10000 };
+const AUTO = { quick: 2000, read: 3000, long: 10000 };
 const CH = ["Tanishuv", "1-bob. Oddiy kun", "2-bob. Qoʻngʻiroq", "3-bob. Kutish", "4-bob. Bir oydan keyin"];
 /** Boblar xaritasi: har bob boshida qayerdaligi ko'rinadi */
 const MAP: { ch: number; t: string; p: string; n: Icon; c: string }[] = [
@@ -97,7 +97,7 @@ export default function Game() {
   if (st.k === "intro") {
     const setU = (x: Partial<User>) => { setErr(""); up(s => ({ u: { ...s.u, ...x } })); };
     const text = (k: "ism" | "familiya", label: string, max: number, more: React.InputHTMLAttributes<HTMLInputElement>) => <label>{label}<input name={k} maxLength={max} value={S.u[k]} onChange={e => setU({ [k]: e.target.value })} {...more} /></label>;
-    body = <form className="ig-form" noValidate onSubmit={e => {
+    body = <><form className="ig-form" noValidate onSubmit={e => {
       e.preventDefault(); const c = (v: string) => v.replace(/\s+/g, " ").trim().replace(/^./, x => x.toUpperCase()), el = e.currentTarget.elements;
       const u = { ...S.u, ism: c(S.u.ism), familiya: c(S.u.familiya) }, found = findDirs(u.bosqich, find);
       const bad = page === 0 ? !nameOk(u.ism) ? ["ism", u.ism ? "Ismni faqat harflar bilan yozing." : "Ismingizni kiriting."] : !nameOk(u.familiya) ? ["familiya", u.familiya ? "Familiyani faqat harflar bilan yozing." : "Familiyangizni kiriting."] : null
@@ -119,7 +119,7 @@ export default function Game() {
       <p className="ig-err" role="alert">{err}</p>
       <div className="ig-row">{page > 0 && <button type="button" className="ig-btn o" onClick={() => { setErr(""); setPage(page - 1); }}><Lbl n="back" t="Orqaga" /></button>}<button className="ig-btn"><Lbl n={page === 2 ? "play" : "next"} t={page === 2 ? "Oʻyinni boshlash" : "Davom etish"} /></button></div>
       {page === 2 && <p className="ig-small">Reytingda ismingiz, familiyangizning bosh harfi, yoʻnalishingiz, kursingiz va natijangiz hammaga koʻrinadi. Javob va vaʼdalaringizni faqat tashkilotchi koʻradi.</p>}
-    </form>;
+    </form>{page === 0 && <Peek />}</>;
   } else if (st.k === "test") {
     const q = TEST[st.n], v = S.a[st.w][st.n], dn = v != null, post = st.w === "post";
     const set = (j: number) => { buzz(!post || j === q.a); up(s => { const l = [...s.a[st.w]]; l[st.n] = j; return { a: { ...s.a, [st.w]: l } }; }); };
@@ -158,9 +158,12 @@ export default function Game() {
     art = "door"; const e = ENDS[R.end];
     body = <><p className="ig-kick">{R.delay ? `Yoʻqotilgan vaqt: ${R.delay} daqiqa` : "Birorta ham daqiqa yoʻqotilmadi"}</p>{H(e.h)}<p className="ig-lead">{e.p}</p><Next go={next} /></>;
   } else if (st.k === "fast") {
-    art = "granny"; const all = S.fast.length === FAST.length;
-    body = <><p className="ig-kick">{CH[4]}</p>{H("Qoʻshni buvi birdan jim boʻlib qoldi")}<p className="ig-lead">Bu insult boʻlishi mumkin. Uchala tekshiruvni bosing.</p>
-      <div className="ig-opts">{FAST.map((f, j) => { const on = S.fast.includes(j); return <button key={j} className={on ? "no" : ""} aria-expanded={on} onClick={() => { if (on) return; buzz(true); up(s => ({ fast: [...s.fast, j] })); }}><b>{f.t}. </b>{on ? f.r : f.ask}</button>; })}</div>
+    art = "granny"; const all = S.fast.length === FAST.length, now = FAST.findIndex((_, j) => !S.fast.includes(j));
+    over = all && <div className="ig-say">“Mm... aa... mee...”</div>;
+    body = <><Count n={S.fast.length} of={FAST.length} t="belgi tekshirildi" />{H("Qoʻshni buvi birdan jim boʻlib qoldi")}
+      <p className="ig-lead">{all ? "Uchala belgi ham bor. Bu insultga oʻxshaydi." : "Insult emasmikan? Uchta belgini navbat bilan tekshiring."}</p>
+      <ol className="ig-chk">{FAST.map((f, j) => { const on = S.fast.includes(j); return <li key={j} className={on ? "bad" : j === now ? "now" : ""}><i aria-hidden="true">{on ? "!" : j + 1}</i><p role={on ? "status" : undefined}><b>{on ? f.r : f.t}</b>{!on && <small>Ayting: {f.ask}</small>}</p>
+        {j === now && <button onClick={() => { buzz(true); up(s => ({ fast: s.fast.includes(j) ? s.fast : [...s.fast, j] })); }} aria-label={`${f.t}: ${f.ask}`}>Tekshirish</button>}</li>; })}</ol>
       {all && <Next go={next} auto={AUTO.read} />}</>;
   } else if (st.k === "prom") {
     body = <><p className="ig-kick">Yuragimga vaʼdam</p>{H("Bugundan nimani oʻzgartirasiz?")}<p className="ig-small">Bir nechtasini tanlash mumkin.</p>
@@ -179,13 +182,13 @@ export default function Game() {
       <button className="ig-btn o" onClick={() => { if (S.sent === 2 || confirm("Natija hali reytingga tushmagan. Yangidan boshlasangiz, oʻchib ketadi. Davom etamizmi?")) { setNet(""); setBoard(null); setPage(0); setFind(""); setS({ ...fresh(), u: S.u }); } }}><Lbl n="again" t="Yana oʻynash" /></button></>;
   }
   return (
-    <main className="ig" data-ch={st.ch} data-k={st.k} data-page={st.k === "intro" ? page : undefined} data-again={st.k === "fast" && S.fast.length ? 1 : undefined} data-full={st.k === "look" && S.look.length === LOOK.length ? 1 : undefined}>
+    <main className="ig" data-ch={st.ch} data-k={st.k} data-page={st.k === "intro" ? page : undefined} data-full={st.k === "look" && S.look.length === LOOK.length ? 1 : undefined}>
       {st.k !== "intro" && <header>
         <div className="ig-bars" role="progressbar" aria-label={CH[st.ch]} aria-valuenow={S.i} aria-valuemin={0} aria-valuemax={STEPS.length - 1}>{st.k !== "result" && part.map(x => <i key={x.j} className={x.j < S.i ? "done" : x.j === S.i ? "now" : ""} />)}</div>
         <img src="/images/turon/belgi.png" alt="Turon University" width={25} height={32} /><span>{st.k === "result" ? "Turon University" : CH[st.ch]}</span>{st.ch === 1 ? <Hp v={R.hp} /> : hurry ? <Lost v={R.delay} key={R.delay} /> : <span />}</header>}
       <div className={"ig-in" + (art || st.k === "intro" ? " ig-two" : "")}>
         {st.k === "intro" && <div className="ig-cover"><img src="/images/turon/logo.png" alt="Turon University" width={560} height={518} /><Hero />{H(<>Infarktga <em>qizil kartochka</em></>)}<p className="ig-sub">Otangizni qutqara olasizmi? Har bir tanlovingiz hikoyani oʻzgartiradi.</p></div>}
-        {art && <div className="ig-pic"><SceneArt art={art} label="Hikoya sahnasi" />{over}</div>}
+        {art && <div className="ig-pic"><SceneArt art={art} n={st.k === "fast" ? S.fast.length : st.ch === 4 ? FAST.length : 0} label="Hikoya sahnasi" />{over}</div>}
         <section key={S.i}>{body}</section>
       </div>
     </main>

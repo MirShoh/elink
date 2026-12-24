@@ -1,8 +1,8 @@
 // Hikoya sahnalari: hammasi SVG (rasm fayl yo'q). Kadr 400×300.
 import type { Art } from "@/lib/infarkt/story";
 
-type Mood = "ok" | "sad" | "pain" | "sly";
-type Arm = "down" | "chest" | "phone" | "vape" | "bag";
+type Mood = "ok" | "sad" | "pain" | "sly" | "droop";
+type Arm = "down" | "chest" | "phone" | "vape" | "bag" | "uneven";
 function Man({ x, y, s = 1, skin = "#e9b48c", hair = "#2a1f1d", shirt = "#3f7fc4", mood = "ok", arm = "down", grey = false, scarf = "", pale = false }: { x: number; y: number; s?: number; skin?: string; hair?: string; shirt?: string; mood?: Mood; arm?: Arm; grey?: boolean; scarf?: string; pale?: boolean }) {
   const k = pale ? "#ead0bb" : skin, h = grey ? "#77736f" : hair;
   return (
@@ -17,11 +17,14 @@ function Man({ x, y, s = 1, skin = "#e9b48c", hair = "#2a1f1d", shirt = "#3f7fc4
       {mood === "pain" ? <path d="M-19 3l11 3-11 3M19 3L8 6l11 3" fill="none" stroke="#2a1f1d" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" /> : <><circle cx="-12" cy="5" r="3" fill="#2a1f1d" /><circle cx="12" cy="5" r="3" fill="#2a1f1d" /></>}
       <path d={mood === "ok" ? "M-18-5q6-4 12-1M6-6q6-3 12 1" : mood === "sly" ? "M-18-3l12-2M6-8q6-3 12 1" : "M-19-2l12-6M7-8l12 6"} fill="none" stroke={h} strokeWidth="3" strokeLinecap="round" />
       {grey && !scarf && <path d="M-12 18q12-8 24 0-12 3-24 0z" fill={h} />}
-      <path d={mood === "ok" ? "M-9 21q9 8 18 0" : mood === "sly" ? "M-6 23q9 3 14-4" : mood === "pain" ? "M-8 26q8-6 16 0" : "M-8 25q8-5 16 0"} fill="none" stroke="#8a3b34" strokeWidth="2.8" strokeLinecap="round" />
+      <path d={mood === "ok" ? "M-9 21q9 8 18 0" : mood === "sly" ? "M-6 23q9 3 14-4" : mood === "pain" ? "M-8 26q8-6 16 0" : mood === "droop" ? "M-11 18q7 8 13 3 6 1 9 9" : "M-8 25q8-5 16 0"} fill="none" stroke="#8a3b34" strokeWidth="2.8" strokeLinecap="round" />
       {pale && <g fill="#8fc7ea"><path d="M-22-18q5 7 0 10-5-3 0-10zM20-20q5 7 0 10-5-3 0-10zM27 8q4 6 0 8-4-2 0-8z" /></g>}
       {arm === "chest" && <><path d="M-58 96c-8 34 4 48 26 40l30-20" fill="none" stroke={shirt} strokeWidth="24" strokeLinecap="round" /><path d="M-58 96c-8 34 4 48 26 40l30-20" fill="none" stroke="#0000001c" strokeWidth="24" strokeLinecap="round" /><path d="M-6 118q-4-14 8-16l14-2q8 2 4 8l-12 14q-10 6-14-4z" fill={k} /></>}
       {arm === "phone" && <><path d="M54 98c18 24 10 6-10-50" fill="none" stroke={shirt} strokeWidth="22" strokeLinecap="round" /><rect x="29" y="-10" width="11" height="34" rx="3" fill="#1b2340" /><circle cx="42" cy="22" r="11" fill={k} /></>}
       {arm === "vape" && <><path d="M-54 100c-30 20-44 4-52-18" fill="none" stroke={shirt} strokeWidth="21" strokeLinecap="round" /><circle cx="-108" cy="76" r="11" fill={k} /><rect x="-114" y="40" width="10" height="34" rx="4" fill="#c8203f" /><g className="ig-smoke" fill="#fff" opacity=".7"><circle cx="-110" cy="26" r="9" /><circle cx="-98" cy="12" r="13" /><circle cx="-118" cy="0" r="10" /></g></>}
+      {mood === "droop" && <path d="M7 3q5-4 10 1v-5H7z" fill={k} />}
+      {arm === "uneven" && [-1, 1].map(d => <g key={d}><path d={d < 0 ? "M-52 92C-84 84-92 52-88 12" : "M52 92C78 96 92 116 98 142"} fill="none" stroke={shirt} strokeWidth="22" strokeLinecap="round" /><circle cx={d < 0 ? -88 : 101} cy={d < 0 ? 0 : 154} r="11.500" fill={k} /></g>)}
+      {arm === "uneven" && <path d="M126 96v34M117 121l9 10 9-10" fill="none" stroke="#c8203f" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" />}
       {arm === "bag" && <path d="M-34 54L42 150" stroke="#8a5a2b" strokeWidth="8" />}
     </g>
   );
@@ -44,8 +47,10 @@ const ART: Record<Art, React.ReactNode> = {
   phone: <Room wall="#30406f" floor="#1f2a52"><g className="ig-ring" fill="none" stroke="#ff7d92" strokeWidth="4"><path d="M262 78q14 16 0 34M276 66q24 28 0 58M290 54q34 40 0 82" /></g><Man x={196} y={104} s={1.14} shirt="#2f8f7d" mood="sad" arm="phone" /><Win x={26} y={26} sky="#141b3d" sun="#fff4c9" /></Room>,
   wait: <Room wall="#3a3358" floor="#241f3c"><Lamp /><Sofa /><Man x={148} y={108} s={1.02} shirt="#e6e2d8" grey pale mood="pain" arm="chest" /><Man x={274} y={96} s={1.02} shirt="#2f8f7d" mood="sad" /></Room>,
   door: <><rect width="400" height="300" fill="#18204a" /><circle cx="60" cy="50" r="18" fill="#fff4c9" /><g fill="#2a3365"><rect x="0" y="120" width="140" height="100" /><rect x="300" y="96" width="100" height="124" /></g><rect x="30" y="146" width="30" height="30" fill="#ffd98a" /><rect y="216" width="400" height="84" fill="#343c56" /><path d="M0 262h400" stroke="#fff" strokeWidth="4" strokeDasharray="30 22" opacity=".6" /><g className="ig-amb"><rect x="116" y="128" width="150" height="104" rx="10" fill="#fff" /><path d="M266 158h38l28 38v36h-66z" fill="#fff" /><path d="M274 166h26l20 28h-46z" fill="#a9d8ef" /><rect x="116" y="196" width="216" height="12" fill="#c8203f" /><path d="M180 144h18v14h14v18h-14v14h-18v-14h-14v-18h14z" fill="#c8203f" /><circle cx="160" cy="234" r="19" fill="#151a2e" /><circle cx="292" cy="234" r="19" fill="#151a2e" /><circle cx="160" cy="234" r="8" fill="#9aa5bd" /><circle cx="292" cy="234" r="8" fill="#9aa5bd" /><rect className="ig-siren" x="228" y="114" width="32" height="14" rx="5" fill="#4aa3ff" /></g></>,
-  granny: <Room wall="#cfe3d2" floor="#a57a52"><Win x={276} y={34} sky="#a8d9f0" sun="#fff2b0" /><Sofa c="#8c5a78" /><Man x={190} y={112} s={1.04} scarf="#d8563f" shirt="#6a4c93" mood="sad" /></Room>,
+  granny: null,
 };
-export default function SceneArt({ art, label }: { art: Art; label: string }) {
-  return <svg className="ig-art" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label={label}>{ART[art]}</svg>;
+/** Buvi: nechta tekshiruv qilingan bo'lsa, shuncha insult belgisi ko'rinadi (yuz, keyin qo'l) */
+const Granny = ({ n }: { n: number }) => <Room wall="#cfe3d2" floor="#a57a52"><Win x={276} y={34} sky="#a8d9f0" sun="#fff2b0" /><Sofa c="#8c5a78" /><Man x={190} y={112} s={1.04} scarf="#d8563f" shirt="#6a4c93" mood={n > 0 ? "droop" : "sad"} arm={n > 1 ? "uneven" : "down"} /></Room>;
+export default function SceneArt({ art, label, n = 0 }: { art: Art; label: string; n?: number }) {
+  return <svg className="ig-art" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label={label}>{art === "granny" ? <Granny n={n} /> : ART[art]}</svg>;
 }
