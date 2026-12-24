@@ -1,0 +1,39 @@
+// Javob xatlari: node --test tests/reply-letters.test.mjs
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { buildLetter, gmailUrl, guessKind, guessLang, parseContact } from '../lib/reply-letters.ts';
+const price = { fast: '$3.99', featured: '$9.99' };
+test('kontakt turi', () => {
+  assert.equal(parseContact(' hi@site.com ').type, 'email');
+  assert.equal(parseContact('@ali_vali').href, 'https://t.me/ali_vali');
+  assert.equal(parseContact('+998 90 123 45 67').href, 'tel:+998901234567');
+  for (const x of ['', null, 'salom', 'a@b.uz?bcc=x@y.uz', 'a@b.uz,c@d.uz']) assert.equal(parseContact(x), null, String(x));
+});
+test('til taxmini', () => {
+  const g = (description, url, contact) => guessLang({ name: 'X', description, url, contact });
+  assert.equal(g("Tender narxi uchun sayt", 'https://a.uz', 'a@gmail.com'), 'uz');
+  assert.equal(g('Бесплатное приложение для изучения слов', 'https://play.google.com/x', 'info@vemuno.com'), 'ru');
+  assert.equal(g("Baliqqa yo‘l ochish uchun o‘yin", 'https://iluckyv.com/', 'dev@iluckyv.com'), 'en');
+  assert.equal(g("Rasm uchun bepul sayt", 'https://foo.com/', 'ali@gmail.com'), 'uz');
+  assert.equal(g('Free math worksheets', 'https://printabletoolkit.com/', 'hi@printabletoolkit.com'), 'en');
+  assert.equal(g('Chop etish xizmati', 'https://usmonprint.uz/', '+998914631113'), 'uz');
+});
+test('xat turi', () => {
+  const live = { inCatalog: true, sponsored: false };
+  assert.equal(guessKind({ status: 'approved', plan: 'free' }, live), 'added');
+  assert.equal(guessKind({ status: 'approved', plan: 'featured' }, live), 'pay');
+  assert.equal(guessKind({ status: 'approved', plan: 'featured' }, { ...live, sponsored: true }), 'added');
+  assert.equal(guessKind({ status: 'rejected', plan: 'fast' }, live), 'rejected');
+});
+test("hamma tur va til: nom bor, bo'sh joy qolmagan, Gmail havolasi uzun emas", () => {
+  for (const lang of ['uz', 'ru', 'en']) for (const kind of ['added', 'pay', 'rejected']) for (const promo of [true, false]) {
+    const l = buildLetter({ kind, lang, name: 'Printable Toolkit', slug: 'printable-toolkit', plan: 'featured', promo, price });
+    assert.ok(l.subject.includes('Printable Toolkit') && l.body.includes('Printable Toolkit'));
+    assert.ok(!/undefined|null|\$\{/.test(l.subject + l.body));
+    assert.equal(l.body.includes('$3.99'), kind === 'added' && promo);
+    const u = gmailUrl('a@b.com', l.subject, l.body);
+    assert.ok(u.length < 8000, `${lang} ${kind} ${u.length}`);
+    assert.equal(new URL(u).searchParams.get('body'), l.body);
+  }
+  assert.ok(buildLetter({ kind: 'added', lang: 'en', name: 'A', slug: null, promo: false, price }).body.includes('https://elink.uz/en/'));
+});

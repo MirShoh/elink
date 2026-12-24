@@ -1,8 +1,9 @@
 // Resurs takliflari (asl renderSuggestions / setSuggStatus / deleteSugg / addFromSugg)
 'use client';
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { adminApproveSuggestion, adminCheckSites, adminSponsorReportLink, adminSponsorSuggestion, type SiteCheck } from '@/lib/actions/admin';
 import { useAdmin } from './ctx';
+import ReplyLetter, { readReplied } from './ReplyLetter';
 import { fmtDate, supa, staleCheck, STALE_MSG, urlKey } from './lib';
 import { confirm2, Empty, StatusBadge, toast } from './ui';
 
@@ -23,7 +24,7 @@ const adHint = (s: any) => /[?&](utm_[a-z]+|ref|referral)=/i.test(String(s.url |
 const isPaid = (s: any) => s.plan === 'fast' || s.plan === 'featured';
 const PLAN_BADGE: Record<string, [string, string]> = { fast: ["⬆️ Bo'lim tepasi — $3.99", "30 kun bo'lim tepasida so'raldi, 24 soatda ko'rib chiqing. To'lov uchun kontakt orqali bog'laning"], featured: ['🏠 Bosh sahifa — $9.99', "30 kun bosh sahifada (va bo'lim tepasida) + ✓ tasdiqlangan belgisi so'raldi, 12 soatda ko'rib chiqing. To'lov uchun kontakt orqali bog'laning"] };
 
-const PILLS: [string, string][] = [['all', 'Barchasi'], ['pending', '⏳ Kutmoqda'], ['paid', '💰 Pullik'], ['approved', '✅ Tasdiqlandi'], ['rejected', '❌ Rad etildi']];
+const PILLS: [string, string][] = [['all', 'Barchasi'], ['pending', '⏳ Kutmoqda'], ['paid', '💰 Pullik'], ['approved', '✅ Tasdiqlandi'], ['rejected', '❌ Rad etildi'], ['reply', '✉️ Javob kutmoqda']];
 
 export default function Suggestions(_: { visit: number }) {
   const A = useAdmin();
@@ -34,10 +35,17 @@ export default function Suggestions(_: { visit: number }) {
   const [sel, setSel] = useState<Set<string>>(new Set());
   const [q0, setQ] = useState('');
   const [busy, setBusy] = useState<Set<string>>(new Set());
+  // Javob xati oynasi va xat tayyorlangan takliflar (shu brauzerda)
+  const [letter, setLetter] = useState<any>(null);
+  const [replied, setReplied] = useState<Record<string, string>>({});
+  useEffect(() => { setReplied(readReplied()); }, []);
 
   const resKeys = useMemo(() => new Set(allStatic.map(r => urlKey(r.u || '')).concat(supaRes.map(r => urlKey(r.url || '')))), [allStatic, supaRes]);
   const exists = (s: any) => { const k = urlKey(s.url || ''); return !!k && resKeys.has(k); };
 
+  const sponsoredNow = (s: any) => { const k = urlKey(s.url || ''); return !!s._sponsored || supaRes.some(x => x.sponsored_until && Date.parse(x.sponsored_until) > Date.now() && urlKey(x.url || '') === k); };
+  // Ko'rib chiqilgan, kontakt qoldirgan, lekin hali xat tayyorlanmagan
+  const needReply = (s: any) => !!String(s.contact || '').trim() && (s.status || 'pending') !== 'pending' && !replied[String(s.id)];
   const pending = sugg.filter(s => (s.status || 'pending') === 'pending');
   const chk = (s: any) => checks[String(s.url || '').trim()];
   // Avtomatik rad etiladiganlar: ishlatib bo'lmaydigan, katalogda bor yoki tekshiruvda ochilmagan
@@ -108,7 +116,7 @@ export default function Suggestions(_: { visit: number }) {
       const r = await adminApproveSuggestion(id).catch(e => { if (staleCheck(e)) throw new Error(STALE_MSG); throw e; });
       if (!r.ok) { toast(`${s.name}: ${(r as { error: string }).error}`, 'fa-circle-xmark', true, true); return false; }
       if (!r.paid) A.setSugg(list => list.map(x => String(x.id) === id ? { ...x, status: 'approved' } : x));
-      if (!quiet) { toast(`${r.name} saytga qo'shildi ✅ (Takliflar bo'limi, 1–2 daqiqada ko'rinadi)`); await A.loadSupaResources(); }
+      if (!quiet) { toast(`${r.name} saytga qo'shildi ✅ (Takliflar bo'limi, 1–2 daqiqada ko'rinadi)`); await A.loadSupaResources(); if (!r.paid && s.contact) setLetter({ ...s, status: 'approved' }); }
       return true;
     } catch (e) { toast('Xato: ' + e.message, 'fa-circle-xmark', true, true); return false; }
     finally { setBusy(b => { const n = new Set(b); n.delete(id); return n; }); }
@@ -159,6 +167,7 @@ export default function Suggestions(_: { visit: number }) {
   const q = q0.toLowerCase();
   let data = sugg;
   if (filter === 'paid') data = data.filter(isPaid);
+  else if (filter === 'reply') data = data.filter(needReply);
   else if (filter !== 'all') data = data.filter(s => (s.status || 'pending') === filter);
   // Kutayotgan pullik takliflar doim tepada (featured, keyin fast)
   const rank = (s: any) => (s.status || 'pending') !== 'pending' ? 0 : s.plan === 'featured' ? 2 : s.plan === 'fast' ? 1 : 0;
@@ -181,7 +190,7 @@ export default function Suggestions(_: { visit: number }) {
       <div className="panel">
         <div className="filter-bar">
           <div className="fb-search"><i className="fa-solid fa-magnifying-glass" /><input type="text" id="suggSearch" placeholder="Qidirish..." value={q0} onChange={e => setQ(e.target.value)} /></div>
-          {PILLS.map(([k, l]) => <button key={k} className={'filter-pill' + (filter === k ? ' active' : '')} data-sf={k} onClick={() => setFilter(k)}>{l}</button>)}
+          {PILLS.map(([k, l]) => <button key={k} className={'filter-pill' + (filter === k ? ' active' : '')} data-sf={k} onClick={() => setFilter(k)}>{l}{k === 'reply' ? ` (${sugg.filter(needReply).length})` : ''}</button>)}
         </div>
         {pending.length || rejected.length ? <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center', margin: '4px 0 12px' }}>
           <button className="act-btn edit" disabled={checking} onClick={checkSites} style={{ opacity: checking ? 0.6 : undefined }}>
@@ -230,6 +239,7 @@ export default function Suggestions(_: { visit: number }) {
                         <button className="act-btn edit" onClick={() => A.openResModal({ n: s.name || '', u: cleanUrl(s.url || ''), d: s.description || (chk(s) && chk(s).desc) || '', v: false, _suggId: s.id })} title="Mos kategoriyaga qo'shadi"><i className="fa-solid fa-plus" /> Katalogga qo&apos;shish</button>
                         <button className="act-btn approve" onClick={() => A.openResModal({ n: s.name || '', u: cleanUrl(s.url || ''), d: s.description || (chk(s) && chk(s).desc) || '', v: false, _suggId: s.id, _catId: 'suggested' })} title="Saytdagi alohida &quot;Takliflar&quot; bo'limiga qo'shadi (xalqaro saytlar uchun)"><i className="fa-solid fa-lightbulb" /> Takliflarga</button>
                       </>}
+                      {s.contact ? <button className={'act-btn ' + (needReply(s) ? 'view' : '')} onClick={() => setLetter(s)} title={replied[String(s.id)] ? 'Xat tayyorlangan: ' + fmtDate(replied[String(s.id)]) : 'Tayyor javob xati'}><i className={'fa-solid ' + (replied[String(s.id)] ? 'fa-envelope-circle-check' : 'fa-envelope')} /> {replied[String(s.id)] ? 'Xat tayyorlangan' : 'Javob xati'}</button> : null}
                       <button className="act-btn delete" onClick={() => deleteSugg(s.id)}><i className="fa-solid fa-trash" /></button>
                     </div>
                   </td>
@@ -239,6 +249,7 @@ export default function Suggestions(_: { visit: number }) {
           )}
         </div>
       </div>
+      {letter && <ReplyLetter key={letter.id} s={letter} inCatalog={exists(letter)} sponsored={sponsoredNow(letter)} onClose={() => setLetter(null)} onReplied={setReplied} />}
     </>
   );
 }
