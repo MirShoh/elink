@@ -55,7 +55,7 @@ export function buildLetter(i: LetterInput): { subject: string; body: string } {
     uz: {
       hi: 'Assalomu alaykum!', bye: 'Hurmat bilan,\neLink jamoasi',
       added: {
-        s: `${name} endi eLink katalogida`,
+        s: `${name} endi eLink katalogida 🎉`,
         p: [`${name} resursini eLink'ga taklif qilganingiz uchun rahmat. Ko'rib chiqdik va katalogga qo'shdik.`, i.slug ? `Sahifasi:\n${page}` : `Katalog:\n${page}`, 'Nomi, tavsifi yoki havolasida tuzatish kerak bo\'lsa, shu xatga javob yozing.'],
         promo: `Resursingizni ko'proq odam ko'rishini xohlasangiz, uni 30 kunga ajratib ko'rsatish mumkin:\n• Bo'lim tepasi: ${i.price.fast}\n• Bosh sahifa va bo'lim tepasi: ${i.price.featured}\nIkkalasida ham ko'rishlar va bosishlar hisoboti beriladi. Batafsil: ${ads}\n\nBu ixtiyoriy, bepul joylashtirish o'z kuchida qoladi.`,
       },
@@ -71,7 +71,7 @@ export function buildLetter(i: LetterInput): { subject: string; body: string } {
     ru: {
       hi: 'Здравствуйте!', bye: 'С уважением,\nкоманда eLink',
       added: {
-        s: `${name} теперь в каталоге eLink`,
+        s: `${name} теперь в каталоге eLink 🎉`,
         p: [`Спасибо, что предложили ${name} для eLink. Мы посмотрели ресурс и добавили его в каталог.`, i.slug ? `Его страница:\n${page}` : `Каталог:\n${page}`, 'Если нужно исправить название, описание или ссылку, просто ответьте на это письмо.'],
         promo: `Если хотите, чтобы ресурс увидело больше людей, его можно выделить на 30 дней:\n• Вверху раздела: ${i.price.fast}\n• На главной странице и вверху раздела: ${i.price.featured}\nВ обоих вариантах вы получаете отчёт о показах и переходах. Подробнее: ${ads}\n\nЭто необязательно, бесплатное размещение сохраняется.`,
       },
@@ -87,7 +87,7 @@ export function buildLetter(i: LetterInput): { subject: string; body: string } {
     en: {
       hi: 'Hello,', bye: 'Best regards,\nThe eLink team',
       added: {
-        s: `${name} is now listed on eLink`,
+        s: `${name} is now listed on eLink 🎉`,
         p: [`Thank you for suggesting ${name} to eLink. We reviewed it and added it to our catalog.`, i.slug ? `Its page:\n${page}` : `Catalog:\n${page}`, 'If the name, description or link needs a correction, just reply to this email.'],
         promo: `If you would like more people to see it, you can feature it for 30 days:\n• Top of its category: ${i.price.fast}\n• Homepage and top of its category: ${i.price.featured}\nBoth include a report of views and clicks. Details: ${ads}\n\nThis is optional. Your free listing stays either way.`,
       },

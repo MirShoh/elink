@@ -29,6 +29,8 @@ test("hamma tur va til: nom bor, bo'sh joy qolmagan, Gmail havolasi uzun emas", 
   for (const lang of ['uz', 'ru', 'en']) for (const kind of ['added', 'pay', 'rejected']) for (const promo of [true, false]) {
     const l = buildLetter({ kind, lang, name: 'Printable Toolkit', slug: 'printable-toolkit', plan: 'featured', promo, price });
     assert.ok(l.subject.includes('Printable Toolkit') && l.body.includes('Printable Toolkit'));
+    assert.equal(l.subject.endsWith(' 🎉'), kind === 'added');
+    assert.equal(new URL(gmailUrl('a@b.com', l.subject, l.body)).searchParams.get('su'), l.subject);
     assert.ok(!/undefined|null|\$\{/.test(l.subject + l.body));
     assert.equal(l.body.includes('$3.99'), kind === 'added' && promo);
     const u = gmailUrl('a@b.com', l.subject, l.body);
