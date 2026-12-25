@@ -1,5 +1,5 @@
 // Brauzerdan serverga so'rovlar (asl core.js / render.js). Bazaga faqat server boradi:
-//   foydalanuvchi amallari — Server Actions (lib/actions/public.ts), fon hisoblagichlari — /api/track,
+//   foydalanuvchi amallari — /api/do (lib/actions/public.ts), fon hisoblagichlari — /api/track,
 //   hamma uchun bir xil ma'lumot (kliklar) — CDN keshidagi /api/clicks.
 // Admin o'zgarishlari (site_resources / deleted_resources) server katalogida — brauzer qayta qo'llamaydi.
 import type { Item } from '@/lib/types';
