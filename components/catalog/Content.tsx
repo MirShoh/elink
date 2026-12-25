@@ -12,7 +12,7 @@ import { GUIDE_ICONS, guideIsNew, guideStripList } from '@/lib/catalog/guides';
 import { copyText } from '@/lib/catalog/util';
 import { logMiss } from '@/lib/catalog/miss';
 import Card from './Card';
-import { newsActive, newsFirst } from '@/lib/news';
+import { newsFirst, newsOnTop } from '@/lib/news';
 import { splitSponsored } from '@/lib/sponsored';
 import HomeView from './HomeView';
 // Tavsiyalar va shaxsiy ro'yxat — o'z bo'limi ochilganda yuklanadi (bosh sahifa JS'ini og'irlashtirmaydi)
@@ -123,7 +123,7 @@ function Section({ s, deferred }: { s: Sec; deferred: boolean }) {
     const [spon, items] = splitSponsored(s.items);
     const sp = spon.map(i => ({ i, sp: true }));
     if (s.flat) return [...sp, ...items.map(i => ({ i, sp: false }))];
-    const isNew = (i: Item) => newsActive(i.nw);
+    const isNew = (i: Item) => newsOnTop(i);
     return [...sp, ...items.filter(isNew).map(i => ({ i, sp: false })), ...items.filter(i => !isNew(i)).map(i => ({ i, sp: false }))];
   }, [s.items, s.flat]);
   // Ko'rsatilgan homiylar — hisobot uchun "ko'rildi" sanog'i
@@ -237,7 +237,7 @@ function computeView(s: CatalogState, all: Category[]): View {
     const _all = s.activeCat === 'all' || s.activeCat === 'home';
     // "Barchasi": admin "Yangi" belgisi qo'ygan resurslar eng tepada alohida bo'limda (o'z kategoriyasida ham tepada turadi)
     if (_all && !s.cq.trim() && s.sortMode === 'def') {
-      const nw = newsFirst(all.flatMap(c => c.items.filter(i => newsActive(i.nw) && matchItem(s, i, c))));
+      const nw = newsFirst(all.flatMap(c => c.items.filter(i => newsOnTop(i) && matchItem(s, i, c))));
       if (nw.length) sections.push({ heading: s.t('Yangi'), gr: 'from-emerald-500 to-cyan-500', catId: null, items: nw });
     }
     // Qidiruv "Barchasi"da: barcha bo'limlardagi mos resurslar bitta ro'yxatda, eng mosi tepada

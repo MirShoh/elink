@@ -1,0 +1,41 @@
+{
+  "closed": {
+    "bugmenot": { "d": "2026-11", "alts": ["TempFastMail", "Bitwarden", "DuckDuckGo"] },
+    "sora": { "alts": ["Runway ML", "Kling AI", "Pika Labs", "Luma Dream Machine"] },
+    "phind": { "d": "2026-01", "alts": ["Perplexity", "Cursor", "GitHub Copilot"] },
+    "play.ai": { "d": "2025-12", "alts": ["ElevenLabs", "Murf AI", "Speechify"] },
+    "wavtool": { "alts": ["Suno AI", "Udio"] },
+    "creatie": { "alts": ["Figma", "Figma Make", "v0 by Vercel"] },
+    "booth ai": { "alts": ["Photoroom", "Claid", "FLAIR AI"] },
+    "digma ai": { "to": "JetBrains AI", "alts": ["SonarQube", "Sentry"] },
+    "autobackend": { "alts": ["Supabase", "Firebase"] },
+    "pocket": { "d": "2025-07", "alts": ["Raindrop.io", "Instapaper", "Readwise Reader"] },
+    "omnivore": { "d": "2024-11", "alts": ["Wallabag", "Instapaper", "Raindrop.io"] },
+    "clockwise": { "d": "2026-03", "alts": ["Reclaim.ai", "Google Calendar", "Notion Calendar"] },
+    "kortex": { "d": "2025-11", "to": "Eden", "alts": ["Obsidian", "Notion"] },
+    "trevor ai": { "alts": ["Todoist", "Sunsama", "Akiflow"] },
+    "around": { "alts": ["Google Meet", "Zoom", "Jitsi Meet"] },
+    "skype": { "d": "2025-05", "to": "Microsoft Teams", "alts": ["Microsoft Teams", "Telegram", "Zoom"] },
+    "mint": { "to": "Credit Karma", "alts": ["YNAB", "Spendee", "Money Lover"] },
+    "woebot": { "d": "2025-06", "alts": ["Headspace", "Calm"] },
+    "bildr": { "d": "2026-05", "alts": ["Bubble", "FlutterFlow", "Webflow"] },
+    "rube": { "d": "2026-05", "alts": ["Zapier", "n8n", "Make"] },
+    "funimation": { "to": "Crunchyroll", "alts": ["Crunchyroll"] },
+    "freshping": { "d": "2026-03", "alts": ["UptimeRobot", "Better Stack", "Uptime Kuma"] },
+    "universe": { "d": "2026-12-31", "alts": ["Carrd", "Wix", "Framer Web"] },
+    "chat4data": { "d": "2027-01-18", "alts": ["Apify"] },
+    "firebase studio": { "d": "2027-03-22", "alts": ["Replit", "Cursor", "Bolt.new"] }
+  },
+  "hidden": {
+    "maktab.uz": "maktab.uz",
+    "qurilish ruxsat": "ruxsat.uz",
+    "opencode": "opencode.uz",
+    "uireplicator": "ylowerhughester.org",
+    "noodl": "noodl.net",
+    "commerce cream": "commercecream.com",
+    "mentalagetest.io": "mentalagetest.io",
+    "screely": "screely.com",
+    "replit learn": "learn.replit.com",
+    "ai api gateway rankings": "github.com"
+  }
+}

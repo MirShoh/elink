@@ -9,6 +9,7 @@ import { copyText, hostOf, unEnt } from '@/lib/catalog/util';
 import ItemIcon from './ItemIcon';
 import { Verified, hl, openUrl } from './bits';
 import { newsActive } from '@/lib/news';
+import { CLOSED_BADGE, INSTEAD, isClosed, isClosing } from '@/lib/closed';
 
 /** Ko'rishlar soni (asl #cb-<nom>): klik qilinganda "sakraydi" */
 function ClickCount({ name, label }: { name: string; label: string }) {
@@ -50,6 +51,9 @@ function Card({ item, sponsored = false, catLabel }: { item: Item; sponsored?: b
   const hasWeb = item.t?.includes('web') || item.isCustom ||
     (item.u && !item.u.includes('play.google.com') && !item.u.includes('apps.apple.com') && !item.u.includes('appgallery.huawei'));
   const isCustom = !!item.isCustom;
+  const lang = useCatalog(s => s.lang);
+  // Yopilgan xizmat: sayt o'rniga eLink'dagi sahifasi ochiladi (nima bo'lgani va muqobillar)
+  const off = !isCustom && isClosed(item.cl), soon = !isCustom && isClosing(item.cl);
   const catData = useCatalog(s => s.data);
   const isVerified = showVerified(catData, item);
   const rawUrl = (item.u || '').trim();
@@ -63,6 +67,7 @@ function Card({ item, sponsored = false, catLabel }: { item: Item; sponsored?: b
   const mainClick = () => {
     const s = api.getState();
     if (isCustom) { if (!s.ext.openItemUrls?.(item.n)) openUrl(safeRawUrl); return; }
+    if (off && item.cl?.s) { location.href = `${lang === 'uz' ? '' : '/' + lang}/r/${item.cl.s}/`; return; }
     if (isMob || item.androidUrl) { s.openPlatformModal(item.n, safeRawUrl, !!hasWeb, !!(isMob || item.androidUrl)); return; }
     s.addClick(item.n);
     setTimeout(() => api.getState().rerenderClickFor(item.n), 50);
@@ -74,7 +79,7 @@ function Card({ item, sponsored = false, catLabel }: { item: Item; sponsored?: b
     : `fav-btn w-7 h-7 rounded-full flex items-center justify-center text-[11px] shadow-sm backdrop-blur-sm transition-colors ${isFav ? 'bg-rose-100 text-rose-500 dark:bg-rose-500/20' : isCustom ? 'bg-transparent text-slate-300 opacity-0 group-hover:opacity-100 hover:text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-500/10' : 'bg-white/80 dark:bg-slate-800/80 text-slate-300 hover:text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-500/10'}`;
 
   return (
-    <article onClick={mainClick} aria-label={name} className={`card glass rounded-2xl p-4 flex flex-col h-full group relative cursor-pointer${sponsored ? ' card-sp' : ''}`}>
+    <article onClick={mainClick} aria-label={name} className={`card glass rounded-2xl p-4 flex flex-col h-full group relative cursor-pointer${sponsored ? ' card-sp' : ''}${off ? ' card-cl' : ''}`}>
 
       {/* TOP RIGHT: fav + drag handle for custom */}
       <div className="absolute top-3 right-3 flex items-center gap-1.5 z-20">
@@ -105,6 +110,7 @@ function Card({ item, sponsored = false, catLabel }: { item: Item; sponsored?: b
           </div>
           <div className="flex flex-wrap gap-1 mt-1.5 items-center">
             {sponsored && <span className="badge-sp" title={t("Pullik joylashuv — resurs egasi homiylik qilgan")}><i className="fa-solid fa-star" aria-hidden="true" />{t('Homiy')}</span>}
+            {(off || soon) && <span className={'badge-cl' + (soon ? ' soon' : '')}>{CLOSED_BADGE[lang][off ? 0 : 1]}</span>}
             {news && <span className="badge-new"><i className="fa-solid fa-bolt" aria-hidden="true" />{t('Yangi')}</span>}
             {itemGuides && (
               <button type="button" className="badge-guide" onClick={e => { e.stopPropagation(); api.getState().openGuides(item.n, hostOf(item.u)); }}
@@ -113,8 +119,8 @@ function Card({ item, sponsored = false, catLabel }: { item: Item; sponsored?: b
                 <i className="fa-solid fa-book-open" aria-hidden="true" />{itemGuides.length > 1 ? t(itemGuides.length + " ta qo'llanma") : t("Qo'llanma")}
               </button>
             )}
-            {isBepul && <span className="badge-bepul">{t('✓ Bepul')}</span>}
-            {isPullik && <span className="badge-pullik">{t('💎 Pullik')}</span>}
+            {isBepul && !off && <span className="badge-bepul">{t('✓ Bepul')}</span>}
+            {isPullik && !off && <span className="badge-pullik">{t('💎 Pullik')}</span>}
             {isCustom && <span className="badge-custom">{t('Shaxsiy')}</span>}
             {catLabel && <span className="inline-flex items-center max-w-[150px] truncate text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-slate-100 text-slate-500 dark:bg-slate-800/80 dark:text-slate-400" title={catLabel}>{catLabel}</span>}
             {hasWeb && isMob && <span className="badge-web" title={t('Veb-sayt')}><i className="fa-solid fa-globe text-[9px]" /></span>}
@@ -126,7 +132,7 @@ function Card({ item, sponsored = false, catLabel }: { item: Item; sponsored?: b
       {news && <p className="card-news relative z-10" title={news}>{news}</p>}
 
       {/* DESCRIPTION */}
-      <p className={`text-[11.5px] text-slate-500 dark:text-slate-400 group-hover:text-slate-700 dark:group-hover:text-slate-200 transition-colors leading-relaxed ${isCustom ? '' : 'flex-1'} relative z-10`}>{hl(desc, q2)}</p>
+      <p className={`text-[11.5px] text-slate-500 dark:text-slate-400 group-hover:text-slate-700 dark:group-hover:text-slate-200 transition-colors leading-relaxed ${isCustom ? '' : 'flex-1'} relative z-10`}>{hl(desc, q2)}{off && item.cl?.a.length ? <span className="card-cl-alt">{INSTEAD[lang]}: {item.cl.a.slice(0, 2).join(', ')}</span> : null}</p>
 
       {/* CARD FOOTER */}
       <div className={`flex items-center justify-between ${isCustom ? 'mt-1.5 pt-1.5' : 'mt-2.5 pt-2'} border-t border-slate-100/80 dark:border-slate-800/50 relative z-10`}>

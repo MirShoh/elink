@@ -21,6 +21,9 @@ export function newsActive(nw: unknown, today = tashkentToday()): nw is News {
   return !!n && typeof n.t === 'string' && !!n.t.trim() && typeof n.u === 'string' && n.u >= today;
 }
 
+/** Tepaga chiqadimi: "taklif" tegi bor resurs (Takliflar'dan o'z bo'limiga ko'chgan) "Yangi" belgisini saqlaydi, lekin joyida turadi */
+export const newsOnTop = (i: Pick<Item, 'nw' | 't'>, today?: string) => newsActive(i.nw, today) && !i.t?.includes('taklif');
+
 /** Faol eslatma matni (yoki ''), tanlangan tilda; tarjimasi bo'lmasa — o'zbekcha */
 export function newsText(i: Pick<Item, 'nw'>, lang: 'uz' | 'ru' | 'en' = 'uz', today?: string) {
   const n = i.nw;
@@ -30,7 +33,7 @@ export function newsText(i: Pick<Item, 'nw'>, lang: 'uz' | 'ru' | 'en' = 'uz', t
 
 /** Faol "Yangi" resurslar oldinga (eng yangisi birinchi), qolganlari o'z tartibida */
 export function newsFirst<T extends Pick<Item, 'nw'>>(items: T[], today = tashkentToday()): T[] {
-  const on = items.filter(i => newsActive(i.nw, today));
+  const on = items.filter(i => newsOnTop(i, today));
   if (!on.length) return items;
   on.sort((a, b) => String((b.nw as News).a || '').localeCompare(String((a.nw as News).a || '')));
   return [...on, ...items.filter(i => !on.includes(i))];

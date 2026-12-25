@@ -9,6 +9,7 @@ import { GUIDE_ICONS, matchGuides } from '@/lib/catalog/guides';
 import { totalOf } from '@/lib/catalog/util';
 import { logMiss } from '@/lib/catalog/miss';
 import type { Category, GuideListItem, Item } from '@/lib/types';
+import { isClosed } from '@/lib/closed';
 import ItemIcon from './ItemIcon';
 import { hl } from './bits';
 import { isHomeSponsored, isSponsored, splitSponsored } from '@/lib/sponsored';
@@ -250,7 +251,7 @@ export default function HomeView() {
                 <>
                   {!live.nameHit && gdLinks}
                   {live.top.map(({ i, c }, k) => {
-                    const u = /^https?:\/\//i.test(i.u || '') ? i.u : '';
+                    const u = isClosed(i.cl) && i.cl?.s ? `${api.getState().lang === 'uz' ? '' : '/' + api.getState().lang}/r/${i.cl.s}/` : /^https?:\/\//i.test(i.u || '') ? i.u : '';
                     return (
                       <a key={k} className="hm-li" role="option" href={u || '#'} target="_blank" rel="noopener" data-k={k}
                         onClick={e => {

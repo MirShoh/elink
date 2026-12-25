@@ -16,6 +16,7 @@ import { altOf, cardOf, catLinksOf, mainTags, navOf, pageMeta } from '@/lib/serv
 import Shell, { A } from '@/components/seo/Shell';
 import { CatLinks, JsonLd, ResourceCards } from '@/components/seo/common';
 import { newsText } from '@/lib/news';
+import { CLOSED_BADGE, INSTEAD, INSTEAD_BTN, closedDesc, closedText, closedTitle, isClosed } from '@/lib/closed';
 import ShareButton from '@/components/seo/ShareButton';
 
 export const revalidate = 86400; // katalog o'zgarsa — admin updateTag bilan darhol (lib/actions/admin.ts)
@@ -43,8 +44,8 @@ async function data(lang: Lang, slug: string) {
   const p = `/r/${slug}/`;
   return {
     seo, r, d, name, p, url: SITE + P(lang, p),
-    title: rt?.title || resourceTitle(i.n, d),
-    description: rt ? firstSentences(rt.about) : cut(ui.resDesc(i.n, d.replace(/[.!]+$/, ''), name), 300),
+    title: rt?.title || (i.cl ? closedTitle(i.n, i.cl, lang) : resourceTitle(i.n, d)),
+    description: rt ? firstSentences(rt.about) : i.cl ? cut(closedDesc(i.n, i.cl, lang, d), 300) : cut(ui.resDesc(i.n, d.replace(/[.!]+$/, ''), name), 300),
     // Tavsifi hali tarjima qilinmagan ruscha/inglizcha sahifa — Google'ga ko'rsatilmaydi (o'zbekcha nusxa bilan takror bo'lmasin)
     robots: hasDescFor(seo.st, i.d, lang) ? undefined : 'noindex, follow',
     // hreflang faqat tavsifi tarjima qilingan (indekslanadigan) tillarga — noindex nusxaga ko'rsatilmasin
@@ -89,7 +90,8 @@ export default async function ResourcePage({ params }: Props) {
   }
   // Qo'shimcha matn va muqobillar (bo'lmasa — sahifa avvalgidek)
   const rt = getResourceText(slug), txt = rt?.[lang];
-  const alts = txt ? (rt?.alts || []).map(s => seo.res.get(s)?.i).filter((x): x is NonNullable<typeof x> => !!x && x !== i) : [];
+  const cl = i.cl, off = isClosed(cl);
+  const alts = cl && !rt?.alts?.length ? cl.a.map(a => seo.catalogByName.get(a.toLowerCase())).filter((x): x is NonNullable<typeof x> => !!x && x !== i) : txt ? (rt?.alts || []).map(s => seo.res.get(s)?.i).filter((x): x is NonNullable<typeof x> => !!x && x !== i) : [];
   const nearShown = near.filter(n => !alts.includes(n));
   const rtT = RT[lang];
   const catHref = P(lang, `/category/${c.slug}/`);
@@ -106,17 +108,18 @@ export default async function ResourcePage({ params }: Props) {
         <div>
           <h1>{i.n}</h1>
           <p className="lead">{d}</p>
+          {cl ? <p className="rp-cl"><span className={'rc-cl' + (off ? '' : ' soon')}>{CLOSED_BADGE[lang][off ? 0 : 1]}</span>{closedText(i.n, cl, lang)}</p> : null}
           {newsText(i, lang) ? <p className="rp-news"><span className="rc-new"><i className="fa-solid fa-bolt" aria-hidden="true" />{ui.newBadge}</span>{newsText(i, lang)}</p> : null}
           {tags.length ? <div className="rp-tags">{tags.map(t => <span key={t.k} className={'rp-tag' + (t.k === 'bepul' ? ' ok' : '')}>{t.label}</span>)}</div> : null}
-          <div className="rp-btns"><a className="rp-go" href={u} target="_blank" rel="noopener">{ui.visit}<i className="fa-solid fa-arrow-up-right-from-square" aria-hidden="true" /></a>
+          <div className="rp-btns">{off ? (alts.length ? <a className="rp-go" href="#alts">{INSTEAD_BTN[lang]}<i className="fa-solid fa-arrow-down" aria-hidden="true" /></a> : null) : <a className="rp-go" href={u} target="_blank" rel="noopener">{ui.visit}<i className="fa-solid fa-arrow-up-right-from-square" aria-hidden="true" /></a>}
             <a className="g-act" rel="nofollow" href={`${P(lang, '/')}?url=${encodeURIComponent(catSlug(c.id))}&q=${encodeURIComponent(i.n)}`}><i className="fa-solid fa-border-all" aria-hidden="true" />{ui.openCatalog}</a>
             <ShareButton copied={ui.copied}><i className="fa-solid fa-share-nodes" aria-hidden="true" />{ui.share}</ShareButton></div>
         </div>
       </div>
       <div className="facts rp-facts">
         {fact(c.icon, ui.category, <a href={catHref}>{name}</a>, true)}
-        {fact('fa-globe', ui.address, <a href={u} target="_blank" rel="noopener">{h}</a>, true)}
-        {fact('fa-tag', ui.price, price, price)}
+        {fact('fa-globe', ui.address, off ? h : <a href={u} target="_blank" rel="noopener">{h}</a>, true)}
+        {fact('fa-tag', ui.price, price, price && !off)}
         {fact('fa-mobile-screen-button', ui.type, type, type)}
       </div>
       {txt ? <section className="rt">
@@ -130,10 +133,10 @@ export default async function ResourcePage({ params }: Props) {
         {rt?.checked ? <p className="rt-chk"><i className="fa-solid fa-circle-check" aria-hidden="true" />{rtT.checked}: {fmtDay(rt.checked, lang)}</p> : null}
       </section> : null}
       {alts.length ? <>
-        <h2>{rtT.alts}</h2>
+        <h2 id="alts">{cl ? `${INSTEAD[lang]}` : rtT.alts}</h2>
         <ul className="res"><ResourceCards lang={lang} cards={alts.map(n => cardOf(seo, gmap, lang, n))} /></ul>
       </> : null}
-      <OwnerCtaClient lang={lang} name={i.n} url={u} />
+      {off ? null : <OwnerCtaClient lang={lang} name={i.n} url={u} />}
       {g.length ? <>
         <h2><i className="fa-solid fa-book-open" style={{ color: 'var(--brand)', fontSize: 18, marginRight: 8 }} aria-hidden="true" />{ui.guidesFor(i.n)}{ui.guideNote}</h2>
         <ul className="rel">{g.map(t0 => { const t = gTitle(t0); return (

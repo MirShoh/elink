@@ -22,6 +22,8 @@ export type Item = {
   sp?: string;
   /** "Homiy" bosh sahifada ham (Bosh sahifa tarifi) */
   spH?: boolean;
+  /** Yopilgan / yaqinda yopiladigan xizmat (lib/closed.ts) */
+  cl?: import('./closed').Closed;
   /** /ru/, /en/ da asl o'zbekcha tavsif */
   _d0?: string;
   // Shaxsiy ro'yxat (my_apps) maydonlari

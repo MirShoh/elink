@@ -1,5 +1,5 @@
 // /category/<slug>/ — kategoriya sahifasi (asl seo.js)
-import { notFound } from 'next/navigation';
+import { notFound, redirect } from 'next/navigation';
 import { isLang, LANGS, P, UI, catName, catIntro, type Lang } from '@/lib/i18n/core';
 import { SITE, catSlug } from '@/lib/catalog-meta';
 import { getSeo } from '@/lib/server/seo-data';
@@ -49,6 +49,8 @@ export default async function CategoryPage({ params }: Props) {
   const { lang, slug } = await params;
   if (!isLang(lang)) notFound();
   const d = await data(lang, slug);
+  // "Takliflar" bo'sh paytda (resurslar o'z bo'limiga ko'chgan) — 404 emas, bo'limlar ro'yxatiga (vaqtincha yo'naltirish)
+  if (!d && slug === 'suggested') redirect(P(lang, '/category/'));
   if (!d) notFound();
   const { seo, c, p, name, intro, url, title, description } = d;
   const ui = UI[lang];

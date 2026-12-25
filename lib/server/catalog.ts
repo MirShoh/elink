@@ -6,11 +6,13 @@
 import 'server-only';
 import fs from 'fs';
 import path from 'path';
-import { META } from '@/lib/catalog-meta';
+import { META, host, slugify } from '@/lib/catalog-meta';
 import crypto from 'crypto';
 import { dbGet, dbConfigured } from './db';
 import { CATS, norm, type Lang } from '@/lib/i18n/core';
 import { newsFirst, tashkentToday } from '@/lib/news';
+import CLOSED from '@/lib/closed.json';
+import { isClosed, type Closed } from '@/lib/closed';
 import type { Category, Item, SiteResourceRow } from '@/lib/types';
 
 const DATA_KEY = 'elink_uz_2026_secure';
@@ -116,6 +118,29 @@ export type CatalogState = {
   version: string;
 };
 
+// Yopilgan xizmatlar (lib/closed.json): "closed" — belgi va muqobillar bilan qoladi (bo'lim oxirida), "hidden" — domeni yo'qolgan
+// saytlar ko'rsatilmaydi (faqat manzili ham mos kelsa: admin yangi manzil kiritsa, resurs yana ko'rinadi)
+function applyClosed(data: Category[], today: string) {
+  const closed = CLOSED.closed as Record<string, { d?: string; to?: string; alts?: string[] }>, hidden = CLOSED.hidden as Record<string, string>;
+  const names = new Set(data.flatMap(c => (c.items || []).map(i => String(i.n).toLowerCase())));
+  for (const c of data) {
+    if (!Array.isArray(c.items)) continue;
+    c.items = c.items.filter(i => { const h = hidden[String(i.n).toLowerCase()]; return !h || host(i.u) !== h; });
+    for (const i of c.items) {
+      const x = Object.hasOwn(closed, String(i.n).toLowerCase()) ? closed[String(i.n).toLowerCase()] : null;
+      if (!x) continue;
+      const cl: Closed = { a: (x.alts || []).filter(a => names.has(a.toLowerCase())), s: slugify(i.n) };
+      if (x.d) cl.d = x.d;
+      if (x.to) cl.to = x.to;
+      i.cl = cl;
+      if (isClosed(cl, today)) delete i.nw;
+    }
+    // Tartib: odatdagilar, Takliflar'dan ko'chganlar ('taklif' tegi), yopilganlar
+    const rank = (i: Item) => (isClosed(i.cl, today) ? 2 : i.t?.includes('taklif') ? 1 : 0);
+    if (c.items.some(rank)) c.items = c.items.map((i, k) => [rank(i), k, i] as const).sort((a, b) => a[0] - b[0] || a[1] - b[1]).map(x => x[2]);
+  }
+}
+
 let STATE: CatalogState | null = null;
 
 function build(exclude: Set<string>, siteRes: SiteResourceRow[] | null, version: string): CatalogState {
@@ -124,6 +149,7 @@ function build(exclude: Set<string>, siteRes: SiteResourceRow[] | null, version:
   if (exclude.size) data.forEach(c => { if (Array.isArray(c.items)) c.items = c.items.filter(i => !exclude.has(String(i && i.n || '').toLowerCase())); });
   // Faol "Yangi" resurslar o'z kategoriyasida eng tepada
   const today = tashkentToday();
+  applyClosed(data, today);
   data.forEach(c => { if (Array.isArray(c.items)) c.items = newsFirst(c.items, today); });
   // Bo'lim manzili uchun slug (?url=otmlar) — brauzer shu bilan URL yozadi va o'qiydi
   data.forEach(c => { if (c && META[c.id]) c.sl = META[c.id][0]; });
