@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { adminApproveSuggestion, adminCheckSites, adminSponsorReportLink, adminSponsorSuggestion, type SiteCheck } from '@/lib/actions/admin';
 import { useAdmin } from './ctx';
 import ReplyLetter, { readReplied } from './ReplyLetter';
-import { fmtDate, supa, staleCheck, STALE_MSG, urlKey } from './lib';
+import { fmtDate, stripEmoji, supa, staleCheck, STALE_MSG, urlKey } from './lib';
 import { confirm2, Empty, StatusBadge, toast } from './ui';
 
 // Reklama belgilari (utm, referral) olib tashlangan manzil
@@ -39,6 +39,10 @@ export default function Suggestions(_: { visit: number }) {
   const [letter, setLetter] = useState<any>(null);
   const [replied, setReplied] = useState<Record<string, string>>({});
   useEffect(() => { setReplied(readReplied()); }, []);
+  // Tasdiqlashda tanlanadigan bo'lim: resurs 14 kun "Takliflar"da turadi, keyin shu bo'limga o'zi ko'chadi
+  const [target, setTarget] = useState<Record<string, string>>({});
+  const targets = useMemo(() => A.cats.filter(c => c.id !== 'suggested' && c.id !== 'favorites').map(c => ({ id: c.id, title: stripEmoji(c.title) })), [A.cats]);
+  const catName = (id: string) => targets.find(c => c.id === id)?.title || '';
 
   const resKeys = useMemo(() => new Set(allStatic.map(r => urlKey(r.u || '')).concat(supaRes.map(r => urlKey(r.url || '')))), [allStatic, supaRes]);
   const exists = (s: any) => { const k = urlKey(s.url || ''); return !!k && resKeys.has(k); };
@@ -110,13 +114,14 @@ export default function Suggestions(_: { visit: number }) {
   // Bir tugma bilan tasdiqlash: "Takliflar" bo'limiga, o'zbekcha tavsif + ruscha/inglizcha tarjima server tomonida yoziladi
   const canApprove = (s: any) => (s.status || 'pending') === 'pending' && !junkReason(s) && !exists(s);
   async function approveOne(s: any, quiet = false): Promise<boolean> {
-    const id = String(s.id);
+    const id = String(s.id), to = target[id];
+    if (!to) { toast(`${s.name}: avval bo'limni tanlang`, 'fa-circle-xmark', true, true); document.getElementById('suggCat' + id)?.focus(); return false; }
     setBusy(b => new Set(b).add(id));
     try {
-      const r = await adminApproveSuggestion(id).catch(e => { if (staleCheck(e)) throw new Error(STALE_MSG); throw e; });
+      const r = await adminApproveSuggestion(id, to).catch(e => { if (staleCheck(e)) throw new Error(STALE_MSG); throw e; });
       if (!r.ok) { toast(`${s.name}: ${(r as { error: string }).error}`, 'fa-circle-xmark', true, true); return false; }
       if (!r.paid) A.setSugg(list => list.map(x => String(x.id) === id ? { ...x, status: 'approved' } : x));
-      if (!quiet) { toast(`${r.name} saytga qo'shildi ✅ (Takliflar bo'limi, 1–2 daqiqada ko'rinadi)`); await A.loadSupaResources(); if (!r.paid && s.contact) setLetter({ ...s, status: 'approved' }); }
+      if (!quiet) { toast(`${r.name} saytga qo'shildi ✅ ${to === 'suggested' ? "Takliflar bo'limida turadi" : `14 kun Takliflarda, keyin "${catName(to)}" bo'limiga o'tadi`}`); await A.loadSupaResources(); if (!r.paid && s.contact) setLetter({ ...s, status: 'approved' }); }
       return true;
     } catch (e) { toast('Xato: ' + e.message, 'fa-circle-xmark', true, true); return false; }
     finally { setBusy(b => { const n = new Set(b); n.delete(id); return n; }); }
@@ -152,7 +157,9 @@ export default function Suggestions(_: { visit: number }) {
   async function approveSelected() {
     const list = sugg.filter(s => sel.has(String(s.id)) && canApprove(s));
     if (!list.length) { toast("Belgilanganlar ichida tasdiqlanadigan taklif yo'q"); return; }
-    confirm2(`${list.length} ta taklifni saytga qo'shasizmi?`, "Har biri \"Takliflar\" bo'limiga o'zbekcha tavsif va ruscha/inglizcha tarjima bilan qo'shiladi.", async () => {
+    const noCat = list.filter(s => !target[String(s.id)]);
+    if (noCat.length) { toast(`${noCat.length} ta taklifda bo'lim tanlanmagan: ${noCat.slice(0, 3).map(s => s.name).join(', ')}${noCat.length > 3 ? '…' : ''}`, 'fa-circle-xmark', true, true); document.getElementById('suggCat' + noCat[0].id)?.focus(); return; }
+    confirm2(`${list.length} ta taklifni saytga qo'shasizmi?`, "Har biri \"Takliflar\" bo'limiga o'zbekcha tavsif va ruscha/inglizcha tarjima bilan qo'shiladi, 14 kundan keyin tanlangan bo'limiga ko'chadi.", async () => {
       let ok = 0;
       for (const s of list) { if (await approveOne(s, true)) ok++; }
       setSel(new Set());
@@ -199,7 +206,7 @@ export default function Suggestions(_: { visit: number }) {
           {nSelOk ? <button className="act-btn approve" onClick={approveSelected} disabled={!!busy.size}><i className="fa-solid fa-check-double" /> Belgilanganlarni tasdiqlash ({nSelOk})</button> : null}
           {sel.size ? <button className="act-btn delete" onClick={deleteSelected}><i className="fa-solid fa-trash" /> Belgilanganlarni o&apos;chirish ({sel.size})</button> : null}
           <button className="act-btn delete" onClick={deleteRejected} title="Rad etilgan takliflarning hammasini butunlay o'chiradi"><i className="fa-solid fa-trash" /> Rad etilganlarni o&apos;chirish ({rejected.length})</button>
-          <span style={{ fontSize: 11, color: 'var(--muted)' }}>Keraksiz: noto&apos;g&apos;ri havola, katalogda bor yoki sayt ochilmaydi. Pullik (⚡/⭐) takliflar tepada turadi va avtomatik rad etilmaydi — kontakt orqali to&apos;lov bo&apos;yicha bog&apos;laning; rad etsangiz, to&apos;lov olinmaydi yoki qaytariladi. Yaxshisini &quot;Tasdiqlash&quot; bilan bir bosishda qo&apos;shing — &quot;Takliflar&quot; bo&apos;limiga o&apos;zbekcha tavsif va ruscha/inglizcha tarjima bilan tushadi. Boshqa bo&apos;limga kerak bo&apos;lsa — &quot;Katalogga qo&apos;shish&quot; (mos kategoriyaga) yoki &quot;Takliflarga&quot; (alohida &quot;Takliflar&quot; bo&apos;limi, xalqaro saytlar uchun) bilan qo&apos;shing — 14 kun &quot;Yangi&quot; belgisi bilan chiqadi.</span>
+          <span style={{ fontSize: 11, color: 'var(--muted)' }}>Keraksiz: noto&apos;g&apos;ri havola, katalogda bor yoki sayt ochilmaydi. Pullik (⚡/⭐) takliflar tepada turadi va avtomatik rad etilmaydi — kontakt orqali to&apos;lov bo&apos;yicha bog&apos;laning; rad etsangiz, to&apos;lov olinmaydi yoki qaytariladi. Yaxshisi uchun bo&apos;limni tanlab &quot;Tasdiqlash&quot;ni bosing: 14 kun &quot;Takliflar&quot;da &quot;Yangi&quot; belgisi bilan turadi, keyin tanlangan bo&apos;limga o&apos;zi ko&apos;chadi (tavsif va tarjimalar avtomatik yoziladi). Birdan bo&apos;limga qo&apos;shish yoki matnni o&apos;zingiz yozish uchun — &quot;Katalogga qo&apos;shish&quot; (mos kategoriyaga) yoki &quot;Takliflarga&quot; (alohida &quot;Takliflar&quot; bo&apos;limi, xalqaro saytlar uchun) bilan qo&apos;shing — 14 kun &quot;Yangi&quot; belgisi bilan chiqadi.</span>
         </div> : null}
         <div id="suggTable">
           {!data.length ? <Empty ico="fa-lightbulb" text="Takliflar topilmadi" /> : (
@@ -222,7 +229,7 @@ export default function Suggestions(_: { visit: number }) {
                     {chk(s) && chk(s).title ? <div style={{ fontSize: 11, color: 'var(--muted)', maxWidth: 260 }}>{chk(s).title.slice(0, 90)}</div> : null}</td>
                   <td>{s.url ? <a href={s.url} target="_blank" className="tbl-link">{s.url.substring(0, 35)}…</a> : '—'}</td>
                   <td style={{ color: 'var(--muted)', maxWidth: 180, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{(s.description || '').substring(0, 60)}</td>
-                  <td style={{ color: isPaid(s) ? 'var(--text)' : 'var(--muted)', fontSize: 11, fontWeight: isPaid(s) ? 700 : undefined }}>{s.contact || '—'}</td>
+                  <td style={{ color: isPaid(s) ? 'var(--text)' : 'var(--muted)', fontSize: 11, fontWeight: isPaid(s) ? 700 : undefined }}>{s.contact || (s.source ? <span className="badge badge-violet" title={`Odamlar qidirib topolmagan: ${s.source}. Sayt avtomatik topildi — ochib tekshiring`}>🔍 {String(s.source).slice(0, 40)}</span> : '—')}</td>
                   <td><StatusBadge status={s.status || 'pending'} type="sugg" /></td>
                   <td style={{ color: 'var(--muted)', whiteSpace: 'nowrap', fontSize: 11 }}>{fmtDate(s.created_at)}</td>
                   <td>
@@ -231,6 +238,12 @@ export default function Suggestions(_: { visit: number }) {
                         <i className={'fa-solid ' + (busy.has(String(s.id)) ? 'fa-spinner fa-spin' : 'fa-star')} /> Homiy qilish (30 kun)</button>}
                       {s._sponsored ? <span className="badge badge-approved" title="Homiylik muddati">⭐ {s._sponsored} gacha</span> : null}
                       {isPaid(s) && exists(s) && s.status === 'approved' && <button className="act-btn edit" onClick={() => copyReport(s)} title="Homiy uchun hisobot sahifasi havolasini nusxalaydi"><i className="fa-solid fa-chart-column" /> Hisobot havolasi</button>}
+                      {canApprove(s) && <select id={'suggCat' + s.id} className="fb-select" aria-label={`${s.name}: 14 kundan keyin ko'chadigan bo'lim`} title="14 kun Takliflarda turadi, keyin shu bo'limga o'zi ko'chadi"
+                        value={target[String(s.id)] || ''} disabled={busy.has(String(s.id))} onChange={e => setTarget(t => ({ ...t, [String(s.id)]: e.target.value }))} style={{ maxWidth: 190 }}>
+                        <option value="">Bo&apos;limni tanlang...</option>
+                        {targets.map(c => <option key={c.id} value={c.id}>{c.title}</option>)}
+                        <option value="suggested">Takliflarda qolsin</option>
+                      </select>}
                       {canApprove(s) && <button className="act-btn approve" disabled={busy.has(String(s.id))} onClick={() => approveOne(s)} title="Takliflar bo'limiga o'zbekcha tavsif va ruscha/inglizcha tarjima bilan qo'shadi" style={{ opacity: busy.has(String(s.id)) ? 0.6 : undefined }}>
                         <i className={'fa-solid ' + (busy.has(String(s.id)) ? 'fa-spinner fa-spin' : 'fa-check')} /> {busy.has(String(s.id)) ? 'Qo\'shilmoqda...' : 'Tasdiqlash'}</button>}
                       {(!s.status || s.status === 'pending') && <button className="act-btn reject" onClick={() => A.setSuggStatus(s.id, 'rejected')}><i className="fa-solid fa-xmark" /> Rad</button>}

@@ -7,7 +7,7 @@ import { adminTranslate } from '@/lib/actions/admin';
 import { toast } from './ui';
 
 const EMPTY = { id: '', name: '', url: '', desc: '', ru: '', en: '', android: '', ios: '', logo: '', catId: '', verified: true,
-  news: '', newsRu: '', newsEn: '', newsUntil: '' };
+  news: '', newsRu: '', newsEn: '', newsUntil: '', moveTo: '' };
 
 // "Yangi" belgisi muddati: bugundan N kun (Toshkent sanasi)
 const dayPlus = (n: number) => { const d = new Date(new Date().toLocaleDateString('sv-SE', { timeZone: 'Asia/Tashkent' }) + 'T00:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
@@ -51,6 +51,7 @@ export default function ResourceModal({ req }: { req: { n: number; data: any } }
         ru: (srow && srow.description_ru) || '', en: (srow && srow.description_en) || '',
         news: (srow && srow.news) || '', newsRu: (srow && srow.news_ru) || '', newsEn: (srow && srow.news_en) || '',
         newsUntil: (srow && srow.news_until ? String(srow.news_until).slice(0, 10) : ''),
+        moveTo: (srow && srow.move_to) || '',
       };
       nw0.current = { t: nf.news.trim(), at: (srow && srow.news_at) || null };
       // Taklifdan qo'shilayotgan resurs — 14 kun "Yangi" belgisi bilan (o'zgartirish yoki olib tashlash mumkin)
@@ -210,6 +211,7 @@ export default function ResourceModal({ req }: { req: { n: number; data: any } }
       news_en: news ? (newsEn.trim() || null) : null,
       news_until: news ? f.newsUntil : null,
       news_at: news ? (news !== nw0.current.t || !nw0.current.at ? new Date().toISOString() : nw0.current.at) : null,
+      move_to: catId === 'suggested' ? (f.moveTo || null) : null,
     };
 
     try {
@@ -227,6 +229,11 @@ export default function ResourceModal({ req }: { req: { n: number; data: any } }
           ['news', 'news_ru', 'news_en', 'news_until', 'news_at'].forEach(k => delete payload[k]);
           r = await supa(path, method, payload, 'return=minimal');
           if (!(r && r.code)) toast('Resurs saqlandi, lekin "Yangi" belgisi uchun baza hali tayyor emas', 'fa-triangle-exclamation', true, true);
+        }
+        // move_to ustuni hali yo'q bo'lsa — usiz saqlanadi
+        if (r && typeof r === 'object' && r.code === 'PGRST204' && /move_to/.test(r.message || '')) {
+          delete payload.move_to;
+          r = await supa(path, method, payload, 'return=minimal');
         }
         if (r && typeof r === 'object' && r.code && r.message) throw new Error(r.message);
       };
@@ -277,6 +284,11 @@ export default function ResourceModal({ req }: { req: { n: number; data: any } }
               </select>
             </div>
           </div>
+          {f.catId === 'suggested' ? <div className="field"><label>&quot;Yangi&quot; muddati tugagach qaysi bo&apos;limga ko&apos;chsin</label>
+            <select className="fsel" id="resMoveTo" value={f.moveTo} onChange={e => set('moveTo', e.target.value)}>
+              <option value="">Takliflarda qolsin</option>
+              {A.cats.filter(c => c.id !== 'suggested' && c.id !== 'favorites').map(c => <option key={c.id} value={c.id}>{stripEmoji(c.title)}</option>)}
+            </select></div> : null}
           <div className="field"><label>Veb sayt URL <span style={{ color: 'var(--rose)' }}>*</span></label><input className="finp" id="resUrl" type="url" placeholder="https://example.uz" value={f.url} onChange={e => set('url', e.target.value)} /></div>
 
           {/* LOGO TAHRIRLASH */}

@@ -68,6 +68,8 @@ export type SiteResourceRow = {
   sponsored_until?: string | null;
   sponsored_home?: boolean | null;
   news_at?: string | null;
+  /** "Takliflar"dagi resurs "Yangi" muddati tugagach shu bo'limga ko'chadi (server: myserver-takliflar, har kecha) */
+  move_to?: string | null;
   [k: string]: unknown;
 };
 

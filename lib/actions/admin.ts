@@ -176,9 +176,11 @@ function shortDesc(s: string) {
 }
 const CYR = /[А-Яа-яЁё]/;
 
+const NOT_TARGET = new Set(['my_apps', 'favorites']);
 export type SuggApprove = { ok: true; name: string; d: string; paid: boolean } | { ok: false; error: string };
 
-export async function adminApproveSuggestion(id: string | number): Promise<SuggApprove> {
+/** moveTo — 14 kunlik "Yangi" muddati tugagach resurs ko'chadigan bo'lim ('suggested' = Takliflarda qoladi) */
+export async function adminApproveSuggestion(id: string | number, moveTo: string): Promise<SuggApprove> {
   await requireAdmin();
   if (!/^\d+$/.test(String(id))) return { ok: false, error: "Noto'g'ri taklif" };
   const rows = await dbGet<{ id: number; name: string; url: string; description: string | null; status: string | null; plan?: string | null }[]>(`/rest/v1/suggestions?id=eq.${id}&select=*`, 8000);
@@ -191,8 +193,9 @@ export async function adminApproveSuggestion(id: string | number): Promise<SuggA
   if (name.length < 2) return { ok: false, error: "Nomi yo'q" };
   if (!(await publicUrl(url))) return { ok: false, error: "Havola noto'g'ri yoki ochilmaydi" };
 
-  // Bir xil nom katalogdagi boshqa resursni almashtirib yuborardi — shuning uchun to'xtatiladi
   const st = await getCatalog();
+  if (moveTo !== 'suggested' && (NOT_TARGET.has(moveTo) || !st.data.some(c => c.id === moveTo))) return { ok: false, error: "Avval bo'limni tanlang" };
+  // Bir xil nom katalogdagi boshqa resursni almashtirib yuborardi — shuning uchun to'xtatiladi
   const low = name.toLowerCase();
   const same = st.data.some(c => (c.items || []).some(i => String(i.n || '').toLowerCase() === low || cleanSuggUrl(i.u || '') === url));
   if (same) return { ok: false, error: 'Shu nom yoki havola katalogda bor' };
@@ -217,6 +220,7 @@ export async function adminApproveSuggestion(id: string | number): Promise<SuggA
     tags: android ? ['android'] : ios ? ['ios'] : ['web'], android, ios, verified: false, is_active: true,
     news: "Katalogga yangi qo'shildi", news_ru: 'Новое в каталоге', news_en: 'New in the catalog',
     news_until: until, news_at: now.toISOString(), created_at: now.toISOString(), updated_at: now.toISOString(),
+    move_to: moveTo === 'suggested' ? null : moveTo,
   };
   const ins = await dbRequest('/rest/v1/site_resources', { method: 'POST', body: JSON.stringify(row), prefer: 'return=minimal' });
   if (ins.status >= 300) return { ok: false, error: 'Baza xatosi: ' + ins.body.slice(0, 160) };
