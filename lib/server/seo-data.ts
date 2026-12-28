@@ -4,6 +4,9 @@ import 'server-only';
 import { META, slugify, stripEmoji, safeUrl, host } from '@/lib/catalog-meta';
 import { getCatalog, type CatalogState } from './catalog';
 import type { Item } from '@/lib/types';
+import { norm } from '@/lib/i18n/core';
+import { similarIndex } from '@/lib/similar';
+import { isClosed } from '@/lib/closed';
 
 export type SeoCat = { id: string; name: string; icon: string; slug: string; intro: string; items: Item[] };
 export type ResEntry = { c: SeoCat; i: Item; k: number };
@@ -47,6 +50,18 @@ function build(st: CatalogState): SeoData {
   const catalogByName = new Map<string, Item>();
   cats.forEach(c => c.items.forEach(i => { const k = i.n.toLowerCase(); if (!catalogByName.has(k)) catalogByName.set(k, i); }));
   return { st, cats, catBySlug: new Map(cats.map(c => [c.slug, c])), total, res, slugOf, catalogByName };
+}
+
+let SIM: { d: SeoData; of: (i: Item) => Item[] } | null = null;
+/** Mazmunan o'xshash resurslar (12 tagacha). Indeks birinchi so'rovda yasaladi (~0,1 s), katalog o'zgarguncha saqlanadi */
+export function similarTo(d: SeoData, item: Item): Item[] {
+  if (SIM?.d !== d) {
+    const items = d.cats.flatMap(c => c.items.map(i => ({ c, i })));
+    const at = new Map(items.map((x, k) => [x.i, k]));
+    const find = similarIndex(items.map(({ c, i }) => ({ cat: c.id, name: i.n, text: [i.n, i.d, d.st.desc.ru[norm(i.d || '')], d.st.desc.en[norm(i.d || '')]].filter(Boolean).join(' ') })));
+    SIM = { d, of: i => { const k = at.get(i); return k == null ? [] : find(k, 24).map(x => items[x].i).filter(x => !isClosed(x.cl)).slice(0, 12); } };
+  }
+  return SIM.of(item);
 }
 
 export async function getSeo(): Promise<SeoData> {

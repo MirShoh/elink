@@ -8,6 +8,8 @@ import { useEffect, useMemo, useState } from 'react';
 import { adminSponsorCodes, adminSponsorSet, adminSponsorSuggestion } from '@/lib/actions/admin';
 import { favicon } from '@/lib/catalog-meta';
 import { SPONSOR_SLOTS } from '@/lib/sponsored';
+import { gmailUrl, guessLang, parseContact, renewalLetter } from '@/lib/reply-letters';
+import { priceLabel } from '@/lib/listing-plans';
 import { useAdmin } from './ctx';
 import { fmtDate, getDomain, staleCheck, STALE_MSG, tashkentDay, urlKey } from './lib';
 import { confirm2, Empty, toast } from './ui';
@@ -176,6 +178,19 @@ export default function Sponsors(_: { visit: number }) {
       `📊 Natijalarni (necha marta ko'rsatildi va bosildi) shu yerda ko'rasiz:\n${codes.page || 'https://elink.uz/sponsor/'}\nHisobot kodi: ${code || '—'}\n\nRahmat!`;
   };
 
+  // Tugashiga oz qolganlar va endi tugaganlar: uzaytirish xati. Pochta bo'lsa Gmail tayyor ochiladi, Telegram bo'lsa nusxalab chat ochiladi
+  const renewal = (r: any) => {
+    const code = codes.codes[r.name];
+    if (!code) return null;
+    const k = urlKey(r.url || ''), s = sugg.filter((x: any) => isPaid(x) && k && urlKey(x.url || '') === k).sort((a: any, b: any) => String(b.created_at).localeCompare(String(a.created_at)))[0];
+    const lang = guessLang({ name: r.name, url: r.url, description: s?.description || r.description, contact: s?.contact }), until = String(r.sponsored_until).slice(0, 10);
+    const l = renewalLetter({ lang, name: r.name, until, ended: until < today, home: !!r.sponsored_home, price: priceLabel(r.sponsored_home ? 'featured' : 'fast', lang), page: codes.page || 'https://elink.uz/sponsor/', code });
+    const c = parseContact(s?.contact), copyIt = () => copy(l.body, 'Eslatma nusxalandi — homiyga yuboring 📨');
+    if (c?.type === 'email') return <a className="spx-b" href={gmailUrl(c.value, l.subject, l.body)} target="_blank" rel="noopener" title="Gmail'da tayyor xat ochiladi, yuborishni o'zingiz bosasiz"><i className="fa-solid fa-envelope" style={{ color: '#6366f1' }} /> Eslatma xati</a>;
+    if (c?.type === 'telegram') return <a className="spx-b" href={c.href} target="_blank" rel="noopener" onClick={copyIt} title="Matn nusxalanadi va Telegram chat ochiladi — qo'yib yuboring"><i className="fa-brands fa-telegram" style={{ color: '#229ED9' }} /> Eslatma (nusxa + chat)</a>;
+    return <button className="spx-b" onClick={copyIt} title={s?.contact ? `Kontakt: ${s.contact}` : 'Kontakt topilmadi'}><i className="fa-regular fa-bell" style={{ color: '#d97706' }} /> Eslatma matni (nusxa)</button>;
+  };
+
   return (
     <div className="spx">
       <style>{CSS}</style>
@@ -247,6 +262,7 @@ export default function Sponsors(_: { visit: number }) {
                   <button className="spx-b main" style={{ width: 'auto', flex: '1 1 auto' }} disabled={!code} onClick={() => copy(message(r), 'Xabar nusxalandi — homiyga yuboring 📨')}><i className="fa-solid fa-paper-plane" /> Homiyga xabar (nusxa)</button>
                   {code ? <a className="spx-b" href={`${codes.page}?c=${code}`} target="_blank" rel="noopener" title="Hisobotni ochish"><i className="fa-solid fa-chart-column" /></a> : null}
                 </div>
+                {soon ? <div className="spx-btns">{renewal(r)}</div> : null}
                 <div className="spx-btns">
                   <button className="spx-b" style={{ flex: 1 }} disabled={busy === 'e' + r.name} onClick={() => extend(r.name)}><i className="fa-solid fa-plus" style={{ color: '#059669' }} /> 30 kun uzaytirish</button>
                   <button className="spx-b red" disabled={busy === 'x' + r.name} onClick={() => stop(r.name)}><i className="fa-solid fa-stop" /> To&apos;xtatish</button>
@@ -261,6 +277,7 @@ export default function Sponsors(_: { visit: number }) {
           <Fav url={r.url} /><span><span className="nm">{r.name}</span><br /><span className="d">{String(r.sponsored_until).slice(0, 10)} da tugadi</span></span>
           <div className="spx-btns">
             {codes.codes[r.name] ? <button className="spx-b" onClick={() => copy(`${codes.page}?c=${codes.codes[r.name]}`, 'Hisobot havolasi nusxalandi')}><i className="fa-solid fa-chart-column" /> Hisobot havolasi</button> : null}
+            {renewal(r)}
             <button className="spx-b" onClick={() => extend(r.name)}><i className="fa-solid fa-rotate-right" style={{ color: '#059669' }} /> Qayta 30 kun</button></div>
         </div>)}</div>
       </section> : null}

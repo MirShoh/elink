@@ -107,6 +107,20 @@ export function buildLetter(i: LetterInput): { subject: string; body: string } {
   return { subject: k.s, body: parts.join('\n\n') };
 }
 
+/** Homiylik tugashidan oldin (yoki endi tugaganda) homiyga: hisobot havolasi, kodi va uzaytirish narxi */
+export function renewalLetter(i: { lang: LetterLang; name: string; until: string; ended: boolean; home: boolean; price: string; page: string; code: string }): { subject: string; body: string } {
+  const [y, m, d] = i.until.split('-'), day = `${d}.${m}.${y}`, link = `${i.page}?c=${i.code}`;
+  const x = {
+    uz: { s: i.ended ? `${i.name}: eLink'dagi homiylik tugadi` : `${i.name}: eLink'dagi homiylik ${day} da tugaydi`,
+      p: ['Assalomu alaykum!', `«${i.name}» eLink'da ${i.home ? "bosh sahifada va bo'lim tepasida" : "bo'lim tepasida"} turishi ${day} ${i.ended ? 'kuni tugadi' : 'gacha davom etadi'}.`, `Necha marta ko'rsatilgani va bosilgani:\n${link}\nHisobot kodi: ${i.code}`, `Yana 30 kunga davom ettirish: ${i.price}. Xohlasangiz, shu xabarga javob yozing, to'lov usulini yuboramiz.`, "Davom ettirmasangiz ham, resursingiz katalogda bepul qoladi.", 'Hurmat bilan,\neLink jamoasi\nhttps://elink.uz'] },
+    ru: { s: i.ended ? `${i.name}: размещение на eLink завершилось` : `${i.name}: размещение на eLink заканчивается ${day}`,
+      p: ['Здравствуйте!', `Размещение «${i.name}» на eLink (${i.home ? 'главная страница и верх раздела' : 'верх раздела'}) ${i.ended ? `завершилось ${day}` : `действует до ${day} включительно`}.`, `Отчёт о показах и переходах:\n${link}\nКод отчёта: ${i.code}`, `Продление ещё на 30 дней: ${i.price}. Если хотите продолжить, ответьте на это сообщение, и мы пришлём способ оплаты.`, 'Если не продлевать, ресурс останется в каталоге бесплатно.', 'С уважением,\nкоманда eLink\nhttps://elink.uz'] },
+    en: { s: i.ended ? `${i.name}: your featured spot on eLink has ended` : `${i.name}: your featured spot on eLink ends on ${day}`,
+      p: ['Hello,', `The featured placement of ${i.name} on eLink (${i.home ? 'homepage and top of its category' : 'top of its category'}) ${i.ended ? `ended on ${day}` : `runs through ${day}`}.`, `Report of views and clicks:\n${link}\nReport code: ${i.code}`, `Another 30 days: ${i.price}. If you would like to continue, reply to this message and we will send the payment details.`, 'If you decide not to renew, your free listing stays in the catalog.', 'Best regards,\nThe eLink team\nhttps://elink.uz'] },
+  }[i.lang];
+  return { subject: x.s, body: x.p.join('\n\n') };
+}
+
 /** Gmail'ning "yangi xat" oynasi: manzil, mavzu va matn tayyor, yuborish tugmasini odam o'zi bosadi */
 export const gmailUrl = (to: string, subject: string, body: string) =>
   `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(to)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;

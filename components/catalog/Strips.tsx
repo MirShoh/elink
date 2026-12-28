@@ -17,6 +17,7 @@ export function Trending() {
   const cq = useCatalog(s => s.cq);
   const data = useCatalog(s => s.data);
   const gridRef = useRef<HTMLDivElement>(null);
+  const boxRef = useRef<HTMLDivElement>(null);
   const raf = useRef(0);
 
   const [top, setTop] = useState<(Item & { _cat: Category })[]>([]);
@@ -31,6 +32,16 @@ export function Trending() {
     if (window.matchMedia('(min-width: 768px)').matches) countSponsorViews(all.slice(0, 7).map(i => i.n));
   }, [data]);
   const hidden = !!(cq && cq.trim()) || !top.length;
+
+  // Tepa panel (.ct-bar) ham yopishqoq: shu qator ostida tursin, uni yopib qo'ymasin (balandlik --sp-h da)
+  useEffect(() => {
+    const el = boxRef.current, ms = document.getElementById('mainContent'); if (!el || !ms) return;
+    const set = () => ms.style.setProperty('--sp-h', el.offsetHeight + 'px');
+    set();
+    const ro = new ResizeObserver(set);
+    ro.observe(el);
+    return () => { ro.disconnect(); ms.style.removeProperty('--sp-h'); };
+  }, []);
 
   // Sichqoncha chetga yaqinlashsa — qator o'zi suriladi
   const onMove = (e: React.MouseEvent<HTMLDivElement>) => {
@@ -51,7 +62,7 @@ export function Trending() {
   useEffect(() => () => cancelAnimationFrame(raf.current), []);
 
   return (
-    <div id="trendingSection" className={`${hidden ? 'hidden ' : 'hidden md:block '}sticky top-0 z-40 bg-white/85 dark:bg-slate-900/85 backdrop-blur-xl border-b border-slate-200/60 dark:border-slate-700/40 shadow-sm`}>
+    <div id="trendingSection" ref={boxRef} className={`${hidden ? 'hidden ' : 'hidden md:block '}sticky top-0 z-40 bg-white/85 dark:bg-slate-900/85 backdrop-blur-xl border-b border-slate-200/60 dark:border-slate-700/40 shadow-sm`}>
       <div className="max-w-screen-2xl mx-auto px-4 md:px-6 py-2.5">
         <div className="flex items-center gap-3" onMouseMove={onMove} onMouseLeave={() => cancelAnimationFrame(raf.current)}>
           <div className="flex items-center gap-2 shrink-0">

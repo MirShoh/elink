@@ -110,7 +110,7 @@ export const UI = {
     resDesc: (n, d, c) => `${n}: ${d}. Sayt manzili, narxi va o'xshash xizmatlar: «${c}» bo'limi, eLink.`,
     category: 'Bo\'lim', address: 'Manzil', price: 'Narxi', type: 'Turi',
     guidesFor: n => `${n} bo'yicha qo'llanmalar`, guideNote: '',
-    similar: n => `«${n}» bo'limidagi boshqa resurslar`, allInCat: (n, k) => `${n} — barcha ${k} ta resurs`,
+    similar: "O'xshash resurslar", allInCat: (n, k) => `${n} — barcha ${k} ta resurs`,
     external: 'Tashqi sayt: eLink faqat havolani ko\'rsatadi, sayt egasi emas.', details: 'Batafsil', openSite: 'Saytni ochish', newBadge: 'Yangi', sponsored: 'Homiy', advertise: 'Reklama',
   },
   ru: {
@@ -138,7 +138,7 @@ export const UI = {
     resDesc: (n, d, c) => `${n}: ${d}. Адрес сайта, стоимость и похожие сервисы: раздел «${c}», eLink.`,
     category: 'Категория', address: 'Адрес', price: 'Стоимость', type: 'Тип',
     guidesFor: n => `Инструкции: ${n}`, guideNote: '',
-    similar: n => `Другие ресурсы в категории «${n}»`, allInCat: (n, k) => `${n} — все ${k} ресурсов`,
+    similar: 'Похожие ресурсы', allInCat: (n, k) => `${n} — все ${k} ресурсов`,
     external: 'Внешний сайт: eLink только даёт ссылку и не является его владельцем.', details: 'Подробнее', openSite: 'Открыть сайт', newBadge: 'Новое', sponsored: 'Спонсор', advertise: 'Реклама',
   },
   en: {
@@ -166,7 +166,7 @@ export const UI = {
     resDesc: (n, d, c) => `${n}: ${d}. Website address, pricing and similar services: “${c}” on eLink.`,
     category: 'Category', address: 'Address', price: 'Price', type: 'Type',
     guidesFor: n => `Guides for ${n}`, guideNote: '',
-    similar: n => `More in “${n}”`, allInCat: (n, k) => `${n} — all ${k} resources`,
+    similar: 'Similar resources', allInCat: (n, k) => `${n} — all ${k} resources`,
     external: 'External website: eLink only links to it and does not own it.', details: 'Details', openSite: 'Open website', newBadge: 'New', sponsored: 'Sponsored', advertise: 'Advertise',
   },
 };

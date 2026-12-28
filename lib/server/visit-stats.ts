@@ -12,8 +12,8 @@ export type VisitStats = {
   month: number;                      // shu kunlarda alohida brauzerlar
   total: number | null;               // jami — vidjetdagi bilan bir xil (SITE_TOTAL_BASE qo'shilgan)
   at: string;                         // hisoblangan vaqt (ISO)
-  online?: number | null;             // hozir saytda (keshsiz) — vidjet soni hali kelmagan bo'lsa oyna shuni ko'rsatadi
-  today?: number | null;              // bugun kirganlar (keshsiz)
+  online?: number | null;             // hozir saytda (keshsiz)
+  today?: number | null;              // bugun kirganlar — grafikdagi oxirgi ustun bilan bir xil
   demo?: boolean;
 };
 
@@ -24,7 +24,7 @@ const DATA_FROM = '2026-12-04';
 const tashkentDay = (ms: number) => new Date(ms + 5 * 3600_000).toISOString().slice(0, 10);
 const dayList = () => { const t = Date.now(); return Array.from({ length: DAYS }, (_, i) => tashkentDay(t - (DAYS - 1 - i) * 86400_000)).filter(d => d >= DATA_FROM); };
 
-const load = unstable_cache(async (): Promise<VisitStats> => {
+async function compute(): Promise<VisitStats> {
   const days = dayList();
   const [rows, s] = await Promise.all([
     dbGet<{ date: string; user_id: string }[]>(`/rest/v1/site_visits?select=date,user_id&date=gte.${days[0]}`, 10_000),
@@ -38,7 +38,21 @@ const load = unstable_cache(async (): Promise<VisitStats> => {
     days: days.map(d => ({ d, v: by.get(d) || 0 })), month: users.size,
     total: s && s.total != null ? Number(s.total) + SITE_TOTAL_BASE : null, at: new Date().toISOString(),
   };
-}, ['visit-stats-v5'], { revalidate: 600 });
+}
+// Reklama sahifasi uchun (sahifaning o'zi ham keshlanadi)
+const load = unstable_cache(compute, ['visit-stats-v5'], { revalidate: 600 });
+
+// "Statistika" oynasi ochilgan paytdagi holat. Next keshi bu yerga yaramaydi: muddati o'tsa ham birinchi so'raganga eski
+// (hatto kechagi) nusxani berardi. Faqat 10 soniya ichidagi so'rovlar bitta hisobni bo'lishadi — baza zo'riqmasin.
+const FRESH_MS = 10_000;
+let last: { at: number; p: Promise<VisitStats> } | null = null;
+function fresh(): Promise<VisitStats> {
+  if (last && Date.now() - last.at < FRESH_MS) return last.p;
+  const p = compute(), me = { at: Date.now(), p };
+  last = me;
+  p.catch(() => { if (last === me) last = null; });   // xato keshlanib qolmasin
+  return p;
+}
 
 const demo = (): VisitStats => {   // lokal dev: bazasiz namuna
   const days = dayList().map((d, i) => ({ d, v: 60 + ((i * 37) % 70) + i * 2 }));
@@ -52,13 +66,8 @@ export async function visitDays(): Promise<VisitStats | null> {
 
 export async function visitStats(): Promise<VisitStats | null> {
   if (!dbConfigured()) return demo();
-  // Grafik 10 daqiqa keshlanadi; onlayn va bugungi son esa har safar yangi (vidjet ham shu funksiyalarni chaqiradi)
-  const [base, online, st] = await Promise.all([
-    load().catch(() => null),
-    rpc<unknown>('get_online_count'),
-    rpc<{ today?: number }>('get_site_stats'),
-  ]);
+  const [base, online] = await Promise.all([fresh().catch(() => null), rpc<unknown>('get_online_count')]);
   if (!base) return null;
   const o = Array.isArray(online) ? online[0] : online;
-  return { ...base, online: typeof o === 'number' ? o : null, today: st && st.today != null ? Number(st.today) : null };
+  return { ...base, online: typeof o === 'number' ? o : null, today: base.days[base.days.length - 1]?.v ?? null };
 }

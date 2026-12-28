@@ -1,12 +1,11 @@
 'use client';
 // "Resursingizni tepaga chiqaring" e'loni: CommunityPromo bilan bir xil ko'rinish va qoida — har brauzerda bir marta
-// (localStorage 'el_ad_promo'). Navbat: tanishtiruv oynasi → Community e'loni → keyingi tashrifda shu oyna. Tugma /advertise/ ga olib boradi.
+// (localStorage 'el_ad_promo'). Navbat va vaqti — lib/promo-queue.ts: Community e'lonidan kamida 7 kun keyin. Tugma /advertise/ ga olib boradi.
 import { useCallback, useEffect, useState } from 'react';
 import { useCatalog } from '@/lib/catalog/store';
 import { P, type Lang } from '@/lib/i18n/core';
 import { priceLabel } from '@/lib/listing-plans';
-
-const KEY = 'el_ad_promo';
+import { ADVERTISE, usePromo } from '@/lib/promo-queue';
 
 const TX: Record<Lang, { badge: string; title: string; sub: string; f: [string, string, string][]; go: string; later: string; close: string; note: (p: string) => string }> = {
   uz: {
@@ -41,30 +40,17 @@ const TX: Record<Lang, { badge: string; title: string; sub: string; f: [string, 
   },
 };
 
-const seen = () => { try { localStorage.setItem(KEY, '1'); } catch { /* private mode */ } };
-
 export default function AdvertisePromo() {
   const lang = useCatalog(s => s.lang);
   const [vis, setVis] = useState(false);
   const [open, setOpen] = useState(false);
 
-  useEffect(() => {
-    try {
-      if (localStorage.getItem(KEY)) return;
-      // Tanishtiruv va Community e'loni hali ko'rilmagan bo'lsa — navbat ularniki (bir tashrifda ikkita oyna chiqmaydi)
-      if (!localStorage.getItem('lh_onboarded') || !localStorage.getItem('el_cm_promo')) return;
-      if (location.hash.startsWith('#import') || location.pathname.startsWith('/share-') || new URLSearchParams(location.search).get('list')) return;
-    } catch { return; }
-    const tm = setTimeout(() => {
-      if (document.querySelector('[role="dialog"][aria-modal="true"]:not(.hidden)')) return;   // boshqa oyna ochiq bo'lsa — keyingi safar
-      setVis(true);
-      requestAnimationFrame(() => requestAnimationFrame(() => setOpen(true)));
-    }, 2500);
-    return () => clearTimeout(tm);
-  }, []);
+  usePromo(ADVERTISE, '/advertise/', () => {
+    setVis(true);
+    requestAnimationFrame(() => requestAnimationFrame(() => setOpen(true)));
+  });
 
   const close = useCallback(() => {
-    seen();
     setOpen(false);
     setTimeout(() => setVis(false), 280);
   }, []);
@@ -111,7 +97,7 @@ export default function AdvertisePromo() {
           ))}
         </ul>
         <div className="px-5 pt-5 pb-5 sm:px-8 sm:pt-6 sm:pb-6 space-y-2">
-          <a href={P(L, '/advertise/')} onClick={seen}
+          <a href={P(L, '/advertise/')}
             className="w-full flex items-center justify-center gap-2 rounded-2xl py-4 font-bold text-[15px] text-white bg-gradient-to-r from-amber-600 to-orange-600 shadow-lg shadow-orange-500/30 hover:opacity-95 active:scale-[.98] transition">
             {x.go}<i className="fa-solid fa-arrow-right text-xs" aria-hidden="true" />
           </a>

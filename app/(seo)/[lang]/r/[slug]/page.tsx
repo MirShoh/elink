@@ -6,7 +6,7 @@ import OLD_SLUGS from '@/lib/old-slugs.json';
 import { isLang, LANGS, P, TAGS, UI, catName, type Lang } from '@/lib/i18n/core';
 import { SITE, catSlug, cut, favicon, host, safeUrl } from '@/lib/catalog-meta';
 import { descFor, hasDescFor } from '@/lib/server/catalog';
-import { getSeo } from '@/lib/server/seo-data';
+import { getSeo, similarTo } from '@/lib/server/seo-data';
 import { cardTime, getGuideIndex, guidesByHost } from '@/lib/server/guides';
 import { resourceGraph } from '@/lib/server/jsonld';
 import { getResourceText } from '@/lib/server/resource-text';
@@ -70,7 +70,7 @@ export default async function ResourcePage({ params }: Props) {
     if (to && (await getSeo()).res.has(to)) permanentRedirect(P(lang, `/r/${to}/`));
     notFound();
   }
-  const { seo, r: { c, i, k }, d, name, p, url, title, description } = x;
+  const { seo, r: { c, i }, d, name, p, url, title, description } = x;
   const ui = UI[lang];
   const u = safeUrl(i.u), h = host(u);
   const tags = mainTags(i.t, lang);
@@ -82,12 +82,8 @@ export default async function ResourcePage({ params }: Props) {
   // Qo'llanma sarlavhasi tanlangan tilda (tarjimasi bo'lmasa — o'zbekcha)
   const gl = await getGuideIndex(lang);
   const gTitle = (t: (typeof g)[number]) => gl.published.find(y => y.slug === t.slug) || t;
-  // O'xshashlar: shu bo'limda ro'yxatda yonma-yon turganlar (odatda mavzusi yaqin) — 12 ta
-  const near = [];
-  for (let s = 1; near.length < 12 && s < c.items.length; s++) {
-    if (c.items[k + s]) near.push(c.items[k + s]);
-    if (near.length < 12 && c.items[k - s]) near.push(c.items[k - s]);
-  }
+  // O'xshashlar: nomi va tavsifi mazmunan yaqinlari, boshqa bo'limdan ham bo'lishi mumkin — 12 ta
+  const near = similarTo(seo, i);
   // Qo'shimcha matn va muqobillar (bo'lmasa — sahifa avvalgidek)
   const rt = getResourceText(slug), txt = rt?.[lang];
   const cl = i.cl, off = isClosed(cl);
@@ -144,7 +140,7 @@ export default async function ResourcePage({ params }: Props) {
         ); })}</ul>
       </> : null}
       {nearShown.length ? <>
-        <h2>{ui.similar(name)}</h2>
+        <h2>{ui.similar}</h2>
         <ul className="res">
           <ResourceCards lang={lang} cards={nearShown.map(n => cardOf(seo, gmap, lang, n))} />
         </ul>

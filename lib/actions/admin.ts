@@ -8,6 +8,7 @@ import { dbGet, dbRequest } from '@/lib/server/db';
 import { hashEditKey, newEditKey, writeSharedList } from '@/lib/server/shared-list';
 import { CATALOG_TAG, getCatalog } from '@/lib/server/catalog';
 import { norm } from '@/lib/i18n/core';
+import { trainer, type Guess } from '@/lib/suggest-section';
 import { findInCatalog } from '@/lib/catalog-match';
 import { tashkentToday } from '@/lib/news';
 import { reportCode } from '@/lib/server/sponsor-report';
@@ -177,6 +178,23 @@ function shortDesc(s: string) {
 const CYR = /[А-Яа-яЁё]/;
 
 const NOT_TARGET = new Set(['my_apps', 'favorites']);
+
+let GUESS: { v: string; f: ReturnType<typeof trainer> } | null = null;
+/** Takliflarga mos bo'limlar (3 tadan, eng mosi birinchi). Katalogdan o'rganadi; faqat maslahat — admin o'zgartira oladi */
+export async function adminGuessSections(list: { id: string; name: string; url: string; description: string }[]): Promise<Record<string, Guess[]>> {
+  await requireAdmin();
+  const st = await getCatalog();
+  if (GUESS?.v !== st.version) {
+    const docs = st.data.filter(c => !NOT_TARGET.has(c.id)).flatMap(c => (c.items || []).map(i => ({
+      id: c.id === 'suggested' ? String(st.siteRes?.find(r => r.name === i.n)?.move_to || '') : c.id,   // Takliflarda turganlar — tanlangan bo'limi bilan
+      text: [i.n, i.d, st.desc.ru[norm(i.d || '')], st.desc.en[norm(i.d || '')]].filter(Boolean).join(' '),
+    }))).filter(d => d.id);
+    GUESS = { v: st.version, f: trainer(docs) };
+  }
+  const out: Record<string, Guess[]> = {};
+  for (const s of (Array.isArray(list) ? list : []).slice(0, 200)) out[String(s.id)] = GUESS.f(`${String(s.name || '').slice(0, 200)}\n${String(s.url || '').slice(0, 300)} ${String(s.description || '').slice(0, 1500)}`);
+  return out;
+}
 export type SuggApprove = { ok: true; name: string; d: string; paid: boolean } | { ok: false; error: string };
 
 /** moveTo — 14 kunlik "Yangi" muddati tugagach resurs ko'chadigan bo'lim ('suggested' = Takliflarda qoladi) */

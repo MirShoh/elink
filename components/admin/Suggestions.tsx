@@ -1,7 +1,8 @@
 // Resurs takliflari (asl renderSuggestions / setSuggStatus / deleteSugg / addFromSugg)
 'use client';
-import { useEffect, useMemo, useState } from 'react';
-import { adminApproveSuggestion, adminCheckSites, adminSponsorReportLink, adminSponsorSuggestion, type SiteCheck } from '@/lib/actions/admin';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import type { Guess } from '@/lib/suggest-section';
+import { adminApproveSuggestion, adminCheckSites, adminGuessSections, adminSponsorReportLink, adminSponsorSuggestion, type SiteCheck } from '@/lib/actions/admin';
 import { useAdmin } from './ctx';
 import ReplyLetter, { readReplied } from './ReplyLetter';
 import { fmtDate, stripEmoji, supa, staleCheck, STALE_MSG, urlKey } from './lib';
@@ -26,6 +27,8 @@ const PLAN_BADGE: Record<string, [string, string]> = { fast: ["⬆️ Bo'lim tep
 
 const PILLS: [string, string][] = [['all', 'Barchasi'], ['pending', '⏳ Kutmoqda'], ['paid', '💰 Pullik'], ['approved', '✅ Tasdiqlandi'], ['rejected', '❌ Rad etildi'], ['reply', '✉️ Javob kutmoqda']];
 
+// Bundan past ishonchda (masalan tavsifi yo'q taklif) bo'lim o'zi tanlanmaydi, faqat variantlar ko'rsatiladi
+const SURE_MIN = .3;
 export default function Suggestions(_: { visit: number }) {
   const A = useAdmin();
   const { sugg, allStatic, supaRes } = A;
@@ -113,6 +116,21 @@ export default function Suggestions(_: { visit: number }) {
   }
   // Bir tugma bilan tasdiqlash: "Takliflar" bo'limiga, o'zbekcha tavsif + ruscha/inglizcha tarjima server tomonida yoziladi
   const canApprove = (s: any) => (s.status || 'pending') === 'pending' && !junkReason(s) && !exists(s);
+  // Bo'lim o'zi taklif qilinadi: eng mosi tanlab qo'yiladi, qolgan ikkitasi yonida turadi. Admin tanlagani o'zgartirilmaydi
+  const [guess, setGuess] = useState<Record<string, Guess[]>>({});
+  const asked = useRef(new Set<string>());
+  const toGuess = pending.filter(s => canApprove(s) && !asked.current.has(String(s.id))).map(s => ({ id: String(s.id), name: String(s.name || ''), url: String(s.url || ''), description: String(s.description || '') }));
+  const askKey = toGuess.map(s => s.id).join();
+  useEffect(() => {
+    if (!askKey || !targets.length) return;
+    toGuess.forEach(s => asked.current.add(s.id));
+    adminGuessSections(toGuess).then(g => {
+      setGuess(x => ({ ...x, ...g }));
+      setTarget(t => { const n = { ...t }; for (const [id, l] of Object.entries(g)) if (!n[id] && l[0]?.p >= SURE_MIN) n[id] = l[0].id; return n; });
+    }).catch(() => { /* tavsiya bo'lmasa — bo'lim avvalgidek qo'lda tanlanadi */ });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [askKey, targets.length]);
+
   async function approveOne(s: any, quiet = false): Promise<boolean> {
     const id = String(s.id), to = target[id];
     if (!to) { toast(`${s.name}: avval bo'limni tanlang`, 'fa-circle-xmark', true, true); document.getElementById('suggCat' + id)?.focus(); return false; }
@@ -206,7 +224,7 @@ export default function Suggestions(_: { visit: number }) {
           {nSelOk ? <button className="act-btn approve" onClick={approveSelected} disabled={!!busy.size}><i className="fa-solid fa-check-double" /> Belgilanganlarni tasdiqlash ({nSelOk})</button> : null}
           {sel.size ? <button className="act-btn delete" onClick={deleteSelected}><i className="fa-solid fa-trash" /> Belgilanganlarni o&apos;chirish ({sel.size})</button> : null}
           <button className="act-btn delete" onClick={deleteRejected} title="Rad etilgan takliflarning hammasini butunlay o'chiradi"><i className="fa-solid fa-trash" /> Rad etilganlarni o&apos;chirish ({rejected.length})</button>
-          <span style={{ fontSize: 11, color: 'var(--muted)' }}>Keraksiz: noto&apos;g&apos;ri havola, katalogda bor yoki sayt ochilmaydi. Pullik (⚡/⭐) takliflar tepada turadi va avtomatik rad etilmaydi — kontakt orqali to&apos;lov bo&apos;yicha bog&apos;laning; rad etsangiz, to&apos;lov olinmaydi yoki qaytariladi. Yaxshisi uchun bo&apos;limni tanlab &quot;Tasdiqlash&quot;ni bosing: 14 kun &quot;Takliflar&quot;da &quot;Yangi&quot; belgisi bilan turadi, keyin tanlangan bo&apos;limga o&apos;zi ko&apos;chadi (tavsif va tarjimalar avtomatik yoziladi). Birdan bo&apos;limga qo&apos;shish yoki matnni o&apos;zingiz yozish uchun — &quot;Katalogga qo&apos;shish&quot; (mos kategoriyaga) yoki &quot;Takliflarga&quot; (alohida &quot;Takliflar&quot; bo&apos;limi, xalqaro saytlar uchun) bilan qo&apos;shing — 14 kun &quot;Yangi&quot; belgisi bilan chiqadi.</span>
+          <span style={{ fontSize: 11, color: 'var(--muted)' }}>Keraksiz: noto&apos;g&apos;ri havola, katalogda bor yoki sayt ochilmaydi. Pullik (⚡/⭐) takliflar tepada turadi va avtomatik rad etilmaydi — kontakt orqali to&apos;lov bo&apos;yicha bog&apos;laning; rad etsangiz, to&apos;lov olinmaydi yoki qaytariladi. Mos bo&apos;lim avtomatik tanlab qo&apos;yiladi — to&apos;g&apos;riligini ko&apos;rib (kerak bo&apos;lsa o&apos;zgartirib) &quot;Tasdiqlash&quot;ni bosing: 14 kun &quot;Takliflar&quot;da &quot;Yangi&quot; belgisi bilan turadi, keyin tanlangan bo&apos;limga o&apos;zi ko&apos;chadi (tavsif va tarjimalar avtomatik yoziladi). Birdan bo&apos;limga qo&apos;shish yoki matnni o&apos;zingiz yozish uchun — &quot;Katalogga qo&apos;shish&quot; (mos kategoriyaga) yoki &quot;Takliflarga&quot; (alohida &quot;Takliflar&quot; bo&apos;limi, xalqaro saytlar uchun) bilan qo&apos;shing — 14 kun &quot;Yangi&quot; belgisi bilan chiqadi.</span>
         </div> : null}
         <div id="suggTable">
           {!data.length ? <Empty ico="fa-lightbulb" text="Takliflar topilmadi" /> : (
@@ -238,18 +256,23 @@ export default function Suggestions(_: { visit: number }) {
                         <i className={'fa-solid ' + (busy.has(String(s.id)) ? 'fa-spinner fa-spin' : 'fa-star')} /> Homiy qilish (30 kun)</button>}
                       {s._sponsored ? <span className="badge badge-approved" title="Homiylik muddati">⭐ {s._sponsored} gacha</span> : null}
                       {isPaid(s) && exists(s) && s.status === 'approved' && <button className="act-btn edit" onClick={() => copyReport(s)} title="Homiy uchun hisobot sahifasi havolasini nusxalaydi"><i className="fa-solid fa-chart-column" /> Hisobot havolasi</button>}
-                      {canApprove(s) && <select id={'suggCat' + s.id} className="fb-select" aria-label={`${s.name}: 14 kundan keyin ko'chadigan bo'lim`} title="14 kun Takliflarda turadi, keyin shu bo'limga o'zi ko'chadi"
-                        value={target[String(s.id)] || ''} disabled={busy.has(String(s.id))} onChange={e => setTarget(t => ({ ...t, [String(s.id)]: e.target.value }))} style={{ maxWidth: 190 }}>
+                      {canApprove(s) && <span style={{ display: 'inline-flex', flexDirection: 'column', gap: 4, maxWidth: 230 }}><select id={'suggCat' + s.id} className="fb-select" aria-label={`${s.name}: 14 kundan keyin ko'chadigan bo'lim`} title="14 kun Takliflarda turadi, keyin shu bo'limga o'zi ko'chadi"
+                        value={target[String(s.id)] || ''} disabled={busy.has(String(s.id))} onChange={e => setTarget(t => ({ ...t, [String(s.id)]: e.target.value }))} style={{ maxWidth: 230 }}>
                         <option value="">Bo&apos;limni tanlang...</option>
                         {targets.map(c => <option key={c.id} value={c.id}>{c.title}</option>)}
                         <option value="suggested">Takliflarda qolsin</option>
-                      </select>}
+                      </select>
+                        {guess[String(s.id)]?.length ? <span className="sg-auto">
+                          <span title="Katalogdagi o'xshash resurslarga qarab tanlandi. Tasdiqlashdan oldin tekshiring">{guess[String(s.id)][0].p >= .5 ? '✨ Avtomatik:' : guess[String(s.id)][0].p >= SURE_MIN ? '✨ Taxminiy:' : 'Aniq emas, tanlang:'}</span>
+                          {guess[String(s.id)].map(g => <button key={g.id} type="button" className={target[String(s.id)] === g.id ? 'on' : ''} disabled={busy.has(String(s.id))} onClick={() => setTarget(t => ({ ...t, [String(s.id)]: g.id }))}>{catName(g.id)}</button>)}
+                        </span> : null}
+                      </span>}
                       {canApprove(s) && <button className="act-btn approve" disabled={busy.has(String(s.id))} onClick={() => approveOne(s)} title="Takliflar bo'limiga o'zbekcha tavsif va ruscha/inglizcha tarjima bilan qo'shadi" style={{ opacity: busy.has(String(s.id)) ? 0.6 : undefined }}>
                         <i className={'fa-solid ' + (busy.has(String(s.id)) ? 'fa-spinner fa-spin' : 'fa-check')} /> {busy.has(String(s.id)) ? 'Qo\'shilmoqda...' : 'Tasdiqlash'}</button>}
                       {(!s.status || s.status === 'pending') && <button className="act-btn reject" onClick={() => A.setSuggStatus(s.id, 'rejected')}><i className="fa-solid fa-xmark" /> Rad</button>}
                       {/* Kutmoqda yoki tasdiqlangan, lekin hali katalogda yo'q — qo'shish (saqlanganda taklif "Tasdiqlandi" bo'ladi) */}
                       {(!s.status || s.status === 'pending' || (s.status === 'approved' && !exists(s))) && <>
-                        <button className="act-btn edit" onClick={() => A.openResModal({ n: s.name || '', u: cleanUrl(s.url || ''), d: s.description || (chk(s) && chk(s).desc) || '', v: false, _suggId: s.id })} title="Mos kategoriyaga qo'shadi"><i className="fa-solid fa-plus" /> Katalogga qo&apos;shish</button>
+                        <button className="act-btn edit" onClick={() => A.openResModal({ n: s.name || '', u: cleanUrl(s.url || ''), d: s.description || (chk(s) && chk(s).desc) || '', v: false, _suggId: s.id, _catId: target[String(s.id)] && target[String(s.id)] !== 'suggested' ? target[String(s.id)] : undefined })} title="Mos kategoriyaga qo'shadi"><i className="fa-solid fa-plus" /> Katalogga qo&apos;shish</button>
                         <button className="act-btn approve" onClick={() => A.openResModal({ n: s.name || '', u: cleanUrl(s.url || ''), d: s.description || (chk(s) && chk(s).desc) || '', v: false, _suggId: s.id, _catId: 'suggested' })} title="Saytdagi alohida &quot;Takliflar&quot; bo'limiga qo'shadi (xalqaro saytlar uchun)"><i className="fa-solid fa-lightbulb" /> Takliflarga</button>
                       </>}
                       {s.contact ? <button className={'act-btn ' + (needReply(s) ? 'view' : '')} onClick={() => setLetter(s)} title={replied[String(s.id)] ? 'Xat tayyorlangan: ' + fmtDate(replied[String(s.id)]) : 'Tayyor javob xati'}><i className={'fa-solid ' + (replied[String(s.id)] ? 'fa-envelope-circle-check' : 'fa-envelope')} /> {replied[String(s.id)] ? 'Xat tayyorlangan' : 'Javob xati'}</button> : null}

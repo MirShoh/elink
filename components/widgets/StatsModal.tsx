@@ -29,7 +29,7 @@ export default function StatsModal({ lang, online, today, onClose }: { lang: Lan
 
   useEffect(() => {
     let off = false;
-    fetch('/api/stats').then(r => r.ok ? r.json() : Promise.reject()).then(d => { if (!off) setS(d); }).catch(() => { if (!off) setErr(true); });
+    fetch('/api/stats', { cache: 'no-store' }).then(r => r.ok ? r.json() : Promise.reject()).then(d => { if (!off) setS(d); }).catch(() => { if (!off) setErr(true); });
     const prev = document.activeElement as HTMLElement | null;
     box.current?.focus();
     const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose(); };
@@ -44,9 +44,9 @@ export default function StatsModal({ lang, online, today, onClose }: { lang: Lan
   const from = allDays.length && allDays.length < 30 ? (L === 'uz' ? `${+allDays[0].d.slice(8, 10)}-${UZ_FULL[+allDays[0].d.slice(5, 7) - 1]}` : fmtDay(allDays[0].d)) : null;
   const dash = '—';
   const cards: [Key, string, string][] = [
-    // Vidjet soni bo'lsa — o'sha (har 30 s yangilanadi), bo'lmasa /api/stats dagisi
-    ['online', x.online, (online ?? s?.online) != null ? num(Math.max(1, (online ?? s?.online)!)) : dash],
-    ['today', x.today, (today ?? s?.today) != null ? num((today ?? s?.today)!) : dash],
+    // Hamma raqam bitta javobdan (oyna ochilgan payt) — grafik bilan farq qilmasin; javob kelguncha vidjet soni turadi
+    ['online', x.online, (s?.online ?? online) != null ? num(Math.max(1, (s?.online ?? online)!)) : dash],
+    ['today', x.today, (s?.today ?? today) != null ? num((s?.today ?? today)!) : dash],
     ['month', from ? x.since(from) : x.month(30), s ? num(s.month) : dash],
     ['total', x.total, s && s.total != null ? num(s.total) : dash],
   ];

@@ -1,12 +1,11 @@
 'use client';
 // eLink Community e'loni: bir martalik oyna (har brauzerda bir marta, localStorage 'el_cm_promo').
-// Birinchi tashrifda chiqmaydi (u yerda tanishtiruv oynasi bor) — tanishtiruvni ko'rganlarga keyingi tashrifda.
+// Qachon chiqishi — lib/promo-queue.ts (2-tashrif kunidan, saytdan foydalanib turgan tinch paytda).
 // Faqat community sayti bor hostlarda (lib/community-url.ts): elink.uz, test.elink.uz.
 import { useCallback, useEffect, useState } from 'react';
 import { useCatalog } from '@/lib/catalog/store';
 import { useCommunityUrl } from '@/lib/community-url';
-
-const KEY = 'el_cm_promo';
+import { COMMUNITY, usePromo } from '@/lib/promo-queue';
 
 const TX = {
   uz: {
@@ -47,23 +46,12 @@ export default function CommunityPromo() {
   const [vis, setVis] = useState(false);
   const [open, setOpen] = useState(false);
 
-  useEffect(() => {
-    if (!base) return;
-    try {
-      if (localStorage.getItem(KEY)) return;
-      if (!localStorage.getItem('lh_onboarded')) return;      // birinchi tashrif: tanishtiruv oynasi navbatda
-      if (location.hash.startsWith('#import') || new URLSearchParams(location.search).get('list')) return;
-    } catch { return; }
-    const tm = setTimeout(() => {
-      if (document.querySelector('[role="dialog"][aria-modal="true"]:not(.hidden)')) return;   // boshqa oyna ochiq bo'lsa — keyingi safar
-      setVis(true);
-      requestAnimationFrame(() => requestAnimationFrame(() => setOpen(true)));
-    }, 2500);
-    return () => clearTimeout(tm);
-  }, [base]);
+  usePromo(COMMUNITY, base, () => {
+    setVis(true);
+    requestAnimationFrame(() => requestAnimationFrame(() => setOpen(true)));
+  });
 
   const close = useCallback(() => {
-    try { localStorage.setItem(KEY, '1'); } catch { /* private mode */ }
     setOpen(false);
     setTimeout(() => setVis(false), 280);
   }, []);
@@ -111,7 +99,7 @@ export default function CommunityPromo() {
           ))}
         </ul>
         <div className="px-5 pt-5 pb-5 sm:px-8 sm:pt-6 sm:pb-6 space-y-2">
-          <a href={href} onClick={() => { try { localStorage.setItem(KEY, '1'); } catch { /* */ } }}
+          <a href={href}
             className="w-full flex items-center justify-center gap-2 rounded-2xl py-4 font-bold text-[15px] text-white bg-gradient-to-r from-violet-600 to-fuchsia-500 shadow-lg shadow-violet-500/30 hover:opacity-95 active:scale-[.98] transition">
             {x.go}<i className="fa-solid fa-arrow-right text-xs" aria-hidden="true" />
           </a>

@@ -41,3 +41,13 @@ test("hamma tur va til: nom bor, bo'sh joy qolmagan, Gmail havolasi uzun emas", 
   }
   assert.ok(buildLetter({ kind: 'added', lang: 'en', name: 'A', slug: null, promo: false, price }).body.includes('https://elink.uz/en/'));
 });
+
+test('homiylik eslatmasi: 3 tilda sana, kod, narx bor; tugagan va tugamagan matni farq qiladi', async () => {
+  const { renewalLetter } = await import('../lib/reply-letters.ts');
+  for (const lang of ['uz', 'ru', 'en']) {
+    const a = { lang, name: 'Demo', until: '2027-01-19', home: true, price: 'NARX', page: 'https://elink.uz/sponsor/', code: 'ABCD-EFGH' };
+    const x = renewalLetter({ ...a, ended: false }), y = renewalLetter({ ...a, ended: true });
+    for (const t of ['Demo', '19.01.2027', 'NARX', 'https://elink.uz/sponsor/?c=ABCD-EFGH']) assert.ok(x.body.includes(t), lang + ' ' + t);
+    assert.notEqual(x.subject, y.subject); assert.ok(!/undefined|null/.test(x.body + y.body));
+  }
+});
