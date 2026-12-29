@@ -24,7 +24,7 @@ if(localStorage.getItem('${SALE_KEY}')!=='1')d.classList.add('sale-bar');}catch(
 export const SALE_TEXT: Record<Lang, { wish: string; later: string; soon: string; now: string; offer: string; short: string; go: string; close: string; until: string; rule: string; letter: string; terms: string }> = {
   uz: {
     wish: "2027-yil sizga sog'lik, omad va yangi g'oyalar olib kelsin. eLink bilan birga bo'lganingiz uchun rahmat!", later: 'Keyinroq',
-    soon: 'Kirib kelayotgan yangi yilingiz muborak!', now: 'Yangi yilingiz muborak!',
+    soon: 'Kirib kelayotgan yangi yilingiz bilan!', now: 'Yangi yilingiz muborak!',
     offer: "Saytingizni 5-yanvargacha 50% chegirma bilan tepaga chiqaring", short: 'Reklamaga 50% chegirma, 5-yanvargacha', go: 'Batafsil', close: 'Yopish',
     until: 'Yangi yil aksiyasi: 5-yanvargacha 50% chegirma', rule: "5-yanvar oxirigacha yuborilgan so'rovlarga, birinchi 30 kun uchun amal qiladi.",
     letter: '5-yanvargacha 50% chegirma bilan',
