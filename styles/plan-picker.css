@@ -56,7 +56,7 @@
 
 /* Keng ekran: uch tanlov yonma-yon, oyna pastroq bo'ladi */
 @media (min-width:760px){
-  .pp{grid-template-columns:repeat(3,1fr);gap:10px;padding-top:6px;align-items:stretch}
+  .pp{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding-top:6px;align-items:stretch}
   .pp-featured{margin-top:0}
   .pp .pp-opt{padding:12px}
   .pp-row{flex-wrap:wrap;row-gap:6px}
@@ -100,7 +100,7 @@
 .pp-found{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:700;color:#059669;white-space:nowrap}
 .dark .pp-found{color:#34d399}
 .pp-ask{margin:0;font-size:13px;font-weight:600;color:#475569;line-height:1.45}.dark .pp-ask{color:#cbd5e1}
-@media (min-width:760px){.pp.pp-paid{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:760px){.pp.pp-paid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .pp-owner{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;border:1px dashed rgba(245,158,11,.6);background:rgba(254,243,199,.45);margin-top:14px}
 .dark .pp-owner{background:rgba(120,53,15,.2);border-color:rgba(245,158,11,.45)}
 .pp-owner-ic{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;flex:none;color:#fff;background:linear-gradient(135deg,#f59e0b,#f97316);font-size:14px}

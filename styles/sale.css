@@ -21,6 +21,8 @@
 html.sale-bar{scroll-padding-top:124px}.sale-bar .toc{top:132px}
 @media print{.sale-bar .salebar{display:none}}
 .sale-on,.sale-off{white-space:nowrap}
+/* Tarif tanlash kartalari: eski narx yangi narx tepasida, ustunlar teng qolsin */
+@media (min-width:760px){.sale .pp-price{align-items:last baseline}.pp-price .sale-on s{display:block;font-size:12px;line-height:1.3;margin:0}}
 .ad-price .sale-on s{display:block;font-size:15px;line-height:1.3}
 /* Reklama sahifasining tepadagi bloki: chapda matn, o'ngda aksiya (telefonda — tugmadan oldin) */
 .sale-hero{display:none}
