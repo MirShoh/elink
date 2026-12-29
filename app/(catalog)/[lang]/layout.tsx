@@ -7,10 +7,12 @@ import '@fortawesome/fontawesome-free/css/fontawesome.min.css';
 import '@fortawesome/fontawesome-free/css/solid.min.css';
 import '@fortawesome/fontawesome-free/css/brands.min.css';
 import '@/styles/catalog.css';
+import '@/styles/account.css';
 import { jakarta } from '@/lib/fonts';
 import { SALE_HEAD } from '@/lib/sale';
-import { PLANNER_ON } from '@/lib/nav-menu';
+import { ACCOUNT_WAYS, PLANNER_ON } from '@/lib/nav-menu';
 import { catName, isLang, LANGS, UI } from '@/lib/i18n/core';
+import AccountHost from '@/components/account/Account';
 import NewYear from '@/components/widgets/NewYear';
 import { homeJsonLd, homeMetadata, ldJson } from '@/lib/server/home-meta';
 import { getSeo } from '@/lib/server/seo-data';
@@ -71,7 +73,7 @@ export default async function CatalogLayout({ children, params }: { children: Re
   // Katalog alohida, bir yilga keshlanadigan faylda (asl data.js kabi) — gidratsiyadan oldin yuklanadi
   const [cat, total, cats] = await Promise.all([catalogAsset(lang), catalogTotal(), catalogCats(lang)]);
   return (
-    <html lang={lang} prefix="og: https://ogp.me/ns#" className={jakarta.variable} data-planner={PLANNER_ON ? '1' : undefined} suppressHydrationWarning>
+    <html lang={lang} prefix="og: https://ogp.me/ns#" className={jakarta.variable} data-planner={PLANNER_ON ? '1' : undefined} data-account={ACCOUNT_WAYS.join() || undefined} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: LANG_SCRIPT }} />
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT + SALE_HEAD }} />
@@ -91,6 +93,7 @@ export default async function CatalogLayout({ children, params }: { children: Re
         </noscript>
         <Script id="elink-data" src={`/catalog-data/${lang}.js?v=${cat.hash}`} strategy="beforeInteractive" />
         {children}
+        <AccountHost lang={isLang(lang) ? lang : 'uz'} />
         <NewYear label={UI[isLang(lang) ? lang : 'uz'].nySnow} />
         <Script src="https://datafa.st/js/script.js" data-website-id="dfid_MZpbc9LEpehoLWr4MRXKx" data-domain="elink.uz" strategy="afterInteractive" />
         {/* Google Analytics — load eventdan keyin (TBT kamaytiradi) */}

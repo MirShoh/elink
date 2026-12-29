@@ -8,7 +8,10 @@ import { CATS, guess } from '@/lib/planner/cats';
 import { dayMonth, lowDay, pt, WDS } from '@/lib/planner/i18n';
 import type { Lang } from '@/lib/i18n/core';
 import { parseBy, PLANNER_EVENT, PLANNER_HABITS, PLANNER_KEY, PLANNER_REMOTE } from '@/lib/planner/use-today';
-import { check, getState, leave, start, subscribe, type SyncState } from '@/lib/planner/sync';
+import { check, getState, start, subscribe, type SyncState } from '@/lib/planner/sync';
+import { check as checkSaved } from '@/lib/account/saved';
+import { leave } from '@/lib/account/leave';
+import { ACCOUNT_WAYS } from '@/lib/nav-menu';
 import Login from './Login';
 import Remind, { getPrefs } from './Remind';
 import Tour, { TOUR_KEY } from './Tour';
@@ -118,7 +121,7 @@ function Dialog({ label, onClose, children }: { label: string; onClose: () => vo
 function Account({ s, onClose }: { s: SyncState; onClose: () => void }) {
   const { L, lang } = useL();
   const [err, setErr] = useState(false), [wait, setWait] = useState(false), [wipe, setWipe] = useState(false);
-  const out = async () => { setWait(true); setErr(false); if (!(await leave(!wipe))) { setErr(true); setWait(false); } };
+  const out = async () => { setWait(true); setErr(false); if (!(await leave(s.login, wipe))) { setErr(true); setWait(false); } };
   const bad = s.st === 'wait' || s.st === 'full';
   return (
     <Dialog label={L('Akkaunt')} onClose={onClose}>
@@ -146,6 +149,7 @@ function Board() {
   const sync = useSyncExternalStore(subscribe, getState, () => OFF), [acc, setAcc] = useState(false);
   const signedIn = useCallback(async () => {
     await check();
+    if (ACCOUNT_WAYS.length) void checkSaved();   // saqlanganlar ham shu akkauntda
     // Birinchi kirish: eslatma sozlamasi darhol ko'rinadi (o'chiq turadi, odam o'zi yoqadi). Keyingi safar oyna yopiladi
     const p = await getPrefs();
     if (!p || p.set || !p.tg) { setAcc(false); setPick(false); }

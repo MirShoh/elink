@@ -6,8 +6,12 @@ import StaleReload from '@/components/StaleReload';
 import { useEffect, type ReactNode } from 'react';
 import dynamic from 'next/dynamic';
 import type { StoreApi } from 'zustand/vanilla';
-import { CatalogProvider, syncUserData, useCatalog, useCatalogApi, type CatalogInit, type CatalogState } from '@/lib/catalog/store';
+import { CatalogProvider, reloadSaved, syncUserData, useCatalog, useCatalogApi, type CatalogInit, type CatalogState } from '@/lib/catalog/store';
 import { fetchClicks } from '@/lib/catalog/api';
+import { listsUi, USER_COLS_KEY, type Collection } from '@/lib/catalog/lists';
+import { safeParse } from '@/lib/catalog/util';
+import { SAVED_EVENT, SAVED_REMOTE } from '@/lib/account/saved';
+import { KEYS } from '@/lib/account/saved-core';
 import { whenCatalog } from '@/lib/catalog/data-source';
 import StatsWidget from '@/components/widgets/StatsWidget';
 import CommunityPromo from './CommunityPromo';
@@ -85,6 +89,23 @@ function Boot() {
     })();
 
     idle(() => { initGlobalClicks(api); });
+  }, [api]);
+
+  // Akkaunt bilan tenglash: o'zgarish xabar qilinadi, boshqa tab yoki qurilmadan kelgani qabul qilinadi
+  useEffect(() => {
+    const load = () => {
+      reloadSaved(api);
+      const v = safeParse<Collection[]>(USER_COLS_KEY, []);
+      if (Array.isArray(v) && JSON.stringify(v) !== JSON.stringify(listsUi.getState().userCols)) listsUi.setState({ userCols: v });
+    };
+    const ready = () => api.getState().hydrated;
+    const tell = () => { if (ready()) window.dispatchEvent(new Event(SAVED_EVENT)); };
+    const onSt = (e: StorageEvent) => { if (ready() && (!e.key || Object.values(KEYS).includes(e.key))) load(); };
+    const onSee = () => { if (!document.hidden && ready()) load(); };
+    const off = [api.subscribe((s, p) => { if (p.hydrated && (s.favorites !== p.favorites || s.customApps !== p.customApps || s.myFolders !== p.myFolders)) tell(); }),
+      listsUi.subscribe((s, p) => { if (s.userCols !== p.userCols) tell(); })];
+    window.addEventListener(SAVED_REMOTE, load); window.addEventListener('storage', onSt); window.addEventListener('pageshow', onSee); document.addEventListener('visibilitychange', onSee);
+    return () => { off.forEach(f => f()); window.removeEventListener(SAVED_REMOTE, load); window.removeEventListener('storage', onSt); window.removeEventListener('pageshow', onSee); document.removeEventListener('visibilitychange', onSee); };
   }, [api]);
 
   // Server qo'shgan SEO bloki (barcha qo'llanmalar + kategoriyalar ro'yxati) faqat bosh sahifada ko'rinsin

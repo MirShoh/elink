@@ -4,15 +4,17 @@ import type { Metadata, Viewport } from 'next';
 import '@fortawesome/fontawesome-free/css/fontawesome.min.css';
 import '@fortawesome/fontawesome-free/css/solid.min.css';
 import '@/styles/seo.css';
+import '@/styles/account.css';
 import { jakarta } from '@/lib/fonts';
 import { SALE_HEAD } from '@/lib/sale';
-import { PLANNER_ON } from '@/lib/nav-menu';
+import { ACCOUNT_WAYS, PLANNER_ON } from '@/lib/nav-menu';
 import { isLang, LANGS, UI } from '@/lib/i18n/core';
 import SeoBody from '@/components/seo/SeoBody';
 import SuggestDialog from '@/components/seo/SuggestDialog';
 import { SbOverlay, ShellEffects, Toast } from '@/components/seo/ShellClient';
 import StatsWidget from '@/components/widgets/StatsWidget';
 import Yordam from '@/components/widgets/Yordam';
+import AccountHost from '@/components/account/Account';
 import NewYear from '@/components/widgets/NewYear';
 import { prebuildParams } from '@/lib/server/static-params';
 
@@ -43,7 +45,7 @@ export default async function SeoLayout({ children, params }: { children: React.
     sgDescPh: u.sgDescPh, sgContact: u.sgContact, optional: u.optional, sgContactPh: u.sgContactPh, send: u.send, sending: u.sending,
     sgNeed: u.sgNeed, sgOk: u.sgOk, sgFail: u.sgFail };
   return (
-    <html lang={lang} className={jakarta.variable} data-planner={PLANNER_ON ? '1' : undefined} suppressHydrationWarning>
+    <html lang={lang} className={jakarta.variable} data-planner={PLANNER_ON ? '1' : undefined} data-account={ACCOUNT_WAYS.join() || undefined} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_HEAD + SALE_HEAD }} />
         <script type="speculationrules" dangerouslySetInnerHTML={{ __html: SPECULATION }} />
@@ -57,6 +59,7 @@ export default async function SeoLayout({ children, params }: { children: React.
         <ShellEffects />
         <StatsWidget lang={lang} />
         <Yordam lang={lang} bottom={84} bottomMobile={14} />
+        <AccountHost lang={lang} />
         <NewYear label={u.nySnow} />
       </SeoBody>
     </html>

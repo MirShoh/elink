@@ -4,6 +4,7 @@
 import { useCommunityUrl } from '@/lib/community-url';
 import { useToday } from '@/lib/planner/use-today';
 import { useEffect, useState, type ReactNode } from 'react';
+import { SAVED_REMOTE } from '@/lib/account/saved';
 import { useShell } from './shell-store';
 
 // Tayyor tavsiyalar soni (katalog → DEFAULT_COLLECTIONS) — menyudagi "Tavsiyalar" soni katalogdagidek chiqishi uchun
@@ -70,7 +71,10 @@ export function CountBadge({ kind, className }: { kind: 'my' | 'fav' | 'picks'; 
   const [n, setN] = useState(0);
   useEffect(() => {
     const L = (k: string) => { try { const v = JSON.parse(localStorage.getItem(k) || '[]'); return Array.isArray(v) ? v.length : 0; } catch { return 0; } };
-    setN(kind === 'my' ? L('lh_custom_apps') : kind === 'fav' ? L('lh_favs') : DEFAULT_PICKS + L('lh_collections'));
+    const f = () => setN(kind === 'my' ? L('lh_custom_apps') : kind === 'fav' ? L('lh_favs') : DEFAULT_PICKS + L('lh_collections'));
+    f();
+    window.addEventListener(SAVED_REMOTE, f);   // akkauntdan yangisi keldi
+    return () => window.removeEventListener(SAVED_REMOTE, f);
   }, [kind]);
   return <em className={className} data-cnt={kind} hidden={!n}>{n || null}</em>;
 }

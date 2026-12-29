@@ -9,6 +9,11 @@ export const PLANNER_ON = typeof document === 'undefined'
   ? process.env.NODE_ENV !== 'production' || process.env.PLANNER === '1'
   : document.documentElement.dataset.planner === '1';
 
+/** Akkaunt (saqlanganlar hamma qurilmada): ACCOUNT="google,telegram" — qaysi usullar ko'rinadi. Bo'sh bo'lsa hech narsa ko'rinmaydi.
+ *  PLANNER kabi ishga tushganda o'qiladi, brauzerda <html data-account> dan olinadi */
+export const ACCOUNT_WAYS: string[] = (typeof document === 'undefined' ? process.env.ACCOUNT || '' : document.documentElement.dataset.account || '')
+  .split(',').map(s => s.trim()).filter(s => s === 'google' || s === 'telegram');
+
 export type PinId = 'home' | 'planner' | 'my_apps' | 'favorites' | 'collections' | 'guides' | 'suggested';
 /** Sanoq qayerdan: shaxsiy ro'yxat, saqlanganlar, tavsiyalar (brauzer xotirasi) yoki kategoriya resurslari soni */
 export type PinCount = 'my' | 'fav' | 'picks' | 'cat' | 'guides' | 'plan';

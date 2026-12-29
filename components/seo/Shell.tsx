@@ -1,5 +1,6 @@
 // Statik sahifalar qobig'i (asl seo.js → layout() + sidebar() + crumbNav()): chap menyu, yuqori panel, asosiy qism, pastki qator.
 // Katalog ilovasiga havolalar oddiy <a> — boshqa root layout, sahifa to'liq yuklanadi (asl saytdagidek).
+import { AccountButton } from '@/components/account/Account';
 import type { ReactNode } from 'react';
 import { LANGS, LABEL, UI, P, catName, type Lang } from '@/lib/i18n/core';
 import { catSlug } from '@/lib/catalog-meta';
@@ -64,7 +65,7 @@ async function Sidebar({ active, lang, nav }: { active: string; lang: Lang; nav:
         <Item href={home + '?url=barchasi'} icon="fa-border-all" label={u.all} extra={<em className="all">{nav.total}</em>} />
         <SbCats base={P(lang, '/category/')} active={active} rows={nav.cats.filter(c => !PINNED_CATS.has(c.id)).map((c): SbRow => [c.id, encodeURIComponent(catSlug(c.id)), c.icon || 'fa-folder', catName(c.id, c.name, lang), c.count])} />
       </nav>
-      <div className="sb-bottom"><div data-stats-slot /><CommunityButton label={{ uz: "Community'ga kirish", ru: 'Войти в Community', en: 'Go to Community' }[lang]} /><SuggestButton className="sb-cta"><i className="fa-solid fa-lightbulb" aria-hidden="true" />{u.suggest}</SuggestButton></div>
+      <div className="sb-bottom"><div data-stats-slot /><AccountButton lang={lang} variant="side" /><CommunityButton label={{ uz: "Community'ga kirish", ru: 'Войти в Community', en: 'Go to Community' }[lang]} /><SuggestButton className="sb-cta"><i className="fa-solid fa-lightbulb" aria-hidden="true" />{u.suggest}</SuggestButton></div>
     </aside>
   );
 }
@@ -101,6 +102,7 @@ export default function Shell({ lang, active, crumbs, alt, nav, children, noFoot
             ))}
           </nav>
           <ThemeButton dark={u.dark} light={u.light} toDark={u.toDark} toLight={u.toLight} />
+          <AccountButton lang={lang} variant="top" />
         </header>
         {/* Reklama sahifasida aksiya tariflar yonida yozilgan — chiziq takrorlanmaydi */}
         {alt.uz === '/advertise/' ? null : <SaleBar lang={lang} />}

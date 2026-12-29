@@ -2,11 +2,14 @@
 // Brauzerdagi ro'yxatlar o'zgarishi bilan solishtirib topiladi: har bir ishning oxirgi ma'lum holati (meta.m) izi bilan taqqoslanadi.
 export type Kind = 'task' | 'habit';
 /** c — o'zgargan vaqti, p — tartibi, h — mazmun izi, x — hali yuborilmagan, d — o'chirilgan */
-export type Mark = { c: number; p: number; k: Kind; h: string; x?: 1; d?: 1 };
-export type Meta = { user: number; name: string; rev: number; t?: number; out?: 1; m: Record<string, Mark> };
-export type Row = { id: string; kind: Kind; data: Record<string, unknown>; pos: number; at: number; del: boolean };
+export type Mark<K extends string = Kind> = { c: number; p: number; k: K; h: string; x?: 1; d?: 1 };
+export type Meta<K extends string = Kind> = { user: number; name: string; rev: number; t?: number; out?: 1; m: Record<string, Mark<K>> };
+export type Row<K extends string = Kind> = { id: string; kind: K; data: Record<string, unknown>; pos: number; at: number; del: boolean };
 export type Obj = { id: string } & Record<string, unknown>;
-export type Lists = Record<Kind, Obj[]>;
+/** Turlar ro'yxatlarning kalitlaridan olinadi: planner'da task va habit, saqlanganlarda fav, app, dir, col (lib/account/saved-core.ts) */
+export type Lists<K extends string = Kind> = Record<K, Obj[]>;
+const kinds = <K extends string>(l: Lists<K>) => Object.keys(l) as K[];
+const every = <K extends string>(l: Lists<K>) => new Map(kinds(l).flatMap(k => l[k]).map(x => [x.id, x]));
 
 const stable = (v: unknown): string => Array.isArray(v) ? '[' + v.map(stable).join() + ']'
   : v && typeof v === 'object' ? '{' + Object.keys(v).sort().filter(k => (v as Obj)[k] !== undefined).map(k => k + ':' + stable((v as Obj)[k])).join() + '}' : JSON.stringify(v) ?? 'null';
@@ -36,9 +39,9 @@ export function places(ids: string[], pos: (id: string) => number | undefined): 
 }
 
 /** Brauzerdagi o'zgarishlarni topib meta'ga belgilaydi. true — yuboriladigan narsa bor */
-export function scan(meta: Meta, lists: Lists, now: number): boolean {
+export function scan<K extends string>(meta: Meta<K>, lists: Lists<K>, now: number): boolean {
   const seen = new Set<string>();
-  for (const k of ['task', 'habit'] as Kind[]) {
+  for (const k of kinds(lists)) {
     const items = lists[k].filter(x => x && typeof x.id === 'string' && !seen.has(x.id) && !!seen.add(x.id));
     const ps = places(items.map(x => x.id), id => meta.m[id] && !meta.m[id].d ? meta.m[id].p : undefined);
     items.forEach((x, i) => {
@@ -51,15 +54,15 @@ export function scan(meta: Meta, lists: Lists, now: number): boolean {
 }
 
 /** Yuboriladigan yozuvlar (ko'pi bilan n ta) */
-export function outbox(meta: Meta, lists: Lists, n = 200): Row[] {
-  const by = new Map([...lists.task, ...lists.habit].map(x => [x.id, x]));
-  return Object.entries(meta.m).filter(([, e]) => e.x).slice(0, n).map(([id, e]) => ({ id, kind: e.k, data: e.d ? {} : by.get(id) || {}, pos: e.p, at: e.c, del: !!e.d }));
+export function outbox<K extends string>(meta: Meta<K>, lists: Lists<K>, n = 200): Row<K>[] {
+  const by = every(lists);
+  return (Object.entries(meta.m) as [string, Mark<K>][]).filter(([, e]) => e.x).slice(0, n).map(([id, e]) => ({ id, kind: e.k, data: e.d ? {} : by.get(id) || {}, pos: e.p, at: e.c, del: !!e.d }));
 }
 
 /** Server javobi: yuborilganlar belgidan chiqadi, boshqa qurilmadagi o'zgarishlar qo'shiladi. Yangi ro'yxatlar yoki null (o'zgarish yo'q) */
-export function merge(meta: Meta, lists: Lists, sent: Row[], rows: Row[]): Lists | null {
+export function merge<K extends string>(meta: Meta<K>, lists: Lists<K>, sent: Row<K>[], rows: Row<K>[]): Lists<K> | null {
   for (const s of sent) { const e = meta.m[s.id]; if (e && e.x && e.c === s.at) { if (e.d) delete meta.m[s.id]; else delete e.x; } }
-  const by = new Map([...lists.task, ...lists.habit].map(x => [x.id, x]));
+  const by = every(lists);
   let changed = false;
   for (const r of rows) {
     const e = meta.m[r.id];
@@ -70,6 +73,6 @@ export function merge(meta: Meta, lists: Lists, sent: Row[], rows: Row[]): Lists
     by.set(r.id, data); meta.m[r.id] = { c: r.at, p: r.pos, k: r.kind, h };
   }
   if (!changed) return null;
-  const pick = (k: Kind) => [...by.values()].filter(x => meta.m[x.id]?.k === k).sort((a, b) => meta.m[a.id].p - meta.m[b.id].p || (a.id < b.id ? -1 : 1));
-  return { task: pick('task'), habit: pick('habit') };
+  const pick = (k: K) => [...by.values()].filter(x => meta.m[x.id]?.k === k).sort((a, b) => meta.m[a.id].p - meta.m[b.id].p || (a.id < b.id ? -1 : 1));
+  return Object.fromEntries(kinds(lists).map(k => [k, pick(k)])) as Lists<K>;
 }

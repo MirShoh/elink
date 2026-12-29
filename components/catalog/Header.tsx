@@ -7,6 +7,7 @@ import { useCatalog, useCatalogApi } from '@/lib/catalog/store';
 import { localHref } from '@/lib/i18n/spa';
 import { FILTERS, totalOf } from '@/lib/catalog/util';
 import { LangSwitch } from './bits';
+import { AccountButton } from '@/components/account/Account';
 import SearchBox from './SearchBox';
 import { MobileNav, SortSelect, useGoHome, useMobMenu } from './Sidebar';
 
@@ -56,6 +57,7 @@ export function MobileHeader() {
           <button id="themeBtnMob" onClick={toggleTheme} aria-label={t('Tungi/Kunduzgi rejim')} className="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-600 dark:text-slate-300 transition-colors">
             <i id="themeIcoMob" className={dark ? 'fa-solid fa-sun text-sm' : 'fa-solid fa-moon text-sm'} aria-hidden="true" />
           </button>
+          <AccountButton lang={lang} variant="icon" />
         </div>
       </div>
       <SearchBox mob />
@@ -185,6 +187,7 @@ export function TopBar() {
         </button>
         <CatSearch />
         {home ? null : <SortDrop />}
+        <AccountButton lang={lang} variant="top" />
       </div>
     </div>
   );

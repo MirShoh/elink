@@ -11,6 +11,7 @@ import { localHref } from '@/lib/i18n/spa';
 import { totalOf } from '@/lib/catalog/util';
 import { matchItem } from './Content';
 import SearchBox from './SearchBox';
+import { AccountButton } from '@/components/account/Account';
 import CommunityLink from './CommunityLink';
 import { DEFAULT_COLLECTIONS_COUNT } from './collections/count';
 
@@ -176,6 +177,7 @@ export function Sidebar() {
       <div className="shrink-0 p-3 border-t border-slate-200/60 dark:border-slate-800/60 space-y-2">
         <div data-stats-slot className="md:hidden" />
         <div className="sb-bottom-btns flex flex-col gap-2">
+          <AccountButton lang={langOf(prefix)} variant="side" />
           <CommunityLink variant="sidebar" />
           <button onClick={() => api.getState().openSuggestModal()} aria-label={t('Yangi resurs taklif qilish')} className="sb-bottom-btn w-full flex items-center justify-center gap-2 py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:opacity-90 transition-all text-white text-xs font-bold shadow-md shadow-emerald-500/20">
             <i className="fa-solid fa-lightbulb" aria-hidden="true" /> <span className="sb-bottom-text">{t('Resurs taklif qilish')}</span>

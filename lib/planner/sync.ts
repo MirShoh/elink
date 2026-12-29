@@ -94,18 +94,13 @@ export async function check() {
   await run();
 }
 
-/** Chiqish. keep=false — ishlar shu brauzerdan o'chadi (avval hammasi saqlangani tekshiriladi). false — saqlab bo'lmadi */
-export async function leave(keep: boolean): Promise<boolean> {
-  await run();
-  const dirty = note(), m = readMeta();
-  if (!keep) {
-    if (dirty) return false;
-    localStorage.removeItem(PLANNER_SYNC); putLists({ task: [], habit: [] }); tell();
-  } else if (m) { m.out = 1; writeMeta(m); }
-  const f = document.createElement('form'), i = document.createElement('input');
-  f.method = 'post'; f.action = state.login + '/api/auth/logout'; i.type = 'hidden'; i.name = 'next'; i.value = location.origin + location.pathname;
-  f.append(i); document.body.append(f); f.submit();
-  return true;
+/** Chiqishga tayyorlash. keep=false — ishlar shu brauzerdan o'chadi (avval hammasi saqlangani tekshiriladi). false — saqlab bo'lmadi.
+ *  Chiqishning o'zi: lib/account/leave.ts */
+export const saved = async () => { await run(); return !note(); };
+export function forget(keep: boolean) {
+  const m = readMeta();
+  if (!keep) { localStorage.removeItem(PLANNER_SYNC); putLists({ task: [], habit: [] }); tell(); }
+  else if (m) { m.out = 1; writeMeta(m); }
 }
 
 let started = false;

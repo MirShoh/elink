@@ -10,6 +10,7 @@ import type { Lang } from '@/lib/i18n/core';
 import { makeTranslator, type SpaDict, type Translator } from '@/lib/i18n/spa';
 import { SEARCH } from './search';
 import { CAT_TITLES, MAX_HIST, cleanName, findItem, safeParse, unEnt } from './util';
+import { hadAccount } from '../account/saved';
 import * as api from './api';
 import { readCatalog } from './data-source';
 
@@ -483,9 +484,21 @@ export function guidesHref(s: Pick<CatalogState, 'prefix' | 'guideDrafts'>, slug
   return s.prefix + '/how-to/' + (slug ? slug + '/' : (s.guideDrafts ? '?qoralama=1' : ''));
 }
 
+/** Saqlanganlar boshqa tabda yoki akkauntda o'zgardi: xotiradagi holat brauzer xotirasidan yangilanadi (aks holda eski ro'yxat ustidan yozilardi) */
+export function reloadSaved(store: StoreApi<CatalogState>) {
+  const s = store.getState(), next: Partial<CatalogState> = {};
+  const get = <X,>(k: string, cur: X[]) => { const v = safeParse<X[]>(k, cur); return Array.isArray(v) && JSON.stringify(v) !== JSON.stringify(cur) ? v : null; };
+  const favorites = get('lh_favs', s.favorites), customApps = get('lh_custom_apps', s.customApps), myFolders = get('lh_folders', s.myFolders);
+  if (favorites) next.favorites = favorites;
+  if (customApps) next.customApps = customApps;
+  if (myFolders) next.myFolders = myFolders;
+  if (Object.keys(next).length) store.setState(next);
+}
+
 // ── Shaxsiy ma'lumotlarni bazadan sinxronlash (asl _syncUserData). true — nimadir o'zgardi
 export async function syncUserData(store: StoreApi<CatalogState>): Promise<boolean> {
   const s = store.getState();
+  if (hadAccount()) return false;   // akkaunt bor: ro'yxatlar o'sha yerdan keladi (lib/account/saved.ts), eski nusxa o'chirilganini qaytarmasin
   // Brauzer oynasi (sessiya) uchun bir marta: boshqa qurilmadagi o'zgarishlar keyingi tashrifda keladi,
   // bu qurilmadagilar esa har o'zgarishda darhol saqlanadi (Vercel so'rovlari tejaladi)
   try { if (sessionStorage.getItem('lh_synced') === s.userId) return false; } catch (e) { /* */ }
