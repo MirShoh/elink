@@ -103,7 +103,7 @@ footer.ft{width:100%;max-width:none;margin:56px 0 0;box-sizing:border-box;paddin
 /* ft-end */
 .sb-overlay{display:none}
 @media (max-width:900px){
-  .sb{position:fixed;left:0;top:0;bottom:0;transform:translateX(-105%);transition:transform .22s ease;box-shadow:0 10px 40px rgba(0,0,0,.25)}
+  .sb{position:fixed;left:0;top:0;bottom:0;height:auto;transform:translateX(-105%);transition:transform .22s ease;box-shadow:0 10px 40px rgba(0,0,0,.25)}
   body.sb-open .sb{transform:none;z-index:60}
   body.sb-open .sb-overlay{display:block;position:fixed;inset:0;z-index:55;background:rgba(15,23,42,.45)}
   .menu-btn{display:inline-flex}.tb-logo{display:inline-flex}.topbar .crumbs{display:none}.topbar{padding:0 16px}

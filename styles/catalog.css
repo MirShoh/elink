@@ -632,3 +632,5 @@ footer.ft{width:100%;max-width:none;margin:56px 0 0;box-sizing:border-box;paddin
 .card-cl .card-logo-wrap{filter:grayscale(1);opacity:.6}
 .card-cl-alt{display:block;margin-top:5px;font-weight:700;color:#7c3aed}
 .dark .card-cl-alt{color:#a78bfa}
+/* Telefon brauzerida 100vh manzil qatorini hisobga olmaydi va menyu pasti ("Resurs taklif qilish") ekrandan chiqib ketadi: haqiqiy ko'rinadigan balandlik olinadi */
+@supports (height:100dvh){html .h-screen{height:100dvh}}
