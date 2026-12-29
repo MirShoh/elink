@@ -12,6 +12,7 @@ import { dbGet, dbConfigured } from './db';
 import { CATS, norm, type Lang } from '@/lib/i18n/core';
 import { newsFirst, tashkentToday } from '@/lib/news';
 import CLOSED from '@/lib/closed.json';
+import LOGOS from '@/lib/logos.json';
 import { isClosed, type Closed } from '@/lib/closed';
 import type { Category, Item, SiteResourceRow } from '@/lib/types';
 
@@ -141,6 +142,16 @@ function applyClosed(data: Category[], today: string) {
   }
 }
 
+// Google favicon'i yo'q saytlar uchun o'zimizdagi logolar (public/logos/<domen>.png, ro'yxat — lib/logos.json). Admin logosi ustun turadi
+const LOGO_HOSTS = new Set<string>(LOGOS);
+function applyLogos(data: Category[]) {
+  for (const c of data) for (const i of c.items || []) {
+    if (i.logoUrl) continue;
+    const h = host(i.u);
+    if (LOGO_HOSTS.has(h)) i.logoUrl = `/logos/${h}.png`;
+  }
+}
+
 let STATE: CatalogState | null = null;
 
 function build(exclude: Set<string>, siteRes: SiteResourceRow[] | null, version: string): CatalogState {
@@ -150,6 +161,7 @@ function build(exclude: Set<string>, siteRes: SiteResourceRow[] | null, version:
   // Faol "Yangi" resurslar o'z kategoriyasida eng tepada
   const today = tashkentToday();
   applyClosed(data, today);
+  applyLogos(data);
   data.forEach(c => { if (Array.isArray(c.items)) c.items = newsFirst(c.items, today); });
   // Bo'lim manzili uchun slug (?url=otmlar) — brauzer shu bilan URL yozadi va o'qiydi
   data.forEach(c => { if (c && META[c.id]) c.sl = META[c.id][0]; });
@@ -170,7 +182,7 @@ export async function getCatalog(): Promise<CatalogState> {
   // Mazmunga bog'liq versiya: barcha instance'larda bir xil (katalog fayli ?v= xeshi ham shunga tayanadi)
   // "Yangi" belgisi bor bo'lsa, katalog har kuni qayta yig'iladi (muddati tugagani tepadan tushadi)
   const day = siteRes?.some(r => r && r.news && r.news_until) ? tashkentToday() : '';
-  const version = crypto.createHash('sha1').update(JSON.stringify([[...exclude].sort(), siteRes, day])).digest('hex').slice(0, 12);
+  const version = crypto.createHash('sha1').update(JSON.stringify([[...exclude].sort(), siteRes, day, LOGOS])).digest('hex').slice(0, 12);
   if (STATE && STATE.version.endsWith('-' + version)) return STATE;
   STATE = build(exclude, siteRes, version);
   return STATE;

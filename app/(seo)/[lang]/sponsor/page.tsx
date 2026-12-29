@@ -2,7 +2,8 @@
 // Havolani admin beradi (Takliflar → "Hisobot havolasi"). Qidiruvga chiqmaydi (noindex), har ochilishda yangi raqamlar.
 import { notFound } from 'next/navigation';
 import { catName, isLang, P, PREFIX, type Lang } from '@/lib/i18n/core';
-import { SITE, favicon } from '@/lib/catalog-meta';
+import { SITE, logoOf } from '@/lib/catalog-meta';
+import Logo from '@/components/seo/Logo';
 import { getSeo } from '@/lib/server/seo-data';
 import { altOf, navOf, pageMeta } from '@/lib/server/seo-page';
 import { nameFromCode, nameFromKey, normCode, sponsorReport } from '@/lib/server/sponsor-report';
@@ -110,7 +111,7 @@ export default async function SponsorPage({ params, searchParams }: Props) {
   const dayN = Math.max(1, FEATURED_DAYS - r.daysLeft + 1); // homiylikning nechanchi kuni
   return shell(<>
     <div className="spr-head card">
-      <img src={favicon(h, 128)} alt="" width={56} height={56} className="spr-logo" />
+      <Logo h={h} logo={logoOf(r.item)} sz={128} px={56} className="spr-logo" />
       <div className="spr-ht">
         <p className="spr-kicker">{t.title}</p>
         <h1>{r.item.n}</h1>

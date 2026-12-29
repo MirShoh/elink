@@ -1,6 +1,6 @@
 // Statik sahifalardagi umumiy bo'laklar: JSON-LD, kategoriyalar ro'yxati, resurs kartalari
 import { P, UI, catName, type Lang } from '@/lib/i18n/core';
-import { host, safeUrl } from '@/lib/catalog-meta';
+import { host, logoOf, safeUrl } from '@/lib/catalog-meta';
 import type { Item } from '@/lib/types';
 import { newsText } from '@/lib/news';
 import { CLOSED_BADGE, isClosed, isClosing } from '@/lib/closed';
@@ -28,7 +28,7 @@ export function ResourceCards({ lang, cards, sponsor = false }: { lang: Lang; ca
   const row = ({ i, slug, desc, tags, guide }: CardArgs, sp: boolean): CardRow => {
     const u = safeUrl(i.u);
     const nw = newsText(i, lang);
-    return [slug || '', i.n, desc || '', host(u), tags, u, guide || '', nw || '', sp ? '1' : '', isClosed(i.cl) ? CLOSED_BADGE[lang][0] : isClosing(i.cl) ? '!' + CLOSED_BADGE[lang][1] : undefined];
+    return [slug || '', i.n, desc || '', host(u), tags, u, guide || '', nw || '', sp ? '1' : '', isClosed(i.cl) ? CLOSED_BADGE[lang][0] : isClosing(i.cl) ? '!' + CLOSED_BADGE[lang][1] : undefined, logoOf(i) || undefined];
   };
   const rows = [...spCards.map(c => row(c, true)), ...rest.map(c => row(c, false))];
   return <Cards rows={rows} rBase={P(lang, '/r/')} gBase={P(lang, '/how-to/')} openSite={ui.openSite} guides={ui.guides} newBadge={ui.newBadge} spBadge={ui.sponsored} />;

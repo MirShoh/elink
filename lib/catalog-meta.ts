@@ -82,4 +82,6 @@ export const safeUrl = (u: unknown) => /^https?:\/\//i.test(String(u || '')) ? S
 export const host = (u: unknown) => { try { return new URL(String(u)).hostname.replace(/^www\./, '').toLowerCase(); } catch { return ''; } };
 export const cut = (s: unknown, n: number) => { const v = String(s || '').trim(); if (v.length <= n) return v; const t = v.slice(0, n); return t.slice(0, Math.max(t.lastIndexOf(' '), n - 15)).replace(/[\s,.:;—-]+$/, '') + '…'; };
 export const favicon = (h: string, sz = 64) => `https://www.google.com/s2/favicons?domain=${encodeURIComponent(h)}&sz=${sz}`;
+/** Admin panelda qo'yilgan logo manzili; yo'q bo'lsa '' — favicon. data.js'dagi `l` ishlatilmaydi: ularning yarmidan ko'pi ochilmaydi */
+export const logoOf = (i: { logoUrl?: string }) => { const v = String(i.logoUrl || '').trim(); return /^(https?:\/\/|\/|data:image\/)/i.test(v) ? v : ''; };
 export const SITE = 'https://elink.uz';

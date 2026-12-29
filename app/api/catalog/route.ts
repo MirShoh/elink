@@ -4,6 +4,7 @@
 //        hech narsa yozmaydi; 30 soniyada ko'pi bilan bir marta.
 // Maxfiylik: serverda CATALOG_API_KEY bo'lsa, faqat shu kalitni "x-catalog-key" sarlavhasida yuborgan so'rov javob oladi
 // (community serverlari). Boshqalarga 404 — butun katalogni bitta so'rov bilan ko'chirib bo'lmaydi. Kalit yo'q bo'lsa — ochiq (lokal dev).
+import { SITE } from '@/lib/catalog-meta';
 import { showVerified } from '@/lib/verified';
 import { timingSafeEqual } from 'node:crypto';
 import { revalidateTag } from 'next/cache';
@@ -39,7 +40,7 @@ export async function GET(req: Request) {
         ...(d ? { d } : {}),
         ...(d && st.desc.ru[k] ? { dr: st.desc.ru[k] } : {}),
         ...(d && st.desc.en[k] ? { de: st.desc.en[k] } : {}),
-        ...(/^(https?:\/\/|\/)/.test(logo) ? { l: logo } : {}),
+        ...(/^(https?:\/\/|\/)/.test(logo) ? { l: logo[0] === '/' ? SITE + logo : logo } : {}),
         ...(showVerified(st.data, i) ? { v: 1 } : {}),
       };
     }),

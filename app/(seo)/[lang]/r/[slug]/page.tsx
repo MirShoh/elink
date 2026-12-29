@@ -4,7 +4,8 @@ import type { ReactNode } from 'react';
 import { notFound, permanentRedirect } from 'next/navigation';
 import OLD_SLUGS from '@/lib/old-slugs.json';
 import { isLang, LANGS, P, TAGS, UI, catName, type Lang } from '@/lib/i18n/core';
-import { SITE, catSlug, cut, favicon, host, safeUrl } from '@/lib/catalog-meta';
+import { SITE, catSlug, cut, host, logoOf, safeUrl } from '@/lib/catalog-meta';
+import Logo from '@/components/seo/Logo';
 import { descFor, hasDescFor } from '@/lib/server/catalog';
 import { getSeo, similarTo } from '@/lib/server/seo-data';
 import { cardTime, getGuideIndex, guidesByHost } from '@/lib/server/guides';
@@ -100,7 +101,7 @@ export default async function ResourcePage({ params }: Props) {
     <Shell lang={lang} active={'cat:' + c.id} alt={altOf(p)} nav={navOf(seo)}
       crumbs={[{ label: 'eLink', href: P(lang, '/') }, { label: name, href: catHref }, { label: i.n }]}>
       <div className="rp-hero card">
-        <img className="rp-logo" src={favicon(h, 128)} alt={i.n} width={72} height={72} />
+        <Logo className="rp-logo" h={h} logo={logoOf(i)} sz={128} px={72} alt={i.n} />
         <div>
           <h1>{i.n}</h1>
           <p className="lead">{d}</p>

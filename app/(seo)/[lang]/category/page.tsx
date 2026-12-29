@@ -1,7 +1,8 @@
 // /category/ — kategoriyalar ro'yxati (asl seo.js)
 import { notFound } from 'next/navigation';
 import { isLang, LANGS, P, UI, catName, catIntro, type Lang } from '@/lib/i18n/core';
-import { SITE, favicon } from '@/lib/catalog-meta';
+import { SITE, logoOf } from '@/lib/catalog-meta';
+import Logo from '@/components/seo/Logo';
 import CatFilter from '@/components/seo/CatFilter';
 import { getSeo } from '@/lib/server/seo-data';
 import { altOf, navOf, pageMeta } from '@/lib/server/seo-page';
@@ -64,7 +65,7 @@ export default async function CategoriesPage({ params }: Props) {
             <p className="cx-d">{catIntro(c.id, c.intro, lang)}</p>
             <div className="cx-top">{c.items.slice(0, 3).map(i => {
               const h = host(i.u);
-              return <a key={i.n} href={P(lang, `/r/${seo.slugOf.get(i)}/`)}>{h ? <img src={favicon(h, 32)} alt="" width={16} height={16} loading="lazy" /> : null}{i.n}</a>;
+              return <a key={i.n} href={P(lang, `/r/${seo.slugOf.get(i)}/`)}>{h ? <Logo h={h} logo={logoOf(i)} sz={32} px={16} lazy /> : null}{i.n}</a>;
             })}<a className="cx-more" href={href}>{t.all} →</a></div>
           </article>
         );
