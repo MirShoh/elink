@@ -148,7 +148,9 @@ function applyLogos(data: Category[]) {
   for (const c of data) for (const i of c.items || []) {
     if (i.logoUrl) continue;
     const h = host(i.u);
-    if (LOGO_HOSTS.has(h)) i.logoUrl = `/logos/${h}.png`;
+    // Bitta domendagi turli resurslar (VS Code kengaytmalari) uchun — nomi bo'yicha: "claude-code-vs-code"
+    const k = LOGO_HOSTS.has(h) ? h : h === 'marketplace.visualstudio.com' && LOGO_HOSTS.has(slugify(i.n)) ? slugify(i.n) : '';
+    if (k) i.logoUrl = `/logos/${k}.png`;
   }
 }
 
