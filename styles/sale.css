@@ -8,13 +8,17 @@
 .sale .sale-note{display:flex;align-items:flex-start;gap:12px;padding:14px 16px;margin:0 0 18px}
 .sale-note>i{color:#7c3aed;font-size:18px;margin-top:2px}.dark .sale-note>i{color:#c4b5fd}
 .sale-note b{display:block;font-size:15px}.sale-note small{display:block;margin-top:2px;font-size:13px;opacity:.75}
-.sale-bar .salebar{display:flex;align-items:center;background:var(--ny-night);color:#fff;font-size:13.5px;line-height:1.4}
+.salebar-s{display:none}
+/* Doim ko'rinib turadi: katalogda aylanadigan qismdan tashqarida, statik sahifalarda tepa panel (60px) ostida yopishadi */
+.shell .salebar{position:sticky;top:60px;z-index:29}
+.sale-bar .salebar{flex:none;display:flex;align-items:center;background:var(--ny-night);color:#fff;font-size:13.5px;line-height:1.4}
 .salebar a{flex:1;min-width:0;display:flex;align-items:center;justify-content:center;gap:10px;padding:9px 4px 9px 16px;color:#fff;text-decoration:none}
 .salebar a>i{flex:none}.salebar b{font-weight:800;margin-right:4px;color:#fcd34d}.salebar a>i{color:#fcd34d}
 .salebar-go{flex:none;display:inline-flex;align-items:center;gap:6px;font-weight:800;text-decoration:underline;text-underline-offset:3px}.salebar-go i{font-size:10px}
 .salebar button{flex:none;width:44px;height:44px;border:0;background:none;color:#fff;cursor:pointer;font-size:15px}
 .salebar a:focus-visible,.salebar button:focus-visible{outline:2px solid #fff;outline-offset:-4px}
-@media (max-width:640px){.salebar a{justify-content:flex-start}.salebar b,.salebar-t>span{display:block}.salebar-go{display:none}}
+@media (max-width:640px){.salebar a{justify-content:flex-start}.salebar{font-size:13px;line-height:1.35}.salebar a{padding:7px 0 7px 16px}.salebar b,.salebar .salebar-s{display:block}.salebar .salebar-l{display:none}.salebar-go{display:none}}
+html.sale-bar{scroll-padding-top:124px}.sale-bar .toc{top:132px}
 @media print{.sale-bar .salebar{display:none}}
 .sale-on,.sale-off{white-space:nowrap}
 .ad-price .sale-on s{display:block;font-size:15px;line-height:1.3}

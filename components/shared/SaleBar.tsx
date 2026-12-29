@@ -15,7 +15,7 @@ export default function SaleBar({ lang }: { lang: Lang }) {
     <aside className="salebar" aria-label={x.until}>
       <a href={P(lang, '/advertise/')}>
         <i className="fa-solid fa-gift" aria-hidden="true" />
-        <span className="salebar-t"><b><span className="sale-soon">{x.soon}</span><span className="sale-now">{x.now}</span></b> <span>{x.offer}</span></span>
+        <span className="salebar-t"><b><span className="sale-soon">{x.soon}</span><span className="sale-now">{x.now}</span></b> <span className="salebar-l">{x.offer}</span><span className="salebar-s">{x.short}</span></span>
         <span className="salebar-go">{x.go}<i className="fa-solid fa-arrow-right" aria-hidden="true" /></span>
       </a>
       <button type="button" onClick={close} aria-label={x.close} title={x.close}><i className="fa-solid fa-xmark" aria-hidden="true" /></button>

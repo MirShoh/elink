@@ -147,6 +147,10 @@ function Widgets() {
   );
 }
 
+/** Aylanadigan qismdan tashqarida — skrollda ham joyida turadi */
+function TopSale() {
+  return <SaleBar lang={useCatalog(s => s.lang)} />;
+}
 function NewYearPopup() {
   return <SalePopup lang={useCatalog(s => s.lang)} needIntro />;
 }
@@ -157,12 +161,10 @@ function SkipLink() {
 }
 function Main({ seo }: { seo?: ReactNode }) {
   const t = useCatalog(s => s.t);
-  const lang = useCatalog(s => s.lang);
   // Shaxsiy ro'yxat, Saqlanganlar va Tavsiyalar — ish oynasi, ularda footer ko'rsatilmaydi (olib tashlanmaydi, faqat yashiriladi)
   const noFooter = useCatalog(s => ['my_apps', 'collections', 'favorites'].includes(s.activeCat));
   return (
     <main className="flex-1 overflow-y-auto scroll-smooth" id="mainContent" tabIndex={-1} aria-label={t('Asosiy kontent')}>
-      <SaleBar lang={lang} />
       {/* Sticky trending */}
       <Trending />
       <div className="w-full px-4 md:px-6 py-2 pb-28 md:pb-14 pb-safe">
@@ -193,6 +195,7 @@ export default function CatalogApp({ init, seo }: { init: CatalogInit; seo?: Rea
       <Sidebar />
       <div className="flex-1 flex flex-col h-screen overflow-hidden relative">
         <MobileHeader />
+        <TopSale />
         <Main seo={seo} />
         <ScrollTop />
       </div>
