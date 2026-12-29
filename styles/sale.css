@@ -1,0 +1,58 @@
+/* Yangi yil aksiyasi (lib/sale.ts): narxlar va tepadagi tabrik chizig'i */
+:root{--ny-night:linear-gradient(165deg,#1b1145 0%,#34167a 60%,#5b21b6 100%)}
+.ny-gold{color:#fcd34d;background:linear-gradient(180deg,#fff7d6 5%,#fcd34d 45%,#f59e0b 95%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.sale-on,.salebar,.sale-note,.sale-now{display:none}
+.sale .sale-on{display:inline}.sale .sale-off{display:none}
+.sale-ny .sale-now{display:inline}.sale-ny .sale-soon{display:none}
+.sale-on s{font-size:.68em;font-weight:600;opacity:.6;margin-right:2px}
+.sale .sale-note{display:flex;align-items:flex-start;gap:12px;padding:14px 16px;margin:0 0 18px}
+.sale-note>i{color:#7c3aed;font-size:18px;margin-top:2px}.dark .sale-note>i{color:#c4b5fd}
+.sale-note b{display:block;font-size:15px}.sale-note small{display:block;margin-top:2px;font-size:13px;opacity:.75}
+.sale-bar .salebar{display:flex;align-items:center;background:var(--ny-night);color:#fff;font-size:13.5px;line-height:1.4}
+.salebar a{flex:1;min-width:0;display:flex;align-items:center;justify-content:center;gap:10px;padding:9px 4px 9px 16px;color:#fff;text-decoration:none}
+.salebar a>i{flex:none}.salebar b{font-weight:800;margin-right:4px;color:#fcd34d}.salebar a>i{color:#fcd34d}
+.salebar-go{flex:none;display:inline-flex;align-items:center;gap:6px;font-weight:800;text-decoration:underline;text-underline-offset:3px}.salebar-go i{font-size:10px}
+.salebar button{flex:none;width:44px;height:44px;border:0;background:none;color:#fff;cursor:pointer;font-size:15px}
+.salebar a:focus-visible,.salebar button:focus-visible{outline:2px solid #fff;outline-offset:-4px}
+@media (max-width:640px){.salebar a{justify-content:flex-start}.salebar b,.salebar-t>span{display:block}.salebar-go{display:none}}
+@media print{.sale-bar .salebar{display:none}}
+.sale-on,.sale-off{white-space:nowrap}
+.ad-price .sale-on s{display:block;font-size:15px;line-height:1.3}
+/* Reklama sahifasining tepadagi bloki: chapda matn, o'ngda aksiya (telefonda — tugmadan oldin) */
+.sale-hero{display:none}
+.sale .sale-hero{display:block;position:relative;overflow:hidden;padding:34px 18px 12px;border-radius:18px;background:var(--ny-night);color:#fff;box-shadow:0 14px 34px rgba(30,16,72,.28)}
+.sale-hero-g{display:block;max-width:210px;font-size:16px;font-weight:900;line-height:1.3}.sale-hero>:not(.nyd){position:relative}.sale-hero .nyd-c{width:118px}.sale-hero .nyd-f{display:none}
+.sale-hero-t{display:block;margin:2px 0 10px;font-size:19px;font-weight:900;line-height:1.3}
+.sale-hero ul,.salepop ul{list-style:none;margin:0;padding:0}
+.sale-hero li,.salepop li{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:8px 0;font-size:14px}
+.sale-hero li{border-top:1px solid rgba(255,255,255,.22)}.sale-hero li b{font-size:17px;font-weight:900;color:#fcd34d}
+.sale .ad-hero{display:grid;gap:16px}.sale .ad-hero .ad-btns{margin-top:0}
+@media (min-width:1000px){.sale .ad-hero{grid-template-columns:minmax(0,1fr) 350px;column-gap:32px;align-items:center}.sale .ad-hero .sale-hero{grid-column:2;grid-row:1/3}.sale .ad-hero .ad-ht{align-self:end}.sale .ad-hero .ad-btns{align-self:start}}
+/* Bezak (components/shared/NyDecor.tsx) */
+.nyd{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.nyd-c{position:absolute;left:0;top:0;width:150px;height:auto;filter:drop-shadow(0 4px 6px rgba(0,0,0,.35))}.nyd-c.r{left:auto;right:0;transform:scaleX(-1)}
+.nyd-f{position:absolute;opacity:.5}
+.nyd-l{position:absolute;left:0;right:0;top:0;height:22px;display:flex;justify-content:space-between;padding:0 12px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 14' preserveAspectRatio='none'%3E%3Cpath d='M0 1Q15 13 30 1T60 1' fill='none' stroke='%23c4b5fd' stroke-opacity='.5'/%3E%3C/svg%3E") repeat-x 0 0/60px 14px}
+.nyd-l i{width:6px;height:9px;margin-top:5px;border-radius:50% 50% 45% 45%/60% 60% 40% 40%;background:radial-gradient(circle at 50% 35%,#fffbeb,#fcd34d 45%,#f59e0b);box-shadow:0 0 6px 2px rgba(251,191,36,.55),0 0 14px 4px rgba(251,191,36,.25)}.nyd-l i:nth-child(odd){margin-top:9px}
+@media (prefers-reduced-motion:no-preference){.nyd-l i{animation:nydTw 2.4s ease-in-out infinite}.nyd-b{animation:nydSw 5s ease-in-out infinite}}
+@keyframes nydTw{50%{opacity:.45}}@keyframes nydSw{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+/* Tabrik oynasi */
+.salepop{position:fixed;inset:0;margin:auto;width:min(calc(100vw - 32px),430px);height:fit-content;max-height:calc(100dvh - 32px);overflow-y:auto;border:0;border-radius:26px;padding:0;background:#fff;color:#0f172a;box-shadow:0 24px 60px rgba(15,23,42,.45)}
+.dark .salepop{background:#111827;color:#f1f5f9}
+.salepop::backdrop{background:rgba(15,10,40,.68)}
+.salepop-in{position:relative;text-align:center}
+.salepop-top{position:relative;overflow:hidden;padding:74px 24px 46px;background:var(--ny-night);color:#fff}
+.salepop-y{position:relative;display:block;font-size:68px;font-weight:900;line-height:1;letter-spacing:.02em}
+.salepop h2{position:relative;margin:6px 0 0;font-size:21px;font-weight:900;line-height:1.3;color:#fff}
+.salepop-hill{position:absolute;left:0;right:0;bottom:-2px;width:100%;height:36px;color:#fff}.dark .salepop-hill{color:#111827}
+.salepop-x{position:absolute;z-index:2;right:10px;top:10px;width:44px;height:44px;border:0;border-radius:50%;background:rgba(27,17,69,.72);color:#fff;cursor:pointer;font-size:16px}.salepop-x:focus-visible{outline:2px solid #fcd34d}
+.salepop-b{position:relative;margin-top:-2px;padding:12px 24px;background:#fff}.dark .salepop-b{background:#111827}
+.salepop p{margin:0 0 14px;font-size:14.5px;line-height:1.55;color:inherit;opacity:.8}
+.salepop-offer{padding:14px 16px 6px;border-radius:16px;background:#fffbeb;border:1px solid #fde68a;text-align:left}.dark .salepop-offer{background:rgba(251,191,36,.08);border-color:rgba(251,191,36,.28)}
+.salepop-offer>b{display:block;margin-bottom:6px;font-size:14.5px;font-weight:800;line-height:1.4}
+.salepop li{border-top:1px solid rgba(217,119,6,.2)}.salepop li small{display:inline-block;margin-left:6px;font-size:12px;opacity:.65}
+.salepop li>b{font-size:16px;font-weight:900;color:#6d28d9;white-space:nowrap}.dark .salepop li>b{color:#fcd34d}
+.salepop-go{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:14px;padding:14px;border-radius:14px;background:linear-gradient(180deg,#fcd34d,#f59e0b);color:#3b1a00;font-size:15px;font-weight:900;text-decoration:none;box-shadow:0 8px 20px rgba(245,158,11,.3)}.salepop-go:hover{filter:brightness(1.05)}.salepop-go i{font-size:11px}
+.salepop-later{width:100%;margin-top:2px;padding:12px;border:0;background:none;color:inherit;opacity:.7;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+@media (max-width:420px){.sale-hero li,.salepop li{font-size:13.5px}.salepop-b{padding:8px 18px 8px}.salepop-top{padding:66px 18px 42px}.salepop-top .nyd-c{width:124px}.salepop-y{font-size:60px}}
+@media (prefers-reduced-motion:no-preference){.salepop{animation:salepop .28s ease-out}@keyframes salepop{from{opacity:0;transform:translateY(14px)}}}

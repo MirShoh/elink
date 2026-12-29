@@ -1,6 +1,7 @@
 // Resurs taklifi rejalari (0-bosqich: onlayn to'lov hali yo'q — tanlov saqlanadi, admin bog'lanadi).
 // Narxni o'zgartirish faqat shu yerda. O'zbekcha — so'mda, ruscha/inglizcha — dollarda.
 import type { Lang } from '@/lib/i18n/core';
+import { SALE_PRICE, SALE_TEXT, saleAt } from '@/lib/sale';
 
 // Ichki nomlar bazada saqlanadi (suggestions.plan), shuning uchun o'zgarmaydi:
 //   fast     = "Bo'lim tepasi" — 30 kun o'z bo'limi tepasida, 24 soatda ko'rib chiqiladi
@@ -20,8 +21,17 @@ export const FEATURED_DAYS = 30;
 export const isPlan = (v: unknown): v is ListingPlan => typeof v === 'string' && (PLANS as string[]).includes(v);
 
 /** "49 000 so'm" / "$3.99" */
-export function priceLabel(plan: ListingPlan, lang: Lang): string {
-  const p = PRICE[plan];
+export const priceLabel = (plan: ListingPlan, lang: Lang) => money(PRICE[plan], lang);
+/** Aksiyadagi narx (lib/sale.ts) */
+export const salePriceLabel = (plan: ListingPlan, lang: Lang) => money(plan === 'free' ? PRICE.free : SALE_PRICE[plan], lang);
+/** So'rov yuborilgan paytdagi narx, dollarda (admin uchun): aksiyada yuborilgan bo'lsa — chegirmali */
+export const usdAt = (plan: string, at?: string | null): number => !isPlan(plan) || plan === 'free' ? 0 : (saleAt(at) ? SALE_PRICE[plan] : PRICE[plan]).usd;
+/** Xat uchun narx: at — so'rov vaqti; berilmasa — hozirgi taklif (aksiyada muddati bilan yoziladi) */
+export const letterPrice = (plan: ListingPlan, lang: Lang, at?: string | null) => at
+  ? (saleAt(at) ? salePriceLabel : priceLabel)(plan, lang)
+  : saleAt() ? `${salePriceLabel(plan, lang)} (${SALE_TEXT[lang].letter})` : priceLabel(plan, lang);
+
+function money(p: { usd: number; uzs: number }, lang: Lang): string {
   if (!p.usd) return '';
   return lang === 'uz' ? `${p.uzs.toLocaleString('ru-RU').replace(/\u00a0/g, ' ')} so'm` : `$${p.usd.toFixed(2)}`;
 }

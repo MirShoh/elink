@@ -12,6 +12,8 @@ import { whenCatalog } from '@/lib/catalog/data-source';
 import StatsWidget from '@/components/widgets/StatsWidget';
 import CommunityPromo from './CommunityPromo';
 import AdvertisePromo from './AdvertisePromo';
+import SaleBar from '@/components/shared/SaleBar';
+import SalePopup from '@/components/shared/SalePopup';
 import Yordam from '@/components/widgets/Yordam';
 import { Sidebar } from './Sidebar';
 import { MobileHeader, TopBar } from './Header';
@@ -145,16 +147,22 @@ function Widgets() {
   );
 }
 
+function NewYearPopup() {
+  return <SalePopup lang={useCatalog(s => s.lang)} needIntro />;
+}
+
 function SkipLink() {
   const t = useCatalog(s => s.t);
   return <a href="#mainContent" className="skip-link sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[9999] focus:bg-violet-600 focus:text-white focus:px-4 focus:py-2 focus:rounded-xl focus:font-bold focus:text-sm">{t("Asosiy mazmunga o'tish")}</a>;
 }
 function Main({ seo }: { seo?: ReactNode }) {
   const t = useCatalog(s => s.t);
+  const lang = useCatalog(s => s.lang);
   // Shaxsiy ro'yxat, Saqlanganlar va Tavsiyalar — ish oynasi, ularda footer ko'rsatilmaydi (olib tashlanmaydi, faqat yashiriladi)
   const noFooter = useCatalog(s => ['my_apps', 'collections', 'favorites'].includes(s.activeCat));
   return (
     <main className="flex-1 overflow-y-auto scroll-smooth" id="mainContent" tabIndex={-1} aria-label={t('Asosiy kontent')}>
+      <SaleBar lang={lang} />
       {/* Sticky trending */}
       <Trending />
       <div className="w-full px-4 md:px-6 py-2 pb-28 md:pb-14 pb-safe">
@@ -191,6 +199,7 @@ export default function CatalogApp({ init, seo }: { init: CatalogInit; seo?: Rea
       <Onboard />
       <CommunityPromo />
       <AdvertisePromo />
+      <NewYearPopup />
       <PlatformModal />
       <ReportModal />
       <Toast />

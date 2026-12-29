@@ -2,7 +2,7 @@
 'use client';
 import { useEffect, useMemo, useState } from 'react';
 import { checkInCatalog } from '@/lib/actions/public';
-import { priceLabel } from '@/lib/listing-plans';
+import { letterPrice } from '@/lib/listing-plans';
 import { buildLetter, gmailUrl, guessKind, guessLang, LETTER_FROM, parseContact, type LetterKind, type LetterLang } from '@/lib/reply-letters';
 import { toast } from './ui';
 
@@ -39,7 +39,8 @@ export default function ReplyLetter({ s, inCatalog, sponsored, onClose, onReplie
     addEventListener('keydown', k); return () => removeEventListener('keydown', k);
   }, [onClose]);
 
-  const ready = buildLetter({ kind, lang, name: s.name || 'eLink', slug, plan: s.plan, promo, price: { fast: priceLabel('fast', lang), featured: priceLabel('featured', lang) } });
+  const at = kind === 'pay' ? s.created_at : null;   // to'lov xatida — so'rov yuborilgan kundagi narx
+  const ready = buildLetter({ kind, lang, name: s.name || 'eLink', slug, plan: s.plan, promo, price: { fast: letterPrice('fast', lang, at), featured: letterPrice('featured', lang, at) } });
   const subject = edit.subject ?? ready.subject, body = edit.body ?? ready.body;
   const done = () => onReplied(markReplied(s.id));
 

@@ -5,6 +5,7 @@ import '@fortawesome/fontawesome-free/css/fontawesome.min.css';
 import '@fortawesome/fontawesome-free/css/solid.min.css';
 import '@/styles/seo.css';
 import { jakarta } from '@/lib/fonts';
+import { SALE_HEAD } from '@/lib/sale';
 import { PLANNER_ON } from '@/lib/nav-menu';
 import { isLang, LANGS, UI } from '@/lib/i18n/core';
 import SeoBody from '@/components/seo/SeoBody';
@@ -44,7 +45,7 @@ export default async function SeoLayout({ children, params }: { children: React.
   return (
     <html lang={lang} className={jakarta.variable} data-planner={PLANNER_ON ? '1' : undefined} suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: THEME_HEAD }} />
+        <script dangerouslySetInnerHTML={{ __html: THEME_HEAD + SALE_HEAD }} />
         <script type="speculationrules" dangerouslySetInnerHTML={{ __html: SPECULATION }} />
       </head>
       <SeoBody>

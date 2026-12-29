@@ -2,7 +2,8 @@
 // Resurs taklifi: joylashuv tanlovi (Featured / Tez / Bepul) + tanlovga qarab o'zgaradigan yuborish tugmasi.
 // Katalog oynasi (components/catalog/Modals.tsx) va statik sahifalar oynasi (components/seo/SuggestDialog.tsx) ikkalasi ishlatadi.
 import '@/styles/plan-picker.css';
-import { DONE_TEXT, PLAN_ORDER, PLAN_TEXT, priceLabel, type ListingPlan } from '@/lib/listing-plans';
+import { DONE_TEXT, PLAN_ORDER, PLAN_TEXT, type ListingPlan } from '@/lib/listing-plans';
+import Price from './Price';
 import type { Lang } from '@/lib/i18n/core';
 
 const ICON: Record<ListingPlan, string> = { featured: 'fa-house', fast: 'fa-arrow-up', free: 'fa-list' };
@@ -25,7 +26,7 @@ export function PlanPicker({ lang, plan, onChange, paidOnly = false }: { lang: L
               <i className={`fa-solid ${ICON[id]} pp-ic`} aria-hidden="true" />
               <span className="pp-t"><b>{pt.items[id][0]}</b><small>{pt.items[id][1]}</small></span>
               <span className="pp-price">
-                {id === 'free' ? <b>{pt.free}</b> : <><b>{priceLabel(id, lang)}</b><small>{pt.perMonth}</small></>}
+                {id === 'free' ? <b>{pt.free}</b> : <><b><Price plan={id} lang={lang} /></b><small>{pt.perMonth}</small></>}
               </span>
             </span>
             {perks.length ? (
@@ -47,7 +48,7 @@ export function PlanSubmit({ lang, plan, busy, sending, onClick }: { lang: Lang;
       <button type={onClick ? 'button' : 'submit'} onClick={onClick} className={`pp-send${paid ? ' paid' : ''}`} disabled={busy}>
         {/* Pullik: tarifga mos nom va ikonka (toj — bosh sahifa, yuqoriga strelka — bo'lim tepasi) */}
         <i className={`fa-solid ${busy ? 'fa-spinner fa-spin' : plan === 'featured' ? 'fa-crown' : plan === 'fast' ? 'fa-arrow-trend-up' : 'fa-paper-plane'}`} aria-hidden="true" />
-        <span>{busy ? sending : paid ? <>{pt.ctaPlan[plan as 'fast' | 'featured'] || pt.cta} <span className="pp-dot">·</span> <span style={{ whiteSpace: 'nowrap' }}>{priceLabel(plan, lang)}</span></> : pt.ctaFree}</span>
+        <span>{busy ? sending : paid ? <>{pt.ctaPlan[plan as 'fast' | 'featured'] || pt.cta} <span className="pp-dot">·</span> <span style={{ whiteSpace: 'nowrap' }}><Price plan={plan} lang={lang} old={false} /></span></> : pt.ctaFree}</span>
       </button>
       {paid ? (
         <ul className="pp-trust">

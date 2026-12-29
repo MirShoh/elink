@@ -8,7 +8,10 @@ import { altOf, navOf, pageMeta } from '@/lib/server/seo-page';
 import { adStats } from '@/lib/server/sponsor-report';
 import { visitDays } from '@/lib/server/visit-stats';
 import VisitChart from '@/components/widgets/VisitChart';
-import { PLAN_TEXT, PRICE, priceLabel, type ListingPlan } from '@/lib/listing-plans';
+import { PLAN_TEXT, type ListingPlan } from '@/lib/listing-plans';
+import NyDecor from '@/components/shared/NyDecor';
+import Price from '@/components/shared/Price';
+import { SALE_TEXT } from '@/lib/sale';
 import Shell from '@/components/seo/Shell';
 import AdvertiseCta from '@/components/seo/AdvertiseCta';
 import AdvertisePlan from '@/components/seo/AdvertisePlan';
@@ -109,15 +112,23 @@ export default async function AdvertisePage({ params }: Props) {
   const t = T[lang], pt = PLAN_TEXT[lang];
   const [seo, st, vd] = await Promise.all([getSeo(), adStats(), visitDays()]);
   const plans: ListingPlan[] = ['featured', 'fast'];
-  const other = (p: ListingPlan) => lang === 'uz' ? `$${PRICE[p].usd.toFixed(2)}` : `${num(PRICE[p].uzs)} so'm`;
+  const [usdPre, usdPost] = t.usdNote('|').split('|');   // boshqa valyutadagi narx (o'zbekchada — dollarda)
   const maxTop = Math.max(1, ...st.topCats.map(c => c.clicks));
   const daily = st.visitors ? Math.max(1, Math.round(st.visitors / 30)) : 0;
   return (
     <Shell lang={lang} active="" alt={altOf('/advertise/')} nav={navOf(seo)} crumbs={[{ label: 'eLink', href: P(lang, '/') }, { label: t.crumb }]}>
       <div className="ad-hero card">
-        <p className="ad-kicker">{t.kicker}</p>
-        <h1>{t.h1}</h1>
-        <p className="lead">{t.lead}</p>
+        <div className="ad-ht">
+          <p className="ad-kicker">{t.kicker}</p>
+          <h1>{t.h1}</h1>
+          <p className="lead">{t.lead}</p>
+        </div>
+        <div className="sale-hero">
+          <NyDecor left={false} lights={11} />
+          <span className="sale-hero-g ny-gold"><span className="sale-soon">{SALE_TEXT[lang].soon}</span><span className="sale-now">{SALE_TEXT[lang].now}</span></span>
+          <b className="sale-hero-t">{SALE_TEXT[lang].until}</b>
+          <ul>{plans.map(p => <li key={p}><span>{pt.items[p][0]}</span><b><Price plan={p} lang={lang} /></b></li>)}</ul>
+        </div>
         <div className="ad-btns"><AdvertiseCta label={t.cta} /></div>
       </div>
 
@@ -133,12 +144,13 @@ export default async function AdvertisePage({ params }: Props) {
       {vd && vd.days.length ? <div className="ad-chart card"><VisitChart lang={lang} days={vd.days} /></div> : null}
 
       <h2>{t.plansH}</h2>
+      <div className="sale-note card"><i className="fa-solid fa-gift" aria-hidden="true" /><span><b>{SALE_TEXT[lang].until}</b><small>{SALE_TEXT[lang].rule}</small></span></div>
       <div className="ad-plans">{plans.map(p => (
         <AdvertisePlan key={p} plan={p} pick={t.pick} className={'ad-plan card' + (p === 'featured' ? ' hot' : '')}>
           {p === 'featured' ? <span className="ad-badge">{pt.badge}</span> : null}
           <div className="ad-ph"><i className={'fa-solid ' + (p === 'featured' ? 'fa-house' : 'fa-arrow-up')} aria-hidden="true" />
             <div><b>{pt.items[p][0]}</b><small>{pt.items[p][1]}</small></div></div>
-          <p className="ad-price"><b>{priceLabel(p, lang)}</b> / {t.perMonth}<small>{t.usdNote(other(p))}</small></p>
+          <p className="ad-price"><b><Price plan={p} lang={lang} /></b> / {t.perMonth}<small>{usdPre}<Price plan={p} lang={lang === 'uz' ? 'en' : 'uz'} old={false} />{usdPost}</small></p>
           <ul>{pt.perks[p].map(k => <li key={k}><i className="fa-solid fa-check" aria-hidden="true" />{k}</li>)}</ul>
         </AdvertisePlan>))}
       </div>

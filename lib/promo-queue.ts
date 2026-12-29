@@ -29,6 +29,8 @@ const read = (): PromoState => {
   const d = new Date();
   return visited(s, `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`);
 };
+/** Navbatdan tashqari oyna (bayram tabrigi) ko'rsatildi — keyingi e'lonlar odatdagi tanaffusni undan sanaydi */
+export const deferPromos = () => { try { localStorage.setItem(STATE, JSON.stringify({ ...read(), last: Date.now() })); } catch { /* private mode */ } };
 export const markPromo = (key: string) => { try { localStorage.setItem(key, '1'); } catch { /* private mode */ } };
 
 /** show — navbat kelganda bir marta chaqiriladi. link — e'lon olib boradigan manzil: uni o'zi ochgan odamga e'lon kerak emas */

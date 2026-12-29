@@ -9,12 +9,11 @@ import { adminSponsorCodes, adminSponsorSet, adminSponsorSuggestion } from '@/li
 import { favicon } from '@/lib/catalog-meta';
 import { SPONSOR_SLOTS } from '@/lib/sponsored';
 import { gmailUrl, guessLang, parseContact, renewalLetter } from '@/lib/reply-letters';
-import { priceLabel } from '@/lib/listing-plans';
+import { letterPrice, usdAt } from '@/lib/listing-plans';
 import { useAdmin } from './ctx';
 import { fmtDate, getDomain, staleCheck, STALE_MSG, tashkentDay, urlKey } from './lib';
 import { confirm2, Empty, toast } from './ui';
 
-const PRICE: Record<string, number> = { fast: 3.99, featured: 9.99 };
 const TIER: Record<string, { label: string; short: string; ico: string; color: string }> = {
   featured: { label: 'Bosh sahifa', short: 'Bosh sahifa + bo\'lim tepasi + ✓ belgi', ico: 'fa-crown', color: '#d97706' },
   fast: { label: "Bo'lim tepasi", short: "Bo'lim tepasi", ico: 'fa-arrow-trend-up', color: '#7c3aed' },
@@ -129,7 +128,7 @@ export default function Sponsors(_: { visit: number }) {
   const ended = useMemo(() => supaRes.filter((r: any) => r.sponsored_until && String(r.sponsored_until).slice(0, 10) < today && daysBetween(String(r.sponsored_until).slice(0, 10), today) <= 30), [supaRes, today]);
   const month = today.slice(0, 7);
   const paidMonth = sugg.filter((s: any) => isPaid(s) && s.status === 'approved' && String(s.created_at || '').slice(0, 7) === month);
-  const revenue = paidMonth.reduce((n: number, s: any) => n + (PRICE[s.plan] || 0), 0);
+  const revenue = paidMonth.reduce((n: number, s: any) => n + usdAt(s.plan, s.created_at), 0);
   const lateN = pending.filter((s: any) => due(s)?.late).length;
 
   // Faol va tugagan homiylarning hisobot kodlari (serverda hisoblanadi — kalit brauzerga chiqmaydi)
@@ -184,7 +183,7 @@ export default function Sponsors(_: { visit: number }) {
     if (!code) return null;
     const k = urlKey(r.url || ''), s = sugg.filter((x: any) => isPaid(x) && k && urlKey(x.url || '') === k).sort((a: any, b: any) => String(b.created_at).localeCompare(String(a.created_at)))[0];
     const lang = guessLang({ name: r.name, url: r.url, description: s?.description || r.description, contact: s?.contact }), until = String(r.sponsored_until).slice(0, 10);
-    const l = renewalLetter({ lang, name: r.name, until, ended: until < today, home: !!r.sponsored_home, price: priceLabel(r.sponsored_home ? 'featured' : 'fast', lang), page: codes.page || 'https://elink.uz/sponsor/', code });
+    const l = renewalLetter({ lang, name: r.name, until, ended: until < today, home: !!r.sponsored_home, price: letterPrice(r.sponsored_home ? 'featured' : 'fast', lang), page: codes.page || 'https://elink.uz/sponsor/', code });
     const c = parseContact(s?.contact), copyIt = () => copy(l.body, 'Eslatma nusxalandi — homiyga yuboring 📨');
     if (c?.type === 'email') return <a className="spx-b" href={gmailUrl(c.value, l.subject, l.body)} target="_blank" rel="noopener" title="Gmail'da tayyor xat ochiladi, yuborishni o'zingiz bosasiz"><i className="fa-solid fa-envelope" style={{ color: '#6366f1' }} /> Eslatma xati</a>;
     if (c?.type === 'telegram') return <a className="spx-b" href={c.href} target="_blank" rel="noopener" onClick={copyIt} title="Matn nusxalanadi va Telegram chat ochiladi — qo'yib yuboring"><i className="fa-brands fa-telegram" style={{ color: '#229ED9' }} /> Eslatma (nusxa + chat)</a>;
@@ -224,7 +223,7 @@ export default function Sponsors(_: { visit: number }) {
                     <a href={s.url} target="_blank" rel="noopener">{getDomain(s.url)} <i className="fa-solid fa-arrow-up-right-from-square" style={{ fontSize: 9 }} /></a>
                     {s.description ? <div className="ds">{s.description}</div> : null}
                     <div className="spx-chips">
-                      {t ? <Chip ico={t.ico} text={`${t.label} · $${PRICE[s.plan]}`} color={t.color} /> : null}
+                      {t ? <Chip ico={t.ico} text={`${t.label} · $${usdAt(s.plan, s.created_at)}`} color={t.color} /> : null}
                       {d ? <Chip ico={d.late ? 'fa-triangle-exclamation' : 'fa-clock'} text={d.text} color={d.late ? '#dc2626' : d.warn ? '#d97706' : '#059669'} /> : null}
                       <Chip ico={has ? 'fa-circle-check' : 'fa-plus'} text={has ? 'Katalogda bor' : 'Yangi resurs'} color={has ? '#2563eb' : '#64748b'} />
                     </div>

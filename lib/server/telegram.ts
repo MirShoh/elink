@@ -1,5 +1,6 @@
 // Admin chatga xabar (muammo / taklif). Matnni server tuzadi, maydonlar HTML-escape — begona matn yuborib bo'lmaydi.
 import 'server-only';
+import { usdAt } from '@/lib/listing-plans';
 
 const TG_BOT_TOKEN = process.env.TG_BOT_TOKEN || '';
 const TG_CHAT_ID = process.env.TG_CHAT_ID || '';
@@ -11,9 +12,9 @@ const now = () => new Date().toLocaleString('uz-UZ', { timeZone: 'Asia/Tashkent'
 export const reportText = (p: { name: string; url: string; reason: string }) =>
   `⚠️ <b>Muammo bildirish</b>\n\n🌐 Sayt: <b>${f(p.name, 200)}</b>\n🔗 ${f(p.url, 500)}\n❗ Sabab: ${f(p.reason, 1000)}\n⏰ ${now()}`;
 
-const PLAN_LINE: Record<string, string> = { fast: '⬆️ <b>Bo\'lim tepasi 30 kun</b> — $3.99, 24 soatda ko\'rib chiqing (to\'lov uchun bog\'laning)', featured: '🏠 <b>Bosh sahifa 30 kun + ✓ belgi</b> — $9.99, 12 soatda ko\'rib chiqing (to\'lov uchun bog\'laning)' };
+const PLAN_LINE: Record<string, string> = { fast: '⬆️ <b>Bo\'lim tepasi 30 kun</b> — {p}, 24 soatda ko\'rib chiqing (to\'lov uchun bog\'laning)', featured: '🏠 <b>Bosh sahifa 30 kun + ✓ belgi</b> — {p}, 12 soatda ko\'rib chiqing (to\'lov uchun bog\'laning)' };
 export const suggestText = (p: { name: string; url: string; desc?: string; contact?: string; plan?: string; existing?: boolean; admin?: string }) =>
-  (p.plan && PLAN_LINE[p.plan] ? `💰 ${PLAN_LINE[p.plan]}\n` : '') +
+  (p.plan && PLAN_LINE[p.plan] ? `💰 ${PLAN_LINE[p.plan].replace('{p}', () => '$' + usdAt(p.plan || '', new Date().toISOString()))}\n` : '') +
   (p.existing ? `♻️ <b>Katalogda bor resurs — homiylik so'rovi</b> (admin → Takliflar → "Homiy qilish")` : `💡 <b>Yangi resurs taklifi</b>`) +
   `\n\n📌 Nomi: <b>${f(p.name, 200)}</b>\n🔗 ${f(p.url, 500)}` +
   (p.desc ? `\n📝 ${f(p.desc, 1000)}` : '') + (p.contact ? `\n${/@.+\./.test(p.contact) && !p.contact.startsWith('@') ? '✉️ Email' : p.contact.startsWith('@') ? '✈️ Telegram' : '📞 Telefon'}: ${f(p.contact, 200)}` : '') + `\n⏰ ${now()}` +

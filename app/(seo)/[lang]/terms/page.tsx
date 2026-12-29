@@ -5,6 +5,7 @@ import { isLang, PREFIX, type Lang } from '@/lib/i18n/core';
 import { SITE } from '@/lib/catalog-meta';
 import { getSeo } from '@/lib/server/seo-data';
 import { altOf, navOf, pageMeta } from '@/lib/server/seo-page';
+import { SALE_TEXT } from '@/lib/sale';
 import { FEATURED_DAYS, priceLabel } from '@/lib/listing-plans';
 import Shell from '@/components/seo/Shell';
 
@@ -28,6 +29,7 @@ function text(lang: Lang) {
       ['Оплата', [
         'Онлайн-оплата скоро появится. Сейчас, если вы выбрали платный вариант, мы свяжемся с вами по указанному Telegram или телефону и сообщим, как оплатить.',
         'Срок размещения начинается с момента, когда ресурс появился на своём месте.',
+        SALE_TEXT[lang].terms,
       ]],
       ['Пометка рекламы', [
         'Платные места всегда отмечены как «Спонсор», а ссылки на них имеют атрибут rel="sponsored". Мы не обещаем позиции в поиске Google или Яндекс.',
@@ -51,6 +53,7 @@ function text(lang: Lang) {
       ['Payment', [
         'Online payment is coming soon. For now, if you choose a paid option, we will contact you via the Telegram or phone you gave and explain how to pay.',
         'The placement period starts when the resource appears in its spot.',
+        SALE_TEXT[lang].terms,
       ]],
       ['Advertising label', [
         'Paid placements are always marked "Sponsored", and their links carry rel="sponsored". We do not promise any position in Google or other search engines.',
@@ -74,6 +77,7 @@ function text(lang: Lang) {
       ["To'lov", [
         "Onlayn to'lov tez orada qo'shiladi. Hozircha pullik tanlovni tanlasangiz, siz ko'rsatgan Telegram yoki telefon orqali bog'lanib, qanday to'lashni aytamiz.",
         "Joylashuv muddati resurs o'z joyida paydo bo'lgan kundan boshlanadi.",
+        SALE_TEXT[lang].terms,
       ]],
       ['Reklama belgisi', [
         "Pullik joylar doim \"Homiy\" deb belgilanadi, ularning havolalarida rel=\"sponsored\" bo'ladi. Google yoki Yandex qidiruvida biror o'rin va'da qilinmaydi.",

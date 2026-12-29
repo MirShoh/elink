@@ -10,6 +10,8 @@ import { pt } from '@/lib/planner/i18n';
 import SbToggle from '@/components/SbToggle';
 import { getGuideList } from '@/lib/server/guides';
 import SiteFooter from '@/components/SiteFooter';
+import SaleBar from '@/components/shared/SaleBar';
+import SalePopup from '@/components/shared/SalePopup';
 import StaleReload from '@/components/StaleReload';
 
 export type Crumb = { label: string; href?: string };
@@ -85,6 +87,7 @@ export default function Shell({ lang, active, crumbs, alt, nav, children, noFoot
   return (
     <div className="shell">
       <StaleReload />
+      <SalePopup lang={lang} />
       <Sidebar active={active} lang={lang} nav={nav} />
       <div className="col">
         <header className="topbar glass">
@@ -99,6 +102,8 @@ export default function Shell({ lang, active, crumbs, alt, nav, children, noFoot
           </nav>
           <ThemeButton dark={u.dark} light={u.light} toDark={u.toDark} toLight={u.toLight} />
         </header>
+        {/* Reklama sahifasida aksiya tariflar yonida yozilgan — chiziq takrorlanmaydi */}
+        {alt.uz === '/advertise/' ? null : <SaleBar lang={lang} />}
         <main>{children}</main>
         {noFooter ? null : <SiteFooter lang={lang} total={nav.total} suggest={<SuggestButton className="ft-link">{u.suggest}</SuggestButton>} guides={<A href={P(lang, '/how-to/')}>{u.guides}</A>} />}
       </div>

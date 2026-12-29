@@ -8,6 +8,7 @@ import '@fortawesome/fontawesome-free/css/solid.min.css';
 import '@fortawesome/fontawesome-free/css/brands.min.css';
 import '@/styles/catalog.css';
 import { jakarta } from '@/lib/fonts';
+import { SALE_HEAD } from '@/lib/sale';
 import { PLANNER_ON } from '@/lib/nav-menu';
 import { catName, isLang, LANGS, UI } from '@/lib/i18n/core';
 import NewYear from '@/components/widgets/NewYear';
@@ -73,7 +74,7 @@ export default async function CatalogLayout({ children, params }: { children: Re
     <html lang={lang} prefix="og: https://ogp.me/ns#" className={jakarta.variable} data-planner={PLANNER_ON ? '1' : undefined} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: LANG_SCRIPT }} />
-        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT + SALE_HEAD }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson(homeJsonLd(lang, total, cats)) }} />
         <script type="speculationrules" dangerouslySetInnerHTML={{ __html: SPECULATION }} />
         <link rel="preconnect" href="https://www.google.com" crossOrigin="" />

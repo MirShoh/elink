@@ -1,5 +1,6 @@
 // Resurs takliflari (asl renderSuggestions / setSuggStatus / deleteSugg / addFromSugg)
 'use client';
+import { usdAt } from '@/lib/listing-plans';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { Guess } from '@/lib/suggest-section';
 import { adminApproveSuggestion, adminCheckSites, adminGuessSections, adminSponsorReportLink, adminSponsorSuggestion, type SiteCheck } from '@/lib/actions/admin';
@@ -23,7 +24,7 @@ const adHint = (s: any) => /[?&](utm_[a-z]+|ref|referral)=/i.test(String(s.url |
 
 // Pullik tanlov (33.3): fast = 30 kun bo'lim tepasi (24 soat), featured = 30 kun bosh sahifa + bo'lim tepasi (12 soat). Onlayn to'lov hali yo'q — admin kontakt orqali bog'lanadi.
 const isPaid = (s: any) => s.plan === 'fast' || s.plan === 'featured';
-const PLAN_BADGE: Record<string, [string, string]> = { fast: ["⬆️ Bo'lim tepasi — $3.99", "30 kun bo'lim tepasida so'raldi, 24 soatda ko'rib chiqing. To'lov uchun kontakt orqali bog'laning"], featured: ['🏠 Bosh sahifa — $9.99', "30 kun bosh sahifada (va bo'lim tepasida) + ✓ tasdiqlangan belgisi so'raldi, 12 soatda ko'rib chiqing. To'lov uchun kontakt orqali bog'laning"] };
+const PLAN_BADGE: Record<string, [string, string]> = { fast: ["⬆️ Bo'lim tepasi", "30 kun bo'lim tepasida so'raldi, 24 soatda ko'rib chiqing. To'lov uchun kontakt orqali bog'laning"], featured: ['🏠 Bosh sahifa', "30 kun bosh sahifada (va bo'lim tepasida) + ✓ tasdiqlangan belgisi so'raldi, 12 soatda ko'rib chiqing. To'lov uchun kontakt orqali bog'laning"] };
 
 const PILLS: [string, string][] = [['all', 'Barchasi'], ['pending', '⏳ Kutmoqda'], ['paid', '💰 Pullik'], ['approved', '✅ Tasdiqlandi'], ['rejected', '❌ Rad etildi'], ['reply', '✉️ Javob kutmoqda']];
 
@@ -239,7 +240,7 @@ export default function Suggestions(_: { visit: number }) {
                 <tr key={s.id ?? i}>
                   <td><input type="checkbox" aria-label={`${s.name || 'Taklif'}ni belgilash`} checked={sel.has(String(s.id))} onChange={() => toggle(s.id)} /></td>
                   <td style={{ color: 'var(--muted)' }}>{i + 1}</td>
-                  <td>{PLAN_BADGE[s.plan] ? <><span className="badge badge-pending" title={PLAN_BADGE[s.plan][1]} style={{ background: 'rgba(245,158,11,.15)', color: '#d97706', fontWeight: 800 }}>{PLAN_BADGE[s.plan][0]}</span> </> : null}<span style={{ fontWeight: 700, color: 'var(--text)' }}>{s.name || '—'}</span>{exists(s) ? <> <span className="tag-mini" title="Shu manzil katalogda allaqachon bor">katalogda bor</span></> : null}
+                  <td>{PLAN_BADGE[s.plan] ? <><span className="badge badge-pending" title={PLAN_BADGE[s.plan][1]} style={{ background: 'rgba(245,158,11,.15)', color: '#d97706', fontWeight: 800 }}>{PLAN_BADGE[s.plan][0]} — ${usdAt(s.plan, s.created_at)}</span> </> : null}<span style={{ fontWeight: 700, color: 'var(--text)' }}>{s.name || '—'}</span>{exists(s) ? <> <span className="tag-mini" title="Shu manzil katalogda allaqachon bor">katalogda bor</span></> : null}
                     {s.status === 'approved' && !exists(s) ? <> <span className="badge badge-pending" title="Tasdiqlangan, lekin saytda hali yo'q — Katalogga qo'shish yoki Takliflarga tugmasini bosing">saytda yo&apos;q</span></> : null}
                     {junkReason(s) ? <> <span className="badge badge-rejected">{junkReason(s)}</span></> : null}
                     {adHint(s) ? <> <span className="badge badge-pending" title="Havolada reklama belgisi (utm/ref) bor — saytdan havola olish uchun yuborilgan bo'lishi mumkin">reklama havolasi?</span></> : null}
