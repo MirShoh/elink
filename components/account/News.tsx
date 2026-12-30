@@ -19,6 +19,8 @@ const T: Record<Lang, Text> = {
   en: { tag: 'New in 2027', h: 'Meet the new eLink', acc: ['One account', 'No password needed'], fav: ['Saved items', 'On all your devices'], plan: ['My day', 'Telegram reminds you'], cm: ['Community', 'Members answer your questions'],
     task: 'English class', ask: 'Where can I design?', reply: 'Canva, for free', in: 'Sign in', go: 'Take a look', ok: 'Get started', later: 'Later', close: 'Close' },
 };
+/** Eski sahifani yangilaydi: qo'shimcha belgi 2 daqiqalik sahifa keshini chetlab o'tadi */
+const fresh = () => { const u = new URL(location.href); u.searchParams.set('y', '2027'); location.replace(u); };
 const SKIP = /\/(advertise|sponsor|terms|planner)\/|^\/share-/;
 
 export default function News({ lang }: { lang: Lang }) {
@@ -49,8 +51,8 @@ export default function News({ lang }: { lang: Lang }) {
   }, [on]);
   if (!open) return null;
   const user = on && getState().user;
-  const shut = () => { setOpen(false); if (!on) location.reload(); };        // eski sahifa yangilanadi
-  const main = () => { setOpen(false); if (!on) location.reload(); else if (!user) openAccount(); };
+  const shut = () => { setOpen(false); if (!on) fresh(); };        // eski sahifa yangilanadi
+  const main = () => { setOpen(false); if (!on) fresh(); else if (!user) openAccount(); };
   return (
     <Dialog cls="news" label={t.h} close={t.close} onClose={shut}>
       <div className="acc-news">
