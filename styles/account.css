@@ -1,7 +1,7 @@
 /* Akkaunt: kirish tugmasi, oynasi va eslatma. Ikkala qobiqda (katalog va statik sahifalar) bir xil ko'rinadi */
 .acc-btn{display:inline-flex;align-items:center;gap:8px;flex:none;cursor:pointer;font-family:inherit;font-weight:700;border:0;transition:background-color .15s,border-color .15s}
 .acc-btn .av{display:grid;place-items:center;border-radius:50%;background:#7c3aed;color:#fff;font-weight:800}
-.acc-btn:focus-visible,.acc-dlg :is(a,button,input):focus-visible,.acc-bar button:focus-visible{outline:2px solid #8b5cf6;outline-offset:2px}
+.acc-btn:focus-visible,.acc-dlg :is(a,button,input):focus-visible{outline:2px solid #8b5cf6;outline-offset:2px}
 .acc-btn.top{padding:8px 15px;border-radius:999px;background:#7c3aed;color:#fff;font-size:12.5px;line-height:1.62}.acc-btn.top:hover{background:#6d28d9}
 .acc-btn.top:has(.av){padding:5px 14px 5px 6px;background:#fff;border:1px solid #e2e8f0;color:#334155}.acc-btn.top .av{width:26px;height:26px;font-size:12px}
 .dark .acc-btn.top:has(.av){background:#0d1326;border-color:#1e2a44;color:#e8ecf5}.acc-btn .nm{max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -84,3 +84,10 @@
 
 /* Kirgandan keyin ochiladigan bo'lim belgisi: "Kirish" tugmasidagi odamcha */
 i.acc-lock{margin-left:auto;font-size:15px;color:#a78bfa}
+
+/* Kirgandan keyingi xabar */
+.acc-hi .tick{display:block;width:72px;height:72px;margin:4px auto 16px;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.acc-hi circle{stroke:#7c3aed;fill:#7c3aed;stroke-width:4}.acc-hi path{stroke:#fff;stroke-width:6;stroke-dasharray:1}
+.acc-hi p{margin:6px auto 22px;max-width:290px;font-size:15px;line-height:1.5;color:var(--m)}
+.acc-hi .go{width:100%;min-height:50px;border:0;border-radius:15px;background:#7c3aed;color:#fff;font:inherit;font-size:16px;font-weight:700;cursor:pointer}.acc-hi .go:hover{background:#6d28d9}
+@media (prefers-reduced-motion:no-preference){.acc-hi circle{transform-origin:50% 50%;animation:hi-c .35s cubic-bezier(.2,.9,.3,1.2)}.acc-hi path{animation:hi-p .35s .25s ease-out both}@keyframes hi-c{from{transform:scale(.4);opacity:0}}@keyframes hi-p{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}}

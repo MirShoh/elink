@@ -13,17 +13,17 @@ const T = {
     g: 'Google bilan kirish', tg: 'Telegram bilan kirish', again: 'Telegram: qayta urinish', wait: 'Botda START tugmasini bosing', exp: "Havola muddati tugadi, qayta urinib ko'ring.", err: "Telegram bilan ulanib bo'lmadi, qayta urinib ko'ring.",
     no: "Aloqa yo'q. Birozdan keyin qayta urinib ko'ring.", r: ['Kirish orqali ', 'shartlar', ' va ', 'maxfiylik qoidalari', 'ga rozilik bildirasiz.'],
     ok: 'Hammasi saqlangan', busy: 'Saqlanmoqda', late: "Aloqa yo'q, keyin o'zi saqlanadi", full: "Ba'zi yozuvlar akkauntga sig'madi", out: 'Chiqish', or: 'yoki', sure: 'Akkauntdan chiqasizmi?', stay: 'Qolish', lang: 'Til', dark: 'Tungi rejim',
-    outErr: "Aloqa yo'q, oxirgi o'zgarishlar hali saqlanmadi. Keyinroq urinib ko'ring.", hi: 'Kirdingiz' },
+    outErr: "Aloqa yo'q, oxirgi o'zgarishlar hali saqlanmadi. Keyinroq urinib ko'ring.", hi: 'Xush kelibsiz', go: 'Davom etish', keep: "{n} ta saqlanganingiz akkauntingizda, hamma qurilmangizda ochiladi.", none: "Endi saqlaganlaringiz va kun tartibingiz hamma qurilmangizda turadi." },
   ru: { in: 'Войти', acc: 'Аккаунт', title: 'Вход в eLink', close: 'Закрыть', sub: 'Сохранённое, личный список и план дня на всех ваших устройствах.',
     g: 'Войти через Google', tg: 'Войти через Telegram', again: 'Telegram: повторить', wait: 'Нажмите START в боте', exp: 'Срок ссылки истёк, попробуйте ещё раз.', err: 'Не удалось связаться с Telegram, попробуйте ещё раз.',
     no: 'Нет связи. Попробуйте чуть позже.', r: ['Входя, вы принимаете ', 'условия', ' и ', 'политику конфиденциальности', '.'],
     ok: 'Всё сохранено', busy: 'Сохраняем', late: 'Нет связи, сохранится позже', full: 'Часть записей не поместилась в аккаунт', out: 'Выйти', or: 'или', sure: 'Выйти из аккаунта?', stay: 'Остаться', lang: 'Язык', dark: 'Тёмная тема',
-    outErr: 'Нет связи, последние изменения ещё не сохранены. Попробуйте позже.', hi: 'Вы вошли' },
+    outErr: 'Нет связи, последние изменения ещё не сохранены. Попробуйте позже.', hi: 'Добро пожаловать', go: 'Продолжить', keep: 'Сохранённых записей в аккаунте: {n}. Они доступны на всех ваших устройствах.', none: 'Теперь сохранённое и план дня будут на всех ваших устройствах.' },
   en: { in: 'Sign in', acc: 'Account', title: 'Sign in to eLink', close: 'Close', sub: 'Your saved items, personal list and daily plan on every device.',
     g: 'Continue with Google', tg: 'Continue with Telegram', again: 'Telegram: try again', wait: 'Press START in the bot', exp: 'The link has expired, please try again.', err: 'Could not reach Telegram, please try again.',
     no: 'No connection. Please try again shortly.', r: ['By signing in you accept the ', 'terms', ' and ', 'privacy policy', '.'],
     ok: 'Everything is saved', busy: 'Saving', late: 'No connection, will be saved later', full: 'Some entries did not fit in the account', out: 'Sign out', or: 'or', sure: 'Sign out of your account?', stay: 'Stay', lang: 'Language', dark: 'Dark mode',
-    outErr: 'No connection, the latest changes are not saved yet. Please try later.', hi: 'Signed in' },
+    outErr: 'No connection, the latest changes are not saved yet. Please try later.', hi: 'Welcome', go: 'Continue', keep: 'Saved items in your account: {n}. You can open them on any device.', none: 'Your saved items and daily plan will now be on every device.' },
 } satisfies Record<Lang, Record<string, string | string[]>>;
 
 const MENU = 'el-acc-menu';
@@ -128,26 +128,41 @@ function Menu({ lang, s, at, onClose }: { lang: Lang; s: AccState; at: DOMRect; 
   );
 }
 
+const count = () => { try { return ['lh_favs', 'lh_custom_apps'].reduce((n, k) => { const v = JSON.parse(localStorage.getItem(k) || '[]'); return n + (Array.isArray(v) ? v.length : 0); }, 0); } catch { return 0; } };
+/** Kirgandan keyin bir marta: kim kirgani va yozuvlari joyida ekani */
+function Welcome({ lang, s, onClose }: { lang: Lang; s: AccState; onClose: () => void }) {
+  const t = T[lang], ref = useRef<HTMLDivElement>(null), [n] = useState(count);
+  return (
+    <Dialog cls="hello" label={t.hi} close={t.close} onClose={onClose}>
+      <div className="acc-hi" ref={ref}>
+        <svg className="tick" viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="33" pathLength="1" /><path d="M22 37.5 32 47.500 51 27" pathLength="1" /></svg>
+        <h2>{t.hi}{s.user ? `, ${s.user.trim().split(/\s+/)[0]}` : ''}!</h2>
+        <p role="status">{n && s.st === 'ok' ? t.keep.replace('{n}', String(n)) : t.none}</p>
+        <button type="button" className="go" autoFocus onClick={() => ref.current?.closest('dialog')?.close()}>{t.go}</button>
+      </div>
+    </Dialog>
+  );
+}
+
 /** Sahifada bitta: tenglashtirishni boshlaydi, oynani ko'rsatadi */
 export default function AccountHost({ lang }: { lang: Lang }) {
   const s = useAcc(), t = T[lang];
-  const [open, setOpen] = useState(false), [bar, setBar] = useState(false), [menu, setMenu] = useState<DOMRect | null>(null);
+  const [open, setOpen] = useState(false), [hello, setHello] = useState(false), [menu, setMenu] = useState<DOMRect | null>(null);
   const shutMenu = useCallback(() => setMenu(null), []);
   const done = useCallback(async () => {
     const ok = await check();
     if (PLANNER_ON) void import('@/lib/planner/sync').then(m => m.check());   // ishlar ham shu akkauntda
-    if (ok) { setOpen(false); setBar(true); }
+    if (ok) { setOpen(false); setHello(true); }
   }, []);
   useEffect(() => {
     if (!ACCOUNT_WAYS.length) return;
     try { start(); } catch { return; }                                         // xotira yopiq bo'lsa akkauntsiz ishlaydi
-    const show = () => { setBar(false); setOpen(true); if (!getState().login) void check(); };
-    const hi = () => { setBar(true); if (PLANNER_ON) void import('@/lib/planner/sync').then(m => m.check()); };
+    const show = () => { setHello(false); setOpen(true); if (!getState().login) void check(); };
+    const hi = () => { setHello(true); if (PLANNER_ON) void import('@/lib/planner/sync').then(m => m.check()); };
     const onMenu = (e: Event) => { const at = (e as CustomEvent<DOMRect>).detail; setMenu(m => m ? null : at); if (!getState().login) void check(); };
     window.addEventListener(MENU, onMenu); window.addEventListener(OPEN, show); window.addEventListener('el-acc-in', hi);
     return () => { window.removeEventListener(MENU, onMenu); window.removeEventListener(OPEN, show); window.removeEventListener('el-acc-in', hi); };
   }, []);
-  useEffect(() => { if (!bar) return; const x = setTimeout(() => setBar(false), 4000); return () => clearTimeout(x); }, [bar]);
   useEffect(() => { const c = document.documentElement.classList; c.toggle('el-user', !!s.user); c.toggle('el-guest', ACCOUNT_WAYS.length > 0 && !s.user && !s.off); if (!s.user) setMenu(null); }, [s.user, s.off]);
   if (!ACCOUNT_WAYS.length) return null;
   // Kirmasdan yopilsa, boshlangan ish ham unutiladi: keyin kutilmaganda saqlanib qolmasin
@@ -156,7 +171,7 @@ export default function AccountHost({ lang }: { lang: Lang }) {
     <>
       {open && !s.user ? <Dialog label={t.title} close={t.close} onClose={closed}><SignIn lang={lang} login={s.login} onDone={done} /></Dialog> : null}
       {menu && s.user ? <Menu lang={lang} s={s} at={menu} onClose={shutMenu} /> : null}
-      {bar ? <div className="acc-bar" role="status"><i className="fa-solid fa-circle-check" aria-hidden="true" />{t.hi}</div> : null}
+      {hello && s.user ? <Welcome lang={lang} s={s} onClose={() => setHello(false)} /> : null}
     </>
   );
 }
