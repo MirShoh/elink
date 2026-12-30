@@ -34,7 +34,7 @@ float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5);}
 void main(){float a=vC.a*(1.-vS.x*vS.x*.85);if(vS.z>=2.)a*=.18+1.9*step(.7,h(vec2(floor(vS.y*75.),floor(vS.z*997.))));o=vec4(vC.rgb*a,1);}`;
 // Raqam changi: har zarra eski joyidan yangisiga yoy bo'ylab uchadi; uF dan keyin osmonga sochiladi
 const DUST_VS = HEAD + `
-layout(location=0)in vec4 aA;layout(location=1)in vec4 aR;layout(location=2)in float aE;
+layout(location=0)in vec4 aA;layout(location=1)in vec4 aR;layout(location=2)in float aE;layout(location=3)in vec4 aC;
 uniform vec2 uRes;uniform float uT,uW,uDur,uF,uPx,uAmp,uCy,uSz;out vec3 vC;
 void main(){float dl=aR.x*.45,x=clamp(((uT-uW)/uDur-dl)/(1.-.45),0.,1.),e=1.-pow(1.-x,3.);
 vec2 d=aA.zw-aA.xy,p=mix(aA.xy,aA.zw,e);float L=length(d),fly=sin(3.1416*e);
@@ -47,7 +47,7 @@ vec3 g=mix(vec3(1.25,1.08,.7),mix(vec3(1.2,.68,.2),vec3(.95,.36,.09),gy),smooths
 float sw=fract(uT*.3)*3.4-1.2,sh=exp(-pow((aA.z/uRes.x*2.-1.)*1.3+gy*.3-sw,2.)*34.);
 float tw=pow(max(0.,sin(uT*(3.+aR.y*6.)+aR.x*60.)),14.);
 float b=mix(.5,1.05,aE)+sh*1.5+tw*2.2+fly*.5*step(.5,L);
-vC=g*b*a+vec3(1,.95,.85)*(sh*.35+tw*.6)*a;
+vC=g*b*a+vec3(1,.95,.85)*(sh*.35+tw*.6)*a;if(aC.a>.5)vC=aC.rgb*(1.15+tw*1.2+fly*.6)*a;
 gl_PointSize=uPx*(mix(.85,1.1,aE)+tw*.7);gl_Position=vec4(p.x/uRes.x*2.-1.,1.-p.y/uRes.y*2.,0,1);if(a<.01)gl_Position=vec4(2,2,0,1);}`;
 const DUST_FS = HEAD + 'in vec3 vC;out vec4 o;void main(){float d=length(gl_PointCoord-.5)*2.;o=vec4(vC*smoothstep(1.,.45,d),1);}';
 const BLUR_FS = HEAD + `in vec2 uv;uniform sampler2D uS;uniform vec2 uD;uniform float uBox;out vec4 o;
@@ -211,23 +211,30 @@ export function runSalyut({ words, wish, count = false, onEnd }: Show): () => vo
 
   // ── Yozuv ──
   const digits = phone ? Math.min(W * 0.86 / 2.5, H * 0.2) : Math.min(H * 0.33, W * 0.17);   // to'rt xonali yozuv harfi balandligi
-  type Pt = [number, number, number];
+  type Pt = [number, number, number, number?, number?, number?];   // x, y, chet; r, g, b — o'z rangi (logotip)
   const dotGap = Math.max(phone ? 1.9 : 2.3, digits / 74);
+  /** Chizilgan shaklni zarralarga aylantiradi: chetlari zich, ichi yengil yoyilgan */
+  const stamp = (cw: number, chh: number, ox: number, oy: number, gap: number, draw: (g: CanvasRenderingContext2D) => void, own = false): Pt[] => {
+    const c = document.createElement('canvas'), g = c.getContext('2d', { willReadFrequently: true })!;
+    c.width = cw = Math.ceil(cw); c.height = chh = Math.ceil(chh); draw(g);
+    const d = g.getImageData(0, 0, cw, chh).data, at = (x: number, y: number) => ((y | 0) * cw + (x | 0)) * 4, on = (x: number, y: number) => x >= 0 && y >= 0 && x < cw && y < chh && d[at(x, y) + 3] > 128;
+    const out: Pt[] = [], e = gap * 1.05, lin = (v: number) => Math.pow(v / 255, 2.2);
+    for (let y = 0; y < chh; y += gap) for (let x = 0; x < cw; x += gap) {
+      if (!on(x, y)) continue;
+      if (own) { const k = at(x, y); out.push([ox + x, oy + y, 1, lin(d[k]), lin(d[k + 1]), lin(d[k + 2])]); continue; }
+      const edge = !on(x - e, y) || !on(x + e, y) || !on(x, y - e) || !on(x, y + e);
+      if (edge) out.push([ox + x, oy + y, 1]); else if (Math.sin(x * 12.99 + y * 78.23) * 43758.5 % 1 > -0.35) out.push([ox + x + Math.sin(y * 9.1 + x) * gap * 0.4, oy + y + Math.cos(x * 7.3 + y) * gap * 0.4, 0]);
+    }
+    return out;
+  };
+  const text = (ch: string, size: number, x: number, y: number, wide: number, gap = dotGap) => {
+    const cw = Math.ceil(size * wide), chh = Math.ceil(size * 1.2);
+    return stamp(cw, chh, x - cw / 2, y - chh / 2, gap, g => { g.font = `800 ${size}px ${font}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(ch, cw / 2, chh / 2 + size * 0.04); });
+  };
   /** Har harf alohida katakda: "2026" → "2027" da faqat oxirgi raqam o'zgaradi */
   const glyphs = (txt: string, tick: number): Pt[][] => {
     const year = txt.length > 2, size = year ? digits : digits * (phone ? 1.35 : 1.15), adv = size * 0.64;
-    const cells = (year ? [...txt] : [txt]).map((ch, i, all) => {
-      const c = document.createElement('canvas'), g = c.getContext('2d', { willReadFrequently: true })!, cw = Math.ceil(size * (year ? 0.9 : 1.5)), chh = Math.ceil(size * 1.2);
-      c.width = cw; c.height = chh; g.font = `800 ${size}px ${font}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(ch, cw / 2, chh / 2 + size * 0.04);
-      const d = g.getImageData(0, 0, cw, chh).data, on = (x: number, y: number) => x >= 0 && y >= 0 && x < cw && y < chh && d[((y | 0) * cw + (x | 0)) * 4 + 3] > 128;
-      const out: Pt[] = [], ox = W / 2 + (i - (all.length - 1) / 2) * adv - cw / 2, oy = cy - chh / 2;
-      for (let y = 0; y < chh; y += dotGap) for (let x = 0; x < cw; x += dotGap) {
-        if (!on(x, y)) continue;
-        const e = dotGap * 1.05, edge = !on(x - e, y) || !on(x + e, y) || !on(x, y - e) || !on(x, y + e);
-        if (edge) out.push([ox + x, oy + y, 1]); else if (Math.sin(x * 12.99 + y * 78.23) * 43758.5 % 1 > -0.35) out.push([ox + x + Math.sin(y * 9.1 + x) * dotGap * 0.4, oy + y + Math.cos(x * 7.3 + y) * dotGap * 0.4, 0]);
-      }
-      return out;
-    });
+    const cells = (year ? [...txt] : [txt]).map((ch, i, all) => text(ch, size, W / 2 + (i - (all.length - 1) / 2) * adv, cy, year ? 0.9 : 1.5));
     // Sanoq soati: 60 chiziq, har soniyada oltitasi so'nadi
     if (tick) { const ring: Pt[] = [], r = size * 0.86; for (let i = 0; i < tick * 6; i++) { const a = -Math.PI / 2 - i / 60 * TAU, big = i % 5 === 0; for (let q = 0; q < (big ? 9 : 5); q++) for (const o of big ? [-1, 0, 1] : [0]) ring.push([W / 2 + Math.cos(a) * (r + q * dotGap * 1.1) - Math.sin(a) * o * dotGap, cy + Math.sin(a) * (r + q * dotGap * 1.1) + Math.cos(a) * o * dotGap, 1]); } cells.push(ring); }
     return cells;
@@ -235,17 +242,17 @@ export function runSalyut({ words, wish, count = false, onEnd }: Show): () => vo
   // Birinchi yozuv changi ekrandagi resurs kartochkalaridan ko'tariladi
   const from: [number, number][] = [...document.querySelectorAll('.card-logo-wrap,.t-logo,.rc')].map(e => e.getBoundingClientRect()).filter(r => r.width && r.top > 0 && r.bottom < H).slice(0, 60).map(r => [r.left + Math.min(22, r.width / 2), r.top + r.height / 2]);
   if (from.length < 6) for (let i = 0; i < 24; i++) from.push([W * (i + 0.5) / 24, ground - city.h * 0.2]);
-  let cells: Pt[][] = [], dustN = 0, wordAt = 0, wordDur = 1;
+  let cells: Pt[][] = [], dustN = 0, wordAt = 0, wordDur = 1, dustCy = cy, dustSz = digits, dustGap = dotGap;
   const dustBuf = gl.createBuffer(), dustVao = gl.createVertexArray();
   gl.bindVertexArray(dustVao); gl.bindBuffer(gl.ARRAY_BUFFER, dustBuf);
-  for (const [i, n, o] of [[0, 4, 0], [1, 4, 16], [2, 1, 32]]) { gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, n, gl.FLOAT, false, 36, o); }
-  const setWord = (txt: string, tick: number, at: number, dur: number) => {
-    const next = glyphs(txt, tick), all = cells.flat(), same = cells.length === next.length, data: number[] = [];
+  for (const [i, n, o] of [[0, 4, 0], [1, 4, 16], [2, 1, 32], [3, 4, 36]]) { gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, n, gl.FLOAT, false, 52, o); }
+  const setWord = (next: Pt[][], at: number, dur: number) => {
+    const all = cells.flat(), same = cells.length === next.length, data: number[] = [];
     next.forEach((cell, ci) => {
       const old = same ? cells[ci] : all, still = same && old.length === cell.length && old.every((p, i) => p[0] === cell[i][0] && p[1] === cell[i][1]);
-      cell.forEach((p, i) => { const o = still ? p : old.length ? old[Math.floor(Math.random() * old.length)] : from[i % from.length]; data.push(o[0], o[1], p[0], p[1], Math.random(), Math.random(), Math.random(), Math.random(), p[2]); });
+      cell.forEach((p, i) => { const o = still ? p : old.length ? old[Math.floor(Math.random() * old.length)] : from[i % from.length]; data.push(o[0], o[1], p[0], p[1], Math.random(), Math.random(), Math.random(), Math.random(), p[2], p[3] ?? 0, p[4] ?? 0, p[5] ?? 0, p[3] === undefined ? 0 : 1); });
     });
-    cells = next; dustN = data.length / 9; wordAt = at; wordDur = dur;
+    cells = next; dustN = data.length / 13; wordAt = at; wordDur = dur;
     gl.bindBuffer(gl.ARRAY_BUFFER, dustBuf); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(data), gl.DYNAMIC_DRAW);
   };
 
@@ -264,7 +271,23 @@ export function runSalyut({ words, wish, count = false, onEnd }: Show): () => vo
     shell(turn, W / 2 + digits * 0.96, cy, 'peony', GOLD, AMBER, phone ? 0.75 : 0.7);   // oxirgi "6" ga tegib, uni "7" ga aylantiradi
     fall = party(turn + 0.5);
   }
-  let endAt = fall + 7.4, cut = 1e9, calm = false, veil = 0, done = false, raf = 0, last = 0, slow = 0, said = false;
+
+  // ── Yakun: oltin yomg'ir uchqunlari eLink logotipiga yig'iladi, so'ng logotip saytning o'z logotipi ustiga uchib qo'nadi ──
+  const L = Math.min(digits * (phone ? 1.15 : 0.95), 210), lx = W / 2, ly = H * (phone ? 0.34 : 0.33), logoAt = fall + 4.1, flyAt = logoAt + 3.3, FLY = 1;
+  const mark = new Image(); mark.src = '/images/eLink_Logo.png'; mark.alt = ''; mark.className = 'salyut-logo'; mark.style.width = mark.style.height = `${L}px`;
+  const home = [...document.querySelectorAll<HTMLImageElement>('img[src*="eLink_Logo"]')].map(e => e.getBoundingClientRect()).find(q => q.width > 8 && q.left >= 0 && q.right <= W && q.top >= 0 && q.bottom < H * 0.4);
+  const hx = home ? home.left + home.width / 2 : lx, hy = home ? home.top + home.height / 2 : ly;
+  light(logoAt + 1.35, lx, ly, VIOLET, 1.1, 1.8);
+  if (home) for (let i = 0; i < 44; i++) { const a = i / 44 * TAU, v = rnd(90, 210); add(flyAt, flyAt + FLY * 0.96, hx, hy, 0, [Math.cos(a) * v, Math.sin(a) * v, 0], rnd(0.6, 1), 2.4, 60, 0.16, 1.7, i % 3 ? VIOLET : ROSE, i % 2 ? GOLD : ROSE); }
+  const setLogo = () => {
+    if (!mark.complete || !mark.naturalWidth) return;      // rasm yuklanmagan bo'lsa — logotipsiz tugaydi
+    from.length = 0; for (let i = 0; i < 400; i++) { const a = rnd(0, TAU), q = Math.sqrt(Math.random()); from.push([lx + Math.cos(a) * q * W * 0.44, H * 0.34 + Math.sin(a) * q * H * 0.27]); }
+    const gap = Math.max(phone ? 1.5 : 1.9, L / 92), ts = L * 0.5, ty = ly + L * 0.82;
+    cells = []; dustCy = ty; dustSz = ts; dustGap = gap; dustF = home ? flyAt : endAt - 1.6;
+    setWord([stamp(L, L, lx - L / 2, ly - L / 2, gap, g => g.drawImage(mark, 0, 0, L, L), true), text('eLink', ts, lx, ty, 3.4, Math.max(1.5, ts / 52))], logoAt, 1.7);
+    logo = true;
+  };
+  let endAt = flyAt + 2.1, dustF = fall, logo = false, cut = 1e9, calm = false, veil = 0, done = false, raf = 0, last = 0, slow = 0, said = false;
   sparks.sort((a, b) => a[3] - b[3]);
   const births = Float32Array.from(sparks, x => x[3]), sparkBuf = gl.createBuffer(), sparkVao = gl.createVertexArray();
   gl.bindVertexArray(sparkVao); gl.bindBuffer(gl.ARRAY_BUFFER, sparkBuf); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(sparks.flat()), gl.STATIC_DRAW);
@@ -274,7 +297,17 @@ export function runSalyut({ words, wish, count = false, onEnd }: Show): () => vo
   // Tabrik — oddiy matn: har qanday ekranda tiniq
   const p = document.createElement('p'); p.className = 'salyut-wish'; p.style.top = `${Math.round(cy + digits * (phone ? 0.62 : 0.6))}px`;
   wish.split(' ').forEach((w, i) => { const o = document.createElement('span'), n = document.createElement('i'); n.textContent = w; n.style.transitionDelay = `${i * 0.09}s`; o.append(n); p.append(o, ' '); });
-  box.append(p); document.body.append(box);
+  box.append(p, mark); document.body.append(box);
+  /** Chang yig'ilgach haqiqiy logotip tiniqlashadi, keyin yoy chizib sayt sarlavhasidagi o'rniga boradi */
+  let gone = 0;
+  const placeLogo = (t: number) => {
+    if (calm && !gone) gone = t;
+    const u = Math.min(1, Math.max(0, (t - flyAt) / FLY)), e = home ? (u < 0.5 ? 4 * u * u * u : 1 - Math.pow(2 - 2 * u, 3) / 2) : 0, z = home ? 1 + (home.width / L - 1) * e : 1;
+    const pop = 1 + 0.06 * Math.exp(-Math.pow((t - logoAt - 1.65) * 5, 2));
+    const o = Math.min(1, Math.max(0, (t - logoAt - 1.15) / 0.5)) * (gone ? Math.max(0, 1 - (t - gone) * 5) : home ? Math.min(1, Math.max(0, (flyAt + FLY + 0.25 - t) * 5)) : Math.min(1, Math.max(0, (endAt - 1.2 - t) * 2)));
+    mark.style.opacity = String(o);
+    mark.style.transform = `translate(${lx + (hx - lx) * e - L / 2}px,${ly + (hy - ly) * e + Math.sin(Math.PI * e) * H * 0.07 - L / 2}px) scale(${z * pop}) rotate(${-Math.sin(Math.PI * e) * 14}deg)`;
+  };
 
   const shrink = (s: T, d: T) => {
     gl.useProgram(P.blur); gl.bindVertexArray(quad); gl.activeTexture(gl.TEXTURE0); gl.uniform1i(U(P.blur, 'blur', 'uS'), 0); gl.uniform1f(U(P.blur, 'blur', 'uBox'), 1);
@@ -291,14 +324,16 @@ export function runSalyut({ words, wish, count = false, onEnd }: Show): () => vo
     const now = performance.now(), t = (now - start) / 1000, ms = now - last, dt = Math.min(0.1, ms / 1000); last = now;
     // Qurilma ulgurmasa aniqlik pasayadi, harakat vaqti o'zgarmaydi
     if (ms > 27 && ms < 500) { if (++slow > 18 && scale > 0.6) { scale = Math.max(0.6, scale * 0.75); slow = 0; sizes(); } } else if (slow > 0) slow -= 0.4;
-    while (plan.length && t >= plan[0].t && fall > plan[0].t) { const x = plan.shift()!; if (!plan.length || plan[0].t > t) setWord(x.w, x.tick, x.t, x.dur); }
+    while (plan.length && t >= plan[0].t && fall > plan[0].t) { const x = plan.shift()!; if (!plan.length || plan[0].t > t) setWord(glyphs(x.w, x.tick), x.t, x.dur); }
     if (calm && cut > 1e8) cut = t;
     // Yarim tunda odam sahifani surib yursa ham "2027" ko'rinib ulguradi; boshqa payt yozuv darhol sochiladi
-    if (calm) { const f = Math.max(cut, count ? turn + 1.8 : 0); if (f < fall) { fall = f; endAt = fall + 3; } }
+    if (calm) { const f = Math.max(cut, count ? turn + 1.8 : 0); if (f < fall) { fall = dustF = f; } dustF = Math.min(dustF, Math.max(cut, fall)); endAt = Math.min(endAt, Math.max(cut, fall) + 3); }
+    if (!logo && !calm && t >= logoAt && t < flyAt - 1) setLogo();
+    if (logo) placeLogo(t);
     if (t >= endAt) { stop(); return; }
     if (!said && t > turn + 1.1 && t < fall) { said = true; p.classList.add('on'); }
     if (said && t > fall - 0.35) p.classList.remove('on');
-    const goal = calm || t > endAt - 1.7 ? 0 : 1; veil += (goal - veil) * (1 - Math.exp(-dt * (calm ? 7 : goal ? 3.4 : 2.6)));
+    const goal = calm || t > flyAt + 0.1 ? 0 : 1; veil += (goal - veil) * (1 - Math.exp(-dt * (calm ? 7 : 3.4)));
 
     // 1. Uchqunlar va yozuv
     gl.bindFramebuffer(gl.FRAMEBUFFER, main.fb); gl.viewport(0, 0, main.w, main.h); gl.clearColor(0, 0, 0, 1); gl.clear(gl.COLOR_BUFFER_BIT);
@@ -310,9 +345,9 @@ export function runSalyut({ words, wish, count = false, onEnd }: Show): () => vo
       gl.uniform2f(U(P.spark, 'spark', 'uRes'), W, H); gl.uniform1f(U(P.spark, 'spark', 'uT'), t); gl.uniform1f(U(P.spark, 'spark', 'uCut'), cut); gl.uniform1f(U(P.spark, 'spark', 'uMin'), 0.62 / scale);
       gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 16, i1 - i0);
     }
-    if (dustN && t < fall + 4) {
+    if (dustN && t < dustF + 4) {
       gl.useProgram(P.dust); gl.bindVertexArray(dustVao); const u = (n: string, v: number) => gl.uniform1f(U(P.dust, 'dust', n), v);
-      gl.uniform2f(U(P.dust, 'dust', 'uRes'), W, H); u('uT', t); u('uW', wordAt); u('uDur', wordDur); u('uF', fall); u('uPx', dotGap * 1.12 * scale); u('uAmp', digits * (count ? 0.5 : 0.8)); u('uCy', cy); u('uSz', digits);
+      gl.uniform2f(U(P.dust, 'dust', 'uRes'), W, H); u('uT', t); u('uW', wordAt); u('uDur', wordDur); u('uF', dustF); u('uPx', dustGap * 1.12 * scale); u('uAmp', digits * (count ? 0.5 : 0.8)); u('uCy', dustCy); u('uSz', dustSz);
       gl.drawArrays(gl.POINTS, 0, dustN);
     }
     gl.disable(gl.BLEND);
