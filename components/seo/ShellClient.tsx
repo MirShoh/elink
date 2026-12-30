@@ -88,7 +88,7 @@ export function PlanBadge() {
 
 /** Kirmagan odamga: bo'lim akkaunt bilan ochiladi */
 export function Lock() {
-  return useLocked() ? <i className="acc-lock fa-solid fa-lock" aria-hidden="true" /> : null;
+  return useLocked() ? <i className="acc-lock fa-solid fa-circle-user" aria-hidden="true" /> : null;
 }
 
 export function SuggestButton({ children, className }: { children: ReactNode; className: string }) {

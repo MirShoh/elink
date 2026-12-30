@@ -14,6 +14,9 @@ import { ACCOUNT_WAYS, PLANNER_ON } from '@/lib/nav-menu';
 import { catName, isLang, LANGS, UI } from '@/lib/i18n/core';
 import { ACCOUNT_HEAD } from '@/lib/account/head';
 import AccountHost from '@/components/account/Account';
+import News from '@/components/account/News';
+import NavBusy from '@/components/shared/NavBusy';
+import { SPECULATION } from '@/lib/speculation';
 import NewYear from '@/components/widgets/NewYear';
 import Salyut from '@/components/widgets/Salyut';
 import { homeJsonLd, homeMetadata, ldJson } from '@/lib/server/home-meta';
@@ -63,7 +66,6 @@ a.setAttribute('href',a.getAttribute('href').split('?')[0]+q);},true);})();`;
 const THEME_SCRIPT = `(function(){var d=document.documentElement;try{var _n=new Date(),_m=_n.getMonth(),_d=_n.getDate();if((_m===11&&_d>=10)||(_m===0&&_d<=14))d.classList.add('ny');if(localStorage.lh_sb_mini==='1')d.classList.add('sb-mini');if(localStorage.lh_theme==='dark'||(!('lh_theme' in localStorage)&&window.matchMedia('(prefers-color-scheme: dark)').matches))d.classList.add('dark');else d.classList.remove('dark');}catch(e){}})();`;
 
 // Tez o'tish: sichqoncha havola ustiga kelganda sahifa oldindan tayyorlanadi (Chrome/Edge)
-const SPECULATION = `{"prerender":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/api/*"}},{"not":{"href_matches":"/*?*qoralama*"}},{"not":{"selector_matches":"[target=_blank],[download],[data-no-prerender]"}}]},"eagerness":"moderate"}]}`;
 
 const SW_SCRIPT = `if('serviceWorker' in navigator && location.hostname !== 'localhost' && !location.hostname.includes('127.0.0.1')){
   window.addEventListener('load', function(){ navigator.serviceWorker.register('/sw.js').catch(function(e){ console.warn('[SW] Error:', e); }); });
@@ -96,6 +98,8 @@ export default async function CatalogLayout({ children, params }: { children: Re
         <Script id="elink-data" src={`/catalog-data/${lang}.js?v=${cat.hash}`} strategy="beforeInteractive" />
         {children}
         <AccountHost lang={isLang(lang) ? lang : 'uz'} />
+        <News lang={isLang(lang) ? lang : 'uz'} />
+        <NavBusy />
         <NewYear label={UI[isLang(lang) ? lang : 'uz'].nySnow} />
         <Salyut lang={isLang(lang) ? lang : 'uz'} />
         <Script src="https://datafa.st/js/script.js" data-website-id="dfid_MZpbc9LEpehoLWr4MRXKx" data-domain="elink.uz" strategy="afterInteractive" />

@@ -16,6 +16,9 @@ import StatsWidget from '@/components/widgets/StatsWidget';
 import Yordam from '@/components/widgets/Yordam';
 import { ACCOUNT_HEAD } from '@/lib/account/head';
 import AccountHost from '@/components/account/Account';
+import News from '@/components/account/News';
+import NavBusy from '@/components/shared/NavBusy';
+import { SPECULATION } from '@/lib/speculation';
 import NewYear from '@/components/widgets/NewYear';
 import Salyut from '@/components/widgets/Salyut';
 import { prebuildParams } from '@/lib/server/static-params';
@@ -37,7 +40,6 @@ document.addEventListener('contextmenu',function(e){var x=e.target;if(x&&x.close
 if(String(window.getSelection?window.getSelection():''))return;e.preventDefault();});})();`;
 // Yuqoridagi to'siq (asl seo-shell.js, b5a4e69): F12, Ctrl+U, Ctrl+Shift+I/J/C va bo'sh joyda o'ng tugma menyusi — katalogdagidek
 // Tez o'tish: sichqoncha havola ustiga kelganda sahifa oldindan tayyorlanadi (Chrome/Edge)
-const SPECULATION = `{"prerender":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/api/*"}},{"not":{"href_matches":"/*?*qoralama*"}},{"not":{"selector_matches":"[target=_blank],[download],[data-no-prerender]"}}]},"eagerness":"moderate"}]}`;
 
 export default async function SeoLayout({ children, params }: { children: React.ReactNode; params: Promise<{ lang: string }> }) {
   const { lang: l } = await params;
@@ -62,6 +64,8 @@ export default async function SeoLayout({ children, params }: { children: React.
         <StatsWidget lang={lang} />
         <Yordam lang={lang} bottom={84} bottomMobile={14} />
         <AccountHost lang={lang} />
+        <News lang={lang} />
+        <NavBusy />
         <NewYear label={u.nySnow} />
         <Salyut lang={lang} />
       </SeoBody>

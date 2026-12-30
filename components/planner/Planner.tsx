@@ -149,9 +149,10 @@ export default function Planner({ lang }: { lang: Lang }) {
 
 // Akkaunt yoqilgan saytda kirish umumiy (tepadagi tugma), bu yerda faqat eslatma sozlamasi qoladi
 const SHARED = ACCOUNT_WAYS.length > 0;
+const NOSUB = () => () => { };
 
 function Board() {
-  const { lang, L } = useL(), lock = useLocked();
+  const { lang, L } = useL(), lock = useLocked(), known = useSyncExternalStore(NOSUB, () => true, () => false);
   const sync = useSyncExternalStore(subscribe, getState, () => OFF), [acc, setAcc] = useState(false);
   const signedIn = useCallback(async () => {
     await check();
@@ -318,9 +319,11 @@ function Board() {
       {view === 'list' && s !== 'done' ? <button type="button" className={'pl-stb' + (s === 'doing' ? ' on' : '')} title={s === 'doing' ? L("To'xtatib qo'yish") : undefined} onClick={() => setSt(t, s === 'doing' ? 'new' : 'doing')}>{s === 'doing' ? L('Jarayonda') : L('Boshlash')}</button> : null}
     </li>); };
 
-  if (lock) return <Gate lang={lang} kind="plan" />;
-  return (
-    <div className="pl" ref={box}>
+  // Server kim kirganini bilmaydi: ikkala ko'rinish ham chiziladi, qaysi biri ko'rinishini <html> klassi birinchi kadrdayoq hal qiladi (miltillamaydi)
+  const gate = SHARED && (lock || !known) ? <div key="gate" className={known ? undefined : 'el-out'}><Gate lang={lang} kind="plan" /></div> : null;
+  if (lock) return <>{gate}</>;
+  return (<>{gate}
+    <div key="pl" className={'pl' + (SHARED && !known ? ' el-in' : '')} ref={box}>
       <header className="pl-hi">
         <div><h1>{L('Kun tartibim')}</h1><p className="lead">{ready ? `${WDS[lang][wday(today)]}, ${dayMonth(now, lang)}` : '\u00a0'}</p></div>
         <div className="acts">
@@ -397,6 +400,6 @@ function Board() {
       {acc && !SHARED ? sync.user ? <Account s={sync} onClose={() => { setAcc(false); setPick(false); }} /> : <Dialog label={L(pick ? 'Qanday davom etasiz?' : 'Telegram orqali kirish')} onClose={() => { setAcc(false); setPick(false); }}><Login login={sync.login} prefix={PREFIX[lang]} onDone={signedIn}
         onLocal={pick ? () => { setAcc(false); setPick(false); write(); } : undefined} /></Dialog> : null}
       {toast ? <div className="pl-toast" role="status"><span>{toast.msg}</span>{toast.undo ? <button type="button" onClick={toast.undo}>{L('Qaytarish')}</button> : null}</div> : null}
-    </div>
+    </div></>
   );
 }

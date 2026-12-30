@@ -44,18 +44,18 @@ export function AccountButton({ lang, variant }: { lang: Lang; variant: 'top' | 
 }
 
 /** Sarlavhasiz oyna: yopish tugmasi burchakda, qolgani ichidagi mazmunda */
-function Dialog({ label, close, onClose, children }: { label: string; close: string; onClose: () => void; children: ReactNode }) {
+export function Dialog({ label, close, onClose, children, cls = '' }: { cls?: string; label: string; close: string; onClose: () => void; children: ReactNode }) {
   const ref = useRef<HTMLDialogElement>(null);
   useEffect(() => { const d = ref.current; if (d && !d.open) d.showModal(); }, []);
   return (
-    <dialog ref={ref} className="acc-dlg" aria-label={label} onClose={onClose} onMouseDown={e => { if (e.target === ref.current) ref.current?.close(); }}>
+    <dialog ref={ref} className={'acc-dlg ' + cls} aria-label={label} onClose={onClose} onMouseDown={e => { if (e.target === ref.current) ref.current?.close(); }}>
       <div className="in">{children}<button type="button" className="x" aria-label={close} onClick={() => ref.current?.close()}><i className="fa-solid fa-xmark" aria-hidden="true" /></button></div>
     </dialog>
   );
 }
 
-const G_ICON = <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.2a5.3 5.3 0 0 1-2.3 3.400v2.900h3.700c2.2-2 3.4-5 3.4-8.500z" /><path fill="#34A853" d="M12 23.500c3.1 0 5.7-1 7.6-2.800l-3.7-2.900c-1 .7-2.3 1.1-3.9 1.1-3 0-5.5-2-6.4-4.700H1.800v3A11.5 11.5 0 0 0 12 23.500z" /><path fill="#FBBC05" d="M5.6 14.200a6.9 6.9 0 0 1 0-4.400v-3H1.800a11.5 11.5 0 0 0 0 10.400z" /><path fill="#EA4335" d="M12 5.100c1.7 0 3.2.6 4.4 1.700l3.3-3.300A11.5 11.5 0 0 0 1.8 6.800l3.8 3C6.5 7.1 9 5.1 12 5.100z" /></svg>;
-const TG_ICON = <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#229ED9" /><path fill="#fff" d="M5.4 11.800l10.9-4.200c.5-.2 1 .1.8.900l-1.9 8.800c-.1.6-.5.8-1 .5l-2.9-2.1-1.4 1.300c-.2.2-.3.3-.6.300l.2-2.9 5.3-4.800c.2-.2 0-.3-.3-.1l-6.6 4.1-2.8-.9c-.6-.2-.6-.6.1-.9z" /></svg>;
+export const G_ICON = <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.2a5.3 5.3 0 0 1-2.3 3.400v2.900h3.700c2.2-2 3.4-5 3.4-8.500z" /><path fill="#34A853" d="M12 23.500c3.1 0 5.7-1 7.6-2.800l-3.7-2.900c-1 .7-2.3 1.1-3.9 1.1-3 0-5.5-2-6.4-4.700H1.800v3A11.5 11.5 0 0 0 12 23.500z" /><path fill="#FBBC05" d="M5.6 14.200a6.9 6.9 0 0 1 0-4.400v-3H1.800a11.5 11.5 0 0 0 0 10.400z" /><path fill="#EA4335" d="M12 5.100c1.7 0 3.2.6 4.4 1.700l3.3-3.300A11.5 11.5 0 0 0 1.8 6.800l3.8 3C6.5 7.1 9 5.1 12 5.100z" /></svg>;
+export const TG_ICON = <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#229ED9" /><path fill="#fff" d="M5.4 11.800l10.9-4.200c.5-.2 1 .1.8.900l-1.9 8.800c-.1.6-.5.8-1 .5l-2.9-2.1-1.4 1.300c-.2.2-.3.3-.6.300l.2-2.9 5.3-4.800c.2-.2 0-.3-.3-.1l-6.6 4.1-2.8-.9c-.6-.2-.6-.6.1-.9z" /></svg>;
 
 /** Ilova ichidagi brauzer (Telegram, Instagram): Google u yerda kirishga ruxsat bermaydi */
 const inApp = () => /; wv\)|Instagram|FBAN|FBAV/.test(navigator.userAgent) || 'TelegramWebviewProxy' in window;
@@ -78,17 +78,30 @@ function SignIn({ lang, login, onDone }: { lang: Lang; login: string; onDone: ()
         <p className="s" role="status">{tg.st === 'wait' ? <><i className="fa-solid fa-spinner fa-spin" aria-hidden="true" />{t.wait}</> : tgOn && tg.st === 'expired' ? t.exp : tgOn && tg.st === 'error' ? t.err : null}</p>
         <p className="n">{t.r[0]}<a href={login + PREFIX[lang] + '/terms/'} target="_blank" rel="noopener">{t.r[1]}</a>{t.r[2]}<a href={login + PREFIX[lang] + '/privacy/'} target="_blank" rel="noopener">{t.r[3]}</a>{t.r[4]}</p>
       </>}
+      <Prefs lang={lang} />
     </div>
   );
 }
 
 type Row = { t: string; el: HTMLElement };
+/** Til va mavzu: kirgan odamda akkaunt menyusida, mehmonda (kompyuterda) kirish oynasida. Asl tugmalar sarlavhada yashirin turadi, shu qatorlar o'shalarni bosadi */
+function Prefs({ lang }: { lang: Lang }) {
+  const t = T[lang], [dark, setDark] = useState(() => document.documentElement.classList.contains('dark'));
+  const [langs] = useState<Row[]>(() => [...(document.querySelector('.lang-sw')?.querySelectorAll('a') || [])].map(el => ({ t: el.textContent || '', el })));
+  const theme = () => { document.querySelector<HTMLElement>('#themeBtnTop,[data-theme-btn]')?.click(); setDark(document.documentElement.classList.contains('dark')); };
+  return (
+    <div className="acc-pref">
+      {langs.length ? <div className="row"><span><i className="fa-solid fa-globe" aria-hidden="true" />{t.lang}</span>
+        <div className="seg" role="group" aria-label={t.lang}>{langs.map(x => <button key={x.t} type="button" aria-pressed={x.t.toLowerCase() === lang} onClick={() => x.el.click()}>{x.t}</button>)}</div></div> : null}
+      <button type="button" className="row" role="switch" aria-checked={dark} onClick={theme}><span><i className="fa-solid fa-moon" aria-hidden="true" />{t.dark}</span><i className="sw" aria-hidden="true" /></button>
+    </div>
+  );
+}
+
 /** Akkaunt menyusi: kim kirgani, til, mavzu, chiqish. Til va mavzu tugmalarining o'zi sarlavhada qoladi (yashirin), menyu o'shalarni bosadi */
 function Menu({ lang, s, at, onClose }: { lang: Lang; s: AccState; at: DOMRect; onClose: () => void }) {
   const t = T[lang], bad = s.st === 'wait' || s.st === 'full', ref = useRef<HTMLDivElement>(null);
-  const [busy, setBusy] = useState(false), [err, setErr] = useState(false), [sure, setSure] = useState(false), [dark, setDark] = useState(() => document.documentElement.classList.contains('dark'));
-  const [langs] = useState<Row[]>(() => [...(document.querySelector('.lang-sw')?.querySelectorAll('a') || [])].map(el => ({ t: el.textContent || '', el })));
-  const theme = () => { document.querySelector<HTMLElement>('#themeBtnTop,[data-theme-btn]')?.click(); setDark(document.documentElement.classList.contains('dark')); };
+  const [busy, setBusy] = useState(false), [err, setErr] = useState(false), [sure, setSure] = useState(false);
   useEffect(() => {
     ref.current?.focus({ preventScroll: true });
     const key = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose(); };
@@ -107,9 +120,7 @@ function Menu({ lang, s, at, onClose }: { lang: Lang; s: AccState; at: DOMRect; 
       style={{ width: w, left: Math.max(10, Math.min(at.right - w, innerWidth - w - 10)), ...(up ? { bottom: innerHeight - at.top + 8 } : { top: at.bottom + 8 }) }}>
       <div className="me"><span className="av" aria-hidden="true">{initial(s.user || '')}</span><div><b>{s.user}</b>
         <p className={bad ? 'bad' : undefined} role="status">{s.st === 'wait' ? t.late : s.st === 'full' ? t.full : s.st === 'busy' ? t.busy : t.ok}</p></div></div>
-      {langs.length ? <div className="row"><span><i className="fa-solid fa-globe" aria-hidden="true" />{t.lang}</span>
-        <div className="seg" role="group" aria-label={t.lang}>{langs.map(x => <button key={x.t} type="button" aria-pressed={x.t.toLowerCase() === lang} onClick={() => x.el.click()}>{x.t}</button>)}</div></div> : null}
-      <button type="button" className="row" role="switch" aria-checked={dark} onClick={theme}><span><i className="fa-solid fa-moon" aria-hidden="true" />{t.dark}</span><i className="sw" aria-hidden="true" /></button>
+      <Prefs lang={lang} />
       {err ? <p className="late" role="alert">{t.outErr}</p> : null}
       {sure ? <div className="ask" role="group" aria-label={t.sure}><b>{t.sure}</b>
         <div><button type="button" autoFocus onClick={() => { setSure(false); setErr(false); }}>{t.stay}</button><button type="button" className="yes" disabled={busy || !s.login} onClick={() => void out()}>{t.out}</button></div></div>
@@ -138,7 +149,7 @@ export default function AccountHost({ lang }: { lang: Lang }) {
     return () => { window.removeEventListener(MENU, onMenu); window.removeEventListener(OPEN, show); window.removeEventListener('el-acc-in', hi); };
   }, []);
   useEffect(() => { if (!bar) return; const x = setTimeout(() => setBar(false), 4000); return () => clearTimeout(x); }, [bar]);
-  useEffect(() => { document.documentElement.classList.toggle('el-user', !!s.user); if (!s.user) setMenu(null); }, [s.user]);
+  useEffect(() => { const c = document.documentElement.classList; c.toggle('el-user', !!s.user); c.toggle('el-guest', ACCOUNT_WAYS.length > 0 && !s.user && !s.off); if (!s.user) setMenu(null); }, [s.user, s.off]);
   if (!ACCOUNT_WAYS.length) return null;
   // Kirmasdan yopilsa, boshlangan ish ham unutiladi: keyin kutilmaganda saqlanib qolmasin
   const closed = () => { setOpen(false); if (!getState().user) dropWant(); };

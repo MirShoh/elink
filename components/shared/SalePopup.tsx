@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from 'react';
 import { P, type Lang } from '@/lib/i18n/core';
 import { PLAN_TEXT, type ListingPlan } from '@/lib/listing-plans';
 import { deferPromos } from '@/lib/promo-queue';
+import { NEWS_NOW } from '@/lib/account/news';
 import { SALE_POP_KEY, SALE_TEXT } from '@/lib/sale';
 import NyDecor from './NyDecor';
 import Price from './Price';
@@ -31,6 +32,7 @@ export default function SalePopup({ lang, needIntro = false }: { lang: Lang; nee
       if (document.visibilityState === 'hidden' || ++s < WAIT_S) return;
       if (seen()) return clearInterval(tm);
       if (needIntro && !localStorage.getItem('lh_onboarded')) return;
+      if (sessionStorage.getItem(NEWS_NOW)) return clearInterval(tm);          // shu tashrifda "eLink yangilandi" oynasi chiqdi: ikkita oyna ketma-ket bo'lmasin
       if (/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName || '')) return;   // yozayotgan odamga xalaqit bermaydi
       if (document.querySelector('.salyut,dialog[open],[role="dialog"][aria-modal="true"]:not(.hidden)')) return;
       clearInterval(tm);

@@ -6,7 +6,13 @@ import { check } from '@/lib/account/saved';
 import { openAccount } from '@/lib/account/gate';
 
 type Kind = 'my' | 'fav' | 'plan';
-const ICON: Record<Kind, string> = { my: 'fa-folder-open', fav: 'fa-heart', plan: 'fa-list-check' };
+/** Bo'lim ichi qanday ko'rinishi: uchta namuna qator (belgi, nom, o'ng chetdagi yozuv) */
+type Peek = [icon: string, name: string, end: string][];
+const PEEK: Record<Lang, Record<Kind, Peek>> = {
+  uz: { plan: [['fa-check', 'Ertalabki mashq', '07:00'], ['', "Kommunal to'lov", '12:00'], ['', 'Ingliz tili darsi', '18:00']], fav: [['fa-building-columns', 'my.gov.uz', ''], ['fa-credit-card', 'Payme', ''], ['fa-robot', 'ChatGPT', '']], my: [['fa-folder', 'Ish', '8'], ['fa-folder', "O'qish", '5'], ['fa-folder', 'Uy', '3']] },
+  ru: { plan: [['fa-check', 'Утренняя зарядка', '07:00'], ['', 'Коммунальные платежи', '12:00'], ['', 'Урок английского', '18:00']], fav: [['fa-building-columns', 'my.gov.uz', ''], ['fa-credit-card', 'Payme', ''], ['fa-robot', 'ChatGPT', '']], my: [['fa-folder', 'Работа', '8'], ['fa-folder', 'Учёба', '5'], ['fa-folder', 'Дом', '3']] },
+  en: { plan: [['fa-check', 'Morning workout', '07:00'], ['', 'Pay the bills', '12:00'], ['', 'English class', '18:00']], fav: [['fa-building-columns', 'my.gov.uz', ''], ['fa-credit-card', 'Payme', ''], ['fa-robot', 'ChatGPT', '']], my: [['fa-folder', 'Work', '8'], ['fa-folder', 'Study', '5'], ['fa-folder', 'Home', '3']] },
+};
 const KEYS: Record<Kind, string[]> = { my: ['lh_custom_apps'], fav: ['lh_favs'], plan: ['el_planner_v1', 'el_planner_habits_v1'] };
 const T: Record<Lang, Record<Kind, [string, string]> & { in: string; has: (n: number) => string }> = {
   uz: { my: ["Shaxsiy ro'yxat", "O'z saytlaringizni papkalarga yig'ing."], fav: ['Saqlanganlar', 'Yoqqan resurslaringiz bir joyda turadi.'], plan: ['Kun tartibim', 'Ishlaringizni yozing, Telegram eslatadi.'],
@@ -25,7 +31,8 @@ export default function Gate({ lang, kind }: { lang: Lang; kind: Kind }) {
   }, [kind]);
   return (
     <section className="acc-gate">
-      <i className={'fa-solid ' + ICON[kind]} aria-hidden="true" />
+      <ul className={'peek ' + kind} aria-hidden="true">{PEEK[lang][kind].map(([i, name, end]) => (
+        <li key={name} className={i === 'fa-check' ? 'done' : undefined}><span className="k">{i ? <i className={'fa-solid ' + i} /> : null}</span><b>{name}</b>{kind === 'fav' ? <i className="fa-solid fa-heart" /> : <em>{end}</em>}</li>))}</ul>
       <h2>{t[kind][0]}</h2>
       <p>{t[kind][1]}</p>
       <button type="button" onClick={openAccount}>{t.in}</button>

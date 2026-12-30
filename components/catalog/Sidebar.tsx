@@ -106,10 +106,10 @@ export function Sidebar() {
       : p.count === 'cat' ? (data.find(c => c.id === p.cat)?.items || []).length : p.count === 'plan' ? planN : 0;
     if (p.hideEmpty && !n) return null;
     const on = p.cat ? activeCat === p.cat : false;
-    const newB = <>{p.isNew ? <span className="guide-new" aria-hidden="true">{t('Yangi')}</span> : null}{shut ? <i className="acc-lock fa-solid fa-lock" aria-hidden="true" /> : null}</>;
+    const newB = <>{p.isNew ? <span className="guide-new" aria-hidden="true">{t('Yangi')}</span> : null}{shut ? <i className="acc-lock fa-solid fa-circle-user" aria-hidden="true" /> : null}</>;
     const name = p.page ? pt(langOf(prefix), p.label) : t(p.label);
     if (p.page) return (
-      <a key={p.id} href={prefix + p.page} aria-label={name + (n ? ` (${pt(langOf(prefix), 'Bugun {n} ta ish qoldi', { n })})` : '')} title={name}
+      <a key={p.id} href={prefix + p.page} data-pre="" aria-label={name + (n ? ` (${pt(langOf(prefix), 'Bugun {n} ta ish qoldi', { n })})` : '')} title={name}
         className={`sb-nav-item w-full flex items-center justify-between px-3 py-1 rounded-xl transition-all text-sm group ${IDLE}`}>
         <div className="flex items-center gap-2.5 min-w-0 overflow-hidden">
           <i className={`fa-solid ${p.icon} w-4 text-center text-xs opacity-55 group-hover:opacity-100 transition-opacity shrink-0`} aria-hidden="true" />
