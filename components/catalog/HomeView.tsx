@@ -15,6 +15,7 @@ import { hl } from './bits';
 import { isHomeSponsored, isSponsored, splitSponsored } from '@/lib/sponsored';
 import { countSponsorViews } from '@/lib/sponsor-views';
 import { PLANNER_ON } from '@/lib/nav-menu';
+import { askFor, onWant, useLocked } from '@/lib/account/gate';
 import { quickAdd, quickDone, useToday } from '@/lib/planner/use-today';
 import { langOf, lowDay, MONS, pt } from '@/lib/planner/i18n';
 
@@ -26,16 +27,22 @@ const HOME_SPONSORS = 4;
 const PLAN_IDEAS = ['Hisobot 18:00', 'Ertaga shifokorga'];
 function HomePlan({ prefix }: { prefix: string }) {
   const lang = langOf(prefix), L = (uz: string, v?: Record<string, string | number>) => pt(lang, uz, v);
-  const { left, late, done, list } = useToday();
+  const today = useToday(), lock = useLocked(), { left, late, done, list } = lock ? { left: 0, late: 0, done: 0, list: [] } : today;
   const [now, setNow] = useState<Date | null>(null);
   const [v, setV] = useState('');
   const [msg, setMsg] = useState<{ t: string; undo?: () => void } | null>(null);
   const inp = useRef<HTMLInputElement>(null);
   useEffect(() => { setNow(new Date()); }, [left]);
   useEffect(() => { if (!msg) return; const id = setTimeout(() => setMsg(null), 6000); return () => clearTimeout(id); }, [msg]);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  useEffect(() => onWant('plan', x => put(x)), [lang]);
   const add = () => {
     if (!v.trim()) { inp.current?.focus(); return; }
-    const when = quickAdd(v, lang);
+    if (lock) return askFor('plan', v.trim());   // kirgach o'zi yoziladi
+    put(v);
+  };
+  const put = (text: string) => {
+    const when = quickAdd(text, lang);
     setMsg({ t: when ? L('Yozildi: {d}', { d: lowDay(when, lang) }) : L("Saqlab bo'lmadi, brauzer xotirasi yopiq") });
     if (when) setV('');
   };

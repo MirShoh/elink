@@ -12,6 +12,7 @@ import { jakarta } from '@/lib/fonts';
 import { SALE_HEAD } from '@/lib/sale';
 import { ACCOUNT_WAYS, PLANNER_ON } from '@/lib/nav-menu';
 import { catName, isLang, LANGS, UI } from '@/lib/i18n/core';
+import { ACCOUNT_HEAD } from '@/lib/account/head';
 import AccountHost from '@/components/account/Account';
 import NewYear from '@/components/widgets/NewYear';
 import Salyut from '@/components/widgets/Salyut';
@@ -77,7 +78,7 @@ export default async function CatalogLayout({ children, params }: { children: Re
     <html lang={lang} prefix="og: https://ogp.me/ns#" className={jakarta.variable} data-planner={PLANNER_ON ? '1' : undefined} data-account={ACCOUNT_WAYS.join() || undefined} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: LANG_SCRIPT }} />
-        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT + SALE_HEAD }} />
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT + SALE_HEAD + ACCOUNT_HEAD }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson(homeJsonLd(lang, total, cats)) }} />
         <script type="speculationrules" dangerouslySetInnerHTML={{ __html: SPECULATION }} />
         <link rel="preconnect" href="https://www.google.com" crossOrigin="" />

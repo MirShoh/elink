@@ -4,9 +4,9 @@ import { AccountButton } from '@/components/account/Account';
 import type { ReactNode } from 'react';
 import { LANGS, LABEL, UI, P, catName, type Lang } from '@/lib/i18n/core';
 import { catSlug } from '@/lib/catalog-meta';
-import { CommunityButton, CountBadge, MenuButton, PlanBadge, QandayLink, SuggestButton, ThemeButton } from './ShellClient';
+import { CommunityButton, CountBadge, MenuButton, PlanBadge, Lock, QandayLink, SuggestButton, ThemeButton } from './ShellClient';
 import { SbCats, type SbRow } from './Compact';
-import { PINNED, PINNED_CATS } from '@/lib/nav-menu';
+import { type Pin, PINNED, PINNED_CATS } from '@/lib/nav-menu';
 import { pt } from '@/lib/planner/i18n';
 import SbToggle from '@/components/SbToggle';
 import { getGuideList } from '@/lib/server/guides';
@@ -37,6 +37,19 @@ async function Sidebar({ active, lang, nav }: { active: string; lang: Lang; nav:
       <i className={'fa-solid ' + icon} aria-hidden="true" /><span>{label}</span>{extra}
     </A>
   );
+  const pin = (p: Pin) => {
+    const cnt = p.count === 'cat' ? (nav.cats.find(c => c.id === p.cat)?.count || 0) : p.count === 'guides' ? guidesN : 0;
+    if (p.hideEmpty && !cnt) return null;
+    if (p.page) return <Item key={p.id} href={P(lang, p.page)} icon={p.icon} label={pt(lang, p.label)} extra={<><PlanBadge />{p.isNew ? <b className="new">{u.isNew}</b> : null}<Lock /></>} on={active === p.id} />;
+    const label = p.ui ? u[p.ui] : catName(p.cat as string, nav.cats.find(c => c.id === p.cat)?.name || p.label, lang);
+    // Haqiqiy kategoriya — o'z sahifasiga (/category/x/): "/?url=x" Google uchun bosh sahifaning nusxasi (canonical), bo'limga foydasi yo'q edi (2026-12-24).
+    // Shaxsiy bo'limlar (ro'yxatim, saqlanganlar, tavsiyalar) faqat katalog ilovasida bor.
+    const href = p.id === 'guides' ? P(lang, '/how-to/') : p.id === 'home' ? home : p.count === 'cat' ? P(lang, `/category/${encodeURIComponent(catSlug(p.cat as string))}/`) : home + '?url=' + encodeURIComponent(catSlug(p.cat as string));
+    const on = p.id === 'guides' ? active === 'qanday' : active === 'cat:' + p.cat;
+    const extra = <>{p.count === 'my' || p.count === 'fav' || p.count === 'picks' ? <CountBadge kind={p.count} className={p.tone === 'rose' ? 'fav' : undefined} /> : null}
+      {cnt ? <em className={p.tone === 'amber' ? 'sug' : undefined}>{cnt}</em> : null}{p.isNew ? <b className="new">{u.isNew}</b> : null}{p.own ? <Lock /> : null}</>;
+    return <Item key={p.id} href={href} icon={p.icon} label={label} extra={extra} on={on} cls={p.tone === 'amber' ? 'sug' : ''} />;
+  };
   return (
     <aside className="sb glass" id="sb" aria-label={u.menu}>
       <div className="sb-top">
@@ -45,24 +58,13 @@ async function Sidebar({ active, lang, nav }: { active: string; lang: Lang; nav:
       </div>
       <div className="sb-pin">
         {/* Tepa bandlar — umumiy ro'yxatdan (lib/nav-menu.ts), katalog menyusi bilan bir xil */}
-        {PINNED.map(p => {
-          const cnt = p.count === 'cat' ? (nav.cats.find(c => c.id === p.cat)?.count || 0) : p.count === 'guides' ? guidesN : 0;
-          if (p.hideEmpty && !cnt) return null;
-          if (p.page) return <Item key={p.id} href={P(lang, p.page)} icon={p.icon} label={pt(lang, p.label)} extra={<><PlanBadge />{p.isNew ? <b className="new">{u.isNew}</b> : null}</>} on={active === p.id} />;
-          const label = p.ui ? u[p.ui] : catName(p.cat as string, nav.cats.find(c => c.id === p.cat)?.name || p.label, lang);
-          // Haqiqiy kategoriya — o'z sahifasiga (/category/x/): "/?url=x" Google uchun bosh sahifaning nusxasi (canonical), bo'limga foydasi yo'q edi (2026-12-24).
-          // Shaxsiy bo'limlar (ro'yxatim, saqlanganlar, tavsiyalar) faqat katalog ilovasida bor.
-          const href = p.id === 'guides' ? P(lang, '/how-to/') : p.id === 'home' ? home : p.count === 'cat' ? P(lang, `/category/${encodeURIComponent(catSlug(p.cat as string))}/`) : home + '?url=' + encodeURIComponent(catSlug(p.cat as string));
-          const on = p.id === 'guides' ? active === 'qanday' : active === 'cat:' + p.cat;
-          const extra = <>{p.count === 'my' || p.count === 'fav' || p.count === 'picks' ? <CountBadge kind={p.count} className={p.tone === 'rose' ? 'fav' : undefined} /> : null}
-            {cnt ? <em className={p.tone === 'amber' ? 'sug' : undefined}>{cnt}</em> : null}{p.isNew ? <b className="new">{u.isNew}</b> : null}</>;
-          return <Item key={p.id} href={href} icon={p.icon} label={label} extra={extra} on={on} cls={p.tone === 'amber' ? 'sug' : ''} />;
-        })}
+        {PINNED.filter(p => !p.low).map(pin)}
         <div className="sb-hr" />
       </div>
       <div className="sb-label">{u.cats}</div>
       <nav className="sb-nav" aria-label={u.cats}>
         <Item href={home + '?url=barchasi'} icon="fa-border-all" label={u.all} extra={<em className="all">{nav.total}</em>} />
+        {PINNED.filter(p => p.low).map(pin)}
         <SbCats base={P(lang, '/category/')} active={active} rows={nav.cats.filter(c => !PINNED_CATS.has(c.id)).map((c): SbRow => [c.id, encodeURIComponent(catSlug(c.id)), c.icon || 'fa-folder', catName(c.id, c.name, lang), c.count])} />
       </nav>
       <div className="sb-bottom"><div data-stats-slot /><AccountButton lang={lang} variant="side" /><CommunityButton label={{ uz: "Community'ga kirish", ru: 'Войти в Community', en: 'Go to Community' }[lang]} /><SuggestButton className="sb-cta"><i className="fa-solid fa-lightbulb" aria-hidden="true" />{u.suggest}</SuggestButton></div>

@@ -12,6 +12,7 @@ import { listsUi, nextN, useLists, USER_COLS_KEY, type Collection } from '@/lib/
 import type { Item } from '@/lib/types';
 import { DEFAULT_COLLECTIONS } from '../collections/data';
 import { DeleteConfirm } from './dialogs';
+import { locked, openAccount } from '@/lib/account/gate';
 import { deleteMyFolder, folderById, folderItems, folderOf, moveApp, openItemUrls, openMoveFolder, openMyFolder, openNewFolder, openUrls, renameMyFolder, shareMyFolder } from './actions';
 
 const CA_MAX_URLS = 10;
@@ -482,6 +483,7 @@ export default function CustomAppModal() {
     const folderSel = (s: CatalogState, id: string | null) => (id && folderById(s, id) ? id : '');
     api.getState().setExt({
       openCustomModal: () => {
+        if (locked()) return openAccount();
         const s = st();
         openRef.current({ ...blank(), folderShown: s.myFolders.length > 0, folder: folderSel(s, s.activeCat === 'my_apps' ? s.myFolderOpen : null) });
       },

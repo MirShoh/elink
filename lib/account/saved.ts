@@ -8,8 +8,10 @@ const META = 'el_saved_sync_v1', SEEN = 'el_acc_seen', WAS = 'el_saved_was_', OW
 /** Shu oynada saqlanganlar o'zgardi / akkauntdan yangisi keldi */
 export const SAVED_EVENT = 'el-saved', SAVED_REMOTE = 'el-saved-remote';
 
-export type AccState = { login: string; user: string | null; st: 'ok' | 'busy' | 'wait' | 'full' };
-let state: AccState = { login: '', user: null, st: 'ok' };
+export type AccState = { login: string; user: string | null; st: 'ok' | 'busy' | 'wait' | 'full'; /** saytda akkaunt ishlamaydi */ off?: boolean };
+/** Server chizgan sahifa bilan bir xil boshlang'ich holat */
+export const GUEST: AccState = { login: '', user: null, st: 'ok' };
+let state = GUEST;
 const subs = new Set<() => void>();
 export const getState = () => state;
 export const subscribe = (f: () => void) => { subs.add(f); return () => { subs.delete(f); }; };
@@ -21,6 +23,8 @@ const lists = (): Lists<SavedKind> => pack(Object.fromEntries(KINDS.map(k => [k,
 const putLists = (l: Lists<SavedKind>) => { const r = unpack(l); KINDS.forEach(k => localStorage.setItem(KEYS[k], JSON.stringify(r[k]))); };
 const EMPTY = (): Lists<SavedKind> => ({ fav: [], app: [], dir: [], col: [] });
 const readMeta = (): M | null => { try { const m = JSON.parse(localStorage.getItem(META) || 'null'); return m && typeof m.user === 'number' && m.m ? m : null; } catch { return null; } };
+// Kirgan odam birinchi chizishdayoq ma'lum: yopiq bo'lim bir lahza ham ko'rinmasin
+if (typeof window !== 'undefined') { const m = readMeta(); if (m && !m.out) state = { ...GUEST, user: m.name }; }
 const writeMeta = (m: M) => localStorage.setItem(META, JSON.stringify(m));
 const tell = () => window.dispatchEvent(new Event(SAVED_REMOTE));
 
@@ -81,7 +85,7 @@ export async function check(): Promise<boolean> {
   const r = await fetch('/api/account/me', { cache: 'no-store' }).then(x => x.ok ? x.json() : null).catch(() => null) as { on: boolean; login: string; user: { id: number; name: string } | null } | null;
   let m = readMeta();
   if (!r) { if (m && !m.out) set({ user: m.name, st: 'wait' }); return false; }   // internet yo'q: brauzerdagi nusxa bilan ishlayveradi
-  if (!r.on) { set({ user: null }); return false; }
+  if (!r.on) { set({ user: null, off: true }); return false; }
   localStorage.setItem(SEEN, String(Date.now()));
   if (!r.user) { if (m && !m.out) { m.out = 1; writeMeta(m); } set({ login: r.login, user: null, st: 'ok' }); return false; }
   if (m && m.user !== r.user.id) {             // shu brauzerda oldin boshqa odam kirgan: uning ro'yxati yangi akkauntga qo'shilib ketmasin

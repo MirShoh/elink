@@ -10,6 +10,7 @@ import { CatalogProvider, reloadSaved, syncUserData, useCatalog, useCatalogApi, 
 import { fetchClicks } from '@/lib/catalog/api';
 import { listsUi, USER_COLS_KEY, type Collection } from '@/lib/catalog/lists';
 import { safeParse } from '@/lib/catalog/util';
+import { onWant } from '@/lib/account/gate';
 import { SAVED_EVENT, SAVED_REMOTE } from '@/lib/account/saved';
 import { KEYS } from '@/lib/account/saved-core';
 import { whenCatalog } from '@/lib/catalog/data-source';
@@ -107,6 +108,9 @@ function Boot() {
     window.addEventListener(SAVED_REMOTE, load); window.addEventListener('storage', onSt); window.addEventListener('pageshow', onSee); document.addEventListener('visibilitychange', onSee);
     return () => { off.forEach(f => f()); window.removeEventListener(SAVED_REMOTE, load); window.removeEventListener('storage', onSt); window.removeEventListener('pageshow', onSee); document.removeEventListener('visibilitychange', onSee); };
   }, [api]);
+
+  // Mehmon bosgan yurakcha: kirgach o'zi saqlanadi
+  useEffect(() => onWant('fav', n => { const s = api.getState(); if (!s.favorites.includes(n)) s.toggleFav(n); }), [api]);
 
   // Server qo'shgan SEO bloki (barcha qo'llanmalar + kategoriyalar ro'yxati) faqat bosh sahifada ko'rinsin
   useEffect(() => {

@@ -3,6 +3,7 @@
 // openAddToCollection, searchForCollection, toggleInCollection, removeFromCollection, shareCollection,
 // openEditCollection/updateUserCollection, openNewCollectionModal/saveNewCollection, deleteUserCollection,
 // saveCollectionAsFolder). activeCat === 'collections' da #appsContainer ichida chiziladi.
+import { locked, openAccount } from '@/lib/account/gate';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { Item } from '@/lib/types';
 import { useCatalog, useCatalogApi } from '@/lib/catalog/store';
@@ -242,6 +243,7 @@ function CollectionView({ col, onClose, onAdd }: { col: Collection; onClose: () 
   }, [onClose]);
 
   const saveAsFolder = () => {
+    if (locked()) return openAccount();
     const r = saveCollectionAsFolder(api, col);
     if (!r) return;
     onClose();

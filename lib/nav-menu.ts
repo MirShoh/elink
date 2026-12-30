@@ -32,6 +32,10 @@ export type Pin = {
   count?: PinCount;
   /** Rang: oddiy (violet), rose (saqlanganlar), amber (takliflar) */
   tone?: 'violet' | 'rose' | 'amber';
+  /** Faqat kirganlar uchun (lib/account/gate.ts) */
+  own?: boolean;
+  /** Tepada emas, kategoriyalar ro'yxatida ("Barchasi"dan keyin) turadi */
+  low?: boolean;
   /** "Yangi" belgisi */
   isNew?: boolean;
   /** Kategoriyada resurs bo'lmasa ko'rsatilmaydi */
@@ -40,12 +44,12 @@ export type Pin = {
 
 export const PINNED: Pin[] = [
   { id: 'home', icon: 'fa-house', label: 'Bosh sahifa', ui: 'home', cat: 'home' },
-  { id: 'my_apps', icon: 'fa-folder-open', label: "Shaxsiy ro'yxat", ui: 'myList', cat: 'my_apps', count: 'my' },
-  ...(PLANNER_ON ? [{ id: 'planner', icon: 'fa-list-check', label: 'Kun tartibim', page: '/planner/', count: 'plan', isNew: true } as Pin] : []),
-  { id: 'favorites', icon: 'fa-heart', label: 'Saqlanganlar', ui: 'saved', cat: 'favorites', count: 'fav', tone: 'rose' },
-  { id: 'collections', icon: 'fa-star', label: 'Tavsiyalar', ui: 'picks', cat: 'collections', count: 'picks' },
+  { id: 'my_apps', icon: 'fa-folder-open', label: "Shaxsiy ro'yxat", ui: 'myList', cat: 'my_apps', count: 'my', own: true },
+  ...(PLANNER_ON ? [{ id: 'planner', icon: 'fa-list-check', label: 'Kun tartibim', page: '/planner/', count: 'plan', own: true, isNew: true } as Pin] : []),
+  { id: 'favorites', icon: 'fa-heart', label: 'Saqlanganlar', ui: 'saved', cat: 'favorites', count: 'fav', tone: 'rose', own: true },
+  { id: 'collections', icon: 'fa-star', label: 'Tavsiyalar', ui: 'picks', cat: 'collections', count: 'picks', low: true },
   { id: 'guides', icon: 'fa-book-open', label: 'Qanday qilinadi?', ui: 'guides', count: 'guides' },
-  { id: 'suggested', icon: 'fa-lightbulb', label: 'Takliflar', cat: 'suggested', count: 'cat', tone: 'amber', isNew: true, hideEmpty: true },
+  { id: 'suggested', icon: 'fa-lightbulb', label: 'Takliflar', cat: 'suggested', count: 'cat', tone: 'amber', hideEmpty: true },
 ];
 
 /** Tepada turgan kategoriyalar — pastdagi "Kategoriyalar" ro'yxatida takrorlanmaydi */

@@ -1,7 +1,7 @@
 'use client';
 // Chap menyu (kompyuter) va telefon sarlavhasidagi bo'limlar qatori (asl render.js → renderNav)
 import SbToggle from '@/components/SbToggle';
-import { PINNED, PINNED_CATS } from '@/lib/nav-menu';
+import { type Pin, PINNED, PINNED_CATS } from '@/lib/nav-menu';
 import { useToday } from '@/lib/planner/use-today';
 import { langOf, pt } from '@/lib/planner/i18n';
 import { useEffect, useMemo } from 'react';
@@ -12,6 +12,7 @@ import { totalOf } from '@/lib/catalog/util';
 import { matchItem } from './Content';
 import SearchBox from './SearchBox';
 import { AccountButton } from '@/components/account/Account';
+import { useLocked } from '@/lib/account/gate';
 import CommunityLink from './CommunityLink';
 import { DEFAULT_COLLECTIONS_COUNT } from './collections/count';
 
@@ -76,7 +77,7 @@ export function Sidebar() {
   const guideDrafts = useCatalog(s => s.guideDrafts);
   const data = useCatalog(s => s.data);
   const activeCat = useCatalog(s => s.activeCat);
-  const planN = useToday().left;
+  const planN = useToday().left, lock = useLocked();
   const myCount = useCatalog(s => s.customApps.length);
   const favCount = useCatalog(s => s.favorites.length);
   const collCount = useCatalog(s => s.collectionsCount ?? DEFAULT_COLLECTIONS_COUNT);
@@ -97,6 +98,39 @@ export function Sidebar() {
     document.addEventListener('keydown', onKey);
     return () => document.removeEventListener('keydown', onKey);
   }, [mob]);
+
+  const pin = (p: Pin) => {
+    const shut = !!p.own && lock;
+    const n = shut ? 0 : p.count === 'my' ? myCount : p.count === 'fav' ? favCount : p.count === 'picks' ? collCount
+      : p.count === 'cat' ? (data.find(c => c.id === p.cat)?.items || []).length : p.count === 'guides' ? guidesN : p.count === 'plan' ? planN : 0;
+    if (p.hideEmpty && !n) return null;
+    const on = p.cat ? activeCat === p.cat : false;
+    const newB = <>{p.isNew ? <span className="guide-new" aria-hidden="true">{t('Yangi')}</span> : null}{shut ? <i className="acc-lock fa-solid fa-lock" aria-hidden="true" /> : null}</>;
+    const name = p.page ? pt(langOf(prefix), p.label) : t(p.label);
+    if (p.page || p.id === 'guides') return (
+      <a key={p.id} href={p.page ? prefix + p.page : guidesHref({ prefix, guideDrafts })} aria-label={p.page ? name + (n ? ` (${pt(langOf(prefix), 'Bugun {n} ta ish qoldi', { n })})` : '') : t("Qanday qilinadi? — qadamma-qadam qo'llanmalar")} title={name}
+        className={`sb-nav-item w-full flex items-center justify-between px-3 py-1 rounded-xl transition-all text-sm group ${IDLE}`}>
+        <div className="flex items-center gap-2.5 min-w-0 overflow-hidden">
+          <i className={`fa-solid ${p.icon} w-4 text-center text-xs opacity-55 group-hover:opacity-100 transition-opacity shrink-0`} aria-hidden="true" />
+          <span className="truncate text-left">{name}</span>
+        </div>
+        <span className="flex items-center gap-1 shrink-0">
+          {n ? <span className="text-[9px] px-1.5 py-0.5 rounded-full font-bold bg-slate-200 dark:bg-slate-700/80 text-slate-500" aria-hidden="true">{n}</span> : null}{newB}
+        </span>
+      </a>);
+    const tone = TONES[p.tone || 'violet'];
+    return (
+      <button key={p.id} onClick={setCat(p.cat as string)} title={t(p.label)} aria-label={t(`${p.label}${n ? ` (${n} ta)` : ''}`)} aria-current={on ? 'page' : undefined}
+        className={`sb-nav-item w-full flex items-center justify-between px-3 py-1 rounded-xl transition-all text-sm group ${on ? tone.on : IDLE}`}>
+        <div className="flex items-center gap-2.5 min-w-0 overflow-hidden">
+          <i className={`fa-solid ${p.icon} w-4 text-center text-xs ${tone.icon || 'opacity-55 group-hover:opacity-100 transition-opacity'} shrink-0`} aria-hidden="true" />
+          <span className="truncate text-left">{t(p.label)}</span>
+        </div>
+        <span className="flex items-center gap-1 shrink-0">
+          {n ? <span className={`text-[9px] px-1.5 py-0.5 rounded-full font-bold ${on ? tone.cntOn : tone.cnt}`} aria-hidden="true">{n}</span> : null}{newB}
+        </span>
+      </button>);
+  };
 
   return (
     <>
@@ -121,37 +155,7 @@ export function Sidebar() {
 
       <div id="sidebarPinned" className="shrink-0 px-3 pt-1 pb-1 space-y-0">
         {/* Tepa bandlar — umumiy ro'yxatdan (lib/nav-menu.ts), statik sahifalar menyusi bilan bir xil */}
-        {PINNED.map(p => {
-          const n = p.count === 'my' ? myCount : p.count === 'fav' ? favCount : p.count === 'picks' ? collCount
-            : p.count === 'cat' ? (data.find(c => c.id === p.cat)?.items || []).length : p.count === 'guides' ? guidesN : p.count === 'plan' ? planN : 0;
-          if (p.hideEmpty && !n) return null;
-          const on = p.cat ? activeCat === p.cat : false;
-          const newB = p.isNew ? <span className="guide-new" aria-hidden="true">{t('Yangi')}</span> : null;
-          const name = p.page ? pt(langOf(prefix), p.label) : t(p.label);
-          if (p.page || p.id === 'guides') return (
-            <a key={p.id} href={p.page ? prefix + p.page : guidesHref({ prefix, guideDrafts })} aria-label={p.page ? name + (n ? ` (${pt(langOf(prefix), 'Bugun {n} ta ish qoldi', { n })})` : '') : t("Qanday qilinadi? — qadamma-qadam qo'llanmalar")} title={name}
-              className={`sb-nav-item w-full flex items-center justify-between px-3 py-1 rounded-xl transition-all text-sm group ${IDLE}`}>
-              <div className="flex items-center gap-2.5 min-w-0 overflow-hidden">
-                <i className={`fa-solid ${p.icon} w-4 text-center text-xs opacity-55 group-hover:opacity-100 transition-opacity shrink-0`} aria-hidden="true" />
-                <span className="truncate text-left">{name}</span>
-              </div>
-              <span className="flex items-center gap-1 shrink-0">
-                {n ? <span className="text-[9px] px-1.5 py-0.5 rounded-full font-bold bg-slate-200 dark:bg-slate-700/80 text-slate-500" aria-hidden="true">{n}</span> : null}{newB}
-              </span>
-            </a>);
-          const tone = TONES[p.tone || 'violet'];
-          return (
-            <button key={p.id} onClick={setCat(p.cat as string)} title={t(p.label)} aria-label={t(`${p.label}${n ? ` (${n} ta)` : ''}`)} aria-current={on ? 'page' : undefined}
-              className={`sb-nav-item w-full flex items-center justify-between px-3 py-1 rounded-xl transition-all text-sm group ${on ? tone.on : IDLE}`}>
-              <div className="flex items-center gap-2.5 min-w-0 overflow-hidden">
-                <i className={`fa-solid ${p.icon} w-4 text-center text-xs ${tone.icon || 'opacity-55 group-hover:opacity-100 transition-opacity'} shrink-0`} aria-hidden="true" />
-                <span className="truncate text-left">{t(p.label)}</span>
-              </div>
-              <span className="flex items-center gap-1 shrink-0">
-                {n ? <span className={`text-[9px] px-1.5 py-0.5 rounded-full font-bold ${on ? tone.cntOn : tone.cnt}`} aria-hidden="true">{n}</span> : null}{newB}
-              </span>
-            </button>);
-        })}
+        {PINNED.filter(p => !p.low).map(pin)}
         <div className="h-px w-full bg-slate-100 dark:bg-slate-800/80 mt-1.5 mb-0.5" />
       </div>
       <div className="sb-cat-label shrink-0 px-3 pt-2 pb-1.5 flex items-center gap-2">
@@ -163,6 +167,7 @@ export function Sidebar() {
         <NavBtn onClick={setCat('all')} icon="fa-border-all" label="Barchasi" count={total}
           extraClass={allActive ? 'nav-active' : IDLE}
           countClass={allActive ? 'bg-slate-300 dark:bg-slate-600 text-slate-600 dark:text-slate-200' : 'bg-slate-200 dark:bg-slate-700/80 text-slate-500'} />
+        {PINNED.filter(p => p.low).map(pin)}
         {data.map(c => {
           if (c.id === 'my_apps' || PINNED_CATS.has(c.id) || !(c.items || []).length) return null;   // bo'sh bo'lim (hali bo'sh Takliflar) ko'rsatilmaydi
           const isAct = activeCat === c.id;
@@ -220,8 +225,9 @@ export function MobileNav() {
   const data = useCatalog(s => s.data);
   const sugN = (data.find(c => c.id === 'suggested')?.items || []).length;
   const activeCat = useCatalog(s => s.activeCat);
-  const myCount = useCatalog(s => s.customApps.length);
-  const favCount = useCatalog(s => s.favorites.length);
+  const lock = useLocked();
+  const myCount = useCatalog(s => lock ? 0 : s.customApps.length);
+  const favCount = useCatalog(s => lock ? 0 : s.favorites.length);
   const counts = useCounts();
   const total = totalOf(data);
   const s = () => api.getState();
@@ -238,7 +244,7 @@ export function MobileNav() {
       </button>
       <CommunityLink variant="pill" />
       <a href={guidesHref({ prefix, guideDrafts })} aria-label={t("Qanday qilinadi? — qadamma-qadam qo'llanmalar")} className="guide-pill flex-shrink-0 flex items-center gap-1.5 text-[11px] font-bold px-3 py-1.5 rounded-full border transition-all whitespace-nowrap bg-white dark:bg-slate-800 border-slate-200 dark:border-slate-700"><i className="fa-solid fa-book-open" aria-hidden="true" />{t("Qo'llanmalar")}</a>
-      {sugN ? <button onClick={() => s().setCat('suggested')} aria-label={t(`Takliflar (${sugN} ta)`)} aria-current={activeCat === 'suggested' ? 'page' : undefined} className={`flex-shrink-0 flex items-center gap-1.5 text-[11px] font-bold px-3 py-1.5 rounded-full border transition-all whitespace-nowrap ${activeCat === 'suggested' ? 'pill-active' : pill}`}><i className="fa-solid fa-lightbulb text-amber-500" aria-hidden="true" />{t('Takliflar')} <span className="guide-new" aria-hidden="true">{t('Yangi')}</span></button> : null}
+      {sugN ? <button onClick={() => s().setCat('suggested')} aria-label={t(`Takliflar (${sugN} ta)`)} aria-current={activeCat === 'suggested' ? 'page' : undefined} className={`flex-shrink-0 flex items-center gap-1.5 text-[11px] font-bold px-3 py-1.5 rounded-full border transition-all whitespace-nowrap ${activeCat === 'suggested' ? 'pill-active' : pill}`}><i className="fa-solid fa-lightbulb text-amber-500" aria-hidden="true" />{t('Takliflar')}</button> : null}
       <button onClick={() => s().setCat('all')} aria-label={t(`Barcha resurslar (${total} ta)`)} aria-current={allActive ? 'page' : undefined} className={`flex-shrink-0 flex items-center gap-1.5 text-[11px] font-bold px-3 py-1.5 rounded-full border transition-all ${allActive ? 'pill-active' : pill}`}>{t('Barchasi ')}<span className={`text-[9px] ${allActive ? 'bg-white/25 text-white' : 'bg-slate-100 dark:bg-slate-700 text-slate-400'} px-1.5 rounded-full font-black`} aria-hidden="true">{total}</span></button>
       {data.map(c => {
         if (c.id === 'my_apps' || PINNED_CATS.has(c.id) || !(c.items || []).length) return null;   // bo'sh bo'lim (hali bo'sh Takliflar) ko'rsatilmaydi

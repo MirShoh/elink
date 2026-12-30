@@ -5,6 +5,7 @@ import { useCommunityUrl } from '@/lib/community-url';
 import { useToday } from '@/lib/planner/use-today';
 import { useEffect, useState, type ReactNode } from 'react';
 import { SAVED_REMOTE } from '@/lib/account/saved';
+import { useLocked } from '@/lib/account/gate';
 import { useShell } from './shell-store';
 
 // Tayyor tavsiyalar soni (katalog → DEFAULT_COLLECTIONS) — menyudagi "Tavsiyalar" soni katalogdagidek chiqishi uchun
@@ -68,7 +69,7 @@ export function ThemeButton({ dark: darkLbl, light, toDark, toLight }: { dark: s
 
 /** Chap menyudagi sonlar — katalog bilan bir xil (shaxsiy ro'yxat, saqlanganlar, tavsiyalar) */
 export function CountBadge({ kind, className }: { kind: 'my' | 'fav' | 'picks'; className?: string }) {
-  const [n, setN] = useState(0);
+  const lock = useLocked() && kind !== 'picks', [n, setN] = useState(0);
   useEffect(() => {
     const L = (k: string) => { try { const v = JSON.parse(localStorage.getItem(k) || '[]'); return Array.isArray(v) ? v.length : 0; } catch { return 0; } };
     const f = () => setN(kind === 'my' ? L('lh_custom_apps') : kind === 'fav' ? L('lh_favs') : DEFAULT_PICKS + L('lh_collections'));
@@ -76,13 +77,18 @@ export function CountBadge({ kind, className }: { kind: 'my' | 'fav' | 'picks'; 
     window.addEventListener(SAVED_REMOTE, f);   // akkauntdan yangisi keldi
     return () => window.removeEventListener(SAVED_REMOTE, f);
   }, [kind]);
-  return <em className={className} data-cnt={kind} hidden={!n}>{n || null}</em>;
+  return <em className={className} data-cnt={kind} hidden={!n || lock}>{n || null}</em>;
 }
 
 /** "Kun tartibim" yonidagi son: bugun qolgan ishlar */
 export function PlanBadge() {
-  const { left } = useToday();
+  const { left: all } = useToday(), left = useLocked() ? 0 : all;
   return <em hidden={!left}>{left || null}</em>;
+}
+
+/** Kirmagan odamga: bo'lim akkaunt bilan ochiladi */
+export function Lock() {
+  return useLocked() ? <i className="acc-lock fa-solid fa-lock" aria-hidden="true" /> : null;
 }
 
 export function SuggestButton({ children, className }: { children: ReactNode; className: string }) {

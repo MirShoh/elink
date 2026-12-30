@@ -11,6 +11,7 @@ import { makeTranslator, type SpaDict, type Translator } from '@/lib/i18n/spa';
 import { SEARCH } from './search';
 import { CAT_TITLES, MAX_HIST, cleanName, findItem, safeParse, unEnt } from './util';
 import { hadAccount } from '../account/saved';
+import { askFor, locked } from '../account/gate';
 import * as api from './api';
 import { readCatalog } from './data-source';
 
@@ -331,6 +332,7 @@ export function createCatalogStore(init: CatalogInit): StoreApi<CatalogState> {
 
       toggleFav: (name, silent) => {
         if (!name) return;
+        if (locked()) { askFor('fav', name); return; }   // kirgach o'zi saqlanadi (CatalogApp)
         const { favorites } = get();
         const wasIn = favorites.includes(name);
         const next = wasIn ? favorites.filter(n => n !== name) : favorites.concat([name]);

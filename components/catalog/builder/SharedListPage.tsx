@@ -1,6 +1,7 @@
 'use client';
 // Ulashilgan ro'yxat (asl builder.js → detectShareHash, showListPage, importToggleAll, copyImportUrl, closeImportModal,
 // doImport). /share-<id> (shareId prop), #l=<kod> va #s=<kodlangan> havolalari. Ro'yxat tarixidan ko'rish ham shu oyna.
+import { locked, openAccount } from '@/lib/account/gate';
 import { useEffect, useRef, useState, type MouseEvent } from 'react';
 import type { Item } from '@/lib/types';
 import { useCatalog, useCatalogApi, type Folder } from '@/lib/catalog/store';
@@ -58,6 +59,7 @@ function ListModal({ data, code, views }: { data: SharedData; code: string | nul
   const copyUrl = async () => { await copyText(shareUrl); api.getState().showToast('Havola nusxalandi! 🎉', 'fa-link text-violet-400'); setCopied(true); };
 
   const doImport = () => {
+    if (locked()) return openAccount();   // shaxsiy ro'yxat akkauntda turadi
     const s = api.getState();
     const selected = chk.map((c, idx) => (c && items[idx] ? { ...items[idx], _si: idx } : null)).filter(Boolean) as (Item & { _si: number })[];
     const slCode = codeA;

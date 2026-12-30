@@ -14,6 +14,7 @@ import SuggestDialog from '@/components/seo/SuggestDialog';
 import { SbOverlay, ShellEffects, Toast } from '@/components/seo/ShellClient';
 import StatsWidget from '@/components/widgets/StatsWidget';
 import Yordam from '@/components/widgets/Yordam';
+import { ACCOUNT_HEAD } from '@/lib/account/head';
 import AccountHost from '@/components/account/Account';
 import NewYear from '@/components/widgets/NewYear';
 import Salyut from '@/components/widgets/Salyut';
@@ -48,7 +49,7 @@ export default async function SeoLayout({ children, params }: { children: React.
   return (
     <html lang={lang} className={jakarta.variable} data-planner={PLANNER_ON ? '1' : undefined} data-account={ACCOUNT_WAYS.join() || undefined} suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: THEME_HEAD + SALE_HEAD }} />
+        <script dangerouslySetInnerHTML={{ __html: THEME_HEAD + SALE_HEAD + ACCOUNT_HEAD }} />
         <script type="speculationrules" dangerouslySetInnerHTML={{ __html: SPECULATION }} />
       </head>
       <SeoBody>

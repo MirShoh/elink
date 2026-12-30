@@ -2,6 +2,9 @@
 // Asosiy kontent (asl render.js → renderContent): bosh sahifa / bo'limlar / qidiruv natijalari / saqlanganlar,
 // "Qanday qilinadi?" qatori, "hech narsa topilmadi". Bo'lim almashganda bir lahza skelet, so'ng birinchi 2 bo'lim
 // darhol, qolganlari bo'sh vaqtda (requestIdleCallback) birma-bir — 3000+ karta DOM ni birdan to'ldirmaydi.
+import Gate from '@/components/account/Gate';
+import { useLocked } from '@/lib/account/gate';
+import { langOf } from '@/lib/planner/i18n';
 import { countSponsorViews } from '@/lib/sponsor-views';
 import { useEffect, useMemo, useState } from 'react';
 import dynamic from 'next/dynamic';
@@ -292,21 +295,24 @@ export default function Content() {
     return () => clearTimeout(tm);
   }, [key, shown]);
   const skel = shown !== key;
+  const prefix = useCatalog(s => s.prefix), shut = useLocked() && (activeCat === 'my_apps' || activeCat === 'favorites');
 
   // eslint-disable-next-line react-hooks/exhaustive-deps
   const view = useMemo(() => computeView(api.getState(), api.getState().allData()), [shown, data, customApps, guides, api]);
 
   // Natijalar soni (yuqoridagi #resultCount); shaxsiy ro'yxat / tavsiyalar o'zi yozadi
   useEffect(() => {
-    if (skel || view.kind === 'collections' || view.kind === 'my_apps') return;
+    if (shut) api.setState({ resultCount: '' });
+    if (shut || skel || view.kind === 'collections' || view.kind === 'my_apps') return;
     api.setState({ resultCount: view.kind === 'sections' ? `${view.total} ta resurs` : '' });
     // Boshqa bo'limda yoki filtrsiz topiladigan bo'lsa — bu "topilmagan" so'rov emas
     if (view.kind === 'none' && !elsewhereCount(api.getState(), api.getState().allData())) logMiss(api, api.getState().cq);
-  }, [view, skel, api]);
+  }, [view, skel, shut, api]);
 
-  const hidden = !skel && view.kind === 'none';
+  const hidden = !skel && !shut && view.kind === 'none';
   let body: React.ReactNode = null;
-  if (skel) body = <SkelGrid id="_skelGrid" />;
+  if (shut) body = <Gate lang={langOf(prefix)} kind={activeCat === 'favorites' ? 'fav' : 'my'} />;
+  else if (skel) body = <SkelGrid id="_skelGrid" />;
   else if (view.kind === 'collections') body = <CollectionsView />;
   else if (view.kind === 'my_apps') body = <MyAppsView />;
   else if (view.kind === 'favEmpty') body = <FavEmpty />;

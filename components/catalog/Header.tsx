@@ -8,6 +8,7 @@ import { localHref } from '@/lib/i18n/spa';
 import { FILTERS, totalOf } from '@/lib/catalog/util';
 import { LangSwitch } from './bits';
 import { AccountButton } from '@/components/account/Account';
+import { useLocked } from '@/lib/account/gate';
 import SearchBox from './SearchBox';
 import { MobileNav, SortSelect, useGoHome, useMobMenu } from './Sidebar';
 
@@ -152,6 +153,7 @@ export function TopBar() {
   const filters = useCatalog(s => s.filters);
   const prefix = useCatalog(s => s.prefix);
   const home = activeCat === 'home' && !(cq || '').trim() && !filters.length;   // bosh sahifada saralaydigan ro'yxat yo'q
+  const shut = useLocked() && (activeCat === 'my_apps' || activeCat === 'favorites');
   const dark = useDark();
   // Bosh sahifa / Barchasi'da qidirilganda sarlavha "Bosh sahifa" bo'lib qolmasin (asl _setSearchTitle)
   const title = activeCat === 'home' || activeCat === 'all'
@@ -186,7 +188,7 @@ export function TopBar() {
           <span className="hidden lg:inline">{t(dark ? 'Kunduzgi rejim' : 'Tungi rejim')}</span>
         </button>
         <CatSearch />
-        {home ? null : <SortDrop />}
+        {home || shut ? null : <SortDrop />}
         <AccountButton lang={lang} variant="top" />
       </div>
     </div>
