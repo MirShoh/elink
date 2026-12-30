@@ -78,13 +78,12 @@ function SignIn({ lang, login, onDone }: { lang: Lang; login: string; onDone: ()
         <p className="s" role="status">{tg.st === 'wait' ? <><i className="fa-solid fa-spinner fa-spin" aria-hidden="true" />{t.wait}</> : tgOn && tg.st === 'expired' ? t.exp : tgOn && tg.st === 'error' ? t.err : null}</p>
         <p className="n">{t.r[0]}<a href={login + PREFIX[lang] + '/terms/'} target="_blank" rel="noopener">{t.r[1]}</a>{t.r[2]}<a href={login + PREFIX[lang] + '/privacy/'} target="_blank" rel="noopener">{t.r[3]}</a>{t.r[4]}</p>
       </>}
-      <Prefs lang={lang} />
     </div>
   );
 }
 
 type Row = { t: string; el: HTMLElement };
-/** Til va mavzu: kirgan odamda akkaunt menyusida, mehmonda (kompyuterda) kirish oynasida. Asl tugmalar sarlavhada yashirin turadi, shu qatorlar o'shalarni bosadi */
+/** Til va mavzu akkaunt menyusida (kirgan odamda). Asl tugmalar sarlavhada yashirin turadi, shu qatorlar o'shalarni bosadi */
 function Prefs({ lang }: { lang: Lang }) {
   const t = T[lang], [dark, setDark] = useState(() => document.documentElement.classList.contains('dark'));
   const [langs] = useState<Row[]>(() => [...(document.querySelector('.lang-sw')?.querySelectorAll('a') || [])].map(el => ({ t: el.textContent || '', el })));
