@@ -12,17 +12,17 @@ const T = {
   uz: { in: 'Kirish', acc: 'Akkaunt', title: "eLink'ga kirish", close: 'Yopish', sub: "Saqlanganlar, shaxsiy ro'yxat va kun tartibi hamma qurilmangizda.",
     g: 'Google bilan kirish', tg: 'Telegram bilan kirish', again: 'Telegram: qayta urinish', wait: 'Botda START tugmasini bosing', exp: "Havola muddati tugadi, qayta urinib ko'ring.", err: "Telegram bilan ulanib bo'lmadi, qayta urinib ko'ring.",
     no: "Aloqa yo'q. Birozdan keyin qayta urinib ko'ring.", r: ['Kirish orqali ', 'shartlar', ' va ', 'maxfiylik qoidalari', 'ga rozilik bildirasiz.'],
-    ok: 'Hammasi saqlangan', busy: 'Saqlanmoqda', late: "Aloqa yo'q, keyin o'zi saqlanadi", full: "Ba'zi yozuvlar akkauntga sig'madi", out: 'Chiqish', or: 'yoki', news: 'Yangilik va takliflarni olishga roziman (ixtiyoriy)', sure: 'Akkauntdan chiqasizmi?', stay: 'Qolish', lang: 'Til', dark: 'Tungi rejim',
+    ok: 'Hammasi saqlangan', busy: 'Saqlanmoqda', late: "Aloqa yo'q, keyin o'zi saqlanadi", full: "Ba'zi yozuvlar akkauntga sig'madi", out: 'Chiqish', or: 'yoki', sure: 'Akkauntdan chiqasizmi?', stay: 'Qolish', lang: 'Til', dark: 'Tungi rejim',
     outErr: "Aloqa yo'q, oxirgi o'zgarishlar hali saqlanmadi. Keyinroq urinib ko'ring.", hi: 'Kirdingiz' },
   ru: { in: 'Войти', acc: 'Аккаунт', title: 'Вход в eLink', close: 'Закрыть', sub: 'Сохранённое, личный список и план дня на всех ваших устройствах.',
     g: 'Войти через Google', tg: 'Войти через Telegram', again: 'Telegram: повторить', wait: 'Нажмите START в боте', exp: 'Срок ссылки истёк, попробуйте ещё раз.', err: 'Не удалось связаться с Telegram, попробуйте ещё раз.',
     no: 'Нет связи. Попробуйте чуть позже.', r: ['Входя, вы принимаете ', 'условия', ' и ', 'политику конфиденциальности', '.'],
-    ok: 'Всё сохранено', busy: 'Сохраняем', late: 'Нет связи, сохранится позже', full: 'Часть записей не поместилась в аккаунт', out: 'Выйти', or: 'или', news: 'Согласен получать новости и предложения (необязательно)', sure: 'Выйти из аккаунта?', stay: 'Остаться', lang: 'Язык', dark: 'Тёмная тема',
+    ok: 'Всё сохранено', busy: 'Сохраняем', late: 'Нет связи, сохранится позже', full: 'Часть записей не поместилась в аккаунт', out: 'Выйти', or: 'или', sure: 'Выйти из аккаунта?', stay: 'Остаться', lang: 'Язык', dark: 'Тёмная тема',
     outErr: 'Нет связи, последние изменения ещё не сохранены. Попробуйте позже.', hi: 'Вы вошли' },
   en: { in: 'Sign in', acc: 'Account', title: 'Sign in to eLink', close: 'Close', sub: 'Your saved items, personal list and daily plan on every device.',
     g: 'Continue with Google', tg: 'Continue with Telegram', again: 'Telegram: try again', wait: 'Press START in the bot', exp: 'The link has expired, please try again.', err: 'Could not reach Telegram, please try again.',
     no: 'No connection. Please try again shortly.', r: ['By signing in you accept the ', 'terms', ' and ', 'privacy policy', '.'],
-    ok: 'Everything is saved', busy: 'Saving', late: 'No connection, will be saved later', full: 'Some entries did not fit in the account', out: 'Sign out', or: 'or', news: 'Send me news and offers (optional)', sure: 'Sign out of your account?', stay: 'Stay', lang: 'Language', dark: 'Dark mode',
+    ok: 'Everything is saved', busy: 'Saving', late: 'No connection, will be saved later', full: 'Some entries did not fit in the account', out: 'Sign out', or: 'or', sure: 'Sign out of your account?', stay: 'Stay', lang: 'Language', dark: 'Dark mode',
     outErr: 'No connection, the latest changes are not saved yet. Please try later.', hi: 'Signed in' },
 } satisfies Record<Lang, Record<string, string | string[]>>;
 
@@ -62,8 +62,7 @@ const inApp = () => /; wv\)|Instagram|FBAN|FBAV/.test(navigator.userAgent) || 'T
 
 function SignIn({ lang, login, onDone }: { lang: Lang; login: string; onDone: () => void }) {
   const t = T[lang], tgOn = ACCOUNT_WAYS.includes('telegram');
-  const [news, setNews] = useState(false);
-  const tg = useTgLogin(tgOn ? login : '', lang, onDone, news);
+  const tg = useTgLogin(tgOn ? login : '', lang, onDone);
   const here = location.origin + location.pathname, next = here.length + location.search.length < 400 ? here + location.search : here;
   const google = ACCOUNT_WAYS.includes('google') && !(tgOn && inApp());
   return (
@@ -72,12 +71,11 @@ function SignIn({ lang, login, onDone }: { lang: Lang; login: string; onDone: ()
       <h2>{t.title}</h2>
       <p className="sub">{t.sub}</p>
       {!login ? <p className="s" role="alert">{t.no}</p> : <>
-        {google ? <a className="w" href={`${login}/api/auth/google?next=${encodeURIComponent(next)}${news ? '&news=1' : ''}`} data-no-prerender="" onClick={() => { try { sessionStorage.setItem('el_acc_go', '1'); } catch { /* */ } }}>{G_ICON}<span>{t.g}</span></a> : null}
+        {google ? <a className="w" href={`${login}/api/auth/google?next=${encodeURIComponent(next)}`} data-no-prerender="" onClick={() => { try { sessionStorage.setItem('el_acc_go', '1'); } catch { /* */ } }}>{G_ICON}<span>{t.g}</span></a> : null}
         {google && tgOn && tg.st !== 'off' ? <p className="or"><span>{t.or}</span></p> : null}
         {!tgOn || tg.st === 'off' ? null : tg.on ? <a className="w" href={tg.link} target="_blank" rel="noopener noreferrer" onClick={tg.opened}>{TG_ICON}<span>{t.tg}</span></a>
           : <button type="button" className="w" disabled={tg.st === 'busy'} onClick={tg.retry}>{TG_ICON}<span>{tg.st === 'busy' ? t.tg : t.again}</span></button>}
         <p className="s" role="status">{tg.st === 'wait' ? <><i className="fa-solid fa-spinner fa-spin" aria-hidden="true" />{t.wait}</> : tgOn && tg.st === 'expired' ? t.exp : tgOn && tg.st === 'error' ? t.err : null}</p>
-        <label className="news"><input type="checkbox" checked={news} onChange={e => setNews(e.target.checked)} /><span>{t.news}</span></label>
         <p className="n">{t.r[0]}<a href={login + PREFIX[lang] + '/terms/'} target="_blank" rel="noopener">{t.r[1]}</a>{t.r[2]}<a href={login + PREFIX[lang] + '/privacy/'} target="_blank" rel="noopener">{t.r[3]}</a>{t.r[4]}</p>
       </>}
     </div>
