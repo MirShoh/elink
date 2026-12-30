@@ -10,6 +10,7 @@ import { COUNT_S, SALYUT, salyutPhase, untilCount, type Phase } from '@/lib/saly
 const LABEL: Record<Lang, string> = { uz: 'Salyut otish', ru: 'Запустить салют', en: 'Launch fireworks' };
 // Salyutda "2027" chiqqan bo'ladi, shuning uchun "kirib kelgan" (aksiya matnidagi "kirib kelayotgan" emas)
 const WISH: Record<Lang, string> = { uz: 'Kirib kelgan yangi yilingiz bilan!', ru: 'С наступившим Новым годом!', en: 'Happy New Year!' };
+const SOUND: Record<Lang, [string, string]> = { uz: ['Ovozni yoqish', "Ovozni o'chirish"], ru: ['Включить звук', 'Выключить звук'], en: ['Sound on', 'Sound off'] };
 const SKIP = /\/(sponsor|planner)\/|^\/share-/;   // ish oynalari va hisobotda o'zi chiqmaydi
 const MID = Date.parse(SALYUT.midnight);
 const countWords = (n: number) => [...Array.from({ length: n }, (_, i) => String(n - i)), '2027'];
@@ -18,13 +19,13 @@ export default function Salyut({ lang }: { lang: Lang }) {
   const [phase, setPhase] = useState<Phase>('off');
   const stop = useRef<(() => void) | null>(null), busy = useRef(false), alive = useRef(true);
 
-  const play = useCallback(async (count = 0) => {
+  const play = useCallback(async (count = 0, loud?: HTMLAudioElement) => {
     if (busy.current) { if (!count) return; stop.current?.(); }
     busy.current = true;
     try {
       const { runSalyut } = await import('./salyut-show');
       if (!alive.current) return;
-      stop.current = runSalyut({ words: count ? countWords(count) : ['2027'], count: count > 0, wish: WISH[lang] || WISH.uz, onEnd: () => { busy.current = false; stop.current = null; } });
+      stop.current = runSalyut({ words: count ? countWords(count) : ['2027'], count: count > 0, wish: WISH[lang] || WISH.uz, loud, sound: SOUND[lang] || SOUND.uz, onEnd: () => { busy.current = false; stop.current = null; } });
     } catch { busy.current = false; }
   }, [lang]);
 
@@ -61,9 +62,15 @@ export default function Salyut({ lang }: { lang: Lang }) {
     return () => { alive.current = false; clearInterval(tm); clearTimeout(tm2); stop.current?.(); };
   }, [play]);
 
+  // Ovoz bosilgan zahoti boshlanadi (telefon brauzerlari faqat shunga ruxsat beradi), tomosha uni o'z vaqtiga moslaydi
+  const fire = () => {
+    if (busy.current) return;
+    const a = new Audio('/sounds/salyut-eve.m4a'); a.play().catch(() => { });
+    void play(0, a);
+  };
   if (phase === 'off') return null;
   return (
-    <button type="button" className="ny-btn on sal-btn" onClick={() => void play()} aria-label={LABEL[lang]} title={LABEL[lang]}>
+    <button type="button" className="ny-btn on sal-btn" onClick={fire} aria-label={LABEL[lang]} title={LABEL[lang]}>
       <svg viewBox="-12 -12 24 24" width="20" height="20" fill="none" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
         <path stroke="#f59e0b" d="M0-4.5V-10M0 4.5V10M4.5 0H10M-4.5 0H-10" /><path stroke="#a855f7" d="M3.2-3.2 6.6-6.6M-3.2 3.2-6.6 6.6M3.2 3.2 6.6 6.6M-3.2-3.2-6.6-6.6" />
       </svg>

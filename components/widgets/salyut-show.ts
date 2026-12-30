@@ -4,7 +4,10 @@
 // Bosishlarga xalaqit bermaydi. Odam saytdan foydalana boshlasa: yangi salyut otilmaydi, parda darhol ketadi.
 import { drawCity, type City } from './salyut-city';
 
-export type Show = { words: string[]; wish: string; count?: boolean; onEnd?: () => void };   // count — har so'z 1 soniya (sanoq), oxirgisi qoladi
+// count — har so'z 1 soniya (sanoq), oxirgisi qoladi; loud — ovoz darhol yoqilsin (tugma bosilganda); sound — [yoqish, o'chirish] yozuvlari
+export type Show = { words: string[]; wish: string; count?: boolean; loud?: HTMLAudioElement; sound?: [string, string]; onEnd?: () => void };
+/** Ovoz yozuvi (tools/salyut): eve — oddiy tomosha, count — 10 dan sanoq bilan. Voqealar vaqti o'zgarsa, qayta yasaladi */
+export const track = (count: boolean) => `/sounds/salyut-${count ? 'count' : 'eve'}.m4a`;
 
 type V3 = [number, number, number];
 const TAU = Math.PI * 2;
@@ -81,7 +84,7 @@ float a=clamp(max(uVeil,max(col.r,max(col.g,col.b))),0.,1.);o=vec4(clamp(col,0.,
 type Spark = number[];   // 21 son: SPARK_VS dagi tartibda
 type Light = { t: number; x: number; y: number; c: V3; p: number; long: number };
 
-export function runSalyut({ words, wish, count = false, onEnd }: Show): () => void {
+export function runSalyut({ words, wish, count = false, loud, sound, onEnd }: Show): () => void {
   let start = performance.now();
   const box = document.createElement('div'), cv = document.createElement('canvas');
   box.className = 'salyut'; box.setAttribute('aria-hidden', 'true'); box.append(cv);
@@ -129,7 +132,8 @@ export function runSalyut({ words, wish, count = false, onEnd }: Show): () => vo
   for (const [a, b] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, a, b);
 
   // ── Salyut turlari. Butun tomosha oldindan jadvalga yoziladi ──
-  const sparks: Spark[] = [], lights: Light[] = [];
+  const sparks: Spark[] = [], lights: Light[] = [], cues: (string | number)[][] = [];   // cues — ovoz yasash uchun: [tur, vaqt, joy 0..1, ...]
+  let shells = 0;
   const S = Math.min(1.25, H / 820) * (phone ? 0.8 : 1), R0 = phone ? Math.min(W * 0.34, H * 0.19) : Math.min(W * 0.15, H * 0.26), dens = phone ? 0.6 : 1;
   const rnd = (a: number, b: number) => a + Math.random() * (b - a);
   /** mode: 0 oddiy, 1 oltin changli iz, 2 oxirida miltillab o'chadi; la — otilgan vaqti (odam saytga qaytsa, keyin otiladiganlari bekor) */
@@ -142,9 +146,10 @@ export function runSalyut({ words, wish, count = false, onEnd }: Show): () => vo
   type Kind = 'peony' | 'chrys' | 'kamuro' | 'palm' | 'ring' | 'star' | 'cross' | 'flake';
   /** Tomdan otilgan raketa aynan `at` da x,y ga yetib ochiladi */
   const shell = (at: number, x: number, y: number, kind: Kind, a: V3, b: V3, size = 1) => {
-    const T = rnd(0.95, 1.2), la = at - T, r0 = city.roofs[Math.floor(Math.random() * city.roofs.length)], x0 = x * 0.65 + r0[0] * 0.35, y0 = ground - city.h * 0.3;
+    const T = 0.95 + (shells++ * 0.37 % 1) * 0.25, la = at - T, r0 = city.roofs[Math.floor(Math.random() * city.roofs.length)], x0 = x * 0.65 + r0[0] * 0.35, y0 = ground - city.h * 0.3;
     add(la, la, x0, y0, 0, [aim(x - x0, T, 0.5), aim(y - y0, T, 0.5, 260 * S), 0], T, 0.5, 260 * S, 0.42, 2.1, GOLD, AMBER, 1);
     const R = R0 * size;
+    cues.push(['launch', la, x0 / W, T], ['burst', at, x / W, kind, size]);
     light(at, x, y, a, size, kind === 'kamuro' ? 2.4 : 1);
     const ball = (n: number, r: number, k: number, g: number, tail: number, w: number, l0: number, l1: number, c: V3, d: V3, m = 0) => { for (const [dx, dy, dz] of dirs(Math.round(n * dens * (0.6 + size * 0.4)))) { const v = r * k * rnd(0.93, 1.05); add(la, at, x, y, 0, [dx * v, dy * v, dz * v], rnd(l0, l1), k, g * S, tail, w, c, d, m); } };
     if (kind === 'peony') { ball(210, R, 1.9, 46, 0.3, 1.5, 1.5, 2.1, a, b, 2); ball(60, R * 0.42, 1.9, 40, 0.22, 1.4, 1.1, 1.5, b, SILVER); }
@@ -183,10 +188,11 @@ export function runSalyut({ words, wish, count = false, onEnd }: Show): () => vo
       const u = n > 1 ? i / (n - 1) : 0.5, j = both ? Math.abs(u - 0.5) * 2 : dir > 0 ? u : 1 - u, x = W * (phone ? 0.08 + 0.84 * u : 0.14 + 0.72 * u), at = t + j * 0.85, c = i % 3 === 0 ? AQUA : i % 3 === 1 ? GOLD : VIOLET;
       const vy = -H * 0.62 * hh * (1 - Math.abs(u - 0.5) * 0.35), vx = (u - 0.5) * W * (phone ? 0.5 : 0.36);
       for (let q = 0; q < 5; q++) add(at, at, x, ground - city.h * 0.32, 0, [vx + rnd(-14, 14), vy * rnd(0.86, 1.02), 0], rnd(1.1, 1.5), 1.15, 150 * S, 0.5, q ? 1.2 : 2.4, c, c === GOLD ? AMBER : c, q ? 1 : 0);
+      cues.push(['comet', at, x / W, 0.7]);
       if (i % 4 === 0) light(at, x, ground - city.h * 0.5, c, 0.35);
     }
   };
-  const cometAt = (t: number, i: number, c: V3) => { const r = city.roofs[i % city.roofs.length]; for (let q = 0; q < 7; q++) add(t, t, r[0], ground - r[1], 0, [rnd(-16, 16), -H * 0.55 * rnd(0.85, 1.03), 0], rnd(1, 1.4), 1.2, 150 * S, 0.5, q ? 1.2 : 2.5, c, c, q ? 1 : 0); light(t, r[0], ground - r[1], c, 0.4); };
+  const cometAt = (t: number, i: number, c: V3) => { const r = city.roofs[i % city.roofs.length]; for (let q = 0; q < 7; q++) add(t, t, r[0], ground - r[1], 0, [rnd(-16, 16), -H * 0.55 * rnd(0.85, 1.03), 0], rnd(1, 1.4), 1.2, 150 * S, 0.5, q ? 1.2 : 2.5, c, c, q ? 1 : 0); light(t, r[0], ground - r[1], c, 0.4); cues.push(['comet', t, r[0] / W, 1]); };
 
   // Joylar: yozuv o'qilsin — keng ekranda yonlarda, telefonda tepada va pastda
   const spot = (i: number): [number, number] => phone
@@ -279,6 +285,8 @@ export function runSalyut({ words, wish, count = false, onEnd }: Show): () => vo
   const hx = home ? home.left + home.width / 2 : lx, hy = home ? home.top + home.height / 2 : ly;
   light(logoAt + 1.35, lx, ly, VIOLET, 1.1, 1.8);
   if (home) for (let i = 0; i < 44; i++) { const a = i / 44 * TAU, v = rnd(90, 210); add(flyAt, flyAt + FLY * 0.96, hx, hy, 0, [Math.cos(a) * v, Math.sin(a) * v, 0], rnd(0.6, 1), 2.4, 60, 0.16, 1.7, i % 3 ? VIOLET : ROSE, i % 2 ? GOLD : ROSE); }
+  cues.push(...plan.map(q => [q.tick ? 'tick' : 'word', q.t, 0.5, q.dur]), ['logo', logoAt, 0.5, 1.7], ['fly', flyAt, 0.5, FLY], ['land', flyAt + FLY, hx / W]);
+  (window as unknown as { __salyutCues?: (c: unknown) => void }).__salyutCues?.(cues);
   const setLogo = () => {
     if (!mark.complete || !mark.naturalWidth) return;      // rasm yuklanmagan bo'lsa — logotipsiz tugaydi
     from.length = 0; for (let i = 0; i < 400; i++) { const a = rnd(0, TAU), q = Math.sqrt(Math.random()); from.push([lx + Math.cos(a) * q * W * 0.44, H * 0.34 + Math.sin(a) * q * H * 0.27]); }
@@ -298,6 +306,26 @@ export function runSalyut({ words, wish, count = false, onEnd }: Show): () => vo
   const p = document.createElement('p'); p.className = 'salyut-wish'; p.style.top = `${Math.round(cy + digits * (phone ? 0.62 : 0.6))}px`;
   wish.split(' ').forEach((w, i) => { const o = document.createElement('span'), n = document.createElement('i'); n.textContent = w; n.style.transitionDelay = `${i * 0.09}s`; o.append(n); p.append(o, ' '); });
   box.append(p, mark); document.body.append(box);
+  // Ovoz: brauzer o'zidan-o'zi ovoz chiqarishga qo'ymaydi, shuning uchun o'zi boshlangan tomoshada kichik tugma bor
+  const skip = count ? Math.max(0, 10 - (words.length - 1)) : 0;   // kech boshlangan sanoq: yozuvning kerakli joyidan
+  let au = loud, synced = 0;
+  const chip = document.createElement('button');
+  const label = () => { const on = !!au && !au.paused; chip.textContent = sound![on ? 1 : 0]; chip.classList.toggle('on', on); };
+  if (sound) {
+    chip.type = 'button'; chip.className = 'salyut-snd'; chip.tabIndex = -1; box.append(chip); label();
+    chip.addEventListener('click', () => {
+      if (au && !au.paused) { au.pause(); label(); return; }
+      au ??= new Audio(track(count)); synced = 0; au.currentTime = Math.max(0, (performance.now() - start) / 1000 + skip);
+      au.play().then(label, label);
+    });
+    au?.addEventListener('playing', label, { once: true });
+  }
+  /** Ovoz tasvirga ergashadi; odam saytga qaytsa, tomosha bilan birga so'nadi */
+  const listen = (t: number, dt: number) => {
+    if (!au || au.paused) return;
+    if (calm) { au.volume = Math.max(0, au.volume - dt * 1.6); if (!au.volume) au.pause(); return; }
+    if (t - synced > 1.5 && au.readyState > 2 && Math.abs(au.currentTime - t - skip) > 0.09) { synced = t; au.currentTime = t + skip + 0.03; }
+  };
   /** Chang yig'ilgach haqiqiy logotip tiniqlashadi, keyin yoy chizib sayt sarlavhasidagi o'rniga boradi */
   let gone = 0;
   const placeLogo = (t: number) => {
@@ -330,6 +358,8 @@ export function runSalyut({ words, wish, count = false, onEnd }: Show): () => vo
     if (calm) { const f = Math.max(cut, count ? turn + 1.8 : 0); if (f < fall) { fall = dustF = f; } dustF = Math.min(dustF, Math.max(cut, fall)); endAt = Math.min(endAt, Math.max(cut, fall) + 3); }
     if (!logo && !calm && t >= logoAt && t < flyAt - 1) setLogo();
     if (logo) placeLogo(t);
+    listen(t, dt);
+    if (calm || t > flyAt) chip.classList.add('off');
     if (t >= endAt) { stop(); return; }
     if (!said && t > turn + 1.1 && t < fall) { said = true; p.classList.add('on'); }
     if (said && t > fall - 0.35) p.classList.remove('on');
@@ -366,10 +396,10 @@ export function runSalyut({ words, wish, count = false, onEnd }: Show): () => vo
   };
 
   let hid = 0;
-  const busyUser = () => { if (performance.now() - start > 400) calm = true; };
+  const busyUser = (e: Event) => { if (e.target !== chip && performance.now() - start > 400) calm = true; };
   const vis = () => {
     cancelAnimationFrame(raf); if (done) return;
-    if (document.hidden) hid = performance.now();
+    if (document.hidden) { hid = performance.now(); au?.pause(); if (sound) label(); }
     else { if (hid && !count) start += performance.now() - hid; hid = 0; last = performance.now(); raf = requestAnimationFrame(frame); }   // sanoq soat bilan yuradi, oddiysi kutib turadi
   };
   const EV = ['pointerdown', 'wheel', 'touchmove', 'keydown'];
@@ -378,7 +408,7 @@ export function runSalyut({ words, wish, count = false, onEnd }: Show): () => vo
   addEventListener('resize', turned); document.addEventListener('visibilitychange', vis); cv.addEventListener('webglcontextlost', stop);
   function stop() {
     if (done) return; done = true;
-    cancelAnimationFrame(raf); box.remove();
+    cancelAnimationFrame(raf); box.remove(); au?.pause();
     for (const e of EV) removeEventListener(e, busyUser);
     removeEventListener('resize', turned); document.removeEventListener('visibilitychange', vis);
     gl!.getExtension('WEBGL_lose_context')?.loseContext();
