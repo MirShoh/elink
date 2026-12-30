@@ -16,6 +16,7 @@ import StatsWidget from '@/components/widgets/StatsWidget';
 import Yordam from '@/components/widgets/Yordam';
 import AccountHost from '@/components/account/Account';
 import NewYear from '@/components/widgets/NewYear';
+import Salyut from '@/components/widgets/Salyut';
 import { prebuildParams } from '@/lib/server/static-params';
 
 export const revalidate = 86400; // katalog o'zgarsa — admin updateTag bilan darhol (lib/actions/admin.ts)
@@ -61,6 +62,7 @@ export default async function SeoLayout({ children, params }: { children: React.
         <Yordam lang={lang} bottom={84} bottomMobile={14} />
         <AccountHost lang={lang} />
         <NewYear label={u.nySnow} />
+        <Salyut lang={lang} />
       </SeoBody>
     </html>
   );

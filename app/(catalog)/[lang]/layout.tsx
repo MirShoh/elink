@@ -14,6 +14,7 @@ import { ACCOUNT_WAYS, PLANNER_ON } from '@/lib/nav-menu';
 import { catName, isLang, LANGS, UI } from '@/lib/i18n/core';
 import AccountHost from '@/components/account/Account';
 import NewYear from '@/components/widgets/NewYear';
+import Salyut from '@/components/widgets/Salyut';
 import { homeJsonLd, homeMetadata, ldJson } from '@/lib/server/home-meta';
 import { getSeo } from '@/lib/server/seo-data';
 
@@ -95,6 +96,7 @@ export default async function CatalogLayout({ children, params }: { children: Re
         {children}
         <AccountHost lang={isLang(lang) ? lang : 'uz'} />
         <NewYear label={UI[isLang(lang) ? lang : 'uz'].nySnow} />
+        <Salyut lang={isLang(lang) ? lang : 'uz'} />
         <Script src="https://datafa.st/js/script.js" data-website-id="dfid_MZpbc9LEpehoLWr4MRXKx" data-domain="elink.uz" strategy="afterInteractive" />
         {/* Google Analytics — load eventdan keyin (TBT kamaytiradi) */}
         <Script id="ga" strategy="lazyOnload">{`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}window.gtag=gtag;

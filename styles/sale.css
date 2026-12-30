@@ -62,3 +62,8 @@ html.sale-bar{scroll-padding-top:124px}.sale-bar .toc{top:132px}
 .salepop-later{width:100%;margin-top:2px;padding:12px;border:0;background:none;color:inherit;opacity:.7;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
 @media (max-width:420px){.sale-hero li,.salepop li{font-size:13.5px}.salepop-b{padding:8px 18px 8px}.salepop-top{padding:66px 18px 42px}.salepop-top .nyd-c{width:124px}.salepop-y{font-size:60px}}
 @media (prefers-reduced-motion:no-preference){.salepop{animation:salepop .28s ease-out}@keyframes salepop{from{opacity:0;transform:translateY(14px)}}}
+
+/* Yangi yil kechasi salyuti (components/widgets/Salyut.tsx) */
+.salyut{position:fixed;inset:0;width:100%;height:100%;z-index:9999;pointer-events:none}
+.ny-btn.sal-btn{bottom:62px}
+@media (max-width:767px){.ny-btn.sal-btn,html.sb-mini .ny-btn.sal-btn{bottom:58px}}

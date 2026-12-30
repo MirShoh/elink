@@ -32,7 +32,7 @@ export default function SalePopup({ lang, needIntro = false }: { lang: Lang; nee
       if (seen()) return clearInterval(tm);
       if (needIntro && !localStorage.getItem('lh_onboarded')) return;
       if (/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName || '')) return;   // yozayotgan odamga xalaqit bermaydi
-      if (document.querySelector('dialog[open],[role="dialog"][aria-modal="true"]:not(.hidden)')) return;
+      if (document.querySelector('.salyut,dialog[open],[role="dialog"][aria-modal="true"]:not(.hidden)')) return;
       clearInterval(tm);
       try { localStorage.setItem(SALE_POP_KEY, '1'); } catch { return; }
       deferPromos();

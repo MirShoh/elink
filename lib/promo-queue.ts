@@ -60,7 +60,7 @@ export function usePromo(rule: PromoRule, link: string | null, show: () => void)
       if (active < ACTIVE_S || quiet < QUIET_MS || quiet > 60_000) return;
       const f = document.activeElement;
       if (f && /^(INPUT|TEXTAREA|SELECT)$/.test(f.tagName)) return;       // yozayotgan odamga xalaqit bermaydi
-      if (document.querySelector('[role="dialog"][aria-modal="true"]:not(.hidden)')) return;
+      if (document.querySelector('.salyut,[role="dialog"][aria-modal="true"]:not(.hidden)')) return;
       try {
         const s = read();
         if (localStorage.getItem(rule.key)) return stop();                // boshqa tabda ko'rsatilgan
