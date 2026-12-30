@@ -18,6 +18,7 @@ import News from '@/components/account/News';
 import NavBusy from '@/components/shared/NavBusy';
 import { SPECULATION } from '@/lib/speculation';
 import { keepHead } from '@/lib/head-keep';
+import { loginUrl } from '@/lib/server/planner-user';
 import NewYear from '@/components/widgets/NewYear';
 import Salyut from '@/components/widgets/Salyut';
 import { homeJsonLd, homeMetadata, ldJson } from '@/lib/server/home-meta';
@@ -78,7 +79,7 @@ export default async function CatalogLayout({ children, params }: { children: Re
   // Katalog alohida, bir yilga keshlanadigan faylda (asl data.js kabi) — gidratsiyadan oldin yuklanadi
   const [cat, total, cats] = await Promise.all([catalogAsset(lang), catalogTotal(), catalogCats(lang)]);
   return (
-    <html lang={lang} prefix="og: https://ogp.me/ns#" className={jakarta.variable} data-planner={PLANNER_ON ? '1' : undefined} data-account={ACCOUNT_WAYS.join() || undefined} suppressHydrationWarning>
+    <html lang={lang} prefix="og: https://ogp.me/ns#" className={jakarta.variable} data-planner={PLANNER_ON ? '1' : undefined} data-account={ACCOUNT_WAYS.join() || undefined} data-login={ACCOUNT_WAYS.length ? loginUrl() : undefined} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: LANG_SCRIPT }} />
         <script dangerouslySetInnerHTML={{ __html: keepHead(THEME_SCRIPT + SALE_HEAD + ACCOUNT_HEAD) }} />

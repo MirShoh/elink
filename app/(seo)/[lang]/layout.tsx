@@ -20,6 +20,7 @@ import News from '@/components/account/News';
 import NavBusy from '@/components/shared/NavBusy';
 import { SPECULATION } from '@/lib/speculation';
 import { keepHead } from '@/lib/head-keep';
+import { loginUrl } from '@/lib/server/planner-user';
 import NewYear from '@/components/widgets/NewYear';
 import Salyut from '@/components/widgets/Salyut';
 import { prebuildParams } from '@/lib/server/static-params';
@@ -50,7 +51,7 @@ export default async function SeoLayout({ children, params }: { children: React.
     sgDescPh: u.sgDescPh, sgContact: u.sgContact, optional: u.optional, sgContactPh: u.sgContactPh, send: u.send, sending: u.sending,
     sgNeed: u.sgNeed, sgOk: u.sgOk, sgFail: u.sgFail };
   return (
-    <html lang={lang} className={jakarta.variable} data-planner={PLANNER_ON ? '1' : undefined} data-account={ACCOUNT_WAYS.join() || undefined} suppressHydrationWarning>
+    <html lang={lang} className={jakarta.variable} data-planner={PLANNER_ON ? '1' : undefined} data-account={ACCOUNT_WAYS.join() || undefined} data-login={ACCOUNT_WAYS.length ? loginUrl() : undefined} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: keepHead(THEME_HEAD + SALE_HEAD + ACCOUNT_HEAD) }} />
         <script type="speculationrules" dangerouslySetInnerHTML={{ __html: SPECULATION }} />

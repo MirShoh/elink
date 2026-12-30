@@ -36,7 +36,7 @@ export function AccountButton({ lang, variant }: { lang: Lang; variant: 'top' | 
   if (!ACCOUNT_WAYS.length) return null;
   const label = user ? `${t.acc}: ${user}` : t.in;
   return (
-    <button type="button" className={'acc-btn ' + variant} onClick={e => user ? window.dispatchEvent(new CustomEvent(MENU, { detail: e.currentTarget.getBoundingClientRect() })) : openAccount()} aria-label={label} title={label} aria-haspopup="dialog">
+    <button type="button" data-acc-open={user ? undefined : ''} className={'acc-btn ' + variant} onClick={e => user ? window.dispatchEvent(new CustomEvent(MENU, { detail: e.currentTarget.getBoundingClientRect() })) : openAccount()} aria-label={label} title={label} aria-haspopup="dialog">
       {user ? <span className="av" aria-hidden="true">{initial(user)}</span> : <i className="fa-solid fa-circle-user" aria-hidden="true" />}
       {variant === 'icon' ? null : <span className="nm">{user ? user.trim().split(/\s+/)[0] : t.in}</span>}
     </button>
@@ -160,6 +160,9 @@ export default function AccountHost({ lang }: { lang: Lang }) {
     const show = () => { setHello(false); setOpen(true); if (!getState().login) void check(); };
     const hi = () => { setHello(true); if (PLANNER_ON) void import('@/lib/planner/sync').then(m => m.check()); };
     const onMenu = (e: Event) => { const at = (e as CustomEvent<DOMRect>).detail; setMenu(m => m ? null : at); if (!getState().login) void check(); };
+    const w = window as unknown as { __elAcc?: number };
+    if (w.__elAcc === 1) { document.documentElement.classList.remove('el-nav'); if (!getState().user) show(); }
+    w.__elAcc = 2;
     window.addEventListener(MENU, onMenu); window.addEventListener(OPEN, show); window.addEventListener('el-acc-in', hi);
     return () => { window.removeEventListener(MENU, onMenu); window.removeEventListener(OPEN, show); window.removeEventListener('el-acc-in', hi); };
   }, []);
@@ -169,7 +172,7 @@ export default function AccountHost({ lang }: { lang: Lang }) {
   const closed = () => { setOpen(false); if (!getState().user) dropWant(); };
   return (
     <>
-      {open && !s.user ? <Dialog label={t.title} close={t.close} onClose={closed}><SignIn lang={lang} login={s.login} onDone={done} /></Dialog> : null}
+      {open && !s.user ? <Dialog label={t.title} close={t.close} onClose={closed}><SignIn lang={lang} login={s.login || document.documentElement.dataset.login || ''} onDone={done} /></Dialog> : null}
       {menu && s.user ? <Menu lang={lang} s={s} at={menu} onClose={shutMenu} /> : null}
       {hello && s.user ? <Welcome lang={lang} s={s} onClose={() => setHello(false)} /> : null}
     </>

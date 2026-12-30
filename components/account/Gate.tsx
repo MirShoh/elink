@@ -35,7 +35,7 @@ export default function Gate({ lang, kind }: { lang: Lang; kind: Kind }) {
         <li key={name} className={i === 'fa-check' ? 'done' : undefined}><span className="k">{i ? <i className={'fa-solid ' + i} /> : null}</span><b>{name}</b>{kind === 'fav' ? <i className="fa-solid fa-heart" /> : <em>{end}</em>}</li>))}</ul>
       <h2>{t[kind][0]}</h2>
       <p>{t[kind][1]}</p>
-      <button type="button" onClick={openAccount}>{t.in}</button>
+      <button type="button" data-acc-open="" onClick={openAccount}>{t.in}</button>
       {n ? <small>{t.has(n)}</small> : null}
     </section>
   );
