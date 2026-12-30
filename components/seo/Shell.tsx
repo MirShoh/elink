@@ -1,5 +1,6 @@
 // Statik sahifalar qobig'i (asl seo.js → layout() + sidebar() + crumbNav()): chap menyu, yuqori panel, asosiy qism, pastki qator.
 // Katalog ilovasiga havolalar oddiy <a> — boshqa root layout, sahifa to'liq yuklanadi (asl saytdagidek).
+import GuideCard from '@/components/shared/GuideCard';
 import { AccountButton } from '@/components/account/Account';
 import type { ReactNode } from 'react';
 import { LANGS, LABEL, UI, P, catName, type Lang } from '@/lib/i18n/core';
@@ -38,14 +39,14 @@ async function Sidebar({ active, lang, nav }: { active: string; lang: Lang; nav:
     </A>
   );
   const pin = (p: Pin) => {
-    const cnt = p.count === 'cat' ? (nav.cats.find(c => c.id === p.cat)?.count || 0) : p.count === 'guides' ? guidesN : 0;
+    const cnt = p.count === 'cat' ? (nav.cats.find(c => c.id === p.cat)?.count || 0) : 0;
     if (p.hideEmpty && !cnt) return null;
     if (p.page) return <Item key={p.id} href={P(lang, p.page)} icon={p.icon} label={pt(lang, p.label)} extra={<><PlanBadge />{p.isNew ? <b className="new">{u.isNew}</b> : null}<Lock /></>} on={active === p.id} />;
     const label = p.ui ? u[p.ui] : catName(p.cat as string, nav.cats.find(c => c.id === p.cat)?.name || p.label, lang);
     // Haqiqiy kategoriya — o'z sahifasiga (/category/x/): "/?url=x" Google uchun bosh sahifaning nusxasi (canonical), bo'limga foydasi yo'q edi (2026-12-24).
     // Shaxsiy bo'limlar (ro'yxatim, saqlanganlar, tavsiyalar) faqat katalog ilovasida bor.
-    const href = p.id === 'guides' ? P(lang, '/how-to/') : p.id === 'home' ? home : p.count === 'cat' ? P(lang, `/category/${encodeURIComponent(catSlug(p.cat as string))}/`) : home + '?url=' + encodeURIComponent(catSlug(p.cat as string));
-    const on = p.id === 'guides' ? active === 'qanday' : active === 'cat:' + p.cat;
+    const href = p.id === 'home' ? home : p.count === 'cat' ? P(lang, `/category/${encodeURIComponent(catSlug(p.cat as string))}/`) : home + '?url=' + encodeURIComponent(catSlug(p.cat as string));
+    const on = active === 'cat:' + p.cat;
     const extra = <>{p.count === 'my' || p.count === 'fav' || p.count === 'picks' ? <CountBadge kind={p.count} className={p.tone === 'rose' ? 'fav' : undefined} /> : null}
       {cnt ? <em className={p.tone === 'amber' ? 'sug' : undefined}>{cnt}</em> : null}{p.isNew ? <b className="new">{u.isNew}</b> : null}{p.own ? <Lock /> : null}</>;
     return <Item key={p.id} href={href} icon={p.icon} label={label} extra={extra} on={on} cls={p.tone === 'amber' ? 'sug' : ''} />;
@@ -63,8 +64,9 @@ async function Sidebar({ active, lang, nav }: { active: string; lang: Lang; nav:
       </div>
       <div className="sb-label">{u.cats}</div>
       <nav className="sb-nav" aria-label={u.cats}>
+        <GuideCard lang={lang} href={P(lang, '/how-to/')} n={guidesN} on={active === 'qanday'} />
         <Item href={home + '?url=barchasi'} icon="fa-border-all" label={u.all} extra={<em className="all">{nav.total}</em>} />
-        {PINNED.filter(p => p.low).map(pin)}
+        {PINNED.filter(p => p.low && p.id !== 'guides').map(pin)}
         <SbCats base={P(lang, '/category/')} active={active} rows={nav.cats.filter(c => !PINNED_CATS.has(c.id)).map((c): SbRow => [c.id, encodeURIComponent(catSlug(c.id)), c.icon || 'fa-folder', catName(c.id, c.name, lang), c.count])} />
       </nav>
       <div className="sb-bottom"><div data-stats-slot /><AccountButton lang={lang} variant="side" /><CommunityButton label={{ uz: "Community'ga kirish", ru: 'Войти в Community', en: 'Go to Community' }[lang]} /><SuggestButton className="sb-cta"><i className="fa-solid fa-lightbulb" aria-hidden="true" />{u.suggest}</SuggestButton></div>

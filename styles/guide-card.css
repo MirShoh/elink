@@ -1,0 +1,16 @@
+/* Chap menyu: "Qanday qilinadi?" kartasi — components/shared/GuideCard.tsx */
+.gd-card{display:flex;align-items:center;gap:10px;margin:4px 0 8px;padding:9px 10px;border-radius:14px;border:1px solid #ddd6fe;background:#f5f3ff;color:#1e1b4b;text-decoration:none;transition:border-color .15s,background .15s}
+.gd-card:hover,.gd-card.on{background:#ede9fe;border-color:#a78bfa}
+.gd-card:focus-visible{outline:2px solid #7c3aed;outline-offset:2px}
+.gd-card .ic{display:grid;place-items:center;flex:none;width:34px;height:34px;border-radius:10px;background:#7c3aed;color:#fff;font-size:14px}
+.gd-card .tx{flex:1;min-width:0}
+.gd-card b{display:block;font-size:14px;line-height:18px;font-weight:700}
+.gd-card small{display:block;font-size:11.5px;line-height:15px;color:#6d5f9e;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gd-card .go{flex:none;font-size:10px;color:#7c3aed;transition:transform .15s}
+.gd-card:hover .go{transform:translateX(2px)}
+.dark .gd-card{background:rgba(124,58,237,.14);border-color:rgba(139,92,246,.32);color:#ede9fe}
+.dark .gd-card:hover,.dark .gd-card.on{background:rgba(124,58,237,.24);border-color:#8b5cf6}
+.dark .gd-card small{color:#b4a7dc}.dark .gd-card .go{color:#a78bfa}
+/* Yig'ilgan menyu (faqat belgilar) */
+@media (min-width:768px){html.sb-mini .gd-card{justify-content:center;padding:4px;border:0;background:none}html.sb-mini .gd-card .tx,html.sb-mini .gd-card .go{display:none}}
+@media (prefers-reduced-motion:reduce){.gd-card,.gd-card .go{transition:none}}

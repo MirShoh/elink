@@ -1,5 +1,6 @@
 'use client';
 // Chap menyu (kompyuter) va telefon sarlavhasidagi bo'limlar qatori (asl render.js → renderNav)
+import GuideCard from '@/components/shared/GuideCard';
 import SbToggle from '@/components/SbToggle';
 import { type Pin, PINNED, PINNED_CATS } from '@/lib/nav-menu';
 import { useToday } from '@/lib/planner/use-today';
@@ -102,13 +103,13 @@ export function Sidebar() {
   const pin = (p: Pin) => {
     const shut = !!p.own && lock;
     const n = shut ? 0 : p.count === 'my' ? myCount : p.count === 'fav' ? favCount : p.count === 'picks' ? collCount
-      : p.count === 'cat' ? (data.find(c => c.id === p.cat)?.items || []).length : p.count === 'guides' ? guidesN : p.count === 'plan' ? planN : 0;
+      : p.count === 'cat' ? (data.find(c => c.id === p.cat)?.items || []).length : p.count === 'plan' ? planN : 0;
     if (p.hideEmpty && !n) return null;
     const on = p.cat ? activeCat === p.cat : false;
     const newB = <>{p.isNew ? <span className="guide-new" aria-hidden="true">{t('Yangi')}</span> : null}{shut ? <i className="acc-lock fa-solid fa-lock" aria-hidden="true" /> : null}</>;
     const name = p.page ? pt(langOf(prefix), p.label) : t(p.label);
-    if (p.page || p.id === 'guides') return (
-      <a key={p.id} href={p.page ? prefix + p.page : guidesHref({ prefix, guideDrafts })} aria-label={p.page ? name + (n ? ` (${pt(langOf(prefix), 'Bugun {n} ta ish qoldi', { n })})` : '') : t("Qanday qilinadi? — qadamma-qadam qo'llanmalar")} title={name}
+    if (p.page) return (
+      <a key={p.id} href={prefix + p.page} aria-label={name + (n ? ` (${pt(langOf(prefix), 'Bugun {n} ta ish qoldi', { n })})` : '')} title={name}
         className={`sb-nav-item w-full flex items-center justify-between px-3 py-1 rounded-xl transition-all text-sm group ${IDLE}`}>
         <div className="flex items-center gap-2.5 min-w-0 overflow-hidden">
           <i className={`fa-solid ${p.icon} w-4 text-center text-xs opacity-55 group-hover:opacity-100 transition-opacity shrink-0`} aria-hidden="true" />
@@ -164,10 +165,11 @@ export function Sidebar() {
         <div className="h-px flex-1 bg-slate-200/80 dark:bg-slate-700/60" />
       </div>
       <div className="flex-1 overflow-y-auto px-3 pb-2 space-y-0" id="sidebarNav">
+        <GuideCard lang={langOf(prefix)} href={guidesHref({ prefix, guideDrafts })} n={guidesN} />
         <NavBtn onClick={setCat('all')} icon="fa-border-all" label="Barchasi" count={total}
           extraClass={allActive ? 'nav-active' : IDLE}
           countClass={allActive ? 'bg-slate-300 dark:bg-slate-600 text-slate-600 dark:text-slate-200' : 'bg-slate-200 dark:bg-slate-700/80 text-slate-500'} />
-        {PINNED.filter(p => p.low).map(pin)}
+        {PINNED.filter(p => p.low && p.id !== 'guides').map(pin)}
         {data.map(c => {
           if (c.id === 'my_apps' || PINNED_CATS.has(c.id) || !(c.items || []).length) return null;   // bo'sh bo'lim (hali bo'sh Takliflar) ko'rsatilmaydi
           const isAct = activeCat === c.id;
