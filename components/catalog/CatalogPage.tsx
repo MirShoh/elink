@@ -13,7 +13,7 @@ import SeoHomeBlock from './SeoHomeBlock';
 // Manzilda bo'lim / qidiruv bo'lsa (?url=, ?q=, ?f= ...) — server chizgan bosh sahifa ilova manzilni qo'llaguncha
 // ko'rinmaydi, o'rnida skelet (asl sahifa ham render.js ishlaguncha skelet kartalarni ko'rsatardi).
 // JS ishlamasa ham 4 soniyadan keyin kontent ochiladi.
-const PENDING_SCRIPT = `(function(){try{if(/[?&](url|bolim|cat|q|f)=[^&]/.test(location.search)){var d=document.documentElement;d.classList.add('el-pending');if(d.classList.contains('el-guest')&&/[?&](url|bolim|cat)=(saqlanganlar|shaxsiy)/.test(location.search))d.classList.add('el-lock');setTimeout(function(){d.classList.remove('el-pending')},4000)}}catch(e){}})();`;
+const PENDING_SCRIPT = `(function(){try{if(/[?&](url|bolim|cat|q|f)=[^&]/.test(location.search)){var d=document.documentElement;d.classList.add('el-pending');if(d.classList.contains('el-guest')&&/[?&](url|bolim|cat)=(saved|my-list|favorites|my_apps|saqlanganlar|shaxsiy)/.test(location.search))d.classList.add('el-lock');setTimeout(function(){d.classList.remove('el-pending')},4000)}}catch(e){}})();`;
 const PENDING_CSS = `div.el-skel{display:none}.el-pending div.el-skel{display:grid}.el-lock div.el-skel>*{display:none}.el-lock div.el-skel{grid-template-columns:none;place-items:center;min-height:46vh}.el-lock div.el-skel::after{content:'';width:34px;height:34px;border:3px solid #ddd6fe;border-top-color:#7c3aed;border-radius:50%;animation:el-busy .8s linear infinite}.el-pending #appsContainer,.el-pending #noResults,.el-pending .seo-cats,.el-pending main footer.ft{display:none!important}`;
 
 export default async function CatalogPage({ lang, shareId = null, pending = true }: { lang: Lang; shareId?: string | null; pending?: boolean }) {
