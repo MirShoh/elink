@@ -4,6 +4,8 @@
 // almashtiriladi (haqiqiy shifr emas — faqat "faylni ochib ro'yxatni ko'chirib olish"ni qiyinlashtiradi).
 import 'server-only';
 import crypto from 'crypto';
+import fs from 'fs/promises';
+import path from 'path';
 import { getCatalog, catalogForLang, type CatalogState } from './catalog';
 import { spaCats } from './spa-dict';
 import type { Lang } from '@/lib/i18n/core';
@@ -30,6 +32,17 @@ function scramble(json: string, seed: number) {
 export type CatalogAsset = { lang: Lang; data: Category[]; hash: string; body: string };
 // Oxirgi nusxalar xotirada: eski HTML (ISR keshida) o'zining ?v= li faylini olishi uchun
 const BY_HASH = new Map<string, CatalogAsset>();
+// Diskda ham turadi: takliflar ketma-ket tasdiqlansa, xotiradagi nusxalar tez almashadi, keshdagi sahifa esa hali eskisini so'raydi.
+// Yangi katalog berilsa, sonlar sahifadagiga mos kelmay, React sahifani qaytadan chizardi (2026-12-30)
+const DIR = path.join(process.cwd(), '.next', 'cache', 'el-catalog'), KEEP = 60;
+async function store(name: string, body: string) {
+  try {
+    await fs.mkdir(DIR, { recursive: true });
+    await fs.writeFile(path.join(DIR, name + '.tmp'), body); await fs.rename(path.join(DIR, name + '.tmp'), path.join(DIR, name));
+    const all = await Promise.all((await fs.readdir(DIR)).map(async n => ({ n, t: (await fs.stat(path.join(DIR, n))).mtimeMs })));
+    for (const x of all.sort((a, b) => b.t - a.t).slice(KEEP)) await fs.unlink(path.join(DIR, x.n));
+  } catch { /* disk yozilmasa, xotiradagi nusxa bilan ishlayveradi */ }
+}
 const CURRENT = new Map<Lang, { version: string; asset: CatalogAsset }>();
 
 export function buildAsset(st: CatalogState, lang: Lang): CatalogAsset {
@@ -41,9 +54,13 @@ export function buildAsset(st: CatalogState, lang: Lang): CatalogAsset {
   const asset = { lang, data, hash: sha.toString('hex').slice(0, 10), body: scramble(json, sha.readUInt32LE(0)) };
   CURRENT.set(lang, { version: st.version, asset });
   BY_HASH.set(lang + ':' + asset.hash, asset);
+  void store(`${lang}-${asset.hash}.js`, asset.body);
   if (BY_HASH.size > 12) BY_HASH.delete(BY_HASH.keys().next().value!);
   return asset;
 }
 
 export async function catalogAsset(lang: Lang) { return buildAsset(await getCatalog(), lang); }
-export const assetByHash = (lang: Lang, hash: string) => BY_HASH.get(lang + ':' + hash) || null;
+export async function assetByHash(lang: Lang, hash: string): Promise<{ hash: string; body: string } | null> {
+  if (!/^[0-9a-f]{10}$/.test(hash)) return null;
+  return BY_HASH.get(lang + ':' + hash) || fs.readFile(path.join(DIR, `${lang}-${hash}.js`), 'utf8').then(body => ({ hash, body }), () => null);
+}

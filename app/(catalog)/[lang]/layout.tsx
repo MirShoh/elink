@@ -17,6 +17,7 @@ import AccountHost from '@/components/account/Account';
 import News from '@/components/account/News';
 import NavBusy from '@/components/shared/NavBusy';
 import { SPECULATION } from '@/lib/speculation';
+import { keepHead } from '@/lib/head-keep';
 import NewYear from '@/components/widgets/NewYear';
 import Salyut from '@/components/widgets/Salyut';
 import { homeJsonLd, homeMetadata, ldJson } from '@/lib/server/home-meta';
@@ -80,7 +81,7 @@ export default async function CatalogLayout({ children, params }: { children: Re
     <html lang={lang} prefix="og: https://ogp.me/ns#" className={jakarta.variable} data-planner={PLANNER_ON ? '1' : undefined} data-account={ACCOUNT_WAYS.join() || undefined} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: LANG_SCRIPT }} />
-        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT + SALE_HEAD + ACCOUNT_HEAD }} />
+        <script dangerouslySetInnerHTML={{ __html: keepHead(THEME_SCRIPT + SALE_HEAD + ACCOUNT_HEAD) }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson(homeJsonLd(lang, total, cats)) }} />
         <script type="speculationrules" dangerouslySetInnerHTML={{ __html: SPECULATION }} />
         <link rel="preconnect" href="https://www.google.com" crossOrigin="" />

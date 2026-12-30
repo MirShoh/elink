@@ -6,7 +6,7 @@ export async function GET(req: Request, { params }: { params: Promise<{ file: st
   const m = /^(uz|ru|en)\.js$/.exec((await params).file);
   if (!m || !isLang(m[1])) return new Response('Not found', { status: 404 });
   const v = new URL(req.url).searchParams.get('v') || '';
-  const exact = v ? assetByHash(m[1], v) : null;
+  const exact = v ? await assetByHash(m[1], v) : null;
   const a = exact || await catalogAsset(m[1]);
   return new Response(a.body, {
     headers: {
